@@ -1548,6 +1548,321 @@
       body.theme-senior .chat-msg { font-size: 17.5px !important; line-height: 1.75 !important; }
       body.theme-senior .v8-main { padding: 10px 10px calc(86px + env(safe-area-inset-bottom, 0px)) !important; }
     }
+  
+    /* ============================================================================
+     * V8.5.1 MOBILE-PRO POLISH: ZERO OVERFLOW + NO TOUCH TOOLTIP + CLEAN TOAST
+     * ============================================================================ */
+
+    /* 1. Tat tuyet doi Hover Tooltip tren dien thoai & man hinh cam ung */
+    @media (hover: none), (pointer: coarse), (max-width: 860px) {
+      .mf-tooltip,
+      #mfTooltip {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      /* 2. Chan triet de tran ngang & cat le phai (minmax(0, 1fr) + min-width: 0) */
+      html, body {
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .v8-shell,
+      .v8-main,
+      .tab-panel,
+      .split-layout,
+      #tab3 .split-layout,
+      #tab3 .split-layout > aside.card,
+      #tab3 .split-layout > article#tab3Detail,
+      .card,
+      .card-head,
+      .card-head > div,
+      .q15-card,
+      .q15-head,
+      .q15-grid,
+      .q15-col,
+      .q15-tools,
+      .sec-block,
+      .sec-head-row,
+      .safety-banner,
+      .verify-links,
+      .v8-t3-bar,
+      .v8-t3-brief,
+      .v8-ingest-head,
+      .v8-ingest-body,
+      .chat-shell,
+      .chat-side,
+      .chat-main,
+      .box,
+      .item-card,
+      .v82-vitem,
+      .rerun-model-bar,
+      .bench-strip,
+      .exam-q-card,
+      .team-case-card,
+      .drug-card,
+      .drug-card-pro,
+      .ev6-card,
+      .mcq-card,
+      .rb-ts-card,
+      .rb-osce-card,
+      .rb-qa-card {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      /* Ep moi luoi ve 1 cot co dan an toan minmax(0, 1fr) — ke ca Senior Mode */
+      #tab3 .split-layout,
+      body.theme-senior #tab3 .split-layout,
+      .split-layout,
+      body.theme-senior .split-layout,
+      #tab1 [style*="grid-template-columns"],
+      #tab2 [style*="grid-template-columns"],
+      #tab3 [style*="grid-template-columns"],
+      #tab4 [style*="grid-template-columns"],
+      #tab5 [style*="grid-template-columns"],
+      #tab6 [style*="grid-template-columns"],
+      #tab7 [style*="grid-template-columns"],
+      #ws_tools [style*="grid-template-columns"],
+      #modalBody [style*="grid-template-columns"],
+      #sysCenterOverlay [style*="grid-template-columns"],
+      .grid-2,
+      .grid-3,
+      .calc-grid,
+      .ev6-grid,
+      .drug-grid,
+      .v8-tool-grid,
+      .chat-dual-grid,
+      .q15-grid,
+      .night-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+
+      /* Giu 2 cot gon dep cho KPI & Radar tiles & Backup stats */
+      #tab3 .kpi-grid,
+      .v82-tr-tiles,
+      .radar-tiles,
+      .backup-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      #tab3 .kpi-card {
+        min-width: 0 !important;
+        padding: 7px 9px !important;
+        gap: 4px !important;
+      }
+      #tab3 .kpi-val { font-size: 16px !important; }
+      #tab3 .kpi-lbl { font-size: 10.5px !important; line-height: 1.25; }
+
+      /* 3. Tu dong xuong dong mem mai cho chu dai, link, pill & nut dai trong noi dung */
+      .card,
+      .card-title,
+      .q15-card,
+      .q15-col,
+      .sec-block,
+      .safety-banner,
+      .rich-block,
+      .plain-text,
+      .muted,
+      .rb-ts-card,
+      .rb-osce-card,
+      .rb-qa-card {
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+      }
+
+      .card code,
+      .safety-banner code,
+      .q15-card code {
+        overflow-wrap: anywhere;
+        word-break: break-all;
+        white-space: normal;
+      }
+
+      .q15-tools .btn,
+      #tab3Detail .btn,
+      .card .btn,
+      .safety-banner .btn,
+      .verify-chip,
+      .pill,
+      .chip-btn,
+      .kw-btn,
+      .chat-quick-chip {
+        white-space: normal !important;
+        height: auto !important;
+        min-height: 30px;
+        line-height: 1.35 !important;
+        text-align: left;
+        max-width: 100% !important;
+      }
+
+      /* Giu gon 1 dong cho cac thanh dieu huong ngang */
+      .v8-topbar .btn,
+      .v8-topbar .v8-icon-btn,
+      .v8-tseg-btn,
+      .v8-sys-btn,
+      .v8-mini-btn,
+      .subtab,
+      .v71-stab,
+      .v8-istab,
+      .calc-tab-btn,
+      .v8-sys-tab,
+      .v8-mbn-btn {
+        white-space: nowrap !important;
+      }
+
+      /* 4. Header & Toolbar gọn gàng trên màn hình điện thoại */
+      .v8-topbar {
+        padding: 6px 9px !important;
+        gap: 6px !important;
+      }
+      .v8-icon-btn { width: 34px; height: 34px; font-size: 15px; }
+      .v8-brand-title { font-size: 13.5px; }
+      .v8-ver-pill { display: none; }
+      .v8-tseg-btn { padding: 4px 7px !important; font-size: 11px !important; min-height: 30px !important; }
+      .v8-sys-btn { height: 32px; padding: 0 8px; }
+      .v8-tb-search { padding: 2px 5px 2px 8px; }
+
+      .card { padding: 11px !important; border-radius: 10px; }
+      .card-title { font-size: 15px !important; line-height: 1.35 !important; }
+      .card-head { padding-bottom: 8px; margin-bottom: 8px; gap: 8px; }
+      .v8-t3-bar { padding: 8px 10px !important; gap: 7px; }
+      .v8-t3-brief { min-width: 0 !important; width: 100%; font-size: 12px; }
+      .rerun-model-bar { width: 100%; padding: 5px 6px; gap: 5px; }
+      .rerun-model-bar select { max-width: 100% !important; flex: 1 1 140px; }
+      .v8-drop-panel {
+        right: 0 !important;
+        left: auto !important;
+        min-width: 210px !important;
+        max-width: calc(100vw - 24px) !important;
+      }
+
+      /* 5. Can le trai sach se (bo justify gay ho chu tren man hinh hep) */
+      .plain-text,
+      .rich-block,
+      .rich-block p,
+      .rb-bullet,
+      .rb-bullet-titled,
+      .rb-sub-bullet,
+      .rb-num,
+      .q15-col,
+      .book-editor,
+      .book-editor p,
+      .safety-banner,
+      .exam-q-card,
+      .team-case-card {
+        text-align: left !important;
+        text-align-last: left !important;
+        font-size: 14px !important;
+        line-height: 1.62 !important;
+      }
+      .rb-bullet-titled { margin-left: 6px !important; padding-left: 14px !important; }
+      .rb-sub-bullet { margin-left: 10px !important; padding-left: 14px !important; }
+
+      .q15-card { padding: 10px !important; margin: 8px 0 !important; }
+      .q15-col { padding: 9px 10px !important; }
+      .q15-tools { gap: 6px !important; }
+      .safety-banner { padding: 10px 11px !important; font-size: 13px !important; }
+      .sec-block { padding: 10px !important; margin-bottom: 10px !important; }
+
+      /* Tab 3 danh sach bai gon gang de cham chon va doc chi tiet muot */
+      #tab3 .split-layout > aside.card {
+        max-height: 46vh !important;
+        padding: 10px !important;
+      }
+      #tab3 .split-layout > article#tab3Detail {
+        padding: 11px !important;
+      }
+
+      /* 6. Bang, khoi code & subtabs chi cuon ngang trong chinh no */
+      .ascii-box,
+      .code-diag,
+      pre,
+      .sbar-pre,
+      .data-table,
+      .ev6-tbl,
+      .book-editor table,
+      .nlm-rich-box table {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .subtabs,
+      .v71-subtabs,
+      .v8-ingest-subtabs,
+      .calc-tabs {
+        max-width: 100% !important;
+        gap: 5px;
+        padding-bottom: 5px;
+        scrollbar-width: none;
+      }
+      .subtabs::-webkit-scrollbar,
+      .v71-subtabs::-webkit-scrollbar,
+      .v8-ingest-subtabs::-webkit-scrollbar,
+      .calc-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .subtab { padding: 7px 10px !important; font-size: 12px !important; }
+
+      /* 7. Day Toast len phia tren thanh Bottom Nav, gon & khong che nut */
+      .toast-wrap {
+        left: 10px !important;
+        right: 10px !important;
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+        max-width: none !important;
+        align-items: center;
+        pointer-events: none;
+      }
+      .toast {
+        pointer-events: auto;
+        width: auto;
+        max-width: min(94vw, 400px);
+        padding: 8px 13px !important;
+        font-size: 12.5px !important;
+        line-height: 1.4;
+        border-radius: 10px !important;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.3);
+        cursor: pointer;
+      }
+
+      /* 8. Bottom Navigation Bar dep, bam em tay */
+      .v8-mob-bnav {
+        padding: 4px 4px calc(5px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .v8-mbn-btn {
+        min-height: 46px;
+        font-size: 10.5px;
+        gap: 2px;
+      }
+
+      /* 9. Senior Mode tren mobile: chu to 17px nhung khong vo khung 360px-430px */
+      body.theme-senior .v8-topbar { height: auto !important; padding: 7px 9px !important; }
+      body.theme-senior .btn,
+      body.theme-senior .v8-tseg-btn,
+      body.theme-senior .v8-sys-btn,
+      body.theme-senior .input,
+      body.theme-senior .select {
+        min-height: 40px !important;
+        font-size: 14.5px !important;
+        padding: 6px 10px !important;
+      }
+      body.theme-senior .plain-text,
+      body.theme-senior .rich-block,
+      body.theme-senior .rich-block p,
+      body.theme-senior .q15-col,
+      body.theme-senior .chat-msg {
+        font-size: 17px !important;
+        line-height: 1.72 !important;
+        text-align: left !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -3230,7 +3545,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V8.5_PRO_VISUAL_OVERWRITE_ALL',
+      BUILD_ID: 'MEDFLOW_V8.5.1_MOBILE_PRO_RESPONSIVE',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -3327,11 +3642,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       function toast(msg, type) {
         var wrap = document.getElementById('toastWrap');
         if (!wrap) return;
+        var isMob = window.innerWidth <= 860;
+        while (isMob && wrap.children.length >= 2) {
+          wrap.removeChild(wrap.firstChild);
+        }
         var el = document.createElement('div');
         el.className = 'toast ' + (type || 'info');
         el.textContent = String(msg || '');
+        el.onclick = function () { if (el.parentNode) el.parentNode.removeChild(el); };
         wrap.appendChild(el);
-        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
+        var ttl = isMob ? (type === 'err' ? 3200 : 2100) : 4200;
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, ttl);
       }
 
       function copyText(text, msg) {
@@ -3478,11 +3799,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         return out.join('\n');
       }
 
-      /* HOVER TOOLTIP 3 Y CHUAN VAM STUDIO (NAVY BOX + SKY BLUE TITLE + YELLOW LABELS) */
+      /* HOVER TOOLTIP 3 Y CHUAN VAM STUDIO — CHI HIEN KHI DUNG CHUOT PC, TAT HOAN TOAN TREN DI DONG/CAM UNG */
       function initTooltipSystem() {
         var tipEl = document.getElementById('mfTooltip');
         if (!tipEl) return;
         var cur = null;
+
+        function isTouchOrMobile() {
+          if (window.innerWidth <= 860) return true;
+          if (window.matchMedia && (window.matchMedia('(hover: none)').matches || window.matchMedia('(pointer: coarse)').matches)) return true;
+          return false;
+        }
+
+        function hideTip() {
+          cur = null;
+          tipEl.classList.remove('show');
+        }
 
         function posTip(ev) {
           var pad = 14, x = ev.clientX + pad, y = ev.clientY + pad;
@@ -3493,7 +3825,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           tipEl.style.top = y + 'px';
         }
 
-        document.addEventListener('mouseover', function (ev) {
+        document.addEventListener('pointerover', function (ev) {
+          if (ev.pointerType && ev.pointerType !== 'mouse') { hideTip(); return; }
+          if (isTouchOrMobile()) { hideTip(); return; }
           var el = ev.target && ev.target.closest ? ev.target.closest('[data-tip-title]') : null;
           if (!el) return;
           cur = el;
@@ -3509,11 +3843,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           tipEl.classList.add('show');
           posTip(ev);
         });
-        document.addEventListener('mousemove', function (ev) { if (cur && tipEl.classList.contains('show')) posTip(ev); });
-        document.addEventListener('mouseout', function (ev) {
-          if (!cur) return;
-          if (!ev.relatedTarget || !cur.contains(ev.relatedTarget)) { cur = null; tipEl.classList.remove('show'); }
+        document.addEventListener('pointermove', function (ev) {
+          if (ev.pointerType && ev.pointerType !== 'mouse') { hideTip(); return; }
+          if (cur && tipEl.classList.contains('show')) posTip(ev);
         });
+        document.addEventListener('pointerout', function (ev) {
+          if (!cur) return;
+          if (!ev.relatedTarget || !cur.contains(ev.relatedTarget)) hideTip();
+        });
+        document.addEventListener('touchstart', hideTip, { passive: true });
+        document.addEventListener('click', hideTip, true);
+        window.addEventListener('scroll', hideTip, true);
+        window.addEventListener('blur', hideTip);
+        window.addEventListener('resize', function () { if (isTouchOrMobile()) hideTip(); });
       }
 
       return {
@@ -9336,8 +9678,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (p) p.classList.toggle('active', pid === targetPanel);
         });
 
-        // Smart auto-collapse sidebar on Kho Phac Do if user hasn't pinned open (gives 95% reading width!)
-        if (v8St.manualPin === '') {
+        // Smart auto-collapse sidebar on Kho Phac Do (always keep closed on mobile <= 860px)
+        if (window.innerWidth <= 860) {
+          setSidebarCollapsed(true);
+        } else if (v8St.manualPin === '') {
           setSidebarCollapsed(v8St.activeWs === 'ws_vault' && window.innerWidth <= 1480);
         }
 
@@ -9385,7 +9729,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         // Restore visual theme (Standard / Dark / Senior Doctor WCAG AAA)
         applyV8ThemeMode(MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.UI_THEME, 'standard'));
         v8St.manualPin = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.SIDEBAR_PIN, '');
-        if (v8St.manualPin === 'collapsed') setSidebarCollapsed(true);
+        if (window.innerWidth <= 860) setSidebarCollapsed(true);
+        else if (v8St.manualPin === 'collapsed') setSidebarCollapsed(true);
         else if (v8St.manualPin === 'expanded') setSidebarCollapsed(false);
 
         Array.prototype.forEach.call(document.querySelectorAll('#themeModeSwitch .v8-tseg-btn'), function (b) {
@@ -9399,9 +9744,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         document.getElementById('btnToggleSidebar').onclick = function () {
           var sh = document.getElementById('v8AppShell');
-          var nowCol = sh.classList.toggle('side-collapsed');
-          v8St.manualPin = nowCol ? 'collapsed' : 'expanded';
-          MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.SIDEBAR_PIN, v8St.manualPin);
+          var nowCol = !(sh && sh.classList.contains('side-collapsed'));
+          setSidebarCollapsed(nowCol);
+          if (window.innerWidth > 860) {
+            v8St.manualPin = nowCol ? 'collapsed' : 'expanded';
+            MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.SIDEBAR_PIN, v8St.manualPin);
+          }
         };
 
         Array.prototype.forEach.call(document.querySelectorAll('.v8-nav-item[data-ws]'), function (b) {
