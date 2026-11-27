@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V8.5.1 PRO — Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V8.5.2 PRO — Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1863,6 +1863,323 @@
       }
     }
 
+  
+    /* ============================================================================
+     * V8.5.2 MOBILE-PRO ULTRA: ZERO SWIPE TABS + FULL CHANNEL/VIDEO LIST + CLEAN TOPBAR & MODALS
+     * ============================================================================ */
+    .v852-mob-backbar { display: none; }
+
+    @media (max-width: 860px) {
+      /* 1. TOPBAR 2 HANG SACH SE: HANG 1 LUON HIEN LOGO + V8.5.2 PRO + ICON CHE DO + HE THONG */
+      .v8-topbar {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 80 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: max(6px, env(safe-area-inset-top, 0px)) 8px 6px 8px !important;
+        gap: 6px !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+      }
+      .v8-tb-left {
+        display: flex !important;
+        align-items: center !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 6px !important;
+      }
+      .v8-icon-btn { width: 32px !important; height: 32px !important; font-size: 15px !important; flex-shrink: 0; }
+      .v8-logo { font-size: 16px !important; }
+      .v8-brand-title { font-size: 13.5px !important; gap: 4px !important; white-space: nowrap !important; }
+      .v8-ver-pill {
+        display: inline-flex !important;
+        font-size: 9.5px !important;
+        padding: 1px 5px !important;
+        flex-shrink: 0;
+      }
+      .v8-tb-right {
+        display: flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        flex-shrink: 0 !important;
+      }
+      .v8-tseg-txt { display: none !important; }
+      .v8-theme-seg { padding: 2px !important; gap: 1px !important; }
+      .v8-tseg-btn {
+        padding: 4px 7px !important;
+        font-size: 13px !important;
+        min-height: 28px !important;
+        min-width: 30px !important;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .v8-sys-btn {
+        height: 32px !important;
+        padding: 0 7px !important;
+        font-size: 12.5px !important;
+        gap: 4px !important;
+      }
+      .v8-tb-search {
+        order: 3;
+        flex: 1 0 100% !important;
+        max-width: 100% !important;
+        padding: 1px 4px 1px 8px !important;
+      }
+      .v8-tb-search input { font-size: 15px !important; padding: 5px 2px !important; }
+
+      /* 2. FIX TRIET DE TU HO SO Y KHOA (TAB 3): KHUNG KENH RONG RO + HIEN DU 100% VIDEO CUA KENH */
+      #tab3 .split-layout > aside.card {
+        display: block !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 10px !important;
+      }
+      #tab3 .cabinet-tree {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+        min-height: 120px !important;
+        max-height: 270px !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        border: 1.5px solid var(--border-strong) !important;
+        border-radius: 9px !important;
+        padding: 7px !important;
+        margin-bottom: 9px !important;
+        background: var(--bg-soft) !important;
+      }
+      #tab3 .cabinet-tree.tree-collapsed {
+        display: none !important;
+      }
+      #tab3 .cab-group-head {
+        padding: 8px 10px !important;
+        font-size: 13px !important;
+      }
+      #tab3 .cab-children {
+        padding: 5px 6px 7px 8px !important;
+        gap: 5px !important;
+      }
+      #tab3 .cab-folder-btn {
+        min-height: 38px !important;
+        padding: 7px 10px !important;
+        font-size: 13px !important;
+        border-color: var(--border) !important;
+        gap: 8px !important;
+      }
+      #tab3 .cab-folder-btn > span:first-child {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        line-height: 1.35 !important;
+        text-align: left !important;
+      }
+      #tab3 .cab-folder-btn .pill {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      /* Giu 2 o loc An Toan + Thu Tu nam gon 2 cot ngang */
+      #tab3 .t3-flt-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+      }
+      #tab3 .t3-flt-row .select,
+      #fltPopulation {
+        font-size: 13.5px !important;
+        padding: 6px 8px !important;
+        min-height: 36px !important;
+      }
+
+      /* Danh sach video cua kenh da chon hien day du 100%, KHONG BI CAT 0PX */
+      #tab3ActiveFolderNote {
+        scroll-margin-top: 96px;
+        padding: 8px 10px !important;
+        font-size: 12.5px !important;
+        border: 1px solid #93c5fd;
+        gap: 8px;
+      }
+      #tab3List {
+        scroll-margin-top: 96px;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 7px !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding-right: 0 !important;
+        margin-top: 6px !important;
+      }
+      .v82-vitem {
+        padding: 9px 10px !important;
+      }
+      .v82-vt-title {
+        font-size: 13.5px !important;
+        -webkit-line-clamp: 3 !important;
+      }
+      #tab3Detail {
+        scroll-margin-top: 92px;
+      }
+      .v852-mob-backbar {
+        display: flex !important;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed var(--border-strong);
+      }
+      .v852-mob-backbar .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        text-align: center !important;
+        font-size: 12px !important;
+        padding: 6px 8px !important;
+      }
+
+      /* 3. XOA SO KEO NGANG TAB: HIEN DU 100% TAT CA CAC TAB THANH LUOI GON DEP */
+      /* 3a. 7 Tab chi tiet phac do trong Tab 3 -> Luoi 2 cot nhin 1 phat thay het! */
+      .subtabs {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        overflow: visible !important;
+        flex-wrap: wrap !important;
+        border-bottom: none !important;
+        padding: 0 0 10px 0 !important;
+        margin-bottom: 10px !important;
+      }
+      .subtab {
+        white-space: normal !important;
+        text-align: left !important;
+        border: 1.5px solid var(--border-strong) !important;
+        border-radius: 8px !important;
+        background: var(--bg-soft) !important;
+        color: var(--text-main) !important;
+        padding: 7px 9px !important;
+        font-size: 11.8px !important;
+        line-height: 1.32 !important;
+        min-height: 40px !important;
+        display: flex !important;
+        align-items: center !important;
+      }
+      .subtab.active {
+        background: var(--primary) !important;
+        color: #ffffff !important;
+        border-color: var(--primary) !important;
+        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+      }
+      .subtabs > .subtab:last-child:nth-child(odd) {
+        grid-column: 1 / -1 !important;
+        justify-content: center !important;
+        text-align: center !important;
+      }
+
+      /* 3b. Tab May Tinh Lam Sang, Tu Thuoc, Luyen Thi, Nap Bai, He Thong -> Wrap du 100% khong keo ngang */
+      .calc-tabs,
+      .v71-subtabs,
+      .v8-ingest-subtabs,
+      .v8-sys-tabs {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        overflow: visible !important;
+        gap: 5px !important;
+        padding-bottom: 6px !important;
+      }
+      .calc-tab-btn,
+      .v71-stab,
+      .v8-istab,
+      .v8-sys-tab {
+        white-space: normal !important;
+        flex: 1 1 calc(50% - 6px) !important;
+        text-align: center !important;
+        justify-content: center !important;
+        font-size: 11.8px !important;
+        line-height: 1.3 !important;
+        padding: 7px 8px !important;
+        min-height: 36px !important;
+        border-radius: 8px !important;
+      }
+      .v8-sys-tabs {
+        flex-direction: row !important;
+        padding: 7px !important;
+      }
+
+      /* 4. FIX MODAL & POPUP CHONG CAT MEPT TREN/DUOI + BO LONG 2 THANH CUON */
+      .modal-bg {
+        z-index: 210 !important;
+        padding: max(12px, env(safe-area-inset-top, 12px)) 8px max(14px, env(safe-area-inset-bottom, 14px)) 8px !important;
+        align-items: center !important;
+      }
+      .modal-box,
+      .modal-box.wide-modal {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 88dvh !important;
+        border-radius: 13px !important;
+      }
+      .modal-head {
+        padding: 10px 12px !important;
+        gap: 8px !important;
+        align-items: flex-start !important;
+      }
+      .modal-head strong {
+        font-size: 14px !important;
+        line-height: 1.35 !important;
+      }
+      .modal-body {
+        padding: 10px 12px !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .modal-foot {
+        padding: 8px 12px !important;
+      }
+      #calcHubContainer,
+      #drugListBox,
+      #cmpSideBySideBox {
+        max-height: none !important;
+        overflow-y: visible !important;
+      }
+
+      .v8-sys-overlay {
+        z-index: 215 !important;
+        padding: max(10px, env(safe-area-inset-top, 10px)) 6px max(10px, env(safe-area-inset-bottom, 10px)) 6px !important;
+      }
+      .v8-sys-modal {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 90dvh !important;
+        max-height: 90dvh !important;
+      }
+      .v8-sys-content { padding: 11px !important; }
+      .night-overlay {
+        z-index: 205 !important;
+        padding: max(10px, env(safe-area-inset-top, 10px)) 10px max(24px, env(safe-area-inset-bottom, 24px)) 10px !important;
+      }
+      .cmdp-bg {
+        z-index: 225 !important;
+        padding-top: max(16px, env(safe-area-inset-top, 16px)) !important;
+      }
+
+      /* 5. AI CHAT (TAB 5): DUA KHUNG CHAT LEN TREN DAU DE HOI NGAY KHONG PHAI CUON */
+      #tab5 .chat-shell {
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      #tab5 .chat-main {
+        order: -1 !important;
+        height: 70dvh !important;
+        min-height: 430px !important;
+      }
+      #tab5 .chat-side {
+        order: 1 !important;
+      }
+
+      /* 6. SIDEBAR DRAWER SAFE TOP */
+      .v8-sidebar {
+        padding-top: env(safe-area-inset-top, 0px) !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1873,7 +2190,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.5.1 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.5.2 PRO</span></div>
         </div>
       </div>
     </div>
@@ -1891,16 +2208,16 @@
       <div class="v8-theme-seg" id="themeModeSwitch" role="group" aria-label="Chế độ hiển thị thị giác">
         <button type="button" class="v8-tseg-btn active" data-theme="standard"
           data-tip-title="☀️ Chế Độ Tiêu Chuẩn (Sáng Dịu Mắt)"
-          data-tip-what="Nền sáng y khoa hiện đại, chữ 14.5px rõ nét cho làm việc ban ngày.">☀️ Chuẩn</button>
+          data-tip-what="Nền sáng y khoa hiện đại, chữ 14.5px rõ nét cho làm việc ban ngày.">☀️<span class="v8-tseg-txt"> Chuẩn</span></button>
         <button type="button" class="v8-tseg-btn" data-theme="dark"
           data-tip-title="🌙 Chế Độ Tối Trực Đêm (Giảm Ánh Sáng Xanh)"
-          data-tip-what="Chuyển toàn bộ 6 ngăn ứng dụng sang nền tối sâu dịu mắt cho ca trực đêm.">🌙 Tối</button>
+          data-tip-what="Chuyển toàn bộ 6 ngăn ứng dụng sang nền tối sâu dịu mắt cho ca trực đêm.">🌙<span class="v8-tseg-txt"> Tối</span></button>
         <button type="button" class="v8-tseg-btn" data-theme="senior"
           data-tip-title="👓 Chế Độ Bác Sĩ Lớn Tuổi (WCAG AAA — Chữ To 19px)"
-          data-tip-what="Tự động phóng to chữ đọc lên 19px, giãn dòng 1.82, nền giấy kem chống lóa võng mạc (#FFFDF7), độ tương phản >14:1 và nút bấm to 44px dễ bấm.">👓 BS Lớn Tuổi</button>
+          data-tip-what="Tự động phóng to chữ đọc lên 19px, giãn dòng 1.82, nền giấy kem chống lóa võng mạc (#FFFDF7), độ tương phản >14:1 và nút bấm to 44px dễ bấm.">👓<span class="v8-tseg-txt"> BS Lớn Tuổi</span></button>
       </div>
 
-      <button type="button" class="v8-sys-btn" id="btnShowTopRadar" style="display:none;background:var(--primary-soft);border-color:var(--primary);color:var(--primary);" data-tip-title="📡 Hiện Lại Thanh Radar Tác Vụ Live Cố Định" data-tip-what="Mở lại dải Radar 6 ô tác vụ ở mép trên để theo dõi tải video, Whisper, AI &amp; Drive.">📡 Radar</button>
+      <button type="button" class="v8-sys-btn" id="btnShowTopRadar" style="display:none;background:var(--primary-soft);border-color:var(--primary);color:var(--primary);" data-tip-title="📡 Hiện Lại Thanh Radar Tác Vụ Live Cố Định" data-tip-what="Mở lại dải Radar 6 ô tác vụ ở mép trên để theo dõi tải video, Whisper, AI &amp; Drive.">📡<span class="v8-tseg-txt"> Radar</span></button>
       <button type="button" class="v8-sys-btn" id="btnOpenSysCenter"
         data-tip-title="⚙️ Trung Tâm Hệ Thống &amp; Kỹ Thuật (Popup Gọn Sạch)"
         data-tip-what="Nơi tập trung duy nhất toàn bộ cài đặt kỹ thuật: 6 API Keys, Radar 6 ô, PC Worker, Cookie 18+, Google Drive/Sheets, Auto-AI 5p, Nhật Ký 4 Luồng, Trùng Lặp &amp; Sao Lưu."
@@ -2174,7 +2491,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <!-- CÂY TỦ HỒ SƠ 2 CẤP ĐÓNG/MỞ -->
           <div id="cabinetTreeWrap" class="cabinet-tree"></div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+          <div class="t3-flt-row" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
             <select id="fltSafety" class="select" style="font-size:12px;">
               <option value="ALL">Mọi mức độ an toàn</option>
               <option value="RED_FLAG_DANGEROUS_MYTH">🚨 Cờ Đỏ (Mẹo Nguy Hiểm)</option>
@@ -3119,7 +3436,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.5.1 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.5.2 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button>
@@ -3545,7 +3862,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V8.5.1_MOBILE_PRO_RESPONSIVE',
+      BUILD_ID: 'MEDFLOW_V8.5.2_MOBILE_PRO_ULTRA',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -6455,9 +6772,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         Array.prototype.forEach.call(wrap.querySelectorAll('[data-cabpick]'), function (btn) {
           btn.onclick = function () {
             var k = this.getAttribute('data-cabpick');
-            st.selectedFolderKey = (st.selectedFolderKey === k) ? 'ALL' : k;
-            st.tab3Limit = 25;
+            var picking = (st.selectedFolderKey !== k);
+            st.selectedFolderKey = picking ? k : 'ALL';
+            st.tab3Limit = 100;
             renderTab3Vault();
+            if (picking && window.innerWidth <= 860) {
+              setTimeout(function () {
+                var target = document.getElementById('tab3ActiveFolderNote');
+                if (!target || target.style.display === 'none') target = document.getElementById('tab3List');
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 80);
+            }
           };
         });
       }
@@ -6603,6 +6928,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         maybeLazyLoadFullCard(card, detEl);
         if (card.Status === 'READY_FOR_AI') {
           detEl.innerHTML =
+            '<div class="v852-mob-backbar"><button type="button" class="btn btn-sm btn-primary" onclick="var t=document.getElementById(\'tab3List\');if(t)t.scrollIntoView({behavior:\'smooth\',block:\'start\'});">⬆ Danh Sách Kênh &amp; Bài</button></div>' +
             '<div class="card-head"><div><h2 class="card-title">' + MOD_01_UTILS.esc(card.Title) + '</h2><span class="muted">Nguồn: ' + MOD_01_UTILS.esc(card.SourceType) + ' | ' + MOD_01_UTILS.esc(card.AuthorName || '') + '</span></div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><select id="selCardRerunModel" class="select" style="width:auto;padding:4px 8px;font-size:12px;">' + buildVerifiedModelOptionsHtml('') + '</select><button type="button" class="btn btn-green" id="btnRunAiThisCard">🚀 Tạo 11 Khối Theo Model Này</button><button type="button" class="btn btn-red btn-sm" id="btnDelThisCard">Xóa</button></div></div>' +
             '<div class="safety-banner CAUTION_NEEDS_VERIFY"><strong>Tài liệu mới thu thập — Chưa chạy Não bộ AI Y Khoa.</strong> Bấm nút màu xanh phía trên để tạo đủ 11 khối chuẩn + Cổng An Toàn + OSCE + Anki!</div>' +
@@ -6785,7 +7111,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
              '<div><strong>🇻🇳 Phát hiện ' + noAccentBlocks.length + ' khối cũ bị thiếu dấu Tiếng Việt</strong> (' + noAccentBlocks.join(', ') + '). Bấm 1 nút để AI khôi phục 100% Tiếng Việt có dấu đầy đủ ngay!</div>' +
              '<button type="button" class="btn btn-sm btn-green" id="btnRepairCardViDiacritics">🇻🇳 Khôi Phục Dấu TV Toàn Bài</button></div>')
           : '';
+        var mobBackListHtml = '<div class="v852-mob-backbar">' +
+          '<button type="button" class="btn btn-sm btn-primary" id="btnMobBackToList">⬆ Danh Sách Kênh &amp; Bài</button>' +
+          '<button type="button" class="btn btn-sm" id="btnMobBackToTree">📁 Chọn Nguồn / Kênh YT</button>' +
+          '</div>';
         detEl.innerHTML =
+          mobBackListHtml +
           noAccBannerHtml +
           '<div class="card-head"><div>' +
             (listIsHid ? '<button type="button" class="btn btn-sm btn-primary" id="btnShowTab3ListTop" style="margin-bottom:6px;">▸ Hiện Danh Sách Bài</button>' : '') +
@@ -6839,6 +7170,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<button type="button" class="subtab ' + (st.detailSubtab === 'export' ? 'active' : '') + '" data-st="export">In Word / Anki &amp; Bản Gốc (' + anki.length + ')</button>' +
           '</div>' + subHtml;
 
+        var bMobList = document.getElementById('btnMobBackToList');
+        if (bMobList) bMobList.onclick = function () {
+          setTab3ListHidden(false);
+          var t = document.getElementById('tab3ActiveFolderNote');
+          if (!t || t.style.display === 'none') t = document.getElementById('tab3List');
+          if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        var bMobTree = document.getElementById('btnMobBackToTree');
+        if (bMobTree) bMobTree.onclick = function () {
+          setTab3ListHidden(false);
+          var tr = document.getElementById('cabinetTreeWrap');
+          if (tr) { tr.classList.remove('tree-collapsed'); tr.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        };
         Array.prototype.forEach.call(detEl.querySelectorAll('.subtab'), function (b) { b.onclick = function () { st.detailSubtab = this.getAttribute('data-st'); renderCardDetail(detEl, card); }; });
         Array.prototype.forEach.call(detEl.querySelectorAll('.mcq-opt'), function (btn) {
           btn.onclick = function () {

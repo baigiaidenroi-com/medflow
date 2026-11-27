@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v851-mobile-pro-v2';
+const CACHE_NAME = 'medflow-full-v852-mobile-pro';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
