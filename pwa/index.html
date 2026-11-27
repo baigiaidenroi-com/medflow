@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>MedFlow Bedside PWA V7.3 — Tra Cứu 15s Offline</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <style>
+    :root {
+      --bg: #0b1120; --card: #111827; --soft: #1e293b; --txt: #f1f5f9; --muted: #94a3b8;
+      --border: #273449; --pri: #38bdf8; --grn: #10b981; --red: #ef4444; --amb: #f59e0b; --pur: #a78bfa;
+    }
+    body.light {
+      --bg: #f1f5f9; --card: #ffffff; --soft: #f8fafc; --txt: #0f172a; --muted: #475569;
+      --border: #cbd5e1; --pri: #2563eb; --grn: #059669; --red: #dc2626; --amb: #d97706; --pur: #7c3aed;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--txt); padding-bottom: 74px; }
+    .hdr { position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .hdr-title { font-weight: 800; font-size: 15px; color: var(--pri); }
+    .hdr-sub { font-size: 11px; color: var(--muted); }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 10px 12px; }
+    .inp, .sel { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--soft); color: var(--txt); font-size: 14px; outline: none; }
+    .inp:focus { border-color: var(--pri); }
+    .btn { border: none; border-radius: 9px; padding: 8px 12px; font-weight: 700; font-size: 13px; cursor: pointer; background: var(--soft); color: var(--txt); border: 1px solid var(--border); }
+    .btn-pri { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .btn-grn { background: #059669; color: #fff; border-color: #059669; }
+    .btn-red { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--soft); border: 1px solid var(--border); margin-right: 4px; }
+    .q-sec { padding: 9px 11px; border-radius: 9px; background: var(--soft); margin-top: 8px; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; }
+    .q-sec.rf { border-left: 4px solid var(--red); }
+    .q-sec.tx { border-left: 4px solid var(--grn); }
+    .q-sec.dx { border-left: 4px solid var(--pri); }
+    .bnav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px; }
+    .bnav button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 4px 2px; }
+    .bnav button.active { color: var(--pri); }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .toast { position: fixed; top: 62px; left: 50%; transform: translateX(-50%); background: #059669; color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; z-index: 99; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div>
+      <div class="hdr-title">🩺 MedFlow Bedside PWA</div>
+      <div class="hdr-sub" id="pwaSyncMeta">Offline-First • 0 bài cục bộ</div>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button type="button" class="btn" id="btnToggleTheme" style="padding:6px 9px;">☀️</button>
+      <button type="button" class="btn btn-grn" id="btnQuickSync" style="padding:6px 10px;">🔄 Đồng Bộ</button>
+    </div>
+  </header>
+  <div id="pwaToast" class="toast"></div>
+
+  <main class="wrap">
+    <!-- PANE 1: TRA CỨU PHÁC ĐỒ 15 GIÂY OFFLINE -->
+    <section id="pane_vault" class="pane active">
+      <input id="inpSearch" class="inp" type="search" placeholder="⚡ Gõ tên bệnh, ICD-10 (P36, A97), triệu chứng, tên thuốc..." style="margin-bottom:8px;">
+      <div id="specChips" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;"></div>
+      <div id="detailCardBox" style="display:none;"></div>
+      <div id="cardsListBox"></div>
+    </section>
+
+    <!-- PANE 2: TỦ THUỐC CẤP CỨU -->
+    <section id="pane_drugs" class="pane">
+      <input id="inpDrugQ" class="inp" type="search" placeholder="💊 Gõ tên thuốc / hoạt chất (Ampicillin, Adrenalin, Gentamicin)..." style="margin-bottom:8px;">
+      <div id="drugsListBox"></div>
+    </section>
+
+    <!-- PANE 3: MÁY TÍNH NHI & HỒI SỨC OFFLINE -->
+    <section id="pane_calc" class="pane">
+      <div class="card">
+        <strong style="color:var(--pri);">👶 1. Liều Nhi Khoa &amp; IMCI Theo Cân Nặng</strong>
+        <div class="grid3" style="margin-top:8px;">
+          <div><label style="font-size:11px;color:var(--muted);">Cân nặng (kg)</label><input id="cWt" type="number" step="0.5" value="12" class="inp"></div>
+          <div><label style="font-size:11px;color:var(--muted);">Tuổi (tháng)</label><input id="cMo" type="number" value="24" class="inp"></div>
+          <div><label style="font-size:11px;color:var(--muted);">Nhịp thở (l/p)</label><input id="cRr" type="number" value="44" class="inp"></div>
+        </div>
+        <div id="cPedRes" class="q-sec tx"></div>
+      </div>
+      <div class="card">
+        <strong style="color:var(--amb);">🚨 2. Huyết Áp Trung Bình (MAP) &amp; eGFR (Cockcroft-Gault)</strong>
+        <div class="grid2" style="margin-top:8px;">
+          <div><label style="font-size:11px;color:var(--muted);">HA tâm thu / tâm trương</label><div class="grid2"><input id="cSbp" type="number" value="95" class="inp"><input id="cDbp" type="number" value="60" class="inp"></div></div>
+          <div><label style="font-size:11px;color:var(--muted);">Tuổi / Creatinin (mg/dL)</label><div class="grid2"><input id="cAge" type="number" value="60" class="inp"><input id="cCr" type="number" step="0.1" value="1.2" class="inp"></div></div>
+        </div>
+        <div id="cMapEgfrRes" class="q-sec dx"></div>
+      </div>
+    </section>
+
+    <!-- PANE 4: KHÍ MÁU ABG WINTER & ANION GAP OFFLINE -->
+    <section id="pane_abg" class="pane">
+      <div class="card">
+        <strong style="color:var(--pri);">🧪 Diễn Giải Khí Máu Động Mạch (ABG Winter + Anion Gap)</strong>
+        <div class="grid3" style="margin-top:8px;">
+          <div><label style="font-size:11px;color:var(--muted);">pH</label><input id="aPh" type="number" step="0.01" value="7.28" class="inp"></div>
+          <div><label style="font-size:11px;color:var(--muted);">pCO2</label><input id="aPco2" type="number" step="0.5" value="28" class="inp"></div>
+          <div><label style="font-size:11px;color:var(--muted);">HCO3</label><input id="aHco3" type="number" step="0.5" value="13" class="inp"></div>
+          <div><label style="font-size:11px;color:var(--muted);">Na+</label><input id="aNa" type="number" value="138" class="inp"></div>
+          <div><label style="font-size:11px;color:var(--muted);">Cl-</label><input id="aCl" type="number" value="100" class="inp"></div>
+          <div><label style="font-size:11px;color:var(--muted);">Lactat</label><input id="aLac" type="number" step="0.1" value="3.5" class="inp"></div>
+        </div>
+        <div id="aAbgRes" class="q-sec rf"></div>
+      </div>
+    </section>
+
+    <!-- PANE 5: CÀI ĐẶT & ĐỒNG BỘ 1-CLICK -->
+    <section id="pane_cfg" class="pane">
+      <div class="card">
+        <strong style="color:var(--pri);">⚙️ Kết Nối Kho MedFlow Studio (0đ)</strong>
+        <p style="font-size:12.5px;color:var(--muted);margin:6px 0;">Dán đường link Web App Google Apps Script (<code>.../exec</code>) của bạn để tải toàn bộ phác đồ về máy dùng 100% Offline khi đi trực!</p>
+        <input id="inpGasUrl" class="inp" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:8px;">
+        <input id="inpSecret" class="inp" placeholder="Mã bảo mật App Secret (nếu có đặt — không có để trống)" style="margin-bottom:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-pri" id="btnSaveAndSync" style="flex:1;">💾 Lưu &amp; Đồng Bộ Toàn Kho Về Điện Thoại</button>
+        </div>
+      </div>
+      <div class="card">
+        <strong style="color:var(--grn);">📥 Hoặc Nạp File Sao Lưu Offline (.json)</strong>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0;">Nếu không muốn kết nối mạng, chỉ cần chép file <code>.medflow-backup.json</code> từ máy tính vào điện thoại rồi chọn ở đây.</p>
+        <input type="file" id="inpImportJsonPwa" accept=".json" class="inp" style="padding:7px;">
+      </div>
+    </section>
+  </main>
+
+  <nav class="bnav" id="bottomNav">
+    <button type="button" class="active" data-p="vault"><span style="font-size:18px;">📖</span><span>Phác Đồ</span></button>
+    <button type="button" data-p="drugs"><span style="font-size:18px;">💊</span><span>Thuốc</span></button>
+    <button type="button" data-p="calc"><span style="font-size:18px;">🩺</span><span>Tính Liều</span></button>
+    <button type="button" data-p="abg"><span style="font-size:18px;">🧪</span><span>Khí Máu</span></button>
+    <button type="button" data-p="cfg"><span style="font-size:18px;">⚙️</span><span>Đồng Bộ</span></button>
+  </nav>
+
+  <script>
+  (function () {
+    var LS_CARDS = 'mf_pwa_cards_v73', LS_URL = 'mf_pwa_gas_url', LS_SEC = 'mf_pwa_secret', LS_SYNC = 'mf_pwa_synced_at';
+    var cards = [], activeSpec = 'ALL';
+
+    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function toast(msg, err) {
+      var t = document.getElementById('pwaToast');
+      t.textContent = msg; t.style.background = err ? '#dc2626' : '#059669'; t.style.display = 'block';
+      clearTimeout(window.__pt); window.__pt = setTimeout(function () { t.style.display = 'none'; }, 2800);
+    }
+
+    function loadLocal() {
+      try { cards = JSON.parse(localStorage.getItem(LS_CARDS) || '[]') || []; } catch (e) { cards = []; }
+      document.getElementById('inpGasUrl').value = localStorage.getItem(LS_URL) || '';
+      document.getElementById('inpSecret').value = localStorage.getItem(LS_SEC) || '';
+      var sAt = localStorage.getItem(LS_SYNC) || '';
+      document.getElementById('pwaSyncMeta').textContent = (navigator.onLine ? '🟢 Online' : '✈️ Offline') + ' • ' + cards.length + ' phác đồ' + (sAt ? (' • ' + sAt.slice(0, 10)) : '');
+    }
+
+    function renderSpecChips() {
+      var counts = { ALL: cards.length };
+      cards.forEach(function (c) { counts[c.sp] = (counts[c.sp] || 0) + 1; });
+      var keys = ['ALL'].concat(Object.keys(counts).filter(function (k) { return k !== 'ALL'; }).sort(function (a, b) { return counts[b] - counts[a]; }));
+      document.getElementById('specChips').innerHTML = keys.map(function (k) {
+        var act = k === activeSpec ? 'background:#2563eb;color:#fff;border-color:#2563eb;' : '';
+        return '<button type="button" class="btn" data-sp="' + esc(k) + '" style="white-space:nowrap;font-size:11.5px;padding:4px 9px;' + act + '">' + esc(k === 'ALL' ? 'Tất cả' : k) + ' (' + counts[k] + ')</button>';
+      }).join('');
+      Array.prototype.forEach.call(document.querySelectorAll('#specChips button'), function (b) {
+        b.onclick = function () { activeSpec = this.getAttribute('data-sp'); renderSpecChips(); renderCards(); };
+      });
+    }
+
+    function openDetail(c) {
+      var box = document.getElementById('detailCardBox');
+      box.style.display = 'block';
+      box.innerHTML =
+        '<div class="card" style="border-color:var(--pri);">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">' +
+            '<span class="pill" style="color:var(--pri);">🩺 ' + esc(c.sp) + (c.icd ? (' • ' + esc(c.icd)) : '') + '</span>' +
+            '<button type="button" class="btn btn-red" id="btnCloseDet" style="padding:4px 9px;font-size:12px;">✖ Đóng</button>' +
+          '</div>' +
+          '<h3 style="margin:4px 0 8px;font-size:16px;">' + (c.pin ? '★ ' : '') + esc(c.t) + '</h3>' +
+          '<div class="q-sec rf"><strong style="color:var(--red);">🚨 CỜ ĐỎ &amp; CHỐNG CHỈ ĐỊNH</strong>\n' + esc(c.rf || 'Chưa có') + '</div>' +
+          '<div class="q-sec tx"><strong style="color:var(--grn);">💉 PHÁC ĐỒ &amp; LIỀU THUỐC</strong>\n' + esc(c.tx || 'Chưa có') + '</div>' +
+          '<div class="q-sec dx"><strong style="color:var(--pri);">🩺 CHẨN ĐOÁN &amp; PHÂN ĐỘ</strong>\n' + esc(c.dx || 'Chưa có') + '</div>' +
+          (c.prl ? ('<div class="q-sec" style="border-left:4px solid var(--amb);"><strong style="color:var(--amb);">📌 KINH NGHIỆM CA THỰC TẾ</strong>\n' + esc(c.prl) + '</div>') : '') +
+        '</div>';
+      document.getElementById('btnCloseDet').onclick = function () { box.style.display = 'none'; };
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCards() {
+      var q = (document.getElementById('inpSearch').value || '').trim().toLowerCase();
+      var list = cards.filter(function (c) {
+        if (activeSpec !== 'ALL' && c.sp !== activeSpec) return false;
+        if (!q) return true;
+        return (c.t + ' ' + c.sp + ' ' + c.icd + ' ' + c.dx + ' ' + c.tx + ' ' + c.rf).toLowerCase().indexOf(q) !== -1;
+      }).sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0); });
+      var box = document.getElementById('cardsListBox');
+      if (!list.length) {
+        box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">' + (cards.length ? 'Không có phác đồ khớp từ khóa.' : 'Chưa có dữ liệu Offline. Mở tab <strong>⚙️ Đồng Bộ</strong> dán link /exec của MedFlow để tải toàn bộ kho về điện thoại!') + '</div>';
+        return;
+      }
+      box.innerHTML = list.slice(0, 60).map(function (c) {
+        return '<div class="card" data-cid="' + esc(c.id) + '" style="cursor:pointer;">' +
+          '<div style="font-weight:700;font-size:14px;margin-bottom:4px;">' + (c.pin ? '<span style="color:var(--amb);">★ </span>' : '') + esc(c.t) + '</div>' +
+          '<div><span class="pill">🩺 ' + esc(c.sp) + '</span><span class="pill">👥 ' + esc(c.pop) + '</span>' + (c.icd ? ('<span class="pill" style="color:var(--amb);">' + esc(c.icd) + '</span>') : '') + '</div>' +
+        '</div>';
+      }).join('');
+      Array.prototype.forEach.call(box.querySelectorAll('[data-cid]'), function (el) {
+        el.onclick = function () {
+          var id = this.getAttribute('data-cid');
+          var found = cards.filter(function (x) { return x.id === id; })[0];
+          if (found) openDetail(found);
+        };
+      });
+    }
+
+    function renderDrugs() {
+      var q = (document.getElementById('inpDrugQ').value || '').trim().toLowerCase();
+      var allD = [];
+      cards.forEach(function (c) {
+        (c.drg || []).forEach(function (d) {
+          if (d && d.name) allD.push({ name: d.name, dose: d.dose || '', contra: d.contraindications || '', warn: d.warnings || '', src: c.t });
+        });
+      });
+      var flt = allD.filter(function (d) { return !q || (d.name + ' ' + d.dose + ' ' + d.src).toLowerCase().indexOf(q) !== -1; });
+      document.getElementById('drugsListBox').innerHTML = flt.length ? flt.slice(0, 60).map(function (d) {
+        return '<div class="card"><strong style="color:var(--grn);font-size:15px;">💊 ' + esc(d.name) + '</strong>' +
+          '<div class="q-sec tx">Liều: ' + esc(d.dose) + '</div>' +
+          (d.contra ? ('<div class="q-sec rf">🚨 CCĐ: ' + esc(d.contra) + '</div>') : '') +
+          '<div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Nguồn: ' + esc(d.src) + '</div></div>';
+      }).join('') : '<div class="card" style="text-align:center;color:var(--muted);">Chưa có thẻ thuốc khớp.</div>';
+    }
+
+    function syncFromGas() {
+      var url = (document.getElementById('inpGasUrl').value || localStorage.getItem(LS_URL) || '').trim();
+      var sec = (document.getElementById('inpSecret').value || localStorage.getItem(LS_SEC) || '').trim();
+      if (!url) { toast('Hãy vào ⚙️ Đồng Bộ dán link /exec trước!', true); return; }
+      localStorage.setItem(LS_URL, url); localStorage.setItem(LS_SEC, sec);
+      toast('⏳ Đang đồng bộ phác đồ về điện thoại...');
+      fetch(url, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'exportCompactMobileVault', appSecret: sec })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.ok || !Array.isArray(d.cards)) throw new Error((d && d.error) || 'Lỗi phản hồi máy chủ');
+        cards = d.cards;
+        localStorage.setItem(LS_CARDS, JSON.stringify(cards));
+        localStorage.setItem(LS_SYNC, d.syncedAt || new Date().toISOString());
+        loadLocal(); renderSpecChips(); renderCards(); renderDrugs();
+        toast('✅ Đã đồng bộ ' + cards.length + ' phác đồ dùng Offline!');
+      }).catch(function (e) { toast('Lỗi đồng bộ: ' + e.message, true); });
+    }
+
+    function recalcTools() {
+      var wt = Math.max(0.5, Number(document.getElementById('cWt').value || 12));
+      var mo = Math.max(0, Number(document.getElementById('cMo').value || 24));
+      var rr = Math.max(1, Number(document.getElementById('cRr').value || 44));
+      var lim = mo < 2 ? 60 : (mo < 12 ? 50 : 40);
+      var maint = wt <= 10 ? wt * 100 : (wt <= 20 ? 1000 + (wt - 10) * 50 : 1500 + (wt - 20) * 20);
+      document.getElementById('cPedRes').textContent =
+        '• Paracetamol (15mg/kg): ' + Math.round(wt * 15) + ' mg/lần\n' +
+        '• Amoxicillin (80-90mg/kg/ngày): ' + Math.round(wt * 80) + '–' + Math.round(wt * 90) + ' mg/ngày\n' +
+        '• Adrenalin 1:1000 TB (0.01mL/kg): ' + Math.min(0.5, +(wt * 0.01).toFixed(2)) + ' mL\n' +
+        '• Dịch duy trì: ' + Math.round(maint) + ' mL/24h (' + (maint / 24).toFixed(1) + ' mL/h)\n' +
+        '• IMCI (' + mo + 'th): ' + (rr >= lim ? ('🚨 THỞ NHANH (' + rr + ' ≥ ' + lim + ')') : ('✅ Bình thường (' + rr + ' < ' + lim + ')'));
+
+      var sbp = Number(document.getElementById('cSbp').value || 95), dbp = Number(document.getElementById('cDbp').value || 60);
+      var age = Number(document.getElementById('cAge').value || 60), cr = Math.max(0.2, Number(document.getElementById('cCr').value || 1.2));
+      var map = (sbp + 2 * dbp) / 3;
+      var crcl = ((140 - age) * 60) / (72 * cr);
+      document.getElementById('cMapEgfrRes').textContent =
+        '• MAP = ' + map.toFixed(1) + ' mmHg ' + (map < 65 ? '(🚨 Tụt tưới máu <65!)' : '(Đạt ≥65)') + '\n' +
+        '• CrCl ước tính (CN 60kg, Nam) = ' + crcl.toFixed(1) + ' mL/phút' + (crcl < 50 ? ' (⚠️ Chỉnh liều thận!)' : '');
+
+      var ph = Number(document.getElementById('aPh').value || 7.4), pco2 = Number(document.getElementById('aPco2').value || 40);
+      var hco3 = Number(document.getElementById('aHco3').value || 24), na = Number(document.getElementById('aNa').value || 140);
+      var cl = Number(document.getElementById('aCl').value || 104), lac = Number(document.getElementById('aLac').value || 1);
+      var ag = na - (cl + hco3), wL = (1.5 * hco3 + 6).toFixed(1), wH = (1.5 * hco3 + 10).toFixed(1);
+      var diag = ph < 7.35 ? (hco3 < 22 ? 'TOAN CHUYỂN HÓA (Winter pCO2: ' + wL + '–' + wH + ')' : 'TOAN HÔ HẤP') : (ph > 7.45 ? (hco3 > 26 ? 'KIỀM CHUYỂN HÓA' : 'KIỀM HÔ HẤP') : 'pH Bình thường');
+      document.getElementById('aAbgRes').textContent =
+        '• ' + diag + '\n• Anion Gap = ' + ag.toFixed(1) + (ag > 12 ? ' (🚨 Tăng AG >12!)' : ' (BT 8–12)') + '\n• Lactat = ' + lac + (lac >= 4 ? ' (🚨 Sốc/Giảm tưới máu nặng!)' : (lac >= 2 ? ' (⚠️ Tăng nhẹ)' : ' (✅ BT)'));
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('#bottomNav button'), function (b) {
+      b.onclick = function () {
+        var p = this.getAttribute('data-p');
+        Array.prototype.forEach.call(document.querySelectorAll('#bottomNav button'), function (x) { x.classList.toggle('active', x === b); });
+        Array.prototype.forEach.call(document.querySelectorAll('.pane'), function (el) { el.classList.toggle('active', el.id === 'pane_' + p); });
+      };
+    });
+    document.getElementById('btnToggleTheme').onclick = function () { document.body.classList.toggle('light'); this.textContent = document.body.classList.contains('light') ? '🌙' : '☀️'; };
+    document.getElementById('btnQuickSync').onclick = syncFromGas;
+    document.getElementById('btnSaveAndSync').onclick = syncFromGas;
+    document.getElementById('inpSearch').oninput = renderCards;
+    document.getElementById('inpDrugQ').oninput = renderDrugs;
+    ['cWt','cMo','cRr','cSbp','cDbp','cAge','cCr','aPh','aPco2','aHco3','aNa','aCl','aLac'].forEach(function (id) {
+      document.getElementById(id).oninput = recalcTools;
+    });
+    document.getElementById('inpImportJsonPwa').onchange = function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      f.text().then(function (txt) {
+        var d = JSON.parse(txt);
+        var raw = (d.stores && d.stores.knowledge_vault) || d.cards || [];
+        cards = raw.filter(function (c) { return c.Status === 'COMPLETED' || c.t; }).map(function (c) {
+          if (c.t) return c;
+          var cp = {}; try { cp = JSON.parse(c.ClinicalPlusJson || '{}'); } catch (e) {}
+          return { id: c.CardUUID, t: c.Title, sp: c.MedicalSpecialty || 'Y Khoa', pop: c.PatientPopulation || 'Mọi lứa tuổi', icd: c.Icd10Code || '', pin: String(c.IsPinned || '').toUpperCase() === 'TRUE', dx: c.Block05_TrieuChung || c.Block01_TomTat || '', tx: c.Block06_PhacDo || '', rf: c.Block07_CamBayCoDo || '', prl: c.ClinicalPearls || c.UserNote || '', drg: cp.drug_safety_cards || [] };
+        });
+        localStorage.setItem(LS_CARDS, JSON.stringify(cards));
+        localStorage.setItem(LS_SYNC, new Date().toISOString());
+        loadLocal(); renderSpecChips(); renderCards(); renderDrugs();
+        toast('✅ Đã nạp ' + cards.length + ' phác đồ từ file Backup!');
+      }).catch(function (e) { toast('File không hợp lệ: ' + e.message, true); });
+    };
+
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function () {}); }
+    loadLocal(); renderSpecChips(); renderCards(); renderDrugs(); recalcTools();
+  })();
+  </script>
+</body>
+</html>

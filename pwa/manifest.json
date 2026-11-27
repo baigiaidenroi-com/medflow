@@ -1,0 +1,18 @@
+{
+  "name": "MedFlow Bedside PWA — Tra Cứu Lâm Sàng 15s Offline",
+  "short_name": "MedFlow PWA",
+  "description": "Ứng dụng tra cứu phác đồ 15 giây, liều Nhi khoa, ABG Winter và Tủ thuốc 100% Offline tại giường bệnh (0đ).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
