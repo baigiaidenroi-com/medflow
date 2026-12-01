@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v901-admin-1click-master';
+const CACHE_NAME = 'medflow-full-v930-phase3-5pass-smart-reader';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

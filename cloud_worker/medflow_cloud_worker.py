@@ -46,6 +46,10 @@ GROQ_WHISPER_MODEL = (os.environ.get("GROQ_WHISPER_MODEL") or "whisper-large-v3-
 YT_COOKIES_B64 = (os.environ.get("YT_COOKIES_B64") or "").strip()
 YT_COOKIES_TXT = (os.environ.get("YT_COOKIES_TXT") or "").strip()
 MAX_RUNTIME_SEC = int(os.environ.get("CLOUD_MAX_RUNTIME_SEC") or "2700")  # 45 phut an toan (< 55p timeout)
+POT_SERVER_URL = (os.environ.get("POT_SERVER_URL") or "http://127.0.0.1:4416").strip()
+CLOUD_PACING_SEC = float(os.environ.get("CLOUD_PACING_SEC") or "2.5")
+POT_SERVER_ALIVE = False
+HAS_DENO = bool(shutil.which("deno"))
 START_TIME = time.time()
 
 COOKIE_PATH: Optional[str] = None
@@ -60,14 +64,14 @@ LIVE_CMD_LINES: List[str] = []
 HEARTBEAT_STATE: Dict[str, Any] = {
     "isCloudWorker": True,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
-    "workerName": "Cloud Worker V9.0.1 (GitHub Actions + Groq Whisper)",
+    "workerName": "Cloud Worker V9.3.0 (GitHub Actions + Groq Whisper)",
     "ytdlpVersion": "",
     "hasFfmpeg": True,
     "jsRuntime": "node",
     "baseDir": "GitHub Actions Cloud Runner (Ubuntu)",
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.0.1...",
+    "activePhase": "Khoi dong Cloud Worker V9.3.0...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -188,12 +192,84 @@ def heartbeat_loop() -> None:
 # -----------------------------------------------------------------------------
 # CHUAN BI COOKIE YOUTUBE (NEU CO TRONG GITHUB SECRETS)
 # -----------------------------------------------------------------------------
+def check_pot_server_alive() -> bool:
+    global POT_SERVER_ALIVE
+    if not POT_SERVER_URL:
+        POT_SERVER_ALIVE = False
+        return False
+    try:
+        r = requests.get(f"{POT_SERVER_URL.rstrip('/')}/ping", timeout=3)
+        POT_SERVER_ALIVE = (r.status_code == 200)
+    except Exception:
+        POT_SERVER_ALIVE = False
+    return POT_SERVER_ALIVE
+
+
+def report_auto_error(
+    error_code: str,
+    owner_uid: str,
+    target_title_or_url: str,
+    detail: str,
+    severity: str = "ERROR",
+) -> None:
+    try:
+        call_gas(
+            {
+                "action": "reportAutoErrorTelemetry",
+                "workerRole": "MEDFLOW_CLOUD_WORKER",
+                "errorCode": str(error_code or "WORKER_ERR")[:48],
+                "severity": str(severity or "ERROR")[:16],
+                "sourceLayer": "CLOUD_WORKER",
+                "ownerUserId": str(owner_uid or "admin"),
+                "targetUrlOrTitle": str(target_title_or_url or "")[:220],
+                "detailStack": str(detail or "")[:1200],
+            },
+            timeout=20,
+            retries=1,
+        )
+    except Exception:
+        pass
+
+
+def fetch_transcript_via_api(vid: str) -> str:
+    """Fast caption fallback using youtube-transcript-api (supports cookies & avoids heavy media download)."""
+    if not vid or len(vid) != 11:
+        return ""
+    try:
+        from youtube_transcript_api import YouTubeTranscriptApi
+        langs = ["vi", "vi-VN", "en", "en-US"]
+        segs = None
+        if hasattr(YouTubeTranscriptApi, "get_transcript"):
+            kwargs: Dict[str, Any] = {"languages": langs}
+            if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
+                kwargs["cookies"] = COOKIE_PATH
+            segs = YouTubeTranscriptApi.get_transcript(vid, **kwargs)
+        else:
+            api = YouTubeTranscriptApi()
+            fetched = api.fetch(vid, languages=langs)
+            segs = [{"start": getattr(s, "start", 0), "text": getattr(s, "text", "")} for s in fetched]
+        if not segs:
+            return ""
+        lines: List[str] = []
+        for s in segs:
+            t = re.sub(r"\s+", " ", str(s.get("text") or "")).strip()
+            if t:
+                lines.append(f"[{format_ts(float(s.get('start') or 0))}] {t}")
+        out = "\n".join(lines).strip()
+        if len(out.split()) >= 25:
+            log_cmd(f"[TRANSCRIPT-API] Rut thanh cong phu de truc tiep: {len(out)} ky tu ✓")
+            return out
+    except Exception as e:
+        log_cmd(f"[TRANSCRIPT-API] Du phong khong kha dung ({str(e)[:85]})")
+    return ""
+
+
 def prepare_cookies() -> None:
     global COOKIE_PATH, COOKIE_STATE, COOKIE_DETAIL
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V9.0.1 ZERO-GITHUB): Tu dong keo Cookie moi nhat Admin vua tha vao Web App (luu tren Apps Script Vault)
+    # UU TIEN 1 (V9.3.0 ZERO-GITHUB): Tu dong keo Cookie moi nhat Admin vua tha vao Web App (luu tren Apps Script Vault)
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok") and res_ck.get("hasCookie") and res_ck.get("cookiesB64"):
@@ -502,22 +578,28 @@ def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -
         "--no-warnings",
         "--ignore-errors",
         "--geo-bypass",
+        "--sleep-requests", "1.2",
         "--retries", "3",
         "--fragment-retries", "3",
         "--socket-timeout", "30",
     ]
+    if HAS_DENO:
+        flags += ["--js-runtimes", "deno", "--remote-components", "ejs:github"]
+    if POT_SERVER_ALIVE and POT_SERVER_URL:
+        flags += ["--extractor-args", f"youtubepot-bgutilhttp:base_url={POT_SERVER_URL}"]
+
     has_ck = use_cookie and bool(COOKIE_PATH and os.path.isfile(COOKIE_PATH))
     if has_ck:
         flags += ["--cookies", str(COOKIE_PATH)]
     if client_profile == "default":
         if has_ck:
-            flags += ["--extractor-args", "youtube:player_client=web,mweb,tv_embedded"]
+            flags += ["--extractor-args", "youtube:player_client=mweb,web,tv"]
         else:
-            flags += ["--extractor-args", "youtube:player_client=android,web,mweb"]
+            flags += ["--extractor-args", "youtube:player_client=android_vr,mweb,web"]
     elif client_profile == "fallback_mobile":
         flags += ["--extractor-args", "youtube:player_client=ios,android_vr,web_safari"]
     elif client_profile == "fallback_nocookie":
-        flags += ["--extractor-args", "youtube:player_client=android_vr,ios,mweb"]
+        flags += ["--extractor-args", "youtube:player_client=tv,android_vr,ios"]
     return flags
 
 
@@ -723,6 +805,15 @@ def process_single_video(
             transcript = clean_vtt_to_transcript(raw_sub)
             log_cmd(f"[BOC BANG] Doc sach phu de san co: {len(transcript)} ky tu ({len(transcript.split())} tu).")
 
+        if (not want_archive_only) and (len(transcript.split()) < 35) and vid and "youtube" in vurl.lower():
+            api_sub = fetch_transcript_via_api(vid)
+            if api_sub and len(api_sub.split()) >= 25:
+                transcript = api_sub
+                gen_api_sub = os.path.join(work_dir, "api_transcript.txt")
+                Path(gen_api_sub).write_text(transcript, encoding="utf-8")
+                if not sub_file:
+                    sub_file = gen_api_sub
+
         need_whisper = (not want_archive_only) and (len(transcript.split()) < 35)
         need_media_file = want_mp4 or want_drive_upload or need_whisper
 
@@ -748,7 +839,7 @@ def process_single_video(
                     vurl,
                 ]
             rc, err_msg = run_ytdlp_streaming(cmd_dl, f"Buoc 2/5: Dang tai #{order_idx}/{total_cnt}")
-            # V9.0.1 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
+            # V9.3.0 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -791,9 +882,23 @@ def process_single_video(
                 cands.sort(key=lambda p: os.path.getsize(p), reverse=True)
                 media_file = cands[0]
             elif rc != 0:
-                if "Sign in to confirm" in err_msg or "age" in err_msg.lower():
-                    set_hb(cookieState="DEAD" if COOKIE_PATH else "MISSING", cookieDetail="YouTube yeu cau dang nhap/cookie 18+!")
+                if "Sign in to confirm" in err_msg or "not a bot" in err_msg.lower() or "age" in err_msg.lower():
+                    set_hb(cookieState="DEAD" if COOKIE_PATH else "MISSING", cookieDetail="YouTube chan bot / yeu cau Cookie + PO Token!")
+                    report_auto_error(
+                        "YT_BOT_BLOCK",
+                        owner_uid,
+                        f"{vtitle[:80]} | {vurl}",
+                        f"YouTube bot/18+ block (PO_Token={POT_SERVER_ALIVE}, Deno={HAS_DENO}, Cookie={COOKIE_STATE}): {err_msg}",
+                        severity="CRITICAL",
+                    )
                 elif is_members_only_youtube_error(err_msg):
+                    report_auto_error(
+                        "YT_MEMBERS_ONLY",
+                        owner_uid,
+                        f"{vtitle[:80]} | {vurl}",
+                        f"Video Chi danh cho Hoi vien (Members-Only): {err_msg}",
+                        severity="WARN",
+                    )
                     log_cmd(f"[HOI VIEN] Video #{order_idx} chi danh cho hoi vien (Members-Only): {vurl}")
                     return {
                         "ok": False,
@@ -1108,6 +1213,12 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             item["step"] = 2
             item["note"] = str(res.get("error") or "Loi tai video")[:155]
 
+        if not res.get("ok") and not res.get("isMembersOnly"):
+            err_s = str(res.get("error") or "")
+            if "Sign in to confirm" not in err_s and "not a bot" not in err_s.lower():
+                report_auto_error("YT_DOWNLOAD_ERR", owner_uid, f"{entry.get('title', '')[:80]} | {entry.get('url', '')}", err_s, severity="ERROR")
+        if CLOUD_PACING_SEC > 0 and i + 1 < total and not CANCEL_REQUESTED and not SYSTEM_PAUSED:
+            time.sleep(CLOUD_PACING_SEC)
         after_pct = int(15 + ((i + 1) / max(1, total)) * 82)
         call_gas({
             "action": "updatePlaylistItems",
@@ -1172,9 +1283,16 @@ def trigger_self_continuation() -> None:
 def main() -> None:
     global STOP_HEARTBEAT
     ver = get_ytdlp_version()
-    set_hb(ytdlpVersion=ver, hasFfmpeg=bool(shutil.which("ffmpeg")), activePhase="Cloud Worker san sang nhan viec...")
+    pot_ok = check_pot_server_alive()
+    js_rt = "deno" if HAS_DENO else "node"
+    set_hb(
+        ytdlpVersion=ver,
+        hasFfmpeg=bool(shutil.which("ffmpeg")),
+        jsRuntime=f"{js_rt} | POT={'ON' if pot_ok else 'OFF'}",
+        activePhase="Cloud Worker V9.1 san sang nhan viec...",
+    )
     prepare_cookies()
-    log_cmd(f"=== MEDFLOW V9.0.1 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
+    log_cmd(f"=== MEDFLOW V9.3.0 CLOUD WORKER ONLINE | yt-dlp {ver} | JS={js_rt} | PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
 
     hb_thread = threading.Thread(target=heartbeat_loop, daemon=True)
     hb_thread.start()
