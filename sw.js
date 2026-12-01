@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v890-admin-command-center';
+const CACHE_NAME = 'medflow-full-v891-1click-auto-cookie';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

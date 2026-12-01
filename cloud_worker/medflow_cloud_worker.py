@@ -58,14 +58,16 @@ COOKIE_DETAIL = "Chua nap Secret YT_COOKIES_B64 (tai video cong khai binh thuong
 STATE_LOCK = threading.Lock()
 LIVE_CMD_LINES: List[str] = []
 HEARTBEAT_STATE: Dict[str, Any] = {
-    "workerName": "Cloud Worker V8.9.0 (GitHub Actions + Groq Whisper)",
+    "isCloudWorker": True,
+    "workerRole": "MEDFLOW_CLOUD_WORKER",
+    "workerName": "Cloud Worker V8.9.1 (GitHub Actions + Groq Whisper)",
     "ytdlpVersion": "",
     "hasFfmpeg": True,
     "jsRuntime": "node",
     "baseDir": "GitHub Actions Cloud Runner (Ubuntu)",
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V8.9.0...",
+    "activePhase": "Khoi dong Cloud Worker V8.9.1...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -153,6 +155,8 @@ def send_heartbeat(ack_cancel: bool = False) -> None:
         payload["liveCmdLines"] = list(LIVE_CMD_LINES[-75:])
         payload["freeDiskGb"] = get_free_disk_gb()
     payload["action"] = "pcWorkerHeartbeat"
+    payload["workerRole"] = "MEDFLOW_CLOUD_WORKER"
+    payload["isCloudWorker"] = True
     if ack_cancel:
         payload["ackCancel"] = True
     res = call_gas(payload, timeout=30, retries=1)
@@ -189,7 +193,7 @@ def prepare_cookies() -> None:
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V8.9.0 ZERO-GITHUB): Tu dong keo Cookie moi nhat Admin vua tha vao Web App (luu tren Apps Script Vault)
+    # UU TIEN 1 (V8.9.1 ZERO-GITHUB): Tu dong keo Cookie moi nhat Admin vua tha vao Web App (luu tren Apps Script Vault)
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok") and res_ck.get("hasCookie") and res_ck.get("cookiesB64"):
@@ -744,7 +748,7 @@ def process_single_video(
                     vurl,
                 ]
             rc, err_msg = run_ytdlp_streaming(cmd_dl, f"Buoc 2/5: Dang tai #{order_idx}/{total_cnt}")
-            # V8.9.0 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
+            # V8.9.1 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -1170,7 +1174,7 @@ def main() -> None:
     ver = get_ytdlp_version()
     set_hb(ytdlpVersion=ver, hasFfmpeg=bool(shutil.which("ffmpeg")), activePhase="Cloud Worker san sang nhan viec...")
     prepare_cookies()
-    log_cmd(f"=== MEDFLOW V8.9.0 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
+    log_cmd(f"=== MEDFLOW V8.9.1 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
 
     hb_thread = threading.Thread(target=heartbeat_loop, daemon=True)
     hb_thread.start()
@@ -1182,7 +1186,7 @@ def main() -> None:
             # Uu tien nhan Luong 1 (AI + Drive) truoc, sau do den Luong 2 (Luu tru MP4 Drive)
             claimed_task = None
             for st_want in ("STREAM_1_AI", "STREAM_2_ARCHIVE"):
-                res = call_gas({"action": "claimPendingVideoTask", "streamType": st_want}, timeout=45, retries=2)
+                res = call_gas({"action": "claimPendingVideoTask", "streamType": st_want, "workerRole": "MEDFLOW_CLOUD_WORKER", "isCloudWorker": True}, timeout=45, retries=2)
                 if res.get("paused"):
                     log_cmd("[HE THONG] He thong dang PAUSE tren Web App -> Dung phien Cloud.")
                     return

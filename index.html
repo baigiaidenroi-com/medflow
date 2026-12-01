@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V8.9.0 PRO — Admin Command Center, GSheet CRM & Multi-User + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V8.9.1 PRO — 1-Click Auto Cookie, Cloud-Only Lock & Dọn Sạch Lỗi + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -2078,7 +2078,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.9.0 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.9.1 PRO</span></div>
         </div>
       </div>
     </div>
@@ -2147,7 +2147,8 @@
   <div id="v87HealthAlertBar" class="v87-health-bar" role="alert">
     <div class="v87-health-chips" id="v87HealthAlertText"></div>
     <div class="v87-health-acts">
-      <button type="button" class="btn btn-sm btn-red" id="btnV87QuickFixCookie">🍪 Cập Nhật Cookie 1-Click (Admin)</button>
+      <button type="button" class="btn btn-sm btn-green" id="btnV891OneClickCleanAll">⚡ 1-Click Chặn PC Cũ &amp; Dọn Hết Lỗi</button>
+      <button type="button" class="btn btn-sm btn-red" id="btnV87QuickFixCookie">🍪 Nạp Cookie Mới (1-Click)</button>
       <button type="button" class="btn btn-sm btn-primary" id="btnV87QuickFixKeys">🔑 Xem / Sửa API Keys</button>
       <button type="button" class="btn btn-sm btn-amber" id="btnV87NotifyAdmin">🔔 Báo Admin Ngay</button>
     </div>
@@ -3344,7 +3345,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V8.9.0 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V8.9.1 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -3726,6 +3727,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn btn-purple btn-sm" id="btnSaveCloudCfg" style="flex:1;">💾 Lưu Cấu Hình Cloud</button>
             <button type="button" class="btn btn-green btn-sm" id="btnTestCloudDispatch">🚀 Test Đánh Thức Cloud</button>
+            <button type="button" class="btn btn-amber btn-sm" id="btnToggleCloudOnlyMode">☁️ Cloud-Only: Đang kiểm tra</button>
             <a id="lnkOpenGhActions" class="btn btn-sm" href="https://github.com/baigiaidenroi-com/medflow/actions" target="_blank" rel="noopener">Actions ↗</a>
           </div>
           <div class="muted" id="hubCloudStatusTxt" style="font-size:11.5px;">Chỉ cần cài 1 lần duy nhất để web tự gọi máy ảo GitHub tải MP4 lên Drive &amp; bóc băng Groq Whisper 0đ (không cần PC bật máy).</div>
@@ -3977,7 +3979,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V8.9.0_ADMIN_COMMAND_CENTER_PRO',
+      BUILD_ID: 'MEDFLOW_V8.9.1_1CLICK_AUTO_COOKIE_CLEAN',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -6347,8 +6349,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var ckSt = String((st.pcWorker && st.pcWorker.cookieState) || 'UNKNOWN').toUpperCase();
         var srvCkMeta = (st.automation && st.automation.cookieVaultMeta) || {};
         var srvLiveSt = String(srvCkMeta.liveStatus || '').toUpperCase();
-        var hasFreshVerifiedCookie = Boolean(srvCkMeta.hasServerCookie && (srvLiveSt === 'LIVE' || srvLiveSt === 'READY' || ckSt === 'LIVE' || ckSt === 'READY'));
-        var isCookieDie = (ckSt === 'DEAD' || srvLiveSt === 'DEAD') || (!hasFreshVerifiedCookie && cookieErrs >= 3);
+        var isCloudOnly = Boolean(st.automation && st.automation.cloudOnlyMode);
+        var hasFreshVerifiedCookie = Boolean(srvCkMeta.hasServerCookie && (srvLiveSt === 'LIVE' || srvLiveSt === 'READY'));
+        var isCookieDie = (srvLiveSt === 'DEAD') || (!hasFreshVerifiedCookie && (ckSt === 'DEAD' || cookieErrs >= 3)) || (!isCloudOnly && !hasFreshVerifiedCookie && ckSt === 'DEAD');
         var isCookieMissing = !isCookieDie && !hasFreshVerifiedCookie && (ckSt === 'MISSING' && cookieErrs > 0);
 
         // Kiem tra tinh trang dan API Key (ca Server lan Local)
@@ -6429,8 +6432,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdmBar = isCurrentUserVerifiedAdmin();
         var bCkF = document.getElementById('btnV87QuickFixCookie');
         var bKeyF = document.getElementById('btnV87QuickFixKeys');
+        var bOneF = document.getElementById('btnV891OneClickCleanAll');
         if (bCkF) bCkF.style.display = isAdmBar ? 'inline-flex' : 'none';
         if (bKeyF) bKeyF.style.display = isAdmBar ? 'inline-flex' : 'none';
+        if (bOneF) bOneF.style.display = isAdmBar ? 'inline-flex' : 'none';
         if (alerts.length) {
           txtEl.innerHTML = alerts.join(' <span style="opacity:0.4;">|</span> ');
           bar.classList.add('show');
@@ -6463,13 +6468,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="field"><label>📂 Chọn trực tiếp file <code>cookies.txt</code> từ máy tính:</label><input type="file" id="inpCookieFilePick" accept=".txt" class="input" style="padding:6px;"></div>' +
           '<div class="field"><label>Hoặc dán nhanh nội dung <code>cookies.txt</code> vào đây (chỉ lưu kín trên Drive/Apps Script, không bao giờ lộ ra ngoài):</label>' +
             '<textarea id="inpCookieRawText" class="textarea" rows="5" style="font-family:var(--font-mono);font-size:11px;" placeholder="# Netscape HTTP Cookie File..."></textarea></div>' +
-          '<label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#065f46;cursor:pointer;margin-bottom:8px;">' +
-            '<input type="checkbox" id="chkCkAutoResume" checked> ▶ Lưu xong tự động bấm Resume &amp; đánh thức Cloud Worker tải bù các video lỗi ngay!' +
+          '<label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#065f46;cursor:pointer;margin-bottom:6px;">' +
+            '<input type="checkbox" id="chkCkCleanDead" checked> 🧹 Tự động khóa chặn PC Worker cũ + lọc gọn các video Hội viên / đã xóa khỏi bảng lỗi đỏ + đánh thức Cloud Worker chạy ngay!' +
           '</label>' +
-          '<div id="ckUploadResultBox" class="muted" style="font-size:12px;"></div>';
+          '<div id="ckUploadResultBox" class="muted" style="font-size:12px;margin-top:6px;"></div>';
 
-        openModal('🍪 Cập Nhật Cookie YouTube 1-Click (Admin — Không Cần GitHub)', body,
-          '<button type="button" class="btn btn-green" id="btnSaveCookieVaultNow">💾 Lưu Cookie Lên Máy Chủ &amp; Đồng Bộ Ngay</button>');
+        openModal('⚡ 1-Click Auto Cookie & Dọn Sạch Mọi Lỗi (Không Cần Task Manager / GitHub)', body,
+          '<button type="button" class="btn btn-amber btn-sm" id="btnOneClickCleanExistingCookie" title="Dùng Cookie đang lưu trên máy chủ để chặn PC cũ, xóa lỗi & chạy Cloud ngay">🧹 Dùng Cookie Cũ &amp; Dọn Hết Lỗi</button>' +
+          '<button type="button" class="btn btn-green" id="btnSaveCookieVaultNow">⚡ 1-CLICK: LƯU COOKIE + CHẶN PC CŨ + DỌN LỖI &amp; CHẠY CLOUD</button>');
 
         var fPick = document.getElementById('inpCookieFilePick');
         if (fPick) fPick.onchange = function () {
@@ -6501,41 +6507,52 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             MOD_01_UTILS.toast(e.message, 'err');
           });
         };
-        var bSave = document.getElementById('btnSaveCookieVaultNow');
-        if (bSave) bSave.onclick = function () {
-          var txt = (document.getElementById('inpCookieRawText') && document.getElementById('inpCookieRawText').value || '').trim();
-          if (txt.length < 60) return MOD_01_UTILS.toast('Hãy chọn file cookies.txt hoặc dán đầy đủ nội dung cookie!', 'warn');
+        var runMasterOneClickAuto = function (btnEl, rawCookieTxt) {
+          var oldT = btnEl ? btnEl.textContent : '';
+          var cleanDead = !document.getElementById('chkCkCleanDead') || document.getElementById('chkCkCleanDead').checked;
           var pinEl = document.getElementById('inpCkAdminPin');
           var pinVal = pinEl ? pinEl.value.trim() : undefined;
-          var autoRes = Boolean(document.getElementById('chkCkAutoResume') && document.getElementById('chkCkAutoResume').checked);
-          bSave.disabled = true; bSave.textContent = '⏳ Đang lưu nhanh (2–4s)...';
-          var payload = { action: 'uploadAdminYoutubeCookie', cookiesText: txt };
+          if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ Đang khóa PC cũ + dọn lỗi + gọi Cloud (3–5s)...'; }
+          var payload = { action: 'oneClickCookieAndCleanAll', cookiesText: rawCookieTxt || '', cleanDeadErrors: cleanDead };
           if (pinVal) payload.adminPin = pinVal;
-          MOD_03_STORAGE.callGas(payload, 22000).then(function (r) {
-            bSave.disabled = false; bSave.textContent = '💾 Lưu Cookie Lên Máy Chủ & Đồng Bộ Ngay';
-            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi lưu Cookie');
+          MOD_03_STORAGE.callGas(payload, 28000).then(function (r) {
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldT; }
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi 1-Click Auto');
             if (pinVal) MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.ADMIN_PIN, pinVal);
             if (!st.automation) st.automation = {};
-            st.automation.cookieVaultMeta = r.cookieVaultMeta;
-            if (st.pcWorker) st.pcWorker.cookieState = r.liveState || 'READY';
+            st.automation.cloudOnlyMode = true;
+            if (r.cookieVaultMeta) st.automation.cookieVaultMeta = r.cookieVaultMeta;
+            if (r.pcWorker) st.pcWorker = r.pcWorker;
+            renderPcWorkerStatus(st.pcWorker);
             renderLiveHealthAlertBanner();
             var ban = document.getElementById('ckLiveStatusBanner');
             if (ban) {
-              ban.className = 'safety-banner ' + (r.isLive ? 'SAFE_EVIDENCE' : 'RED_FLAG_DANGEROUS_MYTH');
-              ban.innerHTML = '<strong>🍪 Đã Lưu Thành Công: ' + (r.isLive ? '🟢 SẴN SÀNG (ĐỦ KHÓA XÁC THỰC)' : '🔴 CẢNH BÁO COOKIE') + '</strong><div style="font-size:12px;margin-top:4px;">' + MOD_01_UTILS.esc(r.message) + '</div>';
+              ban.className = 'safety-banner SAFE_EVIDENCE';
+              ban.innerHTML = '<strong>⚡ 1-CLICK THÀNH CÔNG 100% — CLOUD-ONLY MODE ĐANG BẬT!</strong><div style="font-size:12px;margin-top:4px;">' + MOD_01_UTILS.esc(r.message) + '</div>';
             }
             var rb = document.getElementById('ckUploadResultBox');
             if (rb) rb.innerHTML = '<span style="color:#059669;font-weight:800;">' + MOD_01_UTILS.esc(r.message) + '</span>';
-            MOD_01_UTILS.toast(r.message, r.isLive ? 'ok' : 'warn');
-            if (autoRes && r.isLive) {
-              MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'cookie_updated' }, 18000).catch(function () {});
-            }
+            MOD_01_UTILS.toast(r.message, 'ok');
+            MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {});
           }).catch(function (e) {
-            bSave.disabled = false; bSave.textContent = '💾 Lưu Cookie Lên Máy Chủ & Đồng Bộ Ngay';
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldT; }
             var rb = document.getElementById('ckUploadResultBox');
             if (rb) rb.innerHTML = '<span style="color:#dc2626;font-weight:800;">❌ ' + MOD_01_UTILS.esc(e.message) + '</span>';
-            MOD_01_UTILS.toast('Lỗi nạp Cookie: ' + e.message, 'err');
+            MOD_01_UTILS.toast('Lỗi 1-Click: ' + e.message, 'err');
           });
+        };
+
+        var bCleanEx = document.getElementById('btnOneClickCleanExistingCookie');
+        if (bCleanEx) bCleanEx.onclick = function () { runMasterOneClickAuto(this, ''); };
+
+        var bSave = document.getElementById('btnSaveCookieVaultNow');
+        if (bSave) bSave.onclick = function () {
+          var txt = (document.getElementById('inpCookieRawText') && document.getElementById('inpCookieRawText').value || '').trim();
+          var hasSrv = Boolean(st.automation && st.automation.cookieVaultMeta && st.automation.cookieVaultMeta.hasServerCookie);
+          if (txt.length < 60 && !hasSrv) {
+            return MOD_01_UTILS.toast('Hãy chọn file cookies.txt (hoặc dán nội dung cookie) rồi bấm lại!', 'warn');
+          }
+          runMasterOneClickAuto(this, txt.length >= 60 ? txt : '');
         };
       }
 
@@ -11238,6 +11255,37 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bQ1) bQ1.onclick = function () { var x = document.getElementById('btnRadarRefresh'); if (x) x.click(); };
         var bCkFix = document.getElementById('btnV87QuickFixCookie');
         if (bCkFix) bCkFix.onclick = openAdminCookieVaultModal;
+        var bOneClickBar = document.getElementById('btnV891OneClickCleanAll');
+        if (bOneClickBar) bOneClickBar.onclick = function () {
+          var b = this, oldT = b.textContent;
+          b.disabled = true; b.textContent = '⏳ Đang khóa PC cũ & dọn lỗi...';
+          MOD_03_STORAGE.callGas({ action: 'oneClickCookieAndCleanAll', cookiesText: '', cleanDeadErrors: true }, 28000).then(function (r) {
+            b.disabled = false; b.textContent = oldT;
+            if (!r || !r.ok) { openAdminCookieVaultModal(); throw new Error((r && r.error) || 'Cần nạp Cookie'); }
+            if (!st.automation) st.automation = {};
+            st.automation.cloudOnlyMode = true;
+            if (r.cookieVaultMeta) st.automation.cookieVaultMeta = r.cookieVaultMeta;
+            if (r.pcWorker) { st.pcWorker = r.pcWorker; renderPcWorkerStatus(st.pcWorker); }
+            renderLiveHealthAlertBanner();
+            MOD_01_UTILS.toast(r.message, 'ok');
+            MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {});
+          }).catch(function (e) { b.disabled = false; b.textContent = oldT; MOD_01_UTILS.toast(e.message, 'warn'); });
+        };
+        var bTogCo = document.getElementById('btnToggleCloudOnlyMode');
+        if (bTogCo) bTogCo.onclick = function () {
+          var nextOn = !(st.automation && st.automation.cloudOnlyMode);
+          bTogCo.disabled = true;
+          MOD_03_STORAGE.callGas({ action: 'setCloudOnlyMode', enabled: nextOn }, 18000).then(function (r) {
+            bTogCo.disabled = false;
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi đổi chế độ');
+            if (!st.automation) st.automation = {};
+            st.automation.cloudOnlyMode = Boolean(r.cloudOnlyMode);
+            if (r.pcWorker) { st.pcWorker = r.pcWorker; renderPcWorkerStatus(st.pcWorker); }
+            renderAutomationHub(st.automation);
+            renderLiveHealthAlertBanner();
+            MOD_01_UTILS.toast(r.message, 'ok');
+          }).catch(function (e) { bTogCo.disabled = false; MOD_01_UTILS.toast(e.message, 'err'); });
+        };
         var bCkChip = document.getElementById('v87LiveCookieChip');
         if (bCkChip) bCkChip.onclick = openAdminCookieVaultModal;
         var bKeyFix = document.getElementById('btnV87QuickFixKeys');
@@ -15278,6 +15326,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var pinPill = document.getElementById('hubAdminPinPill');
         var pinSt = document.getElementById('hubAdminPinStatusTxt');
         if (auto.openIncidentCount !== undefined) updateAdminIncidentBadges(auto.openIncidentCount);
+        var bCo = document.getElementById('btnToggleCloudOnlyMode');
+        if (bCo) {
+          var isCo = Boolean(auto.cloudOnlyMode);
+          bCo.textContent = isCo ? '☁️ Cloud-Only: ĐANG BẬT (Đã khóa PC cũ)' : '💻 Cho phép PC Worker (Bấm khóa)';
+          bCo.className = isCo ? 'btn btn-green btn-sm' : 'btn btn-amber btn-sm';
+        }
         if (pinPill) {
           pinPill.textContent = auto.adminPinEnabled ? '🔐 Khóa Admin: ĐANG BẬT' : '🔓 Khóa Admin: TẮT';
           pinPill.className = auto.adminPinEnabled ? 'pill pill-green' : 'pill';
