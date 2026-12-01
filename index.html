@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V8.7.1 PRO — Tìm Kiếm Đa Tầng, Kiểm Tra Cookie Live & Phân Quyền Admin/User + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V8.8.0 PRO — Đa Tài Khoản Tách Biệt 100% & Cookie Instant + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1950,6 +1950,39 @@
     body.theme-dark .v87-pl-body { background: #0f172a !important; }
     body.theme-dark .v87-health-bar { background: #450a0a !important; color: #fecaca !important; border-bottom-color: #ef4444 !important; }
 
+  
+    /* ============================================================================
+     * V8.8.0 PRO: MULTI-USER LOGIN GATE + ACCOUNT CHIP + USER MANAGEMENT TAB
+     * ============================================================================ */
+    .v88-login-overlay {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,58,138,0.94));
+      backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .v88-login-overlay.open { display: flex; }
+    .v88-login-card {
+      width: 100%; max-width: 420px; background: #ffffff; color: #0f172a;
+      border-radius: 16px; padding: 24px 22px; box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+      border: 1.5px solid #cbd5e1;
+    }
+    .v88-acc-chip {
+      display: inline-flex; align-items: center; gap: 5px; height: 34px;
+      padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: #eff6ff; color: #1e3a8a; border: 1.5px solid #93c5fd; cursor: pointer; white-space: nowrap;
+    }
+    .v88-acc-chip.is-admin { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .v88-user-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 9px 11px; background: var(--bg-card); border: 1px solid var(--border);
+      border-left: 4px solid var(--primary); border-radius: 9px; margin-bottom: 7px; font-size: 12.5px;
+    }
+    .v88-user-row.is-admin { border-left-color: #d97706; background: #fffbeb; }
+    .v88-user-row.is-locked { border-left-color: #dc2626; opacity: 0.72; background: #fef2f2; }
+    @media (max-width: 860px) {
+      .v88-acc-chip { height: 30px; padding: 0 7px; font-size: 11px; max-width: 105px; overflow: hidden; text-overflow: ellipsis; }
+    }
+
   </style>
 </head>
 <body>
@@ -1960,7 +1993,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.7.1 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.8.0 PRO</span></div>
         </div>
       </div>
     </div>
@@ -1990,6 +2023,7 @@
       </div>
 
       <button type="button" class="v8-sys-btn" id="btnShowTopRadar" style="display:none;background:var(--primary-soft);border-color:var(--primary);color:var(--primary);" data-tip-title="📡 Hiện Lại Thanh Radar Tác Vụ Live Cố Định" data-tip-what="Mở lại dải Radar 6 ô tác vụ ở mép trên để theo dõi tải video, Whisper, AI &amp; Drive.">📡 Radar</button>
+      <button type="button" class="v88-acc-chip" id="btnTopAccountChip" title="Tài khoản đang đăng nhập (Bấm để đổi mật khẩu / đăng xuất)">👤 ...</button>
       <button type="button" class="v8-sys-btn" id="btnOpenSysCenter"
         data-tip-title="⚙️ Trung Tâm Hệ Thống &amp; Kỹ Thuật (Popup Gọn Sạch)"
         data-tip-what="Nơi tập trung duy nhất toàn bộ cài đặt kỹ thuật: 6 API Keys, Radar 6 ô, PC Worker, Cookie 18+, Google Drive/Sheets, Auto-AI 5p, Nhật Ký 4 Luồng, Trùng Lặp &amp; Sao Lưu."
@@ -3224,7 +3258,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.7.1 PRO — Chế Độ Admin)</strong>
+          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.8.0 PRO — Quản Trị Admin)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button>
@@ -3240,8 +3274,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <button type="button" class="btn btn-amber" id="btnUserPortalReportIssue">🔔 Báo Sự Cố Cookie / AI Cho Admin Ngay</button>
           <button type="button" class="btn btn-primary" id="btnUserPortalMemberHelp">👑 Tôi Có Tài Khoản Hội Viên YouTube — Cách Gửi Video?</button>
         </div>
+        <div style="border-top:1px dashed var(--border-strong);padding-top:12px;margin-bottom:14px;">
+          <strong style="font-size:13.5px;color:#065f46;display:block;margin-bottom:6px;">🔐 Đổi Mật Khẩu Tài Khoản Của Tôi &amp; Đăng Xuất</strong>
+          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;max-width:560px;margin-bottom:8px;">
+            <input id="inpUserChgOldPass" type="password" class="input" placeholder="Mật khẩu hiện tại">
+            <input id="inpUserChgNewPass" type="password" class="input" placeholder="Mật khẩu mới (≥4 ký tự)">
+            <button type="button" class="btn btn-green btn-sm" id="btnUserChgPassNow">💾 Đổi MK</button>
+          </div>
+          <button type="button" class="btn btn-red btn-sm" id="btnUserPortalLogout">🚪 Đăng Xuất Tài Khoản Này</button>
+        </div>
         <div style="border-top:1px dashed var(--border-strong);padding-top:12px;">
-          <strong style="font-size:13.5px;color:var(--primary);display:block;margin-bottom:5px;">🔐 Khu Vực Quản Trị Viên (Admin Unlock)</strong>
+          <strong style="font-size:13.5px;color:var(--primary);display:block;margin-bottom:5px;">🔐 Chuyển Sang Tài Khoản Admin (Mở Quản Trị)</strong>
           <div class="muted" style="font-size:12px;margin-bottom:7px;">Nếu bạn là chủ hệ thống, nhập Mã PIN Admin để mở khóa toàn bộ 5 tab kỹ thuật (API Keys, Cookie Vault, Drive/Sheets, Cloud Worker, Sao Lưu):</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;max-width:440px;">
             <input id="inpUserPortalAdminPin" type="password" class="input" style="flex:1;" placeholder="Nhập Mã PIN Quản Trị Admin...">
@@ -3256,6 +3299,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <button type="button" class="v8-sys-tab" data-systab="drive">☁️ 3. Drive, Sheets &amp; Auto-AI</button>
           <button type="button" class="v8-sys-tab" data-systab="logs">🧾 4. Nhật Ký &amp; Trùng Lặp</button>
           <button type="button" class="v8-sys-tab" data-systab="backup">💾 5. Sao Lưu &amp; Khôi Phục</button>
+          <button type="button" class="v8-sys-tab" data-systab="users">👥 6. Tài Khoản (Tách Biệt)</button>
         </aside>
         <div class="v8-sys-content">
           <!-- SYS TAB 1: API KEYS & AI -->
@@ -3629,6 +3673,37 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
   
             </div>
           </div>
+
+          <!-- SYS TAB 6: QUAN LY TAI KHOAN DA USER TACH BIET 100% (ADMIN ONLY) -->
+          <div class="v8-sys-pane" id="sysPane_users">
+            <div class="safety-banner SAFE_EVIDENCE" style="margin-bottom:10px;">
+              <strong>👥 Chế Độ Đa Tài Khoản Tách Biệt 100% (Multi-Tenant Isolation)</strong><br>
+              <span style="font-size:12px;">Mỗi tài khoản bạn tạo tại đây đều có <strong>Kho Phác Đồ riêng, Hàng Đợi Video riêng, Thư Mục Drive riêng (<code>USERS_WORKSPACES/&lt;username&gt;</code>) và IndexedDB riêng</strong>. Dùng chung 1 link <code>medflow-studio.vercel.app</code> nhưng KHÔNG BAO GIỜ thấy video hay tài liệu của nhau!</span>
+            </div>
+            <div class="card" style="margin-bottom:12px;border-left:4px solid #2563eb;">
+              <h3 style="margin:0 0 8px;font-size:14.5px;color:#1e3a8a;">➕ Tạo Tài Khoản Bác Sĩ / User Mới (Kho Riêng 100%)</h3>
+              <div style="display:grid;grid-template-columns:1fr 1.2fr 1fr auto;gap:7px;align-items:end;">
+                <div class="field" style="margin:0;"><label>Tên đăng nhập (không dấu):</label><input id="inpNewUserUname" class="input" placeholder="VD: bs_minh"></div>
+                <div class="field" style="margin:0;"><label>Tên hiển thị:</label><input id="inpNewUserDname" class="input" placeholder="VD: BS. Nguyễn Minh"></div>
+                <div class="field" style="margin:0;"><label>Mật khẩu ban đầu (≥4 kt):</label><input id="inpNewUserPass" type="text" class="input" placeholder="VD: 123456"></div>
+                <button type="button" class="btn btn-green" id="btnAdminCreateUserNow" style="height:36px;">+ Tạo User</button>
+              </div>
+            </div>
+            <div class="card" style="margin-bottom:12px;border-left:4px solid #d97706;">
+              <h3 style="margin:0 0 6px;font-size:14px;color:#92400e;">🔐 Đổi Mật Khẩu Admin Của Bạn</h3>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <input id="inpAdmOldPass" type="password" class="input" style="max-width:200px;" placeholder="Mật khẩu Admin hiện tại">
+                <input id="inpAdmNewPass" type="password" class="input" style="max-width:220px;" placeholder="Mật khẩu Admin mới (≥4 kt)">
+                <button type="button" class="btn btn-amber btn-sm" id="btnAdmChangeOwnPass">💾 Đổi Mật Khẩu Admin</button>
+                <button type="button" class="btn btn-red btn-sm" id="btnAdmLogoutNow" style="margin-left:auto;">🚪 Đăng Xuất Admin</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+              <strong style="font-size:13.5px;">📋 Danh Sách Tài Khoản Đang Hoạt Động</strong>
+              <button type="button" class="btn btn-sm" id="btnAdminRefreshUsers">🔄 Tải Lại DS</button>
+            </div>
+            <div id="adminUsersListBox"><div class="muted">Đang tải danh sách tài khoản...</div></div>
+          </div>
         </div>
       </div>
     </div>
@@ -3683,6 +3758,35 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     </div>
   </div>
 
+  <!-- V8.8.0 PRO: MULTI-USER ISOLATED LOGIN SCREEN -->
+  <div id="v88LoginOverlay" class="v88-login-overlay" aria-modal="true" role="dialog">
+    <div class="v88-login-card">
+      <div style="text-align:center;margin-bottom:14px;">
+        <div style="font-size:36px;line-height:1;">🩺</div>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V8.8.0 PRO</h2>
+        <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
+      </div>
+      <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
+        💡 <strong>Lần đầu bật chế độ Đa Tài Khoản:</strong> Tài khoản chủ mặc định là <code>admin</code> / mật khẩu <code>admin123</code>. Đăng nhập xong hãy đổi mật khẩu ngay trong <strong>Hệ Thống → Tài Khoản</strong>!
+      </div>
+      <form id="v88LoginForm" action="javascript:void(0)">
+        <div class="field">
+          <label>Tên đăng nhập:</label>
+          <input id="inpLoginUsername" class="input" autocomplete="username" placeholder="VD: admin hoặc tên user do Admin cấp">
+        </div>
+        <div class="field">
+          <label>Mật khẩu:</label>
+          <input id="inpLoginPassword" type="password" class="input" autocomplete="current-password" placeholder="Nhập mật khẩu...">
+        </div>
+        <div id="v88LoginErrBox" style="display:none;color:#dc2626;font-size:12.5px;font-weight:700;margin-bottom:8px;"></div>
+        <button type="submit" class="btn btn-primary" id="btnLoginSubmit" style="width:100%;padding:10px;font-size:14px;">🔐 Đăng Nhập Vào Kho Riêng Của Tôi</button>
+      </form>
+      <div class="muted" style="text-align:center;font-size:11.5px;margin-top:12px;">
+        Dữ liệu bài giảng, hàng đợi video &amp; thư mục Drive của từng tài khoản được cách ly hoàn toàn trên máy chủ.
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL, TOAST & 3-PART VAM HOVER TOOLTIP -->
   <div id="modalBg" class="modal-bg">
     <div class="modal-box">
@@ -3706,7 +3810,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V8.7.1_PRO_SCALE_AND_COOKIE_LIVE',
+      BUILD_ID: 'MEDFLOW_V8.8.0_MULTIUSER_ISOLATED_PRO',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -3745,7 +3849,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         UI_THEME: 'mf8_ui_theme',
         SIDEBAR_PIN: 'mf8_sidebar_pin',
         TOP_RADAR_HIDDEN: 'mf82_top_radar_hidden',
-        ADMIN_PIN: 'mf861_admin_pin'
+        ADMIN_PIN: 'mf861_admin_pin',
+        AUTH_TOKEN: 'mf88_auth_token',
+        AUTH_USER: 'mf88_auth_user'
       }
     };
 
@@ -4096,11 +4202,21 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_03_STORAGE = (function () {
       var dbInst = null;
+      var activeDbName = MOD_00_CONFIG.IDB_NAME;
+
+      function setActiveUserId(uid) {
+        var clean = String(uid || 'admin').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'admin';
+        var nextName = (clean === 'admin') ? MOD_00_CONFIG.IDB_NAME : ('MedFlow_YKhoa_V88_IDB_' + clean);
+        if (nextName !== activeDbName) {
+          if (dbInst) { try { dbInst.close(); } catch (e) {} dbInst = null; }
+          activeDbName = nextName;
+        }
+      }
 
       function open() {
         if (dbInst) return Promise.resolve(dbInst);
         return new Promise(function (resolve, reject) {
-          var req = indexedDB.open(MOD_00_CONFIG.IDB_NAME, MOD_00_CONFIG.IDB_VERSION);
+          var req = indexedDB.open(activeDbName, MOD_00_CONFIG.IDB_VERSION);
           req.onupgradeneeded = function (ev) {
             var db = ev.target.result;
             MOD_00_CONFIG.STORES.forEach(function (st) {
@@ -4163,28 +4279,52 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       function isInsideGas() { return typeof window.google !== 'undefined' && window.google.script && window.google.script.run; }
       function hasGasConnection() { return true; }
 
-      function callGas(payload) {
+      function callGas(payload, optTimeoutMs) {
         var body = Object.assign({}, payload || {});
         var sec = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.SECRET, '').trim();
         if (sec) body.appSecret = sec;
         var aPin = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.ADMIN_PIN, '').trim();
         if (aPin && body.adminPin === undefined) body.adminPin = aPin;
+        var aTok = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim();
+        if (aTok && body.authToken === undefined) body.authToken = aTok;
         if (body.action !== 'geminiProxy' && body.action !== 'probeGeminiKeysServer' && body.action !== 'getPcWorkerStatus' && body.action !== 'syncAll') {
           MOD_01_UTILS.log('INFO', 'GAS', 'action=' + body.action);
         }
 
+        var checkAuthResp = function (res) {
+          if (res && res.authRequired && body.action !== 'authLogin' && body.action !== 'authStatus') {
+            if (typeof window.__mfOpenLoginGate === 'function') window.__mfOpenLoginGate(false);
+          }
+          return res;
+        };
+
         if (isInsideGas()) {
           return new Promise(function (resolve, reject) {
             window.google.script.run
-              .withSuccessHandler(function (raw) { try { resolve(typeof raw === 'string' ? JSON.parse(raw) : raw); } catch (e) { reject(e); } })
+              .withSuccessHandler(function (raw) { try { resolve(checkAuthResp(typeof raw === 'string' ? JSON.parse(raw) : raw)); } catch (e) { reject(e); } })
               .withFailureHandler(function (err) { reject(new Error(err && err.message ? err.message : String(err))); })
               .medflowApiCall(JSON.stringify(body));
           });
         }
         var url = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbz71s6EwKxEJWI2sQCaW9UdEz0bnnNEsbqLDP09jNn0AnTweOT_sQ9iUCzyjmAHbuZlzA/exec').trim();
         if (!url) return Promise.reject(new Error('Chưa nhập Link Web App GAS (/exec) trong Phòng Máy.'));
-        return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
-          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+        var msLim = Number(optTimeoutMs || 65000);
+        var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        var tmr = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, msLim) : null;
+        return fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(body),
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (r) {
+          if (tmr) clearTimeout(tmr);
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json().then(checkAuthResp);
+        }).catch(function (e) {
+          if (tmr) clearTimeout(tmr);
+          if (e && e.name === 'AbortError') throw new Error('Quá thời gian phản hồi (' + Math.round(msLim / 1000) + 's) — Máy chủ đang bận, hãy thử bấm lại.');
+          throw e;
+        });
       }
 
       function remove(storeName, keyVal) {
@@ -4228,13 +4368,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           return Promise.all(names.map(function (n) {
             var hasArr = res.data && Array.isArray(res.data[n]);
             var srv = hasArr ? res.data[n] : [];
-            if (hasArr && (n === 'knowledge_vault' || n === 'quarantine_items')) return replaceStore(n, srv);
-            return srv.length ? bulkPut(n, srv) : Promise.resolve(0);
+            if (hasArr) return replaceStore(n, srv);
+            return Promise.resolve(0);
           })).then(function () { return res; });
         });
       }
 
-      return { open: open, put: put, remove: remove, replaceStore: replaceStore, bulkPut: bulkPut, getAll: getAll, isInsideGas: isInsideGas, hasGasConnection: hasGasConnection, callGas: callGas, syncAllWithSheets: syncAllWithSheets };
+      return { open: open, setActiveUserId: setActiveUserId, put: put, remove: remove, replaceStore: replaceStore, bulkPut: bulkPut, getAll: getAll, isInsideGas: isInsideGas, hasGasConnection: hasGasConnection, callGas: callGas, syncAllWithSheets: syncAllWithSheets };
     })();
 
     /* =========================================================================
@@ -6119,6 +6259,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           alerts.push('<span>🔒 Có <strong>' + memErrs + ' video Chỉ Dành Cho Hội Viên</strong> cần người có tài khoản Hội viên gửi qua Chrome Bridge 1-Click.</span>');
         }
 
+        var isAdmBar = isCurrentUserVerifiedAdmin();
+        var bCkF = document.getElementById('btnV87QuickFixCookie');
+        var bKeyF = document.getElementById('btnV87QuickFixKeys');
+        if (bCkF) bCkF.style.display = isAdmBar ? 'inline-flex' : 'none';
+        if (bKeyF) bKeyF.style.display = isAdmBar ? 'inline-flex' : 'none';
         if (alerts.length) {
           txtEl.innerHTML = alerts.join(' <span style="opacity:0.4;">|</span> ');
           bar.classList.add('show');
@@ -6172,7 +6317,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTestCk) bTestCk.onclick = function () {
           var txt = (document.getElementById('inpCookieRawText') && document.getElementById('inpCookieRawText').value || '').trim();
           bTestCk.disabled = true; bTestCk.textContent = '⏳ Đang kiểm tra YouTube...';
-          MOD_03_STORAGE.callGas({ action: 'testAdminYoutubeCookieLive', cookiesText: txt }).then(function (r) {
+          MOD_03_STORAGE.callGas({ action: 'testAdminYoutubeCookieLive', cookiesText: txt }, 18000).then(function (r) {
             bTestCk.disabled = false; bTestCk.textContent = '🔬 Test Cookie Sống/Chết Ngay';
             if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi kiểm tra Cookie');
             if (r.cookieVaultMeta && st.automation) st.automation.cookieVaultMeta = r.cookieVaultMeta;
@@ -6196,24 +6341,33 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var pinEl = document.getElementById('inpCkAdminPin');
           var pinVal = pinEl ? pinEl.value.trim() : undefined;
           var autoRes = Boolean(document.getElementById('chkCkAutoResume') && document.getElementById('chkCkAutoResume').checked);
-          bSave.disabled = true; bSave.textContent = '⏳ Đang lưu kín lên Máy Chủ...';
-          var payload = { action: 'uploadAdminYoutubeCookie', cookiesText: txt, autoResumeCloud: autoRes };
+          bSave.disabled = true; bSave.textContent = '⏳ Đang lưu nhanh (2–4s)...';
+          var payload = { action: 'uploadAdminYoutubeCookie', cookiesText: txt };
           if (pinVal) payload.adminPin = pinVal;
-          MOD_03_STORAGE.callGas(payload).then(function (r) {
+          MOD_03_STORAGE.callGas(payload, 22000).then(function (r) {
             bSave.disabled = false; bSave.textContent = '💾 Lưu Cookie Lên Máy Chủ & Đồng Bộ Ngay';
             if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi lưu Cookie');
             if (pinVal) MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.ADMIN_PIN, pinVal);
             if (!st.automation) st.automation = {};
             st.automation.cookieVaultMeta = r.cookieVaultMeta;
-            if (st.pcWorker) st.pcWorker.cookieState = 'READY';
+            if (st.pcWorker) st.pcWorker.cookieState = r.liveState || 'READY';
             renderLiveHealthAlertBanner();
+            var ban = document.getElementById('ckLiveStatusBanner');
+            if (ban) {
+              ban.className = 'safety-banner ' + (r.isLive ? 'SAFE_EVIDENCE' : 'RED_FLAG_DANGEROUS_MYTH');
+              ban.innerHTML = '<strong>🍪 Đã Lưu Thành Công: ' + (r.isLive ? '🟢 SẴN SÀNG (ĐỦ KHÓA XÁC THỰC)' : '🔴 CẢNH BÁO COOKIE') + '</strong><div style="font-size:12px;margin-top:4px;">' + MOD_01_UTILS.esc(r.message) + '</div>';
+            }
             var rb = document.getElementById('ckUploadResultBox');
             if (rb) rb.innerHTML = '<span style="color:#059669;font-weight:800;">' + MOD_01_UTILS.esc(r.message) + '</span>';
-            MOD_01_UTILS.toast(r.message, 'ok');
-            setTimeout(function () { document.getElementById('btnSyncNow').click(); }, 1000);
+            MOD_01_UTILS.toast(r.message, r.isLive ? 'ok' : 'warn');
+            if (autoRes && r.isLive) {
+              MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'cookie_updated' }, 18000).catch(function () {});
+            }
           }).catch(function (e) {
             bSave.disabled = false; bSave.textContent = '💾 Lưu Cookie Lên Máy Chủ & Đồng Bộ Ngay';
-            MOD_01_UTILS.toast(e.message, 'err');
+            var rb = document.getElementById('ckUploadResultBox');
+            if (rb) rb.innerHTML = '<span style="color:#dc2626;font-weight:800;">❌ ' + MOD_01_UTILS.esc(e.message) + '</span>';
+            MOD_01_UTILS.toast('Lỗi nạp Cookie: ' + e.message, 'err');
           });
         };
       }
@@ -7655,6 +7809,149 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         };
       }
 
+      function renderTab3Vault() {
+        renderCabinetTreeAndScopeOptions();
+        var listEl = document.getElementById('tab3List'), detEl = document.getElementById('tab3Detail');
+        var noteBar = document.getElementById('tab3ActiveFolderNote'), noteTxt = document.getElementById('tab3ActiveFolderTxt');
+
+        var flt = st.cards.filter(function (c) {
+          if (st.cabinetMode === 'DONE_ONLY' && c.Status !== 'COMPLETED') return false;
+          if (st.cabinetMode === 'PINNED' && !(c.IsPinned === true || String(c.IsPinned || '').toUpperCase() === 'TRUE')) return false;
+          if (st.selectedFolderKey !== 'ALL' && st.cabinetMode !== 'PINNED') {
+            if (st.selectedFolderKey.indexOf('SUBSPEC::') === 0) {
+              var spParts = st.selectedFolderKey.slice(9).split('::');
+              if (detectSpecialtyClient(c) !== spParts[0] || getSubSpecialtyClient(c) !== spParts.slice(1).join('::')) return false;
+            } else if (st.selectedFolderKey.indexOf('SPEC::') === 0) {
+              if (detectSpecialtyClient(c) !== st.selectedFolderKey.slice(6)) return false;
+            } else {
+              var parts = st.selectedFolderKey.split('::');
+              var pk = parts[0], fn = parts.slice(1).join('::');
+              if (getSourceMeta(c.SourceType).key !== pk || String(c.PlatformGroup || c.AuthorName || 'Chung').trim() !== fn) return false;
+            }
+          }
+          if (st.safFilter === 'READY_FOR_AI' && c.Status !== 'READY_FOR_AI' && c.Status !== 'RETRY_AI') return false;
+          if (st.safFilter !== 'ALL' && st.safFilter !== 'READY_FOR_AI' && c.SafetyStatus !== st.safFilter) return false;
+          if (st.popFilter && st.popFilter !== 'ALL' && getPopulationClient(c) !== st.popFilter) return false;
+          if (st.searchQ) {
+            if (!cardMatchesSmartQuery(c, st.searchQ)) return false;
+          }
+          return true;
+        });
+
+        if (noteBar && noteTxt) {
+          if (st.selectedFolderKey !== 'ALL' && st.cabinetMode !== 'PINNED') {
+            noteBar.style.display = 'flex';
+            noteTxt.textContent = 'Đang lọc: ' + st.selectedFolderKey.replace(/^SPEC::/, 'Chuyên khoa ').replace('::', ' • ') + ' (' + flt.length + ' bài)';
+          } else {
+            noteBar.style.display = 'none';
+          }
+        }
+
+        if (st.tab3Sort === 'FEED_ORDER') {
+          flt.sort(function (a, b) {
+            var oa = Number(a.FeedOrder || 999999), ob = Number(b.FeedOrder || 999999);
+            if (oa !== ob) return oa - ob;
+            return String(b.UpdatedAt || '').localeCompare(String(a.UpdatedAt || ''));
+          });
+        }
+        // V8.1: Hien thi ro rang MOI bo loc dang bat de bac si biet ngay vi sao danh sach it/trong!
+        var activeFltChips = [];
+        if (st.searchQ) activeFltChips.push('<button type="button" class="flt-chip" data-clrf="search">🔍 "' + MOD_01_UTILS.esc(st.searchQ) + '" ×</button>');
+        if (st.selectedFolderKey !== 'ALL') activeFltChips.push('<button type="button" class="flt-chip" data-clrf="folder">📁 ' + MOD_01_UTILS.esc(st.selectedFolderKey.replace(/^(?:SPEC|SUBSPEC)::/, '').replace('::', ' • ')) + ' ×</button>');
+        if (st.safFilter !== 'ALL') activeFltChips.push('<button type="button" class="flt-chip" data-clrf="saf">🚨 ' + MOD_01_UTILS.esc(st.safFilter === 'RED_FLAG_DANGEROUS_MYTH' ? 'Cờ Đỏ' : st.safFilter) + ' ×</button>');
+        if (st.popFilter && st.popFilter !== 'ALL') activeFltChips.push('<button type="button" class="flt-chip" data-clrf="pop">👥 ' + MOD_01_UTILS.esc(st.popFilter) + ' ×</button>');
+        if (st.cabinetMode === 'PINNED') activeFltChips.push('<button type="button" class="flt-chip" data-clrf="pin">★ Đã Ghim ×</button>');
+
+        var chipsBarHtml = activeFltChips.length
+          ? ('<div class="flt-chip-bar"><strong style="color:#92400e;">Đang lọc:</strong>' + activeFltChips.join('') +
+             '<button type="button" class="btn btn-sm btn-primary" data-clrf="ALL" style="margin-left:auto;padding:2px 8px;font-size:11px;">🔄 Xóa Hết Lọc (' + st.cards.length + ' bài)</button></div>')
+          : '';
+
+        if (!flt.length) {
+          listEl.innerHTML = chipsBarHtml +
+            '<div class="empty-state"><p>Không có bài khớp <strong>đồng thời tất cả bộ lọc</strong> đang bật phía trên (Kho hiện có tổng <strong>' + st.cards.length + ' bài</strong>).</p>' +
+            '<button type="button" class="btn btn-primary" data-clrf="ALL" style="margin-top:6px;">🔄 Xóa Toàn Bộ Bộ Lọc &amp; Hiện Đủ ' + st.cards.length + ' Bài</button></div>';
+          Array.prototype.forEach.call(listEl.querySelectorAll('[data-clrf]'), function (b) { b.onclick = function () { clearTab3Filters(this.getAttribute('data-clrf')); }; });
+          return;
+        }
+        if (!st.selectedCardId || !flt.some(function (c) { return c.CardUUID === st.selectedCardId; })) st.selectedCardId = flt[0].CardUUID;
+
+        var sliced3 = flt.slice(0, st.tab3Limit);
+        listEl.innerHTML = chipsBarHtml + sliced3.map(function (c) {
+          var sm = getSourceMeta(c.SourceType);
+          var sel = c.CardUUID === st.selectedCardId ? ' selected' : '';
+          var pill = (c.Status === 'READY_FOR_AI' || c.Status === 'RETRY_AI') ? '<span class="pill pill-amber" style="font-size:10px;">⏳ Chờ AI</span>'
+            : (c.SafetyStatus === 'RED_FLAG_DANGEROUS_MYTH' ? '<span class="pill pill-red" style="font-size:10px;">🚨 Cờ Đỏ</span>'
+              : (c.SafetyStatus === 'SAFE_EVIDENCE' ? '<span class="pill pill-green" style="font-size:10px;">✅ Chuẩn</span>' : '<span class="pill pill-amber" style="font-size:10px;">⚠️ Kiểm chứng</span>'));
+          var learnBadge = c.PracticeStatus === 'MASTERED' ? '<span class="pill pill-green" style="font-size:10px;">Thuộc ✓</span>' : '';
+          var pinStar = (c.IsPinned === true || String(c.IsPinned || '').toUpperCase() === 'TRUE') ? '<span style="color:#d97706;margin-right:3px;">★</span>' : '';
+          var chLbl = String(c.PlatformGroup || c.AuthorName || '').slice(0, 22);
+          var cleanTitle = MOD_01_UTILS.cleanFbText(c.Title || 'Không tiêu đề').replace(/post\s*$/i, '').trim() || 'Bài viết Y khoa';
+          var durF = formatYtDurationClient(c.VideoDuration), dateF = formatYtDateClient(c.VideoUploadDate);
+          return '<div class="v82-vitem ' + sm.barCls + sel + '" data-cid="' + MOD_01_UTILS.esc(c.CardUUID) + '">' +
+            '<div class="v82-vt-top">' +
+              '<div style="display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden;">' +
+                '<span class="src-tag-pill" style="background:' + sm.color + ';font-size:10px;padding:1px 6px;">' + MOD_01_UTILS.esc(sm.shortTag + (chLbl ? (' • ' + chLbl) : '')) + '</span>' +
+                (Number(c.FeedOrder || 0) > 0 ? ('<span class="pill" style="background:#0f172a;color:#fde68a;font-size:10px;padding:1px 5px;">#' + (Number(c.FeedOrder) < 10 ? '0' + Number(c.FeedOrder) : Number(c.FeedOrder)) + '</span>') : '') +
+              '</div>' +
+              '<button type="button" class="v82-del-x" data-quickdel-cid="' + MOD_01_UTILS.esc(c.CardUUID) + '" title="Xóa tận gốc bài này">✕</button>' +
+            '</div>' +
+            '<div class="v82-vt-title" title="' + MOD_01_UTILS.esc(cleanTitle) + '">' + pinStar + (st.searchQ ? highlightMatchText(cleanTitle, st.searchQ) : MOD_01_UTILS.esc(cleanTitle)) + '</div>' +
+            '<div class="v82-vt-foot">' +
+              '<div class="v82-vt-meta">' +
+                (durF ? ('<span>⏱ ' + MOD_01_UTILS.esc(durF) + '</span>') : '') +
+                (dateF ? ('<span>📅 ' + MOD_01_UTILS.esc(dateF) + '</span>') : '') +
+                (c.Icd10Code ? ('<span style="font-weight:700;color:#5b21b6;">' + MOD_01_UTILS.esc(c.Icd10Code) + '</span>') : '') +
+                (c.SourceUrl ? ('<a class="v82-src-link" href="' + MOD_01_UTILS.esc(c.SourceUrl) + '" target="_blank" rel="noopener" data-stop-card="1" title="Mở video / bài viết gốc">🔗 Gốc ↗</a>') : '') +
+              '</div>' +
+              '<div style="display:flex;gap:3px;align-items:center;">' + pill + learnBadge + (c.SignalScore ? ('<span class="pill" style="font-size:10px;padding:1px 5px;">' + c.SignalScore + 'đ</span>') : '') + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('') + (flt.length > st.tab3Limit ? ('<button type="button" class="btn btn-sm" id="btnMoreTab3" style="width:100%;margin-top:4px;">Xem thêm (' + (flt.length - st.tab3Limit) + ' bài còn lại) ▾</button>') : '');
+        Array.prototype.forEach.call(listEl.querySelectorAll('[data-clrf]'), function (b) { b.onclick = function () { clearTab3Filters(this.getAttribute('data-clrf')); }; });
+        var bm3 = document.getElementById('btnMoreTab3');
+        if (bm3) bm3.onclick = function () { st.tab3Limit += 25; renderTab3Vault(); };
+
+        Array.prototype.forEach.call(listEl.querySelectorAll('[data-quickdel-cid]'), function (btn) {
+          btn.onclick = function (ev) {
+            ev.stopPropagation();
+            var c = st.cards.find(function (x) { return x.CardUUID === btn.getAttribute('data-quickdel-cid'); });
+            if (c && confirm('Xóa tận gốc bài "' + c.Title + '"?')) deleteCard(c, true);
+          };
+        });
+        Array.prototype.forEach.call(listEl.querySelectorAll('[data-cid]'), function (el) {
+          el.onclick = function (ev) {
+            if (ev && ev.target && ev.target.closest && ev.target.closest('[data-stop-card]')) return;
+            st.selectedCardId = this.getAttribute('data-cid');
+            renderTab3Vault();
+            if (window.innerWidth <= 860) { var dt = document.getElementById('tab3Detail'); if (dt) setTimeout(function () { dt.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+          };
+        });
+
+        var card = flt.find(function (c) { return c.CardUUID === st.selectedCardId; });
+        if (card) renderCardDetail(detEl, card);
+      }
+
+      var _lazyLoadedVaultIds = {};
+      function maybeLazyLoadFullCard(card, detEl) {
+        if (!card || !card.CardUUID || _lazyLoadedVaultIds[card.CardUUID]) return;
+        var hasTrunc = String(card.Block01_TomTat || '').indexOf('TRUNCATED_45K') !== -1 ||
+          String(card.Block06_PhacDo || '').indexOf('TRUNCATED_45K') !== -1 ||
+          String(card.Evidence6SourcesJson || '').indexOf('TRUNCATED_45K') !== -1;
+        if (!hasTrunc && !card.DriveJsonId) return;
+        if (!hasTrunc) return;
+        _lazyLoadedVaultIds[card.CardUUID] = true;
+        MOD_03_STORAGE.callGas({ action: 'getCardFullContent', cardUuid: card.CardUUID }).then(function (r) {
+          if (r && r.ok && r.card) {
+            Object.assign(card, r.card);
+            MOD_03_STORAGE.put('knowledge_vault', card).then(function () {
+              if (st.selectedCardId === card.CardUUID) renderCardDetail(detEl, card);
+            });
+          }
+        }).catch(function () {});
+      }
+
+      
       function findBestMatchingSubtabForCard(card, rawQ) {
         var rx = buildSearchHighlightRegex(rawQ);
         if (!rx || !card) return '';
@@ -10915,19 +11212,203 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         Array.prototype.forEach.call(document.querySelectorAll('#v8SysTabs .v8-sys-tab'), function (b) {
           b.classList.toggle('active', b.getAttribute('data-systab') === v8St.activeSysTab);
         });
-        ['keys', 'radar', 'drive', 'logs', 'backup'].forEach(function (k) {
+        ['keys', 'radar', 'drive', 'logs', 'backup', 'users'].forEach(function (k) {
           var p = document.getElementById('sysPane_' + k);
           if (p) p.classList.toggle('active', k === v8St.activeSysTab);
         });
         if (v8St.activeSysTab === 'backup') renderBackupStatsUI();
         if (v8St.activeSysTab === 'radar') renderMissionControlRadar();
+        if (v8St.activeSysTab === 'users') loadAndRenderAdminUsersUI();
+      }
+
+      function getCurrentLoggedUser() {
+        return st.currentUser || MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_USER, 'null'), null);
       }
 
       function isCurrentUserVerifiedAdmin() {
-        var isPinOn = Boolean(st.automation && st.automation.adminPinEnabled);
-        if (!isPinOn) return true;
-        if (st.automation && st.automation.isAdminVerified === true) return true;
-        return Boolean(MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.ADMIN_PIN, '').trim());
+        var u = getCurrentLoggedUser();
+        if (!u) return false;
+        return String(u.role || '').toUpperCase() === 'ADMIN';
+      }
+
+      function updateTopAccountChipUI() {
+        var chip = document.getElementById('btnTopAccountChip');
+        var u = getCurrentLoggedUser();
+        if (!chip) return;
+        if (!u) {
+          chip.className = 'v88-acc-chip';
+          chip.textContent = '🔐 Đăng nhập';
+          return;
+        }
+        var isA = String(u.role || '').toUpperCase() === 'ADMIN';
+        chip.className = 'v88-acc-chip' + (isA ? ' is-admin' : '');
+        chip.textContent = (isA ? '👑 ' : '👤 ') + String(u.displayName || u.username || 'User').slice(0, 16);
+      }
+
+      function openLoginGateOverlay(showDefaultHint) {
+        var ov = document.getElementById('v88LoginOverlay');
+        var hint = document.getElementById('v88DefaultAdminHint');
+        var err = document.getElementById('v88LoginErrBox');
+        if (hint) hint.style.display = showDefaultHint ? 'block' : 'none';
+        if (err) { err.style.display = 'none'; err.textContent = ''; }
+        if (ov) ov.classList.add('open');
+      }
+      window.__mfOpenLoginGate = openLoginGateOverlay;
+
+      function doLogoutCurrentUser() {
+        var tok = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim();
+        if (tok) MOD_03_STORAGE.callGas({ action: 'authLogout', authToken: tok }, 8000).catch(function () {});
+        MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.AUTH_TOKEN, '');
+        MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.AUTH_USER, '');
+        MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.ADMIN_PIN, '');
+        st.currentUser = null;
+        st.cards = []; st.videoQueue = []; st.watchlist = []; st.quarantine = []; st.reports = []; st.duplicateLogs = [];
+        closeSysCenter();
+        updateTopAccountChipUI();
+        renderAll();
+        openLoginGateOverlay(false);
+        MOD_01_UTILS.toast('Đã đăng xuất an toàn!', 'info');
+      }
+
+      function loadAndRenderAdminUsersUI() {
+        var box = document.getElementById('adminUsersListBox');
+        if (!box) return;
+        box.innerHTML = '<div class="muted">⏳ Đang tải danh sách tài khoản...</div>';
+        MOD_03_STORAGE.callGas({ action: 'adminListUsers' }, 20000).then(function (r) {
+          if (!r || !r.ok) throw new Error((r && r.error) || 'Không tải được danh sách tài khoản.');
+          var list = r.users || [];
+          box.innerHTML = list.map(function (u) {
+            var isA = u.role === 'ADMIN';
+            var cls = isA ? 'is-admin' : (!u.isActive ? 'is-locked' : '');
+            return '<div class="v88-user-row ' + cls + '">' +
+              '<div>' +
+                '<div><strong>' + (isA ? '👑 ' : '👤 ') + MOD_01_UTILS.esc(u.displayName) + '</strong> <span class="pill">@' + MOD_01_UTILS.esc(u.username) + '</span> ' +
+                  '<span class="pill ' + (isA ? 'pill-amber' : 'pill-blue') + '">' + u.role + '</span> ' +
+                  (u.isActive ? '<span class="pill pill-green">Hoạt động</span>' : '<span class="pill pill-red">Đang khóa</span>') +
+                '</div>' +
+                '<div class="muted" style="font-size:11.5px;margin-top:3px;">📖 Kho riêng: <strong>' + u.cardCount + ' giáo trình</strong> • 🎬 Hàng đợi: <strong>' + u.queueCount + '</strong>' +
+                  (u.lastLoginAt ? (' • Đăng nhập gần nhất: ' + MOD_01_UTILS.esc(u.lastLoginAt.slice(0, 16).replace('T', ' '))) : '') +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-sm" data-ureset="' + MOD_01_UTILS.esc(u.userId) + '">🔑 Đổi MK</button>' +
+                (u.userId !== 'admin' ? ('<button type="button" class="btn btn-sm ' + (u.isActive ? 'btn-red' : 'btn-green') + '" data-utog="' + MOD_01_UTILS.esc(u.userId) + '" data-unext="' + (u.isActive ? '0' : '1') + '">' + (u.isActive ? '🔒 Khóa' : '🔓 Mở') + '</button>') : '') +
+              '</div>' +
+            '</div>';
+          }).join('');
+
+          Array.prototype.forEach.call(box.querySelectorAll('[data-ureset]'), function (b) {
+            b.onclick = function () {
+              var tid = this.getAttribute('data-ureset');
+              var np = prompt('Nhập mật khẩu mới (≥4 ký tự) cho tài khoản "' + tid + '":');
+              if (!np || np.trim().length < 4) return;
+              MOD_03_STORAGE.callGas({ action: 'adminUpdateUser', targetUserId: tid, newPassword: np.trim() }).then(function (ur) {
+                MOD_01_UTILS.toast((ur && ur.message) || 'Đã đổi mật khẩu!', (ur && ur.ok) ? 'ok' : 'err');
+              }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+            };
+          });
+          Array.prototype.forEach.call(box.querySelectorAll('[data-utog]'), function (b) {
+            b.onclick = function () {
+              var tid = this.getAttribute('data-utog');
+              var nextAct = this.getAttribute('data-unext') === '1';
+              MOD_03_STORAGE.callGas({ action: 'adminUpdateUser', targetUserId: tid, isActive: nextAct }).then(function (ur) {
+                MOD_01_UTILS.toast((ur && ur.message) || 'Đã cập nhật!', (ur && ur.ok) ? 'ok' : 'err');
+                loadAndRenderAdminUsersUI();
+              }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+            };
+          });
+        }).catch(function (e) {
+          box.innerHTML = '<div style="color:#dc2626;font-weight:700;">❌ ' + MOD_01_UTILS.esc(e.message) + '</div>';
+        });
+      }
+
+      function bindV88MultiUserEvents() {
+        var accChip = document.getElementById('btnTopAccountChip');
+        if (accChip) accChip.onclick = function () {
+          if (!getCurrentLoggedUser()) openLoginGateOverlay(false);
+          else openSysCenter(isCurrentUserVerifiedAdmin() ? 'users' : 'keys');
+        };
+        var lForm = document.getElementById('v88LoginForm');
+        if (lForm) lForm.onsubmit = function (ev) {
+          ev.preventDefault();
+          var un = (document.getElementById('inpLoginUsername').value || '').trim();
+          var pw = (document.getElementById('inpLoginPassword').value || '');
+          var errB = document.getElementById('v88LoginErrBox');
+          var btn = document.getElementById('btnLoginSubmit');
+          if (!un || !pw) {
+            if (errB) { errB.style.display = 'block'; errB.textContent = 'Hãy nhập đầy đủ Tên đăng nhập và Mật khẩu!'; }
+            return;
+          }
+          btn.disabled = true; btn.textContent = '⏳ Đang xác thực...';
+          if (errB) errB.style.display = 'none';
+          MOD_03_STORAGE.callGas({ action: 'authLogin', username: un, password: pw }, 20000).then(function (r) {
+            btn.disabled = false; btn.textContent = '🔐 Đăng Nhập Vào Kho Riêng Của Tôi';
+            if (!r || !r.ok || !r.authToken) throw new Error((r && r.error) || 'Đăng nhập thất bại!');
+            MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.AUTH_TOKEN, r.authToken);
+            MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.AUTH_USER, JSON.stringify(r.user));
+            st.currentUser = r.user;
+            MOD_03_STORAGE.setActiveUserId(r.user.userId);
+            document.getElementById('v88LoginOverlay').classList.remove('open');
+            document.getElementById('inpLoginPassword').value = '';
+            updateTopAccountChipUI();
+            MOD_01_UTILS.toast('👋 Xin chào ' + (r.user.displayName || r.user.username) + '! Đang tải kho riêng của bạn...', 'ok');
+            if (r.isDefaultAdminPass) {
+              setTimeout(function () { MOD_01_UTILS.toast('⚠️ Mẹo bảo mật: Hãy đổi mật khẩu Admin mặc định (admin123) trong Hệ Thống → 6. Tài Khoản!', 'warn'); }, 1500);
+            }
+            reloadAll().then(checkConnection);
+          }).catch(function (e) {
+            btn.disabled = false; btn.textContent = '🔐 Đăng Nhập Vào Kho Riêng Của Tôi';
+            if (errB) { errB.style.display = 'block'; errB.textContent = '❌ ' + e.message; }
+          });
+        };
+
+        var bCreateU = document.getElementById('btnAdminCreateUserNow');
+        if (bCreateU) bCreateU.onclick = function () {
+          var u = (document.getElementById('inpNewUserUname').value || '').trim();
+          var d = (document.getElementById('inpNewUserDname').value || '').trim();
+          var p = (document.getElementById('inpNewUserPass').value || '').trim();
+          bCreateU.disabled = true; bCreateU.textContent = '⏳...';
+          MOD_03_STORAGE.callGas({ action: 'adminCreateUser', username: u, displayName: d, password: p }).then(function (r) {
+            bCreateU.disabled = false; bCreateU.textContent = '+ Tạo User';
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi tạo tài khoản');
+            document.getElementById('inpNewUserUname').value = '';
+            document.getElementById('inpNewUserDname').value = '';
+            document.getElementById('inpNewUserPass').value = '';
+            MOD_01_UTILS.toast(r.message, 'ok');
+            loadAndRenderAdminUsersUI();
+          }).catch(function (e) { bCreateU.disabled = false; bCreateU.textContent = '+ Tạo User'; MOD_01_UTILS.toast(e.message, 'err'); });
+        };
+
+        var bRefU = document.getElementById('btnAdminRefreshUsers');
+        if (bRefU) bRefU.onclick = loadAndRenderAdminUsersUI;
+
+        var bAdmChg = document.getElementById('btnAdmChangeOwnPass');
+        if (bAdmChg) bAdmChg.onclick = function () {
+          var op = document.getElementById('inpAdmOldPass').value || '';
+          var np = document.getElementById('inpAdmNewPass').value || '';
+          MOD_03_STORAGE.callGas({ action: 'authChangePassword', oldPassword: op, newPassword: np }).then(function (r) {
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi đổi mật khẩu');
+            document.getElementById('inpAdmOldPass').value = '';
+            document.getElementById('inpAdmNewPass').value = '';
+            MOD_01_UTILS.toast(r.message, 'ok');
+          }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+        };
+
+        var bAdmOut = document.getElementById('btnAdmLogoutNow');
+        if (bAdmOut) bAdmOut.onclick = doLogoutCurrentUser;
+        var bUsrOut = document.getElementById('btnUserPortalLogout');
+        if (bUsrOut) bUsrOut.onclick = doLogoutCurrentUser;
+        var bUsrChg = document.getElementById('btnUserChgPassNow');
+        if (bUsrChg) bUsrChg.onclick = function () {
+          var op = document.getElementById('inpUserChgOldPass').value || '';
+          var np = document.getElementById('inpUserChgNewPass').value || '';
+          MOD_03_STORAGE.callGas({ action: 'authChangePassword', oldPassword: op, newPassword: np }).then(function (r) {
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi đổi mật khẩu');
+            document.getElementById('inpUserChgOldPass').value = '';
+            document.getElementById('inpUserChgNewPass').value = '';
+            MOD_01_UTILS.toast(r.message, 'ok');
+          }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+        };
       }
 
       function openMemberContributionGuideModal() {
@@ -14493,7 +14974,27 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         bindV73Stage4Events();
         bindV80ClinicalSidebarProEvents();
         bindV82ProEvents();
-        reloadAll().then(checkConnection).then(nlmFetchSnapshot).then(function () { MOD_03_STORAGE.callGas({ action: 'getCustomTrustedSites' }).then(function (r) { if (r && r.ok && Array.isArray(r.domains) && r.domains.length) { st.customTrustedDomains = r.domains; MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.CUSTOM_SITES, JSON.stringify(r.domains)); } }).catch(function () {}); });
+        bindV88MultiUserEvents();
+        var savedU = getCurrentLoggedUser();
+        var savedTok = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim();
+        if (savedU && savedTok) {
+          st.currentUser = savedU;
+          MOD_03_STORAGE.setActiveUserId(savedU.userId);
+          updateTopAccountChipUI();
+          reloadAll().then(checkConnection).then(nlmFetchSnapshot).then(function () {
+            MOD_03_STORAGE.callGas({ action: 'getCustomTrustedSites' }).then(function (r) {
+              if (r && r.ok && Array.isArray(r.domains) && r.domains.length) {
+                st.customTrustedDomains = r.domains;
+                MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.CUSTOM_SITES, JSON.stringify(r.domains));
+              }
+            }).catch(function () {});
+          });
+        } else {
+          updateTopAccountChipUI();
+          MOD_03_STORAGE.callGas({ action: 'authStatus' }, 15000).then(function (ar) {
+            openLoginGateOverlay(Boolean(ar && ar.isDefaultAdminPass));
+          }).catch(function () { openLoginGateOverlay(true); });
+        }
       }
 
       return { init: init };

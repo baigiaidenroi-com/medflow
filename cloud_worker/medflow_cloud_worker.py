@@ -58,14 +58,14 @@ COOKIE_DETAIL = "Chua nap Secret YT_COOKIES_B64 (tai video cong khai binh thuong
 STATE_LOCK = threading.Lock()
 LIVE_CMD_LINES: List[str] = []
 HEARTBEAT_STATE: Dict[str, Any] = {
-    "workerName": "Cloud Worker V8.7.0 (GitHub Actions + Groq Whisper)",
+    "workerName": "Cloud Worker V8.8.0 (GitHub Actions + Groq Whisper)",
     "ytdlpVersion": "",
     "hasFfmpeg": True,
     "jsRuntime": "node",
     "baseDir": "GitHub Actions Cloud Runner (Ubuntu)",
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V8.7.0...",
+    "activePhase": "Khoi dong Cloud Worker V8.8.0...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -189,7 +189,7 @@ def prepare_cookies() -> None:
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V8.7.0 ZERO-GITHUB): Tu dong keo Cookie moi nhat Admin vua tha vao Web App (luu tren Apps Script Vault)
+    # UU TIEN 1 (V8.8.0 ZERO-GITHUB): Tu dong keo Cookie moi nhat Admin vua tha vao Web App (luu tren Apps Script Vault)
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok") and res_ck.get("hasCookie") and res_ck.get("cookiesB64"):
@@ -400,6 +400,7 @@ def upload_file_to_drive_resumable(
     source_type: str,
     channel_name: str,
     media_kind: str,
+    owner_uid: str = "admin",
 ) -> str:
     if not local_path or not os.path.isfile(local_path):
         return ""
@@ -420,6 +421,8 @@ def upload_file_to_drive_resumable(
             "sourceType": source_type,
             "channelName": channel_name,
             "mediaKind": media_kind,
+            "ownerUserId": owner_uid,
+            "workerRole": "MEDFLOW_WORKER",
         },
         timeout=60,
         retries=3,
@@ -662,6 +665,7 @@ def process_single_video(
     entry: Dict[str, Any],
     order_idx: int,
     total_cnt: int,
+    owner_uid: str = "admin",
 ) -> Dict[str, Any]:
     vurl = entry["url"]
     vid = entry.get("id") or ""
@@ -740,7 +744,7 @@ def process_single_video(
                     vurl,
                 ]
             rc, err_msg = run_ytdlp_streaming(cmd_dl, f"Buoc 2/5: Dang tai #{order_idx}/{total_cnt}")
-            # V8.7.0 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
+            # V8.8.0 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -831,13 +835,13 @@ def process_single_video(
             m_kind = "VIDEO" if ext.lower() in (".mp4", ".mkv", ".webm") else "AUDIO"
             set_hb(activePhase=f"Buoc 3/5: Upload {m_kind} len Drive (#{order_idx}/{total_cnt})")
             drive_media_url = upload_file_to_drive_resumable(
-                media_file, f"{safe_base}{ext}", src_type, channel, m_kind
+                media_file, f"{safe_base}{ext}", src_type, channel, m_kind, owner_uid=owner_uid
             )
 
         if want_drive_upload and sub_file:
             ext_s = os.path.splitext(sub_file)[1] or ".txt"
             drive_sub_url = upload_file_to_drive_resumable(
-                sub_file, f"{safe_base}_transcript{ext_s}", src_type, channel, "SUB"
+                sub_file, f"{safe_base}_transcript{ext_s}", src_type, channel, "SUB", owner_uid=owner_uid
             )
 
         # Luong 2: Chi Luu Tru MP4 len Google Drive -> Hoan tat tai day!
@@ -877,10 +881,13 @@ def process_single_video(
             "VideoUploadDate": up_date,
             "DriveMediaUrl": drive_media_url,
             "DriveSubUrl": drive_sub_url,
+            "OwnerUserId": owner_uid,
         }
         push_res = call_gas(
             {
                 "action": "pushCompletedVideoCard",
+                "workerRole": "MEDFLOW_WORKER",
+                "ownerUserId": owner_uid,
                 "queueUuid": queue_uuid if total_cnt == 1 else "",
                 "card": card_payload,
             },
@@ -949,6 +956,7 @@ def process_single_video(
 def process_queue_task(task: Dict[str, Any]) -> bool:
     qid = str(task.get("QueueUUID") or "").strip()
     url = str(task.get("Url") or "").strip()
+    owner_uid = str(task.get("OwnerUserId") or "admin").strip().lower() or "admin"
     stream_type = str(task.get("StreamType") or "STREAM_1_FAST_SUB_DRIVE").upper()
     if not qid or not url:
         return False
@@ -963,7 +971,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
         activeNote=url[:80],
     )
 
-    comp_res = call_gas({"action": "getCompletedVideoIds"}, timeout=45)
+    comp_res = call_gas({"action": "getCompletedVideoIds", "workerRole": "MEDFLOW_WORKER", "ownerUserId": owner_uid}, timeout=45)
     completed_map = comp_res.get("completedMap") or {}
 
     pl_title, pl_channel, entries = probe_playlist_entries(url)
@@ -1073,7 +1081,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             "etaText": f"Con {total - i} video",
         }, retries=1)
 
-        res = process_single_video(qid, stream_type, entry, order_idx, total)
+        res = process_single_video(qid, stream_type, entry, order_idx, total, owner_uid=owner_uid)
         if res.get("ok"):
             item["status"] = res.get("status", "DONE")
             item["step"] = 5 if item["status"] in ("DONE", "SKIPPED") else 4
@@ -1162,7 +1170,7 @@ def main() -> None:
     ver = get_ytdlp_version()
     set_hb(ytdlpVersion=ver, hasFfmpeg=bool(shutil.which("ffmpeg")), activePhase="Cloud Worker san sang nhan viec...")
     prepare_cookies()
-    log_cmd(f"=== MEDFLOW V8.7.0 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
+    log_cmd(f"=== MEDFLOW V8.8.0 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
 
     hb_thread = threading.Thread(target=heartbeat_loop, daemon=True)
     hb_thread.start()

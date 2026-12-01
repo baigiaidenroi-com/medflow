@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v871-scale-cookie-live';
+const CACHE_NAME = 'medflow-full-v880-multiuser-isolated';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
