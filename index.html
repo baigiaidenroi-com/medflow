@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V8.6 PRO — Cloud Auto (0 Cài PC) + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V8.6.1 PRO — Cloud Auto & Zero-Key Scale-Up + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1818,7 +1818,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.6 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.6.1 PRO</span></div>
         </div>
       </div>
     </div>
@@ -3070,7 +3070,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.6 Cloud Auto)</strong>
+          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.6.1 Scale-Up)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button>
@@ -3375,6 +3375,23 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           </div>
           <div class="muted" id="hubCloudStatusTxt" style="font-size:11.5px;">Chỉ cần cài 1 lần duy nhất để web tự gọi máy ảo GitHub tải MP4 lên Drive &amp; bóc băng Groq Whisper 0đ (không cần PC bật máy).</div>
         </div>
+
+        <!-- O 5: KHOA QUAN TRI ADMIN PIN (BAO MAT AN TOAN KHI SCALE UP CHO NHIEU USER) -->
+        <div class="hub-tile" style="border-color:#86efac;background:#f0fdf4;">
+          <div class="hub-tile-title">
+            <span style="color:#065f46;">5. 🔐 Khóa Quản Trị Admin PIN (Scale-Up)</span>
+            <span class="pill" id="hubAdminPinPill" style="font-size:10px;">🔓 TẮT</span>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <input id="inpAdminPinLocal" type="password" class="input" style="font-size:12px;padding:5px 8px;flex:1;min-width:130px;" placeholder="Nhập Mã PIN Admin (≥4 ký tự)...">
+            <button type="button" class="btn btn-primary btn-sm" id="btnUnlockAdminPin">🔑 Xác Thực Máy Này</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-green btn-sm" id="btnSetServerAdminPin" style="flex:1;">🔐 Đặt / Đổi PIN Khóa Hệ Thống</button>
+            <button type="button" class="btn btn-sm btn-red" id="btnDisableServerAdminPin">🔓 Tắt Khóa</button>
+          </div>
+          <div class="muted" id="hubAdminPinStatusTxt" style="font-size:11.5px;">Khi chia sẻ link cho nhiều user, bật PIN Admin để mọi người vẫn đọc, hỏi AI, gửi link YouTube bình thường nhưng không thể xóa nhầm kho phác đồ hay đổi cấu hình.</div>
+        </div>
       </div>
     </section>
           </div>
@@ -3515,7 +3532,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V8.6_CLOUD_AUTO_PRO',
+      BUILD_ID: 'MEDFLOW_V8.6.1_CLOUD_AUTO_SCALE_PRO',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -3553,7 +3570,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         TEAM_PROFILE: 'mf7_team_profile',
         UI_THEME: 'mf8_ui_theme',
         SIDEBAR_PIN: 'mf8_sidebar_pin',
-        TOP_RADAR_HIDDEN: 'mf82_top_radar_hidden'
+        TOP_RADAR_HIDDEN: 'mf82_top_radar_hidden',
+        ADMIN_PIN: 'mf861_admin_pin'
       }
     };
 
@@ -3975,6 +3993,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var body = Object.assign({}, payload || {});
         var sec = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.SECRET, '').trim();
         if (sec) body.appSecret = sec;
+        var aPin = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.ADMIN_PIN, '').trim();
+        if (aPin && body.adminPin === undefined) body.adminPin = aPin;
         if (body.action !== 'geminiProxy' && body.action !== 'probeGeminiKeysServer' && body.action !== 'getPcWorkerStatus' && body.action !== 'syncAll') {
           MOD_01_UTILS.log('INFO', 'GAS', 'action=' + body.action);
         }
@@ -4047,7 +4067,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * MOD_04_MEDICAL_AI_ENGINE — 11 KHOI Y KHOA CHUAN 4_NAO_BO_AI + LAM SANG PRO
      * ========================================================================= */
     var MOD_04_AI = (function () {
-      var keyPool = [], rrCursor = 0, activeController = null, useServerProxy = false;
+      var keyPool = [], rrCursor = 0, activeController = null, useServerProxy = false, serverKeyCount = 0;
 
       function cleanKeys(raw) {
         var txt = String(raw || ''), out = [];
@@ -4060,20 +4080,47 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         return out;
       }
 
+      function setServerKeyCount(cnt) {
+        serverKeyCount = Math.max(0, Number(cnt || 0));
+        loadPool();
+      }
+
+      function getEffectiveKeyCount() {
+        var localCnt = cleanKeys(MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.KEYS, '')).length;
+        return localCnt > 0 ? localCnt : serverKeyCount;
+      }
+
       function loadPool() {
         var keys = cleanKeys(MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.KEYS, ''));
-        var old = {}; keyPool.forEach(function (k) { old[k.raw] = k; });
-        keyPool = keys.map(function (raw, idx) {
-          var prev = old[raw];
-          return {
-            index: idx + 1, raw: raw, isAq: raw.indexOf('AQ.') === 0,
-            masked: raw.length > 10 ? (raw.slice(0, 6) + '...' + raw.slice(-4)) : '****',
-            endpointMode: prev ? prev.endpointMode : 'aistudio',
-            verifiedModel: prev ? prev.verifiedModel : '',
-            cooldownUntil: prev ? prev.cooldownUntil : 0,
-            okCnt: prev ? prev.okCnt : 0
-          };
-        });
+        var old = {}; keyPool.forEach(function (k) { old[k.raw + '_' + k.index] = k; });
+        if (keys.length) {
+          keyPool = keys.map(function (raw, idx) {
+            var prev = old[raw + '_' + (idx + 1)];
+            return {
+              index: idx + 1, raw: raw, isServerPool: false, isAq: raw.indexOf('AQ.') === 0,
+              masked: raw.length > 10 ? (raw.slice(0, 6) + '...' + raw.slice(-4)) : '****',
+              endpointMode: prev ? prev.endpointMode : 'aistudio',
+              verifiedModel: prev ? prev.verifiedModel : '',
+              cooldownUntil: prev ? prev.cooldownUntil : 0,
+              okCnt: prev ? prev.okCnt : 0
+            };
+          });
+        } else if (serverKeyCount > 0) {
+          keyPool = [];
+          for (var si = 0; si < Math.min(serverKeyCount, 8); si++) {
+            var spPrev = old['__SERVER_POOL___' + (si + 1)];
+            keyPool.push({
+              index: si + 1, raw: '__SERVER_POOL__', isServerPool: true, isAq: false,
+              masked: 'Server-Pool #' + (si + 1),
+              endpointMode: 'aistudio',
+              verifiedModel: spPrev ? spPrev.verifiedModel : '',
+              cooldownUntil: spPrev ? spPrev.cooldownUntil : 0,
+              okCnt: spPrev ? spPrev.okCnt : 0
+            });
+          }
+        } else {
+          keyPool = [];
+        }
         renderKeyChips();
         return keyPool;
       }
@@ -4153,9 +4200,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function executeGemini(kObj, modelName, bodyObj, strictForcedModel) {
-        if (useServerProxy || MOD_03_STORAGE.hasGasConnection()) {
+        if (kObj.isServerPool || useServerProxy || MOD_03_STORAGE.hasGasConnection()) {
           useServerProxy = true;
-          return MOD_03_STORAGE.callGas({ action: 'geminiProxy', apiKey: kObj.raw, model: modelName, endpointMode: kObj.endpointMode || 'aistudio', fallbackModels: strictForcedModel ? [modelName] : MOD_00_CONFIG.PRIORITY_MODELS, allowModelRotate: !strictForcedModel, requestBody: bodyObj });
+          return MOD_03_STORAGE.callGas({
+            action: 'geminiProxy',
+            useServerPool: Boolean(kObj.isServerPool),
+            serverSlotIndex: kObj.index || 1,
+            apiKey: kObj.isServerPool ? '__SERVER_POOL__' : kObj.raw,
+            model: modelName,
+            endpointMode: kObj.endpointMode || 'aistudio',
+            fallbackModels: strictForcedModel ? [modelName] : MOD_00_CONFIG.PRIORITY_MODELS,
+            allowModelRotate: !strictForcedModel,
+            requestBody: bodyObj
+          });
         }
         var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelName) + ':generateContent?key=' + encodeURIComponent(kObj.raw);
         if (typeof AbortController !== 'undefined') activeController = new AbortController();
@@ -4208,7 +4265,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
       function callGemini(opts) {
         loadPool();
-        if (!keyPool.length) return Promise.reject(new Error('Chưa có API Key! Mở Cài Đặt dán Key vào trước.'));
+        if (!keyPool.length) {
+          if (MOD_03_STORAGE.hasGasConnection()) {
+            keyPool = [{ index: 1, raw: '__SERVER_POOL__', isServerPool: true, masked: 'Server-Pool #1', endpointMode: 'aistudio', verifiedModel: '', cooldownUntil: 0, okCnt: 0 }];
+          } else {
+            return Promise.reject(new Error('Chưa có API Key! Mở Cài Đặt dán Key vào trước.'));
+          }
+        }
         var strictForced = Boolean(opts.forcedModel);
         var curModel = opts.forcedModel || opts.model || MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.MODEL, 'gemini-2.5-flash');
         var fallbacks = strictForced ? [] : MOD_00_CONFIG.PRIORITY_MODELS.filter(function (m) { return m !== curModel; });
@@ -4583,7 +4646,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
-      return { cleanKeys: cleanKeys, loadPool: loadPool, renderKeyChips: renderKeyChips, probeAllKeys: probeAllKeys, callGemini: callGemini, buildPlainWordHandout: buildPlainWordHandout, analyzeMedicalFull: analyzeMedicalFull, cancelActive: cancelActive };
+      return { cleanKeys: cleanKeys, loadPool: loadPool, setServerKeyCount: setServerKeyCount, getEffectiveKeyCount: getEffectiveKeyCount, renderKeyChips: renderKeyChips, probeAllKeys: probeAllKeys, callGemini: callGemini, buildPlainWordHandout: buildPlainWordHandout, analyzeMedicalFull: analyzeMedicalFull, cancelActive: cancelActive };
     })();
 
     /* =========================================================================
@@ -12549,8 +12612,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         document.getElementById('btnRunAll1Click').onclick = function () {
           var pend = st.cards.filter(function (c) { return c.Status === 'READY_FOR_AI' || c.Status === 'RETRY_AI'; });
           if (!pend.length) return MOD_01_UTILS.toast('Không có bài nào đang chờ chạy AI!', 'info');
-          var keyCnt = MOD_04_AI.loadPool().length;
-          if (!keyCnt) return MOD_01_UTILS.toast('Chưa có API Key! Mở Cài Đặt dán dàn Key vào trước.', 'warn');
+          var keyCnt = Math.max(MOD_04_AI.loadPool().length, Number((st.automation && st.automation.savedServerKeyCount) || 0));
+          if (!keyCnt) keyCnt = 1; // Thu goi Server Pool ngay ca khi chua dong bo xong
           var userConc = Number(MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AI_CONCURRENCY, '2')) || 2;
           var concurrency = Math.max(1, Math.min(userConc, keyCnt, pend.length));
           document.querySelector('.tab-btn[data-tab="tab3"]').click();
@@ -12938,6 +13001,39 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             MOD_01_UTILS.toast(e.message, 'err');
           });
         };
+        var bUnlockPin = document.getElementById('btnUnlockAdminPin');
+        if (bUnlockPin) bUnlockPin.onclick = function () {
+          var pin = (document.getElementById('inpAdminPinLocal') && document.getElementById('inpAdminPinLocal').value || '').trim();
+          if (!pin) return MOD_01_UTILS.toast('Hãy nhập Mã PIN Admin!', 'warn');
+          MOD_03_STORAGE.callGas({ action: 'verifyAdminPin', adminPin: pin }).then(function (r) {
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Sai Mã PIN Admin!');
+            MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.ADMIN_PIN, pin);
+            MOD_01_UTILS.toast(r.message || '✅ Đã mở khóa quyền Quản Trị trên thiết bị này!', 'ok');
+            var stEl = document.getElementById('hubAdminPinStatusTxt');
+            if (stEl) stEl.textContent = '✅ Máy này đã lưu Mã PIN Quản Trị (có đủ quyền Xóa & Cài đặt).';
+          }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+        };
+        var bSetPin = document.getElementById('btnSetServerAdminPin');
+        if (bSetPin) bSetPin.onclick = function () {
+          var newPin = (document.getElementById('inpAdminPinLocal') && document.getElementById('inpAdminPinLocal').value || '').trim();
+          if (newPin.length < 4) return MOD_01_UTILS.toast('Mã PIN Admin cần tối thiểu 4 ký tự!', 'warn');
+          MOD_03_STORAGE.callGas({ action: 'configureAdminPin', newPin: newPin }).then(function (r) {
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Không đặt được PIN (nhập PIN cũ xác thực trước nếu đã bật khóa)');
+            MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.ADMIN_PIN, newPin);
+            MOD_01_UTILS.toast(r.message || '🔐 Đã bật Khóa Quản Trị Admin PIN!', 'ok');
+            if (st.automation) { st.automation.adminPinEnabled = true; renderAutomationHub(st.automation); }
+          }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+        };
+        var bOffPin = document.getElementById('btnDisableServerAdminPin');
+        if (bOffPin) bOffPin.onclick = function () {
+          if (!confirm('Tắt khóa Admin PIN? Mọi người có link sẽ có thể xóa bài và chỉnh sửa cài đặt hệ thống.')) return;
+          MOD_03_STORAGE.callGas({ action: 'configureAdminPin', disablePin: true }).then(function (r) {
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Cần xác thực PIN Admin trước khi tắt!');
+            MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.ADMIN_PIN, '');
+            MOD_01_UTILS.toast(r.message || '🔓 Đã tắt khóa Admin PIN.', 'ok');
+            if (st.automation) { st.automation.adminPinEnabled = false; renderAutomationHub(st.automation); }
+          }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+        };
         document.getElementById('btnToggleWebDirect').onclick = function () { var b = document.getElementById('webDirectBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
         document.getElementById('fileDirectSub').onchange = function () {
           var f = this.files[0]; if (!f) return;
@@ -13227,6 +13323,26 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (cRepo && cw.ghRepo) cRepo.value = cw.ghRepo;
           if (cTok && cw.ghConfigured && !cTok.value) cTok.value = '__KEEP__';
           if (cLnk && cw.actionsUrl) cLnk.href = cw.actionsUrl;
+        }
+        if (auto.savedServerKeyCount > 0) {
+          MOD_04_AI.setServerKeyCount(auto.savedServerKeyCount);
+          var kBox = document.getElementById('keyPoolChips');
+          var localHas = MOD_04_AI.cleanKeys(MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.KEYS, '')).length > 0;
+          if (kBox && !localHas) {
+            kBox.innerHTML = '<span class="pill pill-green">☁️ Đang dùng chung an toàn ' + auto.savedServerKeyCount + ' API Key từ Máy Chủ (0 lộ khóa — không cần nhập trên thiết bị này ✓)</span>';
+          }
+        }
+        var pinPill = document.getElementById('hubAdminPinPill');
+        var pinSt = document.getElementById('hubAdminPinStatusTxt');
+        if (pinPill) {
+          pinPill.textContent = auto.adminPinEnabled ? '🔐 Khóa Admin: ĐANG BẬT' : '🔓 Khóa Admin: TẮT';
+          pinPill.className = auto.adminPinEnabled ? 'pill pill-green' : 'pill';
+        }
+        if (pinSt) {
+          var hasLocalPin = Boolean(MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.ADMIN_PIN, '').trim());
+          pinSt.textContent = auto.adminPinEnabled
+            ? (hasLocalPin ? '✅ Máy này đã lưu Mã PIN Quản Trị (có đủ quyền Xóa & Cài đặt).' : '🛡️ Chế độ User An Toàn: Bạn vẫn đọc, hỏi AI, luyện thi & gửi link YouTube bình thường (chỉ khóa xóa bài & đổi cài đặt).')
+            : 'Chưa bật khóa Admin PIN. Khi chia sẻ app cho nhiều đồng nghiệp, hãy đặt 1 mã PIN để tránh bị xóa nhầm phác đồ.';
         }
       }
 

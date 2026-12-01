@@ -58,14 +58,14 @@ COOKIE_DETAIL = "Chua nap Secret YT_COOKIES_B64 (tai video cong khai binh thuong
 STATE_LOCK = threading.Lock()
 LIVE_CMD_LINES: List[str] = []
 HEARTBEAT_STATE: Dict[str, Any] = {
-    "workerName": "Cloud Worker V8.6 (GitHub Actions + Groq Whisper)",
+    "workerName": "Cloud Worker V8.6.1 (GitHub Actions + Groq Whisper)",
     "ytdlpVersion": "",
     "hasFfmpeg": True,
     "jsRuntime": "node",
     "baseDir": "GitHub Actions Cloud Runner (Ubuntu)",
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V8.6...",
+    "activePhase": "Khoi dong Cloud Worker V8.6.1...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -474,21 +474,46 @@ def upload_file_to_drive_resumable(
 # -----------------------------------------------------------------------------
 # CHAY YT-DLP CO STREAM LIVE CMD + TU DONG FALLBACK CLIENT CHONG BOT
 # -----------------------------------------------------------------------------
-def base_ytdlp_flags() -> List[str]:
+def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -> List[str]:
     flags = [
         "yt-dlp",
         "--no-warnings",
         "--ignore-errors",
+        "--geo-bypass",
         "--retries", "3",
         "--fragment-retries", "3",
         "--socket-timeout", "30",
     ]
-    if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
-        flags += ["--cookies", COOKIE_PATH]
-    else:
-        # Dung player client an toan khi chua co cookie
-        flags += ["--extractor-args", "youtube:player_client=android,web"]
+    has_ck = use_cookie and bool(COOKIE_PATH and os.path.isfile(COOKIE_PATH))
+    if has_ck:
+        flags += ["--cookies", str(COOKIE_PATH)]
+    if client_profile == "default":
+        if has_ck:
+            flags += ["--extractor-args", "youtube:player_client=web,mweb,tv_embedded"]
+        else:
+            flags += ["--extractor-args", "youtube:player_client=android,web,mweb"]
+    elif client_profile == "fallback_mobile":
+        flags += ["--extractor-args", "youtube:player_client=ios,android_vr,web_safari"]
+    elif client_profile == "fallback_nocookie":
+        flags += ["--extractor-args", "youtube:player_client=android_vr,ios,mweb"]
     return flags
+
+
+def is_permanent_dead_youtube_error(err_msg: str) -> bool:
+    low = str(err_msg or "").lower()
+    dead_markers = [
+        "this video is not available",
+        "video unavailable",
+        "private video",
+        "this video is private",
+        "video has been removed",
+        "removed by the uploader",
+        "members-only",
+        "join this channel to get access",
+        "account associated with this video has been terminated",
+        "copyright claim",
+    ]
+    return any(m in low for m in dead_markers)
 
 
 def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
@@ -688,6 +713,26 @@ def process_single_video(
                     vurl,
                 ]
             rc, err_msg = run_ytdlp_streaming(cmd_dl, f"Buoc 2/5: Dang tai #{order_idx}/{total_cnt}")
+            # V8.6.1 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
+            cands_try1 = [
+                p for p in glob.glob(os.path.join(work_dir, "media.*"))
+                if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
+            ]
+            if not cands_try1 and rc != 0 and not CANCEL_REQUESTED and not SYSTEM_PAUSED:
+                tail_args = cmd_dl[len(base_ytdlp_flags()):]
+                for fb_prof, fb_ck in [("fallback_mobile", True), ("fallback_nocookie", False)]:
+                    log_cmd(f"[RETRY-CLIENT] Thu lai voi client {fb_prof} cho #{order_idx}/{total_cnt}...")
+                    cmd_fb = base_ytdlp_flags(fb_prof, use_cookie=fb_ck) + tail_args
+                    rc, err_fb = run_ytdlp_streaming(cmd_fb, f"Buoc 2/5: Thu client {fb_prof} (#{order_idx}/{total_cnt})")
+                    if err_fb:
+                        err_msg = err_fb
+                    cands_fb = [
+                        p for p in glob.glob(os.path.join(work_dir, "media.*"))
+                        if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
+                    ]
+                    if cands_fb:
+                        log_cmd(f"[RETRY-CLIENT] Vuot thanh cong bang {fb_prof} ✓")
+                        break
             # Cap nhat lai info.json neu luc truoc chua lay duoc
             if os.path.isfile(info_json_path):
                 try:
@@ -713,6 +758,15 @@ def process_single_video(
             elif rc != 0:
                 if "Sign in to confirm" in err_msg or "age" in err_msg.lower():
                     set_hb(cookieState="DEAD" if COOKIE_PATH else "MISSING", cookieDetail="YouTube yeu cau dang nhap/cookie 18+!")
+                elif is_permanent_dead_youtube_error(err_msg):
+                    log_cmd(f"[BO QUA VIDEO CHET] Video #{order_idx} da bi kenh xoa/de rieng tu/hoi vien tren YouTube -> Bo qua sach!")
+                    return {
+                        "ok": True,
+                        "status": "SKIPPED",
+                        "id": vid,
+                        "title": vtitle,
+                        "note": "Video da bi xoa / Rieng tu / Hoi vien tren YouTube -> Tu dong bo qua ✓",
+                    }
                 return {
                     "ok": False,
                     "error": err_msg or f"yt-dlp loi ma {rc}",
@@ -1067,7 +1121,7 @@ def main() -> None:
     ver = get_ytdlp_version()
     set_hb(ytdlpVersion=ver, hasFfmpeg=bool(shutil.which("ffmpeg")), activePhase="Cloud Worker san sang nhan viec...")
     prepare_cookies()
-    log_cmd(f"=== MEDFLOW V8.6 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
+    log_cmd(f"=== MEDFLOW V8.6.1 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
 
     hb_thread = threading.Thread(target=heartbeat_loop, daemon=True)
     hb_thread.start()
