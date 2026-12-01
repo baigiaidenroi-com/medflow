@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V8.6.1 PRO — Cloud Auto & Zero-Key Scale-Up + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V8.6.2 PRO — In Đậm Từ Khóa, Link Gốc Mọi Nơi & Hội Viên + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1808,6 +1808,71 @@
       #tab5 .chat-side { order: 1 !important; }
     }
 
+  
+    /* ============================================================================
+     * V8.6.2 PRO: BOLD KEYWORD HIGHLIGHTING + ARTICLE MATCH BAR + UNIVERSAL SOURCE LINKS
+     * ============================================================================ */
+    mark, .mf-kw-hl {
+      background: #fef08a !important;
+      color: #0f172a !important;
+      font-weight: 900 !important;
+      padding: 0 3px !important;
+      border-radius: 4px !important;
+      box-shadow: inset 0 -2px 0 #d97706 !important;
+    }
+    mark.mf-kw-active, .mf-kw-hl.mf-kw-active {
+      background: #fb923c !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 0 2px #ea580c !important;
+    }
+    body.theme-dark mark, body.theme-dark .mf-kw-hl {
+      background: #fde047 !important;
+      color: #090d16 !important;
+      font-weight: 900 !important;
+    }
+    .mf-hl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, #fefce8, #fffbeb);
+      border: 1.5px solid #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: #78350f;
+    }
+    body.theme-dark .mf-hl-bar {
+      background: #422006 !important;
+      border-color: #f59e0b !important;
+      color: #fef3c7 !important;
+    }
+    .v82-src-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #1d4ed8 !important;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 5px;
+      padding: 1px 6px;
+      text-decoration: none !important;
+    }
+    .v82-src-link:hover {
+      background: #dbeafe !important;
+      border-color: #2563eb;
+    }
+    body.theme-dark .v82-src-link {
+      background: #172554 !important;
+      color: #93c5fd !important;
+      border-color: #1d4ed8 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1818,7 +1883,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.6.1 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.6.2 PRO</span></div>
         </div>
       </div>
     </div>
@@ -3070,7 +3135,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.6.1 Scale-Up)</strong>
+          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.6.2 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button>
@@ -3532,7 +3597,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V8.6.1_CLOUD_AUTO_SCALE_PRO',
+      BUILD_ID: 'MEDFLOW_V8.6.2_PRO_HIGHLIGHT_LINKS_MEMBER',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -4913,7 +4978,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isQueueFullDone = function (q) {
           if (String(q.Status || '').toUpperCase() !== 'DONE') return false;
           var arr = MOD_01_UTILS.safeJson(q.PlaylistItemsJson, []);
-          if (Array.isArray(arr) && arr.some(function (x) { return x && (x.status === 'ERROR' || x.status === 'PENDING' || x.status === 'DOWNLOADING'); })) return false;
+          if (Array.isArray(arr) && arr.some(function (x) { return x && (x.status === 'ERROR' || x.status === 'MEMBERS_ONLY' || x.status === 'PENDING' || x.status === 'DOWNLOADING'); })) return false;
           return true;
         };
 
@@ -4979,25 +5044,32 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 var liveCard = (it.cardUuid && cardById[it.cardUuid]) || (it.id && cardByUid[it.id]) || null;
                 var isDone = (it.status === 'DONE' || it.status === 'SKIPPED') || (liveCard && liveCard.Status === 'COMPLETED');
                 if (isDone) doneV++;
-                if (it.status === 'ERROR' && !isDone) errV++;
+                var isMemOnly = (it.status === 'MEMBERS_ONLY') || /hội viên|members[- ]only|join this channel/i.test(String(it.note || ''));
+                if ((it.status === 'ERROR' || isMemOnly) && !isDone) errV++;
                 var dUrl = (liveCard && liveCard.DriveFileUrl) || it.driveUrl || '';
                 var xUrl = (liveCard && liveCard.ChannelExcelUrl) || it.excelUrl || '';
                 var cUid = (liveCard && liveCard.CardUUID) || it.cardUuid || '';
+                var origVidUrl = (liveCard && liveCard.SourceUrl) || it.url || (it.id && /^[A-Za-z0-9_-]{11}$/.test(String(it.id)) ? ('https://www.youtube.com/watch?v=' + it.id) : '');
                 var stPill = '<span class="pill">1. Chờ tải</span>', cls = '';
                 if (isDone) { stPill = '<span class="pill pill-green">' + (it.status === 'SKIPPED' ? 'Đã có Drive ✓' : '5. Hoàn tất 11 Khối ✓') + '</span>'; cls = it.status === 'SKIPPED' ? 'skip-item' : 'done-item'; }
                 else if (it.status === 'AI_RUNNING') { stPill = '<span class="pill pill-purple">4. Đang chạy AI 11 Khối...</span>'; cls = 'run-item'; }
                 else if (it.status === 'AI_WAIT' || (liveCard && liveCard.Status === 'READY_FOR_AI')) { stPill = '<span class="pill pill-amber">4. Chờ AI 11 Khối</span>'; cls = 'run-item'; }
                 else if (it.status === 'TRANSCRIBING') { stPill = '<span class="pill pill-blue">3. Đang bóc băng...</span>'; cls = 'run-item'; }
                 else if (it.status === 'DOWNLOADING') { stPill = '<span class="pill pill-blue">2. Đang tải Video/Sub...</span>'; cls = 'run-item'; }
+                else if (isMemOnly) { stPill = '<span class="pill pill-purple">🔒 Hội Viên (Members-Only)</span>'; cls = 'err-item'; }
                 else if (it.status === 'ERROR') { stPill = '<span class="pill pill-red">Lỗi tải</span>'; cls = 'err-item'; }
 
                 var ordTxt = '#' + (vIdx + 1 < 10 ? '0' + (vIdx + 1) : (vIdx + 1));
+                var noteDisp = isDone && it.status !== 'SKIPPED'
+                  ? 'Đã hoàn tất 11 Khối & lưu Drive ✓'
+                  : (isMemOnly ? 'Video chỉ dành cho Hội viên kênh — bấm 🔗 Link Gốc để kiểm tra hoặc dùng Cookie Hội viên / Tampermonkey Chrome' : (it.note || ''));
                 return '<div class="pl-sub-item ' + cls + '">' +
                   '<div style="flex:1;min-width:220px;"><span class="pill" style="background:#0f172a;color:#fde68a;margin-right:5px;">' + ordTxt + '</span>' + stPill + ' <strong>' + MOD_01_UTILS.esc(it.title || it.id) + '</strong>' +
-                    ((isDone && it.status !== 'SKIPPED' ? 'Đã hoàn tất 11 Khối & lưu Drive ✓' : it.note) ? (' <span class="muted">— ' + MOD_01_UTILS.esc(isDone && it.status !== 'SKIPPED' ? 'Đã hoàn tất 11 Khối & lưu Drive ✓' : it.note) + '</span>') : '') +
+                    (noteDisp ? (' <span class="muted">— ' + MOD_01_UTILS.esc(noteDisp) + '</span>') : '') +
                   '</div>' +
                   '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
-                    (it.status === 'ERROR' && !isDone ? ('<button type="button" class="btn btn-amber btn-sm" data-retry-plitem="' + MOD_01_UTILS.esc(q.QueueUUID) + '::' + MOD_01_UTILS.esc(it.id) + '">🔄 Tải Lại Video Này</button>') : '') +
+                    (origVidUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(origVidUrl) + '" target="_blank" rel="noopener" title="Mở video gốc trên YouTube để kiểm tra">🔗 Link Gốc ↗</a>') : '') +
+                    ((it.status === 'ERROR' || isMemOnly) && !isDone ? ('<button type="button" class="btn btn-amber btn-sm" data-retry-plitem="' + MOD_01_UTILS.esc(q.QueueUUID) + '::' + MOD_01_UTILS.esc(it.id) + '">🔄 Tải Lại</button>') : '') +
                     (cUid ? ('<button type="button" class="btn btn-primary btn-sm" data-open-plcard="' + MOD_01_UTILS.esc(cUid) + '">📖 Đọc 11 Khối</button>') : '') +
                     (dUrl ? ('<a class="btn btn-green btn-sm" href="' + MOD_01_UTILS.esc(dUrl) + '" target="_blank" rel="noopener">📄 File Drive ↗</a>') : '') +
                     (xUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(xUrl) + '" target="_blank" rel="noopener">📊 Excel Kênh ↗</a>') : '') +
@@ -6592,14 +6664,62 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (d) d.classList.remove('open');
       }
 
-      function highlightMatchText(text, rawQ) {
-        var escT = MOD_01_UTILS.esc(String(text || ''));
-        var toks = String(rawQ || '').trim().split(/\s+/).filter(function (w) { return w.length >= 2; }).slice(0, 4);
-        toks.forEach(function (w) {
-          var safeRx = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          try { escT = escT.replace(new RegExp('(' + safeRx + ')', 'gi'), '<mark>$1</mark>'); } catch (e) {}
+      function buildViAccentRegexPattern(rawTerm) {
+        var norm = normViSearchStr(rawTerm);
+        if (!norm) return '';
+        var charMap = {
+          a: '[aàáạảãâầấậẩẫăằắặẳẵ]',
+          e: '[eèéẹẻẽêềếệểễ]',
+          i: '[iìíịỉĩ]',
+          o: '[oòóọỏõôồốộổỗơờớợởỡ]',
+          u: '[uùúụủũưừứựửữ]',
+          y: '[yỳýỵỷỹ]',
+          d: '[dđ]'
+        };
+        var out = '';
+        for (var i = 0; i < norm.length; i++) {
+          var ch = norm.charAt(i);
+          if (ch === ' ') out += '\\s+';
+          else if (charMap[ch]) out += charMap[ch];
+          else out += ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+        return out;
+      }
+
+      function buildSearchHighlightRegex(rawQ) {
+        var variants = expandQueryVariants(rawQ);
+        if (!variants.length) return null;
+        var pats = [];
+        variants.slice(0, 5).forEach(function (v) {
+          var p = buildViAccentRegexPattern(v);
+          if (p && pats.indexOf(p) === -1) pats.push(p);
         });
-        return escT;
+        var toks = normViSearchStr(rawQ).split(' ').filter(function (w) { return w.length >= 2; }).slice(0, 4);
+        if (toks.length >= 2) {
+          toks.forEach(function (t) {
+            var pt = buildViAccentRegexPattern(t);
+            if (pt && pats.indexOf(pt) === -1) pats.push(pt);
+          });
+        }
+        pats.sort(function (a, b) { return b.length - a.length; });
+        if (!pats.length) return null;
+        try { return new RegExp('(' + pats.join('|') + ')', 'gi'); } catch (e) { return null; }
+      }
+
+      function highlightMatchText(text, rawQ) {
+        var rawStr = String(text || '');
+        var rx = buildSearchHighlightRegex(rawQ);
+        if (!rx) return MOD_01_UTILS.esc(rawStr);
+        var out = '', lastIdx = 0, m;
+        rx.lastIndex = 0;
+        while ((m = rx.exec(rawStr)) !== null) {
+          if (m[0].length === 0) { rx.lastIndex++; continue; }
+          out += MOD_01_UTILS.esc(rawStr.slice(lastIdx, m.index));
+          out += '<mark class="mf-kw-hl">' + MOD_01_UTILS.esc(m[0]) + '</mark>';
+          lastIdx = m.index + m[0].length;
+        }
+        out += MOD_01_UTILS.esc(rawStr.slice(lastIdx));
+        return out;
       }
 
       function renderGlobalSearchDropdown(rawQ) {
@@ -6635,15 +6755,16 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           htmlOut += topCards.map(function (it) {
             var c = it.card;
             var spec = detectSpecialtyClient(c);
-            return '<button type="button" class="v8-sd-item" data-sd-cid="' + MOD_01_UTILS.esc(c.CardUUID) + '">' +
+            return '<div class="v8-sd-item" role="option" tabindex="0" data-sd-cid="' + MOD_01_UTILS.esc(c.CardUUID) + '">' +
               '<div class="v8-sd-title">📖 ' + highlightMatchText(c.Title || 'Không tiêu đề', q) + '</div>' +
               (it.snippet ? ('<div class="v8-sd-snip">' + highlightMatchText(it.snippet, q) + '</div>') : '') +
               '<div class="v8-sd-meta">' +
                 '<span>🏥 ' + MOD_01_UTILS.esc(spec) + '</span>' +
                 (c.Icd10Code ? ('<span style="color:#6d28d9;font-weight:700;">' + MOD_01_UTILS.esc(c.Icd10Code) + '</span>') : '') +
                 (c.PlatformGroup ? ('<span>📺 ' + MOD_01_UTILS.esc(String(c.PlatformGroup).slice(0, 26)) + '</span>') : '') +
+                (c.SourceUrl ? ('<a class="v82-src-link" href="' + MOD_01_UTILS.esc(c.SourceUrl) + '" target="_blank" rel="noopener" data-sd-stop="1">🔗 Link Gốc ↗</a>') : '') +
               '</div>' +
-            '</button>';
+            '</div>';
           }).join('');
         } else {
           htmlOut += '<div style="padding:10px 8px;background:var(--amber-soft);border:1px solid #fcd34d;border-radius:8px;font-size:12.5px;color:#92400e;margin-bottom:6px;">' +
@@ -6675,8 +6796,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bCl) bCl.onclick = closeGlobalSearchDropdown;
 
         Array.prototype.forEach.call(drop.querySelectorAll('[data-sd-cid]'), function (btn) {
-          btn.onclick = function () {
+          btn.onclick = function (ev) {
+            if (ev && ev.target && ev.target.closest && ev.target.closest('[data-sd-stop]')) return;
             var cid = this.getAttribute('data-sd-cid');
+            var targetCard = (st.cards || []).find(function (x) { return x.CardUUID === cid; });
+            if (targetCard && st.searchQ) {
+              var bestSt = findBestMatchingSubtabForCard(targetCard, st.searchQ);
+              if (bestSt) st.detailSubtab = bestSt;
+            }
             closeGlobalSearchDropdown();
             activateV8Workspace('ws_vault');
             st.selectedFolderKey = 'ALL';
@@ -6802,12 +6929,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '</div>' +
               '<button type="button" class="v82-del-x" data-quickdel-cid="' + MOD_01_UTILS.esc(c.CardUUID) + '" title="Xóa tận gốc bài này">✕</button>' +
             '</div>' +
-            '<div class="v82-vt-title" title="' + MOD_01_UTILS.esc(cleanTitle) + '">' + pinStar + MOD_01_UTILS.esc(cleanTitle) + '</div>' +
+            '<div class="v82-vt-title" title="' + MOD_01_UTILS.esc(cleanTitle) + '">' + pinStar + (st.searchQ ? highlightMatchText(cleanTitle, st.searchQ) : MOD_01_UTILS.esc(cleanTitle)) + '</div>' +
             '<div class="v82-vt-foot">' +
               '<div class="v82-vt-meta">' +
                 (durF ? ('<span>⏱ ' + MOD_01_UTILS.esc(durF) + '</span>') : '') +
                 (dateF ? ('<span>📅 ' + MOD_01_UTILS.esc(dateF) + '</span>') : '') +
                 (c.Icd10Code ? ('<span style="font-weight:700;color:#5b21b6;">' + MOD_01_UTILS.esc(c.Icd10Code) + '</span>') : '') +
+                (c.SourceUrl ? ('<a class="v82-src-link" href="' + MOD_01_UTILS.esc(c.SourceUrl) + '" target="_blank" rel="noopener" data-stop-card="1" title="Mở video / bài viết gốc">🔗 Gốc ↗</a>') : '') +
               '</div>' +
               '<div style="display:flex;gap:3px;align-items:center;">' + pill + learnBadge + (c.SignalScore ? ('<span class="pill" style="font-size:10px;padding:1px 5px;">' + c.SignalScore + 'đ</span>') : '') + '</div>' +
             '</div>' +
@@ -6825,7 +6953,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           };
         });
         Array.prototype.forEach.call(listEl.querySelectorAll('[data-cid]'), function (el) {
-          el.onclick = function () { st.selectedCardId = this.getAttribute('data-cid'); renderTab3Vault(); if (window.innerWidth <= 860) { var dt = document.getElementById('tab3Detail'); if (dt) setTimeout(function () { dt.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); } };
+          el.onclick = function (ev) {
+            if (ev && ev.target && ev.target.closest && ev.target.closest('[data-stop-card]')) return;
+            st.selectedCardId = this.getAttribute('data-cid');
+            renderTab3Vault();
+            if (window.innerWidth <= 860) { var dt = document.getElementById('tab3Detail'); if (dt) setTimeout(function () { dt.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+          };
         });
 
         var card = flt.find(function (c) { return c.CardUUID === st.selectedCardId; });
@@ -6851,11 +6984,127 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }).catch(function () {});
       }
 
+            function findBestMatchingSubtabForCard(card, rawQ) {
+        var rx = buildSearchHighlightRegex(rawQ);
+        if (!rx || !card) return '';
+        var cPlus = MOD_01_UTILS.safeJson(card.ClinicalPlusJson, {});
+        var buckets = [
+          { st: 'b1_3', txt: [card.Block01_TomTat, card.Block02_KichBan, card.Block03_10YTuong].join('\n') },
+          { st: 'b4_7', txt: [card.Block04_CoSoKhoaHoc, card.Block05_TrieuChung, card.Block06_PhacDo, card.Block07_CamBayCoDo, cPlus.pocket_abcde_sbar].join('\n') },
+          { st: 'b8_9', txt: [card.Block08_Checklist, card.Block09_ThuatToan, cPlus.eli5_60s_script].join('\n') },
+          { st: 'b10_11', txt: [card.Block11_CaBenhOSCE, card.Block10_Flashcard].join('\n') },
+          { st: 'feynman', txt: [cPlus.eli5_60s_script, cPlus.feynman_analogy, cPlus.feynman_1min_question].join('\n') },
+          { st: 'export', txt: [card.ClinicalPearls, card.UserNote, card.RawTranscript].join('\n') }
+        ];
+        var bestSt = '', bestCnt = 0;
+        buckets.forEach(function (b) {
+          rx.lastIndex = 0;
+          var m = String(b.txt || '').match(rx);
+          var cnt = m ? m.length : 0;
+          if (cnt > bestCnt) { bestCnt = cnt; bestSt = b.st; }
+        });
+        return bestSt;
+      }
+
+      function applyKeywordHighlightToArticle(detEl, card, rawQ) {
+        if (!detEl) return;
+        var oldBar = detEl.querySelector('.mf-hl-bar');
+        if (oldBar && oldBar.parentNode) oldBar.parentNode.removeChild(oldBar);
+        var q = String(rawQ || '').trim();
+        if (!q) return;
+        var rx = buildSearchHighlightRegex(q);
+        if (!rx) return;
+
+        var skipTags = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1 };
+        var textNodes = [];
+        var walker = document.createTreeWalker(detEl, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            var p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            if (skipTags[p.tagName]) return NodeFilter.FILTER_REJECT;
+            if (p.closest && (p.closest('.subtabs') || p.closest('.v852-mob-backbar') || p.closest('.mf-hl-bar'))) return NodeFilter.FILTER_REJECT;
+            rx.lastIndex = 0;
+            return rx.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+        var n;
+        while ((n = walker.nextNode())) textNodes.push(n);
+
+        var totalMarks = 0;
+        textNodes.forEach(function (tn) {
+          var val = tn.nodeValue;
+          rx.lastIndex = 0;
+          var frag = document.createDocumentFragment();
+          var lastIdx = 0, m;
+          while ((m = rx.exec(val)) !== null) {
+            if (m[0].length === 0) { rx.lastIndex++; continue; }
+            if (m.index > lastIdx) frag.appendChild(document.createTextNode(val.slice(lastIdx, m.index)));
+            var mk = document.createElement('mark');
+            mk.className = 'mf-kw-hl';
+            mk.textContent = m[0];
+            frag.appendChild(mk);
+            totalMarks++;
+            lastIdx = m.index + m[0].length;
+          }
+          if (lastIdx < val.length) frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+
+        var bestOtherSt = findBestMatchingSubtabForCard(card, q);
+        var subtabNames = {
+          b1_3: 'Khối 1–3', b4_7: 'Khối 4–7 (Phác đồ & Cờ đỏ)', b8_9: 'Khối 8–9',
+          b10_11: 'Khối 10–11 (OSCE)', feynman: 'Học Feynman', export: 'Bản Gốc'
+        };
+        var jumpOtherHtml = (totalMarks === 0 && bestOtherSt && bestOtherSt !== st.detailSubtab)
+          ? ('<button type="button" class="btn btn-sm btn-primary" id="btnJumpMatchSubtab">➡ Mở ' + (subtabNames[bestOtherSt] || bestOtherSt) + ' có từ khóa</button>')
+          : '';
+
+        var bar = document.createElement('div');
+        bar.className = 'mf-hl-bar';
+        bar.innerHTML =
+          '<div>🔍 Đang in đậm từ khóa: <strong>"' + MOD_01_UTILS.esc(q) + '"</strong> ' +
+            (totalMarks > 0
+              ? ('(<strong id="mfHlCursorTxt">1</strong>/' + totalMarks + ' vị trí nổi bật trong tab này)')
+              : '(0 vị trí trong tab này)') +
+          '</div>' +
+          '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+            jumpOtherHtml +
+            (totalMarks > 1 ? '<button type="button" class="btn btn-sm btn-amber" id="btnNextArticleKw">⬇ Từ khóa tiếp</button>' : '') +
+            '<button type="button" class="btn btn-sm" id="btnClearArticleKw">✕ Tắt tô sáng</button>' +
+          '</div>';
+
+        var backBar = detEl.querySelector('.v852-mob-backbar');
+        if (backBar && backBar.nextSibling) detEl.insertBefore(bar, backBar.nextSibling);
+        else detEl.insertBefore(bar, detEl.firstChild);
+
+        var marks = detEl.querySelectorAll('mark.mf-kw-hl');
+        var curMarkIdx = 0;
+        var focusMark = function (idx) {
+          if (!marks.length) return;
+          Array.prototype.forEach.call(marks, function (el) { el.classList.remove('mf-kw-active'); });
+          curMarkIdx = ((idx % marks.length) + marks.length) % marks.length;
+          marks[curMarkIdx].classList.add('mf-kw-active');
+          var cTxt = document.getElementById('mfHlCursorTxt');
+          if (cTxt) cTxt.textContent = String(curMarkIdx + 1);
+          try { marks[curMarkIdx].scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        };
+        if (marks.length) marks[0].classList.add('mf-kw-active');
+
+        var bNext = document.getElementById('btnNextArticleKw');
+        if (bNext) bNext.onclick = function () { focusMark(curMarkIdx + 1); };
+        var bClr = document.getElementById('btnClearArticleKw');
+        if (bClr) bClr.onclick = function () { clearTab3Filters('search'); };
+        var bJmp = document.getElementById('btnJumpMatchSubtab');
+        if (bJmp) bJmp.onclick = function () { st.detailSubtab = bestOtherSt; renderCardDetail(detEl, card); };
+      }
+
       function renderCardDetail(detEl, card) {
         maybeLazyLoadFullCard(card, detEl);
         if (card.Status === 'READY_FOR_AI') {
           detEl.innerHTML =
-            '<div class="card-head"><div><h2 class="card-title">' + MOD_01_UTILS.esc(card.Title) + '</h2><span class="muted">Nguồn: ' + MOD_01_UTILS.esc(card.SourceType) + ' | ' + MOD_01_UTILS.esc(card.AuthorName || '') + '</span></div>' +
+            '<div class="v852-mob-backbar"><button type="button" class="btn btn-sm btn-primary" onclick="var t=document.getElementById(\'tab3List\');if(t)t.scrollIntoView({behavior:\'smooth\',block:\'start\'});">⬆ Danh Sách Kênh &amp; Bài</button></div>' +
+            '<div class="card-head"><div><h2 class="card-title">' + MOD_01_UTILS.esc(card.Title) + '</h2><span class="muted">Nguồn: ' + MOD_01_UTILS.esc(card.SourceType) + ' | ' + MOD_01_UTILS.esc(card.AuthorName || '') + (card.SourceUrl ? (' | <a class="v82-src-link" href="' + MOD_01_UTILS.esc(card.SourceUrl) + '" target="_blank" rel="noopener">🔗 Mở Link Gốc ↗</a>') : '') + '</span></div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><select id="selCardRerunModel" class="select" style="width:auto;padding:4px 8px;font-size:12px;">' + buildVerifiedModelOptionsHtml('') + '</select><button type="button" class="btn btn-green" id="btnRunAiThisCard">🚀 Tạo 11 Khối Theo Model Này</button><button type="button" class="btn btn-red btn-sm" id="btnDelThisCard">Xóa</button></div></div>' +
             '<div class="safety-banner CAUTION_NEEDS_VERIFY"><strong>Tài liệu mới thu thập — Chưa chạy Não bộ AI Y Khoa.</strong> Bấm nút màu xanh phía trên để tạo đủ 11 khối chuẩn + Cổng An Toàn + OSCE + Anki!</div>' +
             '<div class="sec-block"><div class="sec-title">Nội Dung Gốc Thu Thập</div><div class="plain-text" style="max-height:380px;overflow:auto;">' + MOD_01_UTILS.esc(card.RawTranscript || '') + '</div></div>';
@@ -7057,6 +7306,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               (card.ModelUsed ? ('<span class="pill" style="background:#f5f3ff;color:#5b21b6;border-color:#c4b5fd;" data-tip-title="🤖 Model Tạo Bài: ' + MOD_01_UTILS.esc(card.ModelUsed) + '" data-tip-what="Phiên bản mô hình AI đã sinh nội dung 11 Khối hiện tại của bài này.">🤖 ' + MOD_01_UTILS.esc(card.ModelUsed) + '</span>') : '') +
               '<button type="button" class="btn btn-sm ' + (card.PracticeStatus === 'MASTERED' ? 'btn-green' : '') + '" id="btnToggleLearnState">' + (card.PracticeStatus === 'MASTERED' ? 'Đã thuộc ✓' : (card.PracticeStatus === 'LEARNING' ? 'Đang học (Bấm -> Đã thuộc)' : 'Chưa đọc (Bấm -> Đang học)')) + '</button>' +
               '<button type="button" class="btn btn-sm ' + ((card.IsPinned === true || String(card.IsPinned || '').toUpperCase() === 'TRUE') ? 'btn-amber' : '') + '" id="btnTogglePinCard">' + ((card.IsPinned === true || String(card.IsPinned || '').toUpperCase() === 'TRUE') ? '★ Đã Ghim' : '☆ Ghim') + '</button>' +
+              (card.SourceUrl ? ('<a class="btn btn-sm" style="background:#eff6ff;color:#1d4ed8;border-color:#93c5fd;font-weight:800;" href="' + MOD_01_UTILS.esc(card.SourceUrl) + '" target="_blank" rel="noopener" title="Mở video / bài viết gốc để đối chiếu">🔗 Link Gốc ↗</a>') : '') +
             '</div>' +
             '<h2 class="card-title">' + MOD_01_UTILS.esc(card.Title) + '</h2>' +
             '<div class="muted">' + MOD_01_UTILS.esc(card.AuthorName || '') + (formatYtDurationClient(card.VideoDuration) ? (' | ⏱ ' + MOD_01_UTILS.esc(formatYtDurationClient(card.VideoDuration))) : '') + (formatYtDateClient(card.VideoUploadDate) ? (' | 📅 ' + MOD_01_UTILS.esc(formatYtDateClient(card.VideoUploadDate))) : '') + (card.SourceUrl ? (' | <a href="' + MOD_01_UTILS.esc(card.SourceUrl) + '" target="_blank" rel="noopener">Mở link gốc ↗</a>') : '') + '</div>' +
@@ -7260,6 +7510,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         };
         var bW = document.getElementById('btnCardWord'); if (bW) bW.onclick = function () { MOD_01_UTILS.downloadFile((card.Title || 'GiaoTrinh').replace(/[^\w\-]+/g, '_').slice(0, 40) + '_WORD.txt', buildLiveCardTxt()); };
         var bC = document.getElementById('btnCardCopy'); if (bC) bC.onclick = function () { MOD_01_UTILS.copyText(buildLiveCardTxt(), 'Đã sao chép đủ 11 khối tiếng Việt có dấu!'); };
+        if (st.searchQ) applyKeywordHighlightToArticle(detEl, card, st.searchQ);
       }
 
       /* ---------- V6.2 STAGE 3: THẺ TÁC CHIẾN 15S + TRỰC ĐÊM OFFLINE + TRA TRIỆU CHỨNG + SBAR/SOAP + NHẬT KÝ CA ---------- */

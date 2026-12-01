@@ -58,14 +58,14 @@ COOKIE_DETAIL = "Chua nap Secret YT_COOKIES_B64 (tai video cong khai binh thuong
 STATE_LOCK = threading.Lock()
 LIVE_CMD_LINES: List[str] = []
 HEARTBEAT_STATE: Dict[str, Any] = {
-    "workerName": "Cloud Worker V8.6.1 (GitHub Actions + Groq Whisper)",
+    "workerName": "Cloud Worker V8.6.2 (GitHub Actions + Groq Whisper)",
     "ytdlpVersion": "",
     "hasFfmpeg": True,
     "jsRuntime": "node",
     "baseDir": "GitHub Actions Cloud Runner (Ubuntu)",
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V8.6.1...",
+    "activePhase": "Khoi dong Cloud Worker V8.6.2...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -499,7 +499,21 @@ def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -
     return flags
 
 
+def is_members_only_youtube_error(err_msg: str) -> bool:
+    low = str(err_msg or "").lower()
+    member_markers = [
+        "members-only",
+        "members only",
+        "join this channel to get access",
+        "available to this channel's members",
+        "chi danh cho hoi vien",
+    ]
+    return any(m in low for m in member_markers)
+
+
 def is_permanent_dead_youtube_error(err_msg: str) -> bool:
+    if is_members_only_youtube_error(err_msg):
+        return False
     low = str(err_msg or "").lower()
     dead_markers = [
         "this video is not available",
@@ -508,8 +522,6 @@ def is_permanent_dead_youtube_error(err_msg: str) -> bool:
         "this video is private",
         "video has been removed",
         "removed by the uploader",
-        "members-only",
-        "join this channel to get access",
         "account associated with this video has been terminated",
         "copyright claim",
     ]
@@ -713,7 +725,7 @@ def process_single_video(
                     vurl,
                 ]
             rc, err_msg = run_ytdlp_streaming(cmd_dl, f"Buoc 2/5: Dang tai #{order_idx}/{total_cnt}")
-            # V8.6.1 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
+            # V8.6.2 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -758,14 +770,25 @@ def process_single_video(
             elif rc != 0:
                 if "Sign in to confirm" in err_msg or "age" in err_msg.lower():
                     set_hb(cookieState="DEAD" if COOKIE_PATH else "MISSING", cookieDetail="YouTube yeu cau dang nhap/cookie 18+!")
+                elif is_members_only_youtube_error(err_msg):
+                    log_cmd(f"[HOI VIEN] Video #{order_idx} chi danh cho hoi vien (Members-Only): {vurl}")
+                    return {
+                        "ok": False,
+                        "isMembersOnly": True,
+                        "error": "🔒 Video Hội Viên (Members-Only) — Cần Cookie tài khoản Hội viên kênh này hoặc dùng Tampermonkey trên Chrome đã đăng nhập.",
+                        "title": vtitle,
+                        "id": vid,
+                        "url": vurl,
+                    }
                 elif is_permanent_dead_youtube_error(err_msg):
-                    log_cmd(f"[BO QUA VIDEO CHET] Video #{order_idx} da bi kenh xoa/de rieng tu/hoi vien tren YouTube -> Bo qua sach!")
+                    log_cmd(f"[BO QUA VIDEO CHET] Video #{order_idx} da bi kenh xoa/de rieng tu tren YouTube -> Bo qua sach!")
                     return {
                         "ok": True,
                         "status": "SKIPPED",
                         "id": vid,
+                        "url": vurl,
                         "title": vtitle,
-                        "note": "Video da bi xoa / Rieng tu / Hoi vien tren YouTube -> Tu dong bo qua ✓",
+                        "note": "Video da bi xoa / Rieng tu tren YouTube -> Tu dong bo qua ✓",
                     }
                 return {
                     "ok": False,
@@ -961,6 +984,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
         if done_info and done_info.get("completedOnDrive") and stream_type != "STREAM_2_ARCHIVE":
             pl_items.append({
                 "id": vid,
+                "url": e["url"],
                 "title": e["title"],
                 "status": "SKIPPED",
                 "step": 5,
@@ -975,6 +999,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
         else:
             pl_items.append({
                 "id": vid,
+                "url": e["url"],
                 "title": e["title"],
                 "status": "PENDING",
                 "step": 1,
@@ -1051,9 +1076,10 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
                     HEARTBEAT_STATE["stream1Count"] += 1
         else:
             err_count += 1
-            item["status"] = "ERROR"
+            item["url"] = res.get("url") or item.get("url") or entry["url"]
+            item["status"] = "MEMBERS_ONLY" if res.get("isMembersOnly") else "ERROR"
             item["step"] = 2
-            item["note"] = str(res.get("error") or "Loi tai video")[:140]
+            item["note"] = str(res.get("error") or "Loi tai video")[:155]
 
         after_pct = int(15 + ((i + 1) / max(1, total)) * 82)
         call_gas({
@@ -1121,7 +1147,7 @@ def main() -> None:
     ver = get_ytdlp_version()
     set_hb(ytdlpVersion=ver, hasFfmpeg=bool(shutil.which("ffmpeg")), activePhase="Cloud Worker san sang nhan viec...")
     prepare_cookies()
-    log_cmd(f"=== MEDFLOW V8.6.1 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
+    log_cmd(f"=== MEDFLOW V8.6.2 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
 
     hb_thread = threading.Thread(target=heartbeat_loop, daemon=True)
     hb_thread.start()
