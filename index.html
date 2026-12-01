@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V8.5.3 PRO — Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V8.6 PRO — Cloud Auto (0 Cài PC) + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1640,6 +1640,174 @@
       #tab3 .split-layout > aside.card { max-height: none !important; overflow: visible !important; }
       #tab3List { max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     }
+  
+    /* ============================================================================
+     * V8.6 CLOUD AUTO PRO — MOBILE ULTRA POLISH (MERGED V8.5.2 + V8.5.3 SEARCH)
+     * ============================================================================ */
+    .v852-mob-backbar { display: none; }
+
+    @media (max-width: 860px) {
+      html, body {
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      /* 1. Topbar 2 hang sach gon, luon hien ro V8.6 PRO */
+      .v8-topbar {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 80 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: max(6px, env(safe-area-inset-top, 0px)) 8px 6px 8px !important;
+        gap: 6px !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+      }
+      .v8-tb-left { display: flex !important; align-items: center !important; flex: 1 1 auto !important; min-width: 0 !important; gap: 5px !important; }
+      .v8-icon-btn { width: 32px !important; height: 32px !important; font-size: 15px !important; flex-shrink: 0; }
+      .v8-logo { font-size: 16px !important; }
+      .v8-brand-title { font-size: 13.5px !important; gap: 4px !important; white-space: nowrap !important; }
+      .v8-ver-pill { display: inline-flex !important; font-size: 9.5px !important; padding: 1px 5px !important; flex-shrink: 0; }
+      .v8-tb-right { display: flex !important; align-items: center !important; gap: 4px !important; flex-shrink: 0 !important; }
+      .v8-tseg-btn { padding: 4px 7px !important; font-size: 13px !important; min-height: 28px !important; min-width: 30px !important; }
+      .v8-sys-btn { height: 32px !important; padding: 0 7px !important; font-size: 12px !important; gap: 4px !important; }
+      .v8-tb-search { order: 3; flex: 1 0 100% !important; max-width: 100% !important; padding: 1px 4px 1px 8px !important; }
+      .v8-tb-search input { font-size: 15px !important; padding: 5px 2px !important; }
+
+      /* 2. Chan tran ngang 100% voi minmax(0, 1fr) */
+      #tab3 .split-layout,
+      body.theme-senior #tab3 .split-layout,
+      .split-layout,
+      body.theme-senior .split-layout,
+      #tab1 [style*="grid-template-columns"],
+      #tab2 [style*="grid-template-columns"],
+      #tab3 [style*="grid-template-columns"],
+      #tab4 [style*="grid-template-columns"],
+      #tab5 [style*="grid-template-columns"],
+      #tab6 [style*="grid-template-columns"],
+      #tab7 [style*="grid-template-columns"],
+      #ws_tools [style*="grid-template-columns"],
+      #modalBody [style*="grid-template-columns"],
+      #sysCenterOverlay [style*="grid-template-columns"],
+      .grid-2, .grid-3, .calc-grid, .ev6-grid, .drug-grid, .v8-tool-grid, .chat-dual-grid, .q15-grid, .night-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      #tab3 .kpi-grid, .v82-tr-tiles, .radar-tiles, .backup-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+
+      /* 3. Tu Ho So Y Khoa (Tab 3): Khung kenh rong ro + Hien DU 100% danh sach bai */
+      #tab3 .split-layout > aside.card {
+        display: block !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 10px !important;
+      }
+      #tab3 .cabinet-tree {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+        min-height: 120px !important;
+        max-height: 270px !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        border: 1.5px solid var(--border-strong) !important;
+        border-radius: 9px !important;
+        padding: 7px !important;
+        margin-bottom: 9px !important;
+        background: var(--bg-soft) !important;
+      }
+      #tab3 .cabinet-tree.tree-collapsed { display: none !important; }
+      #tab3 .cab-group-head { padding: 8px 10px !important; font-size: 13px !important; }
+      #tab3 .cab-children { padding: 5px 6px 7px 8px !important; gap: 5px !important; }
+      #tab3 .cab-folder-btn { min-height: 38px !important; padding: 7px 10px !important; font-size: 13px !important; border-color: var(--border) !important; gap: 8px !important; }
+      #tab3 .cab-folder-btn > span:first-child { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.35 !important; text-align: left !important; }
+      #tab3 .cab-folder-btn .pill { flex-shrink: 0 !important; white-space: nowrap !important; }
+      #tab3 .t3-flt-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; }
+      #tab3 .t3-flt-row .select, #fltPopulation { font-size: 13.5px !important; padding: 6px 8px !important; min-height: 36px !important; }
+      #tab3ActiveFolderNote { scroll-margin-top: 96px; padding: 8px 10px !important; font-size: 12.5px !important; border: 1px solid #93c5fd; gap: 8px; }
+      #tab3List {
+        scroll-margin-top: 96px;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 7px !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding-right: 0 !important;
+        margin-top: 6px !important;
+      }
+      .v82-vitem { padding: 9px 10px !important; }
+      .v82-vt-title { font-size: 13.5px !important; -webkit-line-clamp: 3 !important; }
+      #tab3Detail { scroll-margin-top: 92px; }
+      .v852-mob-backbar { display: flex !important; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border-strong); }
+      .v852-mob-backbar .btn { flex: 1 1 auto; justify-content: center; text-align: center !important; font-size: 12px !important; padding: 6px 8px !important; }
+
+      /* 4. Xoa so keo ngang Tab: hien du 100% tab dang luoi gon dep */
+      .subtabs {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        overflow: visible !important;
+        flex-wrap: wrap !important;
+        border-bottom: none !important;
+        padding: 0 0 10px 0 !important;
+        margin-bottom: 10px !important;
+      }
+      .subtab {
+        white-space: normal !important;
+        text-align: left !important;
+        border: 1.5px solid var(--border-strong) !important;
+        border-radius: 8px !important;
+        background: var(--bg-soft) !important;
+        color: var(--text-main) !important;
+        padding: 7px 9px !important;
+        font-size: 11.8px !important;
+        line-height: 1.32 !important;
+        min-height: 40px !important;
+        display: flex !important;
+        align-items: center !important;
+      }
+      .subtab.active { background: var(--primary) !important; color: #ffffff !important; border-color: var(--primary) !important; }
+      .subtabs > .subtab:last-child:nth-child(odd) { grid-column: 1 / -1 !important; justify-content: center !important; text-align: center !important; }
+
+      .calc-tabs, .v71-subtabs, .v8-ingest-subtabs, .v8-sys-tabs {
+        display: flex !important; flex-wrap: wrap !important; overflow: visible !important; gap: 5px !important; padding-bottom: 6px !important;
+      }
+      .calc-tab-btn, .v71-stab, .v8-istab, .v8-sys-tab {
+        white-space: normal !important; flex: 1 1 calc(50% - 6px) !important; text-align: center !important;
+        justify-content: center !important; font-size: 11.8px !important; line-height: 1.3 !important;
+        padding: 7px 8px !important; min-height: 36px !important; border-radius: 8px !important;
+      }
+      .v8-sys-tabs { flex-direction: row !important; padding: 7px !important; }
+
+      /* 5. Can le trai de doc & chong ho chu */
+      .plain-text, .rich-block, .rich-block p, .rb-bullet, .rb-bullet-titled, .rb-sub-bullet, .rb-num, .q15-col, .book-editor, .book-editor p, .safety-banner {
+        text-align: left !important; text-align-last: left !important; font-size: 14px !important; line-height: 1.6 !important;
+      }
+      .rb-bullet-titled { margin-left: 6px !important; padding-left: 14px !important; }
+      .rb-sub-bullet { margin-left: 10px !important; padding-left: 14px !important; }
+
+      /* 6. Modal khong bi cat mep tren + 1 thanh cuon muot */
+      .modal-bg { z-index: 210 !important; padding: max(12px, env(safe-area-inset-top, 12px)) 8px max(14px, env(safe-area-inset-bottom, 14px)) 8px !important; }
+      .modal-box, .modal-box.wide-modal { width: 100% !important; max-width: 100% !important; max-height: 88dvh !important; border-radius: 13px !important; }
+      .modal-head { padding: 10px 12px !important; gap: 8px !important; align-items: flex-start !important; }
+      .modal-body { padding: 10px 12px !important; -webkit-overflow-scrolling: touch; }
+      #calcHubContainer, #drugListBox, #cmpSideBySideBox { max-height: none !important; overflow-y: visible !important; }
+      .v8-sys-overlay { z-index: 215 !important; padding: max(10px, env(safe-area-inset-top, 10px)) 6px max(10px, env(safe-area-inset-bottom, 10px)) 6px !important; }
+      .v8-sys-modal { width: 100% !important; max-width: 100% !important; height: 90dvh !important; max-height: 90dvh !important; }
+      .v8-sys-content { padding: 11px !important; }
+
+      /* 7. AI Chat len tren cung tren di dong */
+      #tab5 .chat-shell { display: flex !important; flex-direction: column !important; }
+      #tab5 .chat-main { order: -1 !important; height: 70dvh !important; min-height: 430px !important; }
+      #tab5 .chat-side { order: 1 !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1650,7 +1818,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.5.3 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.6 PRO</span></div>
         </div>
       </div>
     </div>
@@ -1953,7 +2121,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <!-- CÂY TỦ HỒ SƠ 2 CẤP ĐÓNG/MỞ -->
           <div id="cabinetTreeWrap" class="cabinet-tree"></div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+          <div class="t3-flt-row" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
             <select id="fltSafety" class="select" style="font-size:12px;">
               <option value="ALL">Mọi mức độ an toàn</option>
               <option value="RED_FLAG_DANGEROUS_MYTH">🚨 Cờ Đỏ (Mẹo Nguy Hiểm)</option>
@@ -2344,15 +2512,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         <div class="v8-ingest-body">
           <section id="tab1" class="tab-panel">
       <div id="pcWorkerBanner" class="pc-banner">
-        <div>
-          <strong id="pcBannerTitle">PC Worker 2 Luồng Chạy Ngầm: Đang kiểm tra tín hiệu...</strong>
-          <div id="pcBannerSub" class="muted">Để PC Windows tự tải video YouTube/TikTok/FB xuyên đêm &amp; báo % trực tiếp lên đây: bấm đúp 1 lần file <strong>BAT_CHAY_NGAM_2_LUONG.vbs</strong> (chạy ẩn 100%, không hiện cửa sổ CMD đen).</div>
+        <div style="flex:1;min-width:220px;">
+          <strong id="pcBannerTitle">☁️ Cloud Worker 2 Luồng (GitHub Actions + Groq Whisper): Đang kiểm tra...</strong>
+          <div id="pcBannerSub" class="muted">Không cần cài gì lên PC hay điện thoại! Dán link là Cloud tự tải phụ đề / bóc băng Groq Whisper / up MP4 lên Google Drive (tự chạy mỗi 15 phút hoặc bấm nút <strong>☁️ Bật Cloud Chạy Ngay</strong>).</div>
         </div>
-        <button type="button" class="btn btn-sm" id="btnCheckPcStatus"
-          data-tip-title="Kiểm Tra Tín Hiệu PC Worker"
-          data-tip-what="Hỏi Google Sheets xem trình chạy ngầm trên PC Windows có đang gửi nhịp tim (Heartbeat) hay không."
-          data-tip-task="Cập nhật ngay trạng thái ONLINE/Offline, dung lượng ổ cứng và tiến độ % video đang tải."
-          data-tip-outcome="Biết chính xác PC ở nhà đang làm tới bước nào.">Kiểm Tra PC</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnWakeCloudWorker"
+            data-tip-title="☁️ Đánh Thức Cloud Worker Chạy Ngay (0đ — Không Cần PC)"
+            data-tip-what="Gửi lệnh kích hoạt ngay lập tức máy ảo GitHub Actions để tải Video/MP4 lên Drive và bóc băng Groq Whisper."
+            data-tip-outcome="Sau 25–40 giây trạng thái chuyển xanh ONLINE và bắt đầu tải hàng đợi ngay.">☁️ Bật Cloud Chạy Ngay</button>
+          <button type="button" class="btn btn-sm" id="btnCheckPcStatus"
+            data-tip-title="Kiểm Tra Tín Hiệu Cloud / PC Worker"
+            data-tip-what="Hỏi Google Sheets xem Cloud Worker (hoặc PC Worker) có đang gửi nhịp tim LIVE hay không.">Kiểm Tra Cloud</button>
+        </div>
       </div>
 
       <div class="grid-2" style="margin-bottom:14px;">
@@ -2898,7 +3070,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.5.3)</strong>
+          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.6 Cloud Auto)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button>
@@ -3113,6 +3285,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             data-tip-what="Tự bắn báo cáo tổng kết về Gmail (miễn phí 100%) và Telegram Bot (ting-ting như Zalo) ngay khi xử lý xong sạch hàng đợi."
             data-tip-task="Giúp bạn không cần canh màn hình chờ đợi."
             data-tip-outcome="Nhận ngay tin báo kèm số bài hoàn thành, Cờ Đỏ và link mở Drive.">Báo Xong: Gmail</span>
+          <span class="pill pill-purple" id="hubCloudPill">☁️ Cloud Worker: Chưa cài Token</span>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" id="btnDedupeDriveX2"
@@ -3183,6 +3356,24 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               data-tip-outcome="Nhận được email test từ MedFlow Studio V5.0 trong 5 giây.">Test Gmail</button>
           </div>
           <div class="muted" style="font-size:11.5px;">Bắn ting-ting về điện thoại &amp; Gmail ngay khi xong sạch mọi Playlist!</div>
+        </div>
+
+        <!-- O 4: CLOUD WORKER 0D (GITHUB ACTIONS + GROQ WHISPER + DRIVE MP4 — ZERO PC) -->
+        <div class="hub-tile" style="border-color:#c4b5fd;background:#faf8ff;">
+          <div class="hub-tile-title">
+            <span style="color:#5b21b6;">4. ☁️ Cloud Worker 0đ (Không Cài PC)</span>
+            <span class="pill pill-purple" style="font-size:10px;">GITHUB ACTIONS</span>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <input id="inpGhRepoCloud" class="input" style="font-size:12px;padding:5px 8px;flex:1;min-width:140px;" value="baigiaidenroi-com/medflow" placeholder="owner/repo (VD: baigiaidenroi-com/medflow)">
+            <input id="inpGhTokenCloud" type="password" class="input" style="font-size:12px;padding:5px 8px;flex:1;min-width:140px;" placeholder="GitHub PAT (ghp_... / github_pat_...)">
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-purple btn-sm" id="btnSaveCloudCfg" style="flex:1;">💾 Lưu Cấu Hình Cloud</button>
+            <button type="button" class="btn btn-green btn-sm" id="btnTestCloudDispatch">🚀 Test Đánh Thức Cloud</button>
+            <a id="lnkOpenGhActions" class="btn btn-sm" href="https://github.com/baigiaidenroi-com/medflow/actions" target="_blank" rel="noopener">Actions ↗</a>
+          </div>
+          <div class="muted" id="hubCloudStatusTxt" style="font-size:11.5px;">Chỉ cần cài 1 lần duy nhất để web tự gọi máy ảo GitHub tải MP4 lên Drive &amp; bóc băng Groq Whisper 0đ (không cần PC bật máy).</div>
         </div>
       </div>
     </section>
@@ -3324,7 +3515,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V8.5.3_PRO_MOBILE_SEARCH_FIX',
+      BUILD_ID: 'MEDFLOW_V8.6_CLOUD_AUTO_PRO',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -3421,11 +3612,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       function toast(msg, type) {
         var wrap = document.getElementById('toastWrap');
         if (!wrap) return;
+        var isMob = window.innerWidth <= 860;
+        while (isMob && wrap.children.length >= 2) wrap.removeChild(wrap.firstChild);
         var el = document.createElement('div');
         el.className = 'toast ' + (type || 'info');
         el.textContent = String(msg || '');
+        el.onclick = function () { if (el.parentNode) el.parentNode.removeChild(el); };
         wrap.appendChild(el);
-        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4200);
+        var ttl = isMob ? (type === 'err' ? 3200 : 2100) : 4200;
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, ttl);
       }
 
       function copyText(text, msg) {
@@ -4465,14 +4660,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var banner = document.getElementById('pcWorkerBanner'), title = document.getElementById('pcBannerTitle'), sub = document.getElementById('pcBannerSub'), pill = document.getElementById('pcTopPill');
         if (!st.pcWorker.online) {
           banner.classList.remove('online');
-          title.textContent = 'PC Worker 2 Luồng Chạy Ngầm: ĐANG TẮT (Offline)';
-          sub.innerHTML = 'Để PC tự tải video YouTube/TikTok/FB xuyên đêm & báo % trực tiếp lên thanh tiến độ: bấm đúp 1 lần file <strong>BAT_CHAY_NGAM_2_LUONG.vbs</strong> trên Windows (ẩn 100%, không hiện cửa sổ CMD đen).';
-          pill.textContent = 'PC: Offline'; pill.className = 'pill pill-amber';
+          title.textContent = '☁️ Cloud Worker (GitHub Actions + Groq Whisper): ĐANG NGỦ CHỜ VIỆC';
+          sub.innerHTML = 'Không cần cài đặt PC! Khi bạn dán link mới, Cloud sẽ tự thức dậy (hoặc bấm nút xanh <strong>☁️ Bật Cloud Chạy Ngay</strong> bên phải; lịch tự quét dự phòng mỗi 15 phút 24/7).';
+          pill.textContent = 'Cloud: Chờ việc'; pill.className = 'pill pill-amber';
         } else {
           banner.classList.add('online');
-          title.textContent = 'PC Worker 2 Luồng: ĐANG CHẠY NGẦM ONLINE — ' + (st.pcWorker.activePhase || 'Sẵn sàng');
-          sub.textContent = 'Ổ đĩa còn trống: ' + (st.pcWorker.freeDiskGb || 0) + ' GB | Đã xử lý — Luồng 1 (AI): ' + (st.pcWorker.stream1Count || 0) + ' | Luồng 2 (Lưu trữ): ' + (st.pcWorker.stream2Count || 0) + ' | Cập nhật ' + (st.pcWorker.ageSec || 0) + 's trước.';
-          pill.textContent = 'PC: ONLINE'; pill.className = 'pill pill-green';
+          title.textContent = '☁️ ' + (st.pcWorker.workerName || 'Cloud/PC Worker') + ': ĐANG CHẠY LIVE — ' + (st.pcWorker.activePhase || 'Sẵn sàng');
+          sub.textContent = 'Trống: ' + (st.pcWorker.freeDiskGb || 0) + ' GB | Đã xong — Luồng 1 (AI+Drive): ' + (st.pcWorker.stream1Count || 0) + ' | Luồng 2 (MP4 Drive): ' + (st.pcWorker.stream2Count || 0) + ' | Cập nhật ' + (st.pcWorker.ageSec || 0) + 's trước.';
+          pill.textContent = 'Cloud: ONLINE'; pill.className = 'pill pill-green';
         }
         var ckPill = document.getElementById('cookieTopPill');
         if (ckPill) {
@@ -6219,9 +6414,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         Array.prototype.forEach.call(wrap.querySelectorAll('[data-cabpick]'), function (btn) {
           btn.onclick = function () {
             var k = this.getAttribute('data-cabpick');
-            st.selectedFolderKey = (st.selectedFolderKey === k) ? 'ALL' : k;
-            st.tab3Limit = 25;
+            var picking = (st.selectedFolderKey !== k);
+            st.selectedFolderKey = picking ? k : 'ALL';
+            st.tab3Limit = 100;
             renderTab3Vault();
+            if (picking && window.innerWidth <= 860) {
+              setTimeout(function () {
+                var target = document.getElementById('tab3ActiveFolderNote');
+                if (!target || target.style.display === 'none') target = document.getElementById('tab3List');
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 80);
+            }
           };
         });
       }
@@ -6771,7 +6974,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
              '<div><strong>🇻🇳 Phát hiện ' + noAccentBlocks.length + ' khối cũ bị thiếu dấu Tiếng Việt</strong> (' + noAccentBlocks.join(', ') + '). Bấm 1 nút để AI khôi phục 100% Tiếng Việt có dấu đầy đủ ngay!</div>' +
              '<button type="button" class="btn btn-sm btn-green" id="btnRepairCardViDiacritics">🇻🇳 Khôi Phục Dấu TV Toàn Bài</button></div>')
           : '';
+        var mobBackListHtml = '<div class="v852-mob-backbar">' +
+          '<button type="button" class="btn btn-sm btn-primary" id="btnMobBackToList">⬆ Danh Sách Kênh &amp; Bài</button>' +
+          '<button type="button" class="btn btn-sm" id="btnMobBackToTree">📁 Chọn Nguồn / Kênh YT</button>' +
+          '</div>';
         detEl.innerHTML =
+          mobBackListHtml +
           noAccBannerHtml +
           '<div class="card-head"><div>' +
             (listIsHid ? '<button type="button" class="btn btn-sm btn-primary" id="btnShowTab3ListTop" style="margin-bottom:6px;">▸ Hiện Danh Sách Bài</button>' : '') +
@@ -6825,6 +7033,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<button type="button" class="subtab ' + (st.detailSubtab === 'export' ? 'active' : '') + '" data-st="export">In Word / Anki &amp; Bản Gốc (' + anki.length + ')</button>' +
           '</div>' + subHtml;
 
+        var bMobList = document.getElementById('btnMobBackToList');
+        if (bMobList) bMobList.onclick = function () {
+          setTab3ListHidden(false);
+          var t = document.getElementById('tab3ActiveFolderNote');
+          if (!t || t.style.display === 'none') t = document.getElementById('tab3List');
+          if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        var bMobTree = document.getElementById('btnMobBackToTree');
+        if (bMobTree) bMobTree.onclick = function () {
+          setTab3ListHidden(false);
+          var tr = document.getElementById('cabinetTreeWrap');
+          if (tr) { tr.classList.remove('tree-collapsed'); tr.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        };
         Array.prototype.forEach.call(detEl.querySelectorAll('.subtab'), function (b) { b.onclick = function () { st.detailSubtab = this.getAttribute('data-st'); renderCardDetail(detEl, card); }; });
         Array.prototype.forEach.call(detEl.querySelectorAll('.mcq-opt'), function (btn) {
           btn.onclick = function () {
@@ -9664,8 +9885,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (p) p.classList.toggle('active', pid === targetPanel);
         });
 
-        // Smart auto-collapse sidebar on Kho Phac Do if user hasn't pinned open (gives 95% reading width!)
-        if (v8St.manualPin === '') {
+        if (window.innerWidth <= 860) {
+          setSidebarCollapsed(true);
+        } else if (v8St.manualPin === '') {
           setSidebarCollapsed(v8St.activeWs === 'ws_vault' && window.innerWidth <= 1480);
         }
 
@@ -9713,7 +9935,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         // Restore visual theme (Standard / Dark / Senior Doctor WCAG AAA)
         applyV8ThemeMode(MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.UI_THEME, 'standard'));
         v8St.manualPin = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.SIDEBAR_PIN, '');
-        if (v8St.manualPin === 'collapsed') setSidebarCollapsed(true);
+        if (window.innerWidth <= 860) setSidebarCollapsed(true);
+        else if (v8St.manualPin === 'collapsed') setSidebarCollapsed(true);
         else if (v8St.manualPin === 'expanded') setSidebarCollapsed(false);
 
         Array.prototype.forEach.call(document.querySelectorAll('#themeModeSwitch .v8-tseg-btn'), function (b) {
@@ -9727,9 +9950,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         document.getElementById('btnToggleSidebar').onclick = function () {
           var sh = document.getElementById('v8AppShell');
-          var nowCol = sh.classList.toggle('side-collapsed');
-          v8St.manualPin = nowCol ? 'collapsed' : 'expanded';
-          MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.SIDEBAR_PIN, v8St.manualPin);
+          var nowCol = !(sh && sh.classList.contains('side-collapsed'));
+          setSidebarCollapsed(nowCol);
+          if (window.innerWidth > 860) {
+            v8St.manualPin = nowCol ? 'collapsed' : 'expanded';
+            MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.SIDEBAR_PIN, v8St.manualPin);
+          }
         };
 
         Array.prototype.forEach.call(document.querySelectorAll('.v8-nav-item[data-ws]'), function (b) {
@@ -12670,8 +12896,47 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         document.getElementById('btnCheckPcStatus').onclick = function () {
           MOD_03_STORAGE.callGas({ action: 'getPcWorkerStatus' }).then(function (r) {
             renderPcWorkerStatus(r.pcWorker);
-            MOD_01_UTILS.toast(r.pcWorker && r.pcWorker.online ? 'PC Worker đang chạy ngầm ONLINE!' : 'Chưa thấy tín hiệu PC Worker.', r.pcWorker && r.pcWorker.online ? 'ok' : 'warn');
+            MOD_01_UTILS.toast(r.pcWorker && r.pcWorker.online ? '☁️ Cloud Worker đang chạy LIVE!' : '☁️ Cloud Worker đang nghỉ (sẽ tự chạy khi có link mới hoặc bấm Bật Cloud Chạy Ngay).', r.pcWorker && r.pcWorker.online ? 'ok' : 'info');
           }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'warn'); });
+        };
+        var triggerCloudNowFn = function (btnEl) {
+          var oldT = btnEl ? btnEl.textContent : '';
+          if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ Đang đánh thức Cloud...'; }
+          MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'web_click' }).then(function (r) {
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldT; }
+            if (r && r.ok) {
+              MOD_01_UTILS.toast(r.message || '☁️ Đã đánh thức Cloud Worker! Chờ ~30 giây máy ảo sẽ tự tải.', 'ok');
+              setTimeout(function () { var chk = document.getElementById('btnCheckPcStatus'); if (chk) chk.click(); }, 25000);
+            } else {
+              MOD_01_UTILS.toast((r && r.error) || 'Chưa cấu hình GitHub Token trong Hệ Thống -> Tab 3.', 'warn');
+              if (r && r.notConfigured) openSysCenter('drive');
+            }
+          }).catch(function (e) {
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldT; }
+            MOD_01_UTILS.toast(e.message, 'err');
+          });
+        };
+        var bWakeCloud = document.getElementById('btnWakeCloudWorker');
+        if (bWakeCloud) bWakeCloud.onclick = function () { triggerCloudNowFn(this); };
+        var bTestCloud = document.getElementById('btnTestCloudDispatch');
+        if (bTestCloud) bTestCloud.onclick = function () { triggerCloudNowFn(this); };
+        var bSaveCloud = document.getElementById('btnSaveCloudCfg');
+        if (bSaveCloud) bSaveCloud.onclick = function () {
+          var repo = (document.getElementById('inpGhRepoCloud') && document.getElementById('inpGhRepoCloud').value || '').trim();
+          var tok = (document.getElementById('inpGhTokenCloud') && document.getElementById('inpGhTokenCloud').value || '').trim();
+          if (!repo) return MOD_01_UTILS.toast('Hãy nhập tên kho GitHub (VD: baigiaidenroi-com/medflow)!', 'warn');
+          bSaveCloud.disabled = true; bSaveCloud.textContent = 'Đang lưu...';
+          MOD_03_STORAGE.callGas({ action: 'configureCloudWorker', ghRepo: repo, ghToken: tok }).then(function (r) {
+            bSaveCloud.disabled = false; bSaveCloud.textContent = '💾 Lưu Cấu Hình Cloud';
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi lưu Cloud Worker');
+            MOD_01_UTILS.toast('✅ Đã lưu cấu hình Cloud Worker! Từ nay dán link là tự đánh thức GitHub Actions ngay!', 'ok');
+            var p = document.getElementById('hubCloudPill'); if (p) { p.textContent = '☁️ Cloud Auto: SẴN SÀNG ✓'; p.className = 'pill pill-green'; }
+            var s = document.getElementById('hubCloudStatusTxt'); if (s) s.textContent = r.lastStatus || 'Đã lưu cấu hình Cloud Worker!';
+            var lnk = document.getElementById('lnkOpenGhActions'); if (lnk && r.actionsUrl) lnk.href = r.actionsUrl;
+          }).catch(function (e) {
+            bSaveCloud.disabled = false; bSaveCloud.textContent = '💾 Lưu Cấu Hình Cloud';
+            MOD_01_UTILS.toast(e.message, 'err');
+          });
         };
         document.getElementById('btnToggleWebDirect').onclick = function () { var b = document.getElementById('webDirectBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
         document.getElementById('fileDirectSub').onchange = function () {
@@ -12946,6 +13211,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (auto.telegramOn && auto.telegramConfigured) parts.push('Telegram');
           nPill.textContent = parts.length ? ('Báo Xong: ' + parts.join(' + ')) : 'Báo Xong: TẮT';
           nPill.className = parts.length ? 'pill pill-green' : 'pill';
+        }
+        var cw = auto.cloudWorker || null;
+        if (cw) {
+          var cPill = document.getElementById('hubCloudPill');
+          var cSt = document.getElementById('hubCloudStatusTxt');
+          var cRepo = document.getElementById('inpGhRepoCloud');
+          var cTok = document.getElementById('inpGhTokenCloud');
+          var cLnk = document.getElementById('lnkOpenGhActions');
+          if (cPill) {
+            cPill.textContent = cw.ghConfigured ? '☁️ Cloud Auto: SẴN SÀNG ✓' : '☁️ Cloud: Chạy theo lịch 15p';
+            cPill.className = cw.ghConfigured ? 'pill pill-green' : 'pill pill-purple';
+          }
+          if (cSt && cw.lastStatus) cSt.textContent = cw.lastStatus;
+          if (cRepo && cw.ghRepo) cRepo.value = cw.ghRepo;
+          if (cTok && cw.ghConfigured && !cTok.value) cTok.value = '__KEEP__';
+          if (cLnk && cw.actionsUrl) cLnk.href = cw.actionsUrl;
         }
       }
 

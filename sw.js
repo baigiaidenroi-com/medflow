@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v853-vercel';
+const CACHE_NAME = 'medflow-full-v86-cloud-auto-pro';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

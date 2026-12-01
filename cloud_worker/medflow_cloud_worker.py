@@ -1,0 +1,1124 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+===============================================================================
+MEDFLOW STUDIO V8.6 CLOUD AUTO PRO — GITHUB ACTIONS CLOUD WORKER (0 VND)
+- Chay 100% tren may ao GitHub Actions (KHONG CAN CAI DAT LEN PC HAY DIEN THOAI)
+- Tu dong nhan hang doi FIFO tu Google Sheets (Code.gs)
+- Tai phu de YouTube/TikTok -> Neu KHONG CO phu de: tu dong cat audio & boc bang
+  sieu toc bang Groq Whisper API (whisper-large-v3-turbo, mien phi 0d)
+- Tu dong upload file MP4 1080p / Audio M4A / Phu de VTT len Google Drive qua
+  Drive v3 Resumable Upload (khong gioi han 50MB, tu chia thu muc YYYY-MM)
+- Gui tin hieu Heartbeat + Live CMD truc tiep len Web App medflow-studio.vercel.app
+- Tu kich hoat Server AI tao du 11 Khoi Y Khoa + Word/Excel sau moi video
+===============================================================================
+"""
+
+import base64
+import datetime
+import glob
+import json
+import mimetypes
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import requests
+
+# -----------------------------------------------------------------------------
+# CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
+# -----------------------------------------------------------------------------
+DEFAULT_GAS_URL = (
+    "https://script.google.com/macros/s/"
+    "AKfycbz71s6EwKxEJWI2sQCaW9UdEz0bnnNEsbqLDP09jNn0AnTweOT_sQ9iUCzyjmAHbuZlzA/exec"
+)
+GAS_URL = (os.environ.get("GAS_EXEC_URL") or "").strip() or DEFAULT_GAS_URL
+APP_SECRET = (os.environ.get("APP_SECRET") or "").strip()
+GROQ_API_KEY = (os.environ.get("GROQ_API_KEY") or "").strip()
+GROQ_WHISPER_MODEL = (os.environ.get("GROQ_WHISPER_MODEL") or "whisper-large-v3-turbo").strip()
+YT_COOKIES_B64 = (os.environ.get("YT_COOKIES_B64") or "").strip()
+YT_COOKIES_TXT = (os.environ.get("YT_COOKIES_TXT") or "").strip()
+MAX_RUNTIME_SEC = int(os.environ.get("CLOUD_MAX_RUNTIME_SEC") or "2700")  # 45 phut an toan (< 55p timeout)
+START_TIME = time.time()
+
+COOKIE_PATH: Optional[str] = None
+COOKIE_STATE = "MISSING"
+COOKIE_DETAIL = "Chua nap Secret YT_COOKIES_B64 (tai video cong khai binh thuong; video 18+ can cookie)."
+
+# -----------------------------------------------------------------------------
+# TRANG THAI LIVE HEARTBEAT + LIVE CMD BUFFER
+# -----------------------------------------------------------------------------
+STATE_LOCK = threading.Lock()
+LIVE_CMD_LINES: List[str] = []
+HEARTBEAT_STATE: Dict[str, Any] = {
+    "workerName": "Cloud Worker V8.6 (GitHub Actions + Groq Whisper)",
+    "ytdlpVersion": "",
+    "hasFfmpeg": True,
+    "jsRuntime": "node",
+    "baseDir": "GitHub Actions Cloud Runner (Ubuntu)",
+    "isBusy": False,
+    "activeQueueUuid": "",
+    "activePhase": "Khoi dong Cloud Worker V8.6...",
+    "activeStepNum": 1,
+    "activePercent": 5,
+    "activeEta": "",
+    "activeNote": "",
+    "activeItemTitle": "",
+    "freeDiskGb": 10.0,
+    "stream1Count": 0,
+    "stream2Count": 0,
+    "cookieState": "MISSING",
+    "cookieFile": "",
+    "cookieDetail": COOKIE_DETAIL,
+    "cookieCheckedAt": "",
+}
+CANCEL_REQUESTED = False
+SYSTEM_PAUSED = False
+STOP_HEARTBEAT = False
+ACTIVE_SUBPROC: Optional[subprocess.Popen] = None
+
+
+def now_hms() -> str:
+    return datetime.datetime.utcnow().strftime("%H:%M:%S")
+
+
+def log_cmd(msg: str) -> None:
+    line = f"[{now_hms()}] {str(msg).strip()}"
+    print(line, flush=True)
+    with STATE_LOCK:
+        LIVE_CMD_LINES.append(line[:175])
+        if len(LIVE_CMD_LINES) > 85:
+            del LIVE_CMD_LINES[:-80]
+
+
+def set_hb(**kwargs: Any) -> None:
+    with STATE_LOCK:
+        HEARTBEAT_STATE.update(kwargs)
+
+
+def get_free_disk_gb() -> float:
+    try:
+        st = shutil.disk_usage(tempfile.gettempdir())
+        return round(st.free / (1024 ** 3), 2)
+    except Exception:
+        return 0.0
+
+
+def remaining_runtime_sec() -> float:
+    return MAX_RUNTIME_SEC - (time.time() - START_TIME)
+
+
+# -----------------------------------------------------------------------------
+# GOI API GOOGLE APPS SCRIPT (CO RETRY CHONG LOI MANG TAM THOI)
+# -----------------------------------------------------------------------------
+def call_gas(payload: Dict[str, Any], timeout: int = 90, retries: int = 3) -> Dict[str, Any]:
+    body = dict(payload)
+    if APP_SECRET:
+        body["appSecret"] = APP_SECRET
+    last_err = "Unknown GAS error"
+    for att in range(1, retries + 1):
+        try:
+            r = requests.post(
+                GAS_URL,
+                data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+                headers={"Content-Type": "text/plain;charset=utf-8"},
+                timeout=timeout,
+                allow_redirects=True,
+            )
+            if r.status_code == 200:
+                try:
+                    return r.json()
+                except Exception as je:
+                    last_err = f"GAS tra ve non-JSON: {r.text[:160]} ({je})"
+            else:
+                last_err = f"GAS HTTP {r.status_code}: {r.text[:160]}"
+        except Exception as e:
+            last_err = f"Loi ket noi GAS lan {att}/{retries}: {e}"
+        if att < retries:
+            time.sleep(2.5 * att)
+    return {"ok": False, "error": last_err}
+
+
+def send_heartbeat(ack_cancel: bool = False) -> None:
+    global CANCEL_REQUESTED, SYSTEM_PAUSED
+    with STATE_LOCK:
+        payload = dict(HEARTBEAT_STATE)
+        payload["liveCmdLines"] = list(LIVE_CMD_LINES[-75:])
+        payload["freeDiskGb"] = get_free_disk_gb()
+    payload["action"] = "pcWorkerHeartbeat"
+    if ack_cancel:
+        payload["ackCancel"] = True
+    res = call_gas(payload, timeout=30, retries=1)
+    if res.get("ok"):
+        if res.get("cancelRequested"):
+            CANCEL_REQUESTED = True
+            proc = ACTIVE_SUBPROC
+            if proc and proc.poll() is None:
+                try:
+                    proc.terminate()
+                except Exception:
+                    pass
+        if res.get("systemPaused"):
+            SYSTEM_PAUSED = True
+
+
+def heartbeat_loop() -> None:
+    while not STOP_HEARTBEAT:
+        try:
+            send_heartbeat()
+        except Exception:
+            pass
+        for _ in range(12):
+            if STOP_HEARTBEAT:
+                break
+            time.sleep(1)
+
+
+# -----------------------------------------------------------------------------
+# CHUAN BI COOKIE YOUTUBE (NEU CO TRONG GITHUB SECRETS)
+# -----------------------------------------------------------------------------
+def prepare_cookies() -> None:
+    global COOKIE_PATH, COOKIE_STATE, COOKIE_DETAIL
+    raw_txt = ""
+    if YT_COOKIES_B64:
+        try:
+            raw_txt = base64.b64decode(YT_COOKIES_B64).decode("utf-8", errors="ignore")
+        except Exception as e:
+            log_cmd(f"[WARNING] Khong giai ma duoc YT_COOKIES_B64: {e}")
+    elif YT_COOKIES_TXT:
+        raw_txt = YT_COOKIES_TXT
+
+    if raw_txt and ("youtube.com" in raw_txt or "Netscape" in raw_txt) and len(raw_txt.strip()) > 60:
+        cpath = os.path.join(tempfile.gettempdir(), "mf_yt_cookies.txt")
+        with open(cpath, "w", encoding="utf-8") as f:
+            f.write(raw_txt.strip() + "\n")
+        COOKIE_PATH = cpath
+        COOKIE_STATE = "READY"
+        COOKIE_DETAIL = "Da nap YouTube Cookies tu GitHub Secrets (ho tro 18+ & chong chan bot)."
+        set_hb(cookieState=COOKIE_STATE, cookieFile="GitHub Secret (cookies.txt)", cookieDetail=COOKIE_DETAIL, cookieCheckedAt=now_hms())
+        log_cmd("[HE THONG] Da nap thanh cong YouTube Cookies tu GitHub Secrets!")
+    else:
+        COOKIE_PATH = None
+        COOKIE_STATE = "MISSING"
+        COOKIE_DETAIL = "Chua cai YT_COOKIES_B64 (neu YouTube hoi xac minh bot/18+, them Secret YT_COOKIES_B64 tren GitHub)."
+        set_hb(cookieState=COOKIE_STATE, cookieFile="", cookieDetail=COOKIE_DETAIL, cookieCheckedAt=now_hms())
+
+
+def get_ytdlp_version() -> str:
+    try:
+        out = subprocess.check_output(["yt-dlp", "--version"], text=True, timeout=15).strip()
+        return out
+    except Exception:
+        return "unknown"
+
+
+# -----------------------------------------------------------------------------
+# LAM SACH PHU DE VTT / SRT (KHU TRUNG LAP KARAOKE + GIU MOC [MM:SS])
+# -----------------------------------------------------------------------------
+def format_ts(sec: float) -> str:
+    s = max(0, int(sec))
+    h = s // 3600
+    m = (s % 3600) // 60
+    r = s % 60
+    if h > 0:
+        return f"{h:02d}:{m:02d}:{r:02d}"
+    return f"{m:02d}:{r:02d}"
+
+
+def clean_vtt_to_transcript(raw_text: str) -> str:
+    lines = str(raw_text or "").splitlines()
+    out: List[str] = []
+    last = ""
+    cur_ts = ""
+    ts_re = re.compile(r"(\d{2}:\d{2}:\d{2})[.,]\d+\s*-->")
+    for raw_ln in lines:
+        ln = raw_ln.strip()
+        if not ln or re.match(r"^(WEBVTT|Kind:|Language:|Style:|NOTE)", ln, re.I):
+            continue
+        m = ts_re.search(ln)
+        if m:
+            t_str = m.group(1)
+            cur_ts = t_str[3:] if t_str.startswith("00:") else t_str
+            continue
+        clean = re.sub(r"<[^>]+>", "", ln)
+        clean = re.sub(r"&nbsp;", " ", clean)
+        clean = re.sub(r"\s+", " ", clean).strip()
+        if not clean or clean.isdigit():
+            continue
+        if clean == last or (last and clean in last):
+            continue
+        if last and last in clean and out:
+            out[-1] = (f"[{cur_ts}] " if cur_ts else "") + clean
+            last = clean
+            continue
+        out.append((f"[{cur_ts}] " if cur_ts else "") + clean)
+        last = clean
+    return "\n".join(out).strip()
+
+
+def pick_best_subtitle_file(work_dir: str) -> Optional[str]:
+    files = glob.glob(os.path.join(work_dir, "*.vtt")) + glob.glob(os.path.join(work_dir, "*.srt"))
+    if not files:
+        return None
+    # Uu tien phu de tieng Viet (.vi.) roi den tieng Anh (.en.)
+    def rank(p: str) -> Tuple[int, int]:
+        low = os.path.basename(p).lower()
+        if ".vi." in low or ".vi-" in low:
+            return (0, -os.path.getsize(p))
+        if ".en." in low or ".en-" in low:
+            return (1, -os.path.getsize(p))
+        return (2, -os.path.getsize(p))
+
+    files.sort(key=rank)
+    return files[0]
+
+
+# -----------------------------------------------------------------------------
+# BOC BANG WHISPER SIEU TOC BANG GROQ API (0D — CHIA DOAN 18 PHUT CHONG VUOT 25MB)
+# -----------------------------------------------------------------------------
+def transcribe_audio_with_groq(media_path: str, work_dir: str, title: str) -> str:
+    if not GROQ_API_KEY:
+        log_cmd("[ERROR] Video khong co phu de & chua cai Secret GROQ_API_KEY tren GitHub -> Bo qua boc bang Whisper!")
+        return ""
+
+    seg_dir = os.path.join(work_dir, "whisper_segs")
+    os.makedirs(seg_dir, exist_ok=True)
+    seg_pattern = os.path.join(seg_dir, "seg_%03d.mp3")
+    seg_sec = 1080  # 18 phut (~4.3 MB o 32kbps mono 16kHz -> luon duoi gioi han 25MB cua Groq!)
+
+    log_cmd(f"[WHISPER] Dang tach & nen am thanh 16kHz mono chia lo 18 phut cho: {title[:45]}...")
+    cmd_ff = [
+        "ffmpeg", "-y", "-i", media_path,
+        "-vn", "-ac", "1", "-ar", "16000", "-b:a", "32k",
+        "-f", "segment", "-segment_time", str(seg_sec),
+        "-reset_timestamps", "1",
+        seg_pattern,
+    ]
+    r_ff = subprocess.run(cmd_ff, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if r_ff.returncode != 0:
+        log_cmd(f"[ERROR] ffmpeg tach am thanh loi: {r_ff.stderr[-180:]}")
+        return ""
+
+    segs = sorted(glob.glob(os.path.join(seg_dir, "seg_*.mp3")))
+    if not segs:
+        log_cmd("[ERROR] Khong tao duoc doan audio MP3 nao de boc bang.")
+        return ""
+
+    log_cmd(f"[WHISPER] Bat dau boc bang {len(segs)} doan qua Groq ({GROQ_WHISPER_MODEL})...")
+    all_lines: List[str] = []
+
+    for idx, spath in enumerate(segs):
+        if CANCEL_REQUESTED or SYSTEM_PAUSED:
+            break
+        offset_s = idx * seg_sec
+        size_mb = os.path.getsize(spath) / (1024 * 1024)
+        log_cmd(f"[WHISPER] Dang boc doan {idx + 1}/{len(segs)} ({size_mb:.1f} MB)...")
+        set_hb(activePhase=f"Buoc 3/5: Groq Whisper doan {idx + 1}/{len(segs)}", activeStepNum=3)
+
+        ok_seg = False
+        for att in range(1, 5):
+            try:
+                with open(spath, "rb") as af:
+                    resp = requests.post(
+                        "https://api.groq.com/openai/v1/audio/transcriptions",
+                        headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
+                        files={"file": (os.path.basename(spath), af, "audio/mpeg")},
+                        data={
+                            "model": GROQ_WHISPER_MODEL,
+                            "response_format": "verbose_json",
+                            "temperature": "0",
+                        },
+                        timeout=180,
+                    )
+                if resp.status_code == 200:
+                    data = resp.json()
+                    segments = data.get("segments") or []
+                    if segments:
+                        for sg in segments:
+                            txt = str(sg.get("text") or "").strip()
+                            if txt:
+                                st_s = offset_s + float(sg.get("start") or 0)
+                                all_lines.append(f"[{format_ts(st_s)}] {txt}")
+                    else:
+                        plain = str(data.get("text") or "").strip()
+                        if plain:
+                            all_lines.append(f"[{format_ts(offset_s)}] {plain}")
+                    ok_seg = True
+                    break
+                elif resp.status_code == 429:
+                    wait_s = min(65, int(resp.headers.get("retry-after", "20")) + 3)
+                    log_cmd(f"[WHISPER] Groq 429 tam nghi {wait_s}s roi thu lai...")
+                    time.sleep(wait_s)
+                else:
+                    log_cmd(f"[ERROR] Groq HTTP {resp.status_code}: {resp.text[:160]}")
+                    time.sleep(4 * att)
+            except Exception as e:
+                log_cmd(f"[ERROR] Loi goi Groq lan {att}: {e}")
+                time.sleep(4 * att)
+        if not ok_seg:
+            log_cmd(f"[WARNING] Bo qua doan Whisper {idx + 1}/{len(segs)} do loi lien tiep.")
+
+    transcript = "\n".join(all_lines).strip()
+    log_cmd(f"[WHISPER] Hoan tat boc bang: {len(transcript)} ky tu ({len(transcript.split())} tu)!")
+    return transcript
+
+
+# -----------------------------------------------------------------------------
+# UPLOAD FILE MP4 / M4A / VTT LEN GOOGLE DRIVE (RESUMABLE UPLOAD — 0 GIOI HAN 50MB)
+# -----------------------------------------------------------------------------
+def sanitize_filename(name: str, max_len: int = 80) -> str:
+    s = re.sub(r'[\\/:*?"<>|\r\n]+', " ", str(name or "MedFlow_Media")).strip()
+    s = re.sub(r"\s+", " ", s)
+    return (s[:max_len].strip() or "MedFlow_Media")
+
+
+def upload_file_to_drive_resumable(
+    local_path: str,
+    drive_file_name: str,
+    source_type: str,
+    channel_name: str,
+    media_kind: str,
+) -> str:
+    if not local_path or not os.path.isfile(local_path):
+        return ""
+    file_size = os.path.getsize(local_path)
+    if file_size <= 0:
+        return ""
+    mime = mimetypes.guess_type(local_path)[0] or (
+        "video/mp4" if media_kind == "VIDEO" else ("audio/mp4" if media_kind == "AUDIO" else "text/plain")
+    )
+
+    log_cmd(f"[DRIVE] Khoi tao phien upload {media_kind} ({file_size / (1024*1024):.1f} MB): {drive_file_name}")
+    init_res = call_gas(
+        {
+            "action": "createDriveResumableUploadSession",
+            "fileName": drive_file_name,
+            "fileSize": file_size,
+            "mimeType": mime,
+            "sourceType": source_type,
+            "channelName": channel_name,
+            "mediaKind": media_kind,
+        },
+        timeout=60,
+        retries=3,
+    )
+    if not init_res.get("ok"):
+        log_cmd(f"[ERROR] Khong tao duoc phien Drive Upload: {init_res.get('error')}")
+        return ""
+    if init_res.get("alreadyExists") and init_res.get("fileUrl"):
+        log_cmd(f"[DRIVE] File da ton tai tren Drive -> dung lai link cu ✓")
+        return str(init_res.get("fileUrl"))
+
+    upload_url = str(init_res.get("uploadUrl") or "").strip()
+    if not upload_url:
+        return ""
+
+    chunk_size = 8 * 1024 * 1024  # 8 MB moi chunk (boi so cua 256KB chuan Google Drive v3)
+    sent = 0
+    file_id = ""
+
+    with open(local_path, "rb") as f:
+        while sent < file_size:
+            chunk = f.read(chunk_size)
+            if not chunk:
+                break
+            end_byte = sent + len(chunk) - 1
+            headers = {
+                "Content-Length": str(len(chunk)),
+                "Content-Range": f"bytes {sent}-{end_byte}/{file_size}",
+                "Content-Type": mime,
+            }
+            ok_chunk = False
+            for att in range(1, 4):
+                try:
+                    resp = requests.put(upload_url, data=chunk, headers=headers, timeout=180)
+                    if resp.status_code in (200, 201):
+                        try:
+                            j = resp.json()
+                            file_id = str(j.get("id") or "")
+                        except Exception:
+                            pass
+                        ok_chunk = True
+                        break
+                    elif resp.status_code == 308:
+                        ok_chunk = True
+                        break
+                    else:
+                        log_cmd(f"[DRIVE] Chunk HTTP {resp.status_code} lan {att}/3: {resp.text[:120]}")
+                        time.sleep(3 * att)
+                except Exception as e:
+                    log_cmd(f"[DRIVE] Loi mang chunk lan {att}/3: {e}")
+                    time.sleep(3 * att)
+            if not ok_chunk:
+                log_cmd("[ERROR] Upload Drive that bai giua chung!")
+                return ""
+            sent += len(chunk)
+            pct = int((sent / file_size) * 100)
+            if file_size > chunk_size:
+                log_cmd(f"[DRIVE] Da up {media_kind}: {pct}% ({sent / (1024*1024):.1f}/{file_size / (1024*1024):.1f} MB)")
+
+    if file_id:
+        url = f"https://drive.google.com/file/d/{file_id}/view"
+        log_cmd(f"[DRIVE] Upload {media_kind} THANH CONG 100% ✓")
+        return url
+    return str(init_res.get("folderUrl") or "")
+
+
+# -----------------------------------------------------------------------------
+# CHAY YT-DLP CO STREAM LIVE CMD + TU DONG FALLBACK CLIENT CHONG BOT
+# -----------------------------------------------------------------------------
+def base_ytdlp_flags() -> List[str]:
+    flags = [
+        "yt-dlp",
+        "--no-warnings",
+        "--ignore-errors",
+        "--retries", "3",
+        "--fragment-retries", "3",
+        "--socket-timeout", "30",
+    ]
+    if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
+        flags += ["--cookies", COOKIE_PATH]
+    else:
+        # Dung player client an toan khi chua co cookie
+        flags += ["--extractor-args", "youtube:player_client=android,web"]
+    return flags
+
+
+def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
+    cmd = base_ytdlp_flags() + ["--flat-playlist", "-J", url]
+    log_cmd(f"[PLAYLIST] Dang quet danh sach video tu: {url[:75]}")
+    try:
+        out = subprocess.check_output(cmd, stderr=subprocess.PIPE, text=True, timeout=120)
+        data = json.loads(out)
+    except Exception as e:
+        log_cmd(f"[WARNING] Khong quet duoc --flat-playlist ({e}), xu ly nhu 1 video don.")
+        return ("", "YouTube", [{"id": "", "url": url, "title": url, "duration": 0, "channel": "YouTube"}])
+
+    pl_title = str(data.get("title") or "").strip()
+    pl_channel = str(data.get("uploader") or data.get("channel") or "").strip()
+    entries = data.get("entries")
+    if isinstance(entries, list) and len(entries) > 0:
+        out_list: List[Dict[str, Any]] = []
+        for idx, e in enumerate(entries):
+            if not isinstance(e, dict):
+                continue
+            vid = str(e.get("id") or "").strip()
+            vurl = str(e.get("webpage_url") or e.get("url") or "").strip()
+            if vurl and not vurl.startswith("http") and vid and "youtube" in url.lower():
+                vurl = f"https://www.youtube.com/watch?v={vid}"
+            if not vurl and vid:
+                vurl = f"https://www.youtube.com/watch?v={vid}"
+            if not vurl:
+                continue
+            vtitle = str(e.get("title") or f"Video #{idx + 1}").strip()
+            if vtitle in ("[Private video]", "[Deleted video]"):
+                continue
+            out_list.append({
+                "id": vid,
+                "url": vurl,
+                "title": vtitle,
+                "duration": e.get("duration") or 0,
+                "channel": str(e.get("uploader") or e.get("channel") or pl_channel or "YouTube").strip(),
+            })
+        return (pl_title or url, pl_channel or "YouTube", out_list)
+
+    vid = str(data.get("id") or "").strip()
+    vurl = str(data.get("webpage_url") or url).strip()
+    vtitle = str(data.get("title") or url).strip()
+    ch = str(data.get("uploader") or data.get("channel") or "YouTube").strip()
+    return (vtitle, ch, [{
+        "id": vid,
+        "url": vurl,
+        "title": vtitle,
+        "duration": data.get("duration") or 0,
+        "upload_date": str(data.get("upload_date") or ""),
+        "channel": ch,
+    }])
+
+
+def run_ytdlp_streaming(cmd: List[str], phase_label: str) -> Tuple[int, str]:
+    global ACTIVE_SUBPROC
+    err_tail: List[str] = []
+    proc = subprocess.Popen(
+        cmd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1,
+        universal_newlines=True,
+    )
+    ACTIVE_SUBPROC = proc
+    last_log_t = 0.0
+    try:
+        assert proc.stdout is not None
+        for raw_ln in proc.stdout:
+            ln = raw_ln.strip()
+            if not ln:
+                continue
+            if "ERROR:" in ln or "Sign in to confirm" in ln or "age-restricted" in ln:
+                err_tail.append(ln)
+                log_cmd(f"[ERROR] {ln[:160]}")
+            elif "[download]" in ln:
+                now = time.time()
+                if now - last_log_t >= 2.5 or "100%" in ln:
+                    last_log_t = now
+                    log_cmd(ln[:165])
+                    m_pct = re.search(r"(\d+(?:\.\d+)?)%", ln)
+                    m_eta = re.search(r"ETA\s+(\S+)", ln)
+                    if m_pct:
+                        set_hb(activePhase=phase_label, activeEta=(m_eta.group(1) if m_eta else ""))
+            elif "[Merger]" in ln or "[Subtitles]" in ln or "Writing video subtitles" in ln:
+                log_cmd(ln[:165])
+            if CANCEL_REQUESTED or SYSTEM_PAUSED:
+                proc.terminate()
+                break
+        rc = proc.wait(timeout=30)
+    finally:
+        ACTIVE_SUBPROC = None
+    return rc, " | ".join(err_tail[-3:])
+
+
+def detect_source_type(url: str) -> str:
+    low = url.lower()
+    if "tiktok.com" in low:
+        return "TIKTOK_CLOUD"
+    if "facebook.com" in low or "fb.watch" in low:
+        return "FACEBOOK_VIDEO_CLOUD"
+    return "YOUTUBE_CLOUD"
+
+
+def format_upload_date_vn(raw: str) -> str:
+    s = str(raw or "").strip()
+    if re.match(r"^\d{8}$", s):
+        return f"{s[6:8]}/{s[4:6]}/{s[0:4]}"
+    return s
+
+
+# -----------------------------------------------------------------------------
+# XU LY 1 VIDEO CU THE (SUB / WHISPER / MP4 DRIVE / PUSH CARD / AI 11 KHOI)
+# -----------------------------------------------------------------------------
+def process_single_video(
+    queue_uuid: str,
+    stream_type: str,
+    entry: Dict[str, Any],
+    order_idx: int,
+    total_cnt: int,
+) -> Dict[str, Any]:
+    vurl = entry["url"]
+    vid = entry.get("id") or ""
+    vtitle = entry.get("title") or f"Video #{order_idx}"
+    channel = entry.get("channel") or "YouTube"
+    src_type = detect_source_type(vurl)
+
+    want_archive_only = (stream_type == "STREAM_2_ARCHIVE")
+    want_mp4 = want_archive_only or stream_type in ("STREAM_1_AI", "STREAM_1_AI_DRIVE")
+    want_drive_upload = want_archive_only or ("DRIVE" in stream_type)
+
+    work_dir = tempfile.mkdtemp(prefix=f"mf_vid_{order_idx}_")
+    try:
+        out_tmpl = os.path.join(work_dir, "media.%(ext)s")
+        info_json_path = os.path.join(work_dir, "media.info.json")
+
+        # 1. Thu tai phu de + info.json truoc (nhe & nhanh)
+        if not want_archive_only:
+            cmd_sub = base_ytdlp_flags() + [
+                "--skip-download",
+                "--write-info-json",
+                "--write-subs",
+                "--write-auto-subs",
+                "--sub-langs", "vi,vi-orig,en,en-orig",
+                "--sub-format", "vtt/srt/best",
+                "-o", out_tmpl,
+                vurl,
+            ]
+            run_ytdlp_streaming(cmd_sub, f"Buoc 2/5: Lay phu de #{order_idx}/{total_cnt}")
+
+        # Doc metadata chinh xac tu info.json neu co
+        dur_str = format_ts(entry.get("duration") or 0) if entry.get("duration") else ""
+        up_date = format_upload_date_vn(entry.get("upload_date") or "")
+        if os.path.isfile(info_json_path):
+            try:
+                meta = json.loads(Path(info_json_path).read_text(encoding="utf-8", errors="ignore"))
+                vtitle = str(meta.get("title") or vtitle).strip()
+                channel = str(meta.get("uploader") or meta.get("channel") or channel).strip()
+                vid = str(meta.get("id") or vid).strip()
+                if meta.get("duration"):
+                    dur_str = format_ts(float(meta["duration"]))
+                if meta.get("upload_date"):
+                    up_date = format_upload_date_vn(meta["upload_date"])
+            except Exception:
+                pass
+
+        sub_file = pick_best_subtitle_file(work_dir)
+        transcript = ""
+        if sub_file:
+            raw_sub = Path(sub_file).read_text(encoding="utf-8", errors="ignore")
+            transcript = clean_vtt_to_transcript(raw_sub)
+            log_cmd(f"[BOC BANG] Doc sach phu de san co: {len(transcript)} ky tu ({len(transcript.split())} tu).")
+
+        need_whisper = (not want_archive_only) and (len(transcript.split()) < 35)
+        need_media_file = want_mp4 or want_drive_upload or need_whisper
+
+        media_file: Optional[str] = None
+        if need_media_file:
+            if want_mp4:
+                log_cmd(f"[download] Tai MP4 1080p cho #{order_idx}/{total_cnt}: {vtitle[:55]}")
+                fmt = "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080][ext=mp4]/bv*[height<=1080]+ba/best"
+                cmd_dl = base_ytdlp_flags() + [
+                    "-f", fmt,
+                    "--merge-output-format", "mp4",
+                    "--write-info-json",
+                    "-o", out_tmpl,
+                    vurl,
+                ]
+            else:
+                log_cmd(f"[download] Tai Audio M4A cho #{order_idx}/{total_cnt}: {vtitle[:55]}")
+                cmd_dl = base_ytdlp_flags() + [
+                    "-f", "ba[ext=m4a]/ba/best",
+                    "--extract-audio", "--audio-format", "m4a",
+                    "--write-info-json",
+                    "-o", out_tmpl,
+                    vurl,
+                ]
+            rc, err_msg = run_ytdlp_streaming(cmd_dl, f"Buoc 2/5: Dang tai #{order_idx}/{total_cnt}")
+            # Cap nhat lai info.json neu luc truoc chua lay duoc
+            if os.path.isfile(info_json_path):
+                try:
+                    meta2 = json.loads(Path(info_json_path).read_text(encoding="utf-8", errors="ignore"))
+                    vtitle = str(meta2.get("title") or vtitle).strip()
+                    channel = str(meta2.get("uploader") or meta2.get("channel") or channel).strip()
+                    vid = str(meta2.get("id") or vid).strip()
+                    if meta2.get("duration"):
+                        dur_str = format_ts(float(meta2["duration"]))
+                    if meta2.get("upload_date"):
+                        up_date = format_upload_date_vn(meta2["upload_date"])
+                except Exception:
+                    pass
+
+            # Tim file media vua tai
+            cands = [
+                p for p in glob.glob(os.path.join(work_dir, "media.*"))
+                if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
+            ]
+            if cands:
+                cands.sort(key=lambda p: os.path.getsize(p), reverse=True)
+                media_file = cands[0]
+            elif rc != 0:
+                if "Sign in to confirm" in err_msg or "age" in err_msg.lower():
+                    set_hb(cookieState="DEAD" if COOKIE_PATH else "MISSING", cookieDetail="YouTube yeu cau dang nhap/cookie 18+!")
+                return {
+                    "ok": False,
+                    "error": err_msg or f"yt-dlp loi ma {rc}",
+                    "title": vtitle,
+                    "id": vid,
+                }
+
+        # 2. Neu chua co phu de -> Boc bang sieu toc bang Groq Whisper!
+        if need_whisper and media_file:
+            transcript = transcribe_audio_with_groq(media_file, work_dir, vtitle)
+            if transcript:
+                gen_sub_path = os.path.join(work_dir, "whisper_transcript.txt")
+                Path(gen_sub_path).write_text(transcript, encoding="utf-8")
+                if not sub_file:
+                    sub_file = gen_sub_path
+
+        # 3. Upload MP4 / M4A & Phu de len Google Drive (Resumable Upload, 0 gioi han 50MB)
+        drive_media_url = ""
+        drive_sub_url = ""
+        safe_base = f"#{order_idx:02d}_{sanitize_filename(vtitle, 65)}"
+
+        if want_drive_upload and media_file:
+            ext = os.path.splitext(media_file)[1] or (".mp4" if want_mp4 else ".m4a")
+            m_kind = "VIDEO" if ext.lower() in (".mp4", ".mkv", ".webm") else "AUDIO"
+            set_hb(activePhase=f"Buoc 3/5: Upload {m_kind} len Drive (#{order_idx}/{total_cnt})")
+            drive_media_url = upload_file_to_drive_resumable(
+                media_file, f"{safe_base}{ext}", src_type, channel, m_kind
+            )
+
+        if want_drive_upload and sub_file:
+            ext_s = os.path.splitext(sub_file)[1] or ".txt"
+            drive_sub_url = upload_file_to_drive_resumable(
+                sub_file, f"{safe_base}_transcript{ext_s}", src_type, channel, "SUB"
+            )
+
+        # Luong 2: Chi Luu Tru MP4 len Google Drive -> Hoan tat tai day!
+        if want_archive_only:
+            if not drive_media_url:
+                return {"ok": False, "error": "Khong upload duoc MP4 len Google Drive.", "title": vtitle, "id": vid}
+            return {
+                "ok": True,
+                "status": "DONE",
+                "id": vid,
+                "title": vtitle,
+                "driveUrl": drive_media_url,
+                "note": "Da luu MP4 1080p len Google Drive ✓",
+            }
+
+        # Luong 1: Kiem tra loi thoai toi thieu truoc khi day sang Kho Y Khoa
+        if len(transcript.split()) < 20:
+            return {
+                "ok": False,
+                "error": "Video khong co phu de va chua boc bang duoc (kiem tra GROQ_API_KEY hoac video khong co loi thoai).",
+                "title": vtitle,
+                "id": vid,
+            }
+
+        # 4. Day Card vao Google Sheets (Tab 3) + tu nap vao Super Brain
+        card_payload = {
+            "SourceType": src_type,
+            "SourceUid": vid,
+            "PlatformGroup": channel,
+            "AuthorName": channel,
+            "Title": vtitle,
+            "SourceUrl": vurl,
+            "RawTranscript": transcript,
+            "FeedOrder": order_idx,
+            "Status": "READY_FOR_AI",
+            "VideoDuration": dur_str,
+            "VideoUploadDate": up_date,
+            "DriveMediaUrl": drive_media_url,
+            "DriveSubUrl": drive_sub_url,
+        }
+        push_res = call_gas(
+            {
+                "action": "pushCompletedVideoCard",
+                "queueUuid": queue_uuid if total_cnt == 1 else "",
+                "card": card_payload,
+            },
+            timeout=90,
+            retries=3,
+        )
+        if not push_res.get("ok"):
+            return {"ok": False, "error": f"Loi day bai len Sheets: {push_res.get('error')}", "title": vtitle, "id": vid}
+
+        if push_res.get("duplicateBlocked"):
+            log_cmd(f"[DAY WEB APP OK] Video trung lap da co san trong kho -> Bo qua.")
+            return {
+                "ok": True,
+                "status": "SKIPPED",
+                "id": vid,
+                "title": vtitle,
+                "cardUuid": push_res.get("existingCardUuid", ""),
+                "note": "Da co san trong kho ✓",
+            }
+
+        card_uuid = str(push_res.get("cardUuid") or "")
+        log_cmd(f"[DAY WEB APP OK] Da gui bai '{vtitle[:45]}' -> Kich hoat AI 11 Khoi...")
+
+        # 5. Kich hoat Server Google chay AI 11 Khoi + Luu Word & Excel Kenh ngay!
+        set_hb(activePhase=f"Buoc 4/5: AI tao 11 Khoi Y Khoa (#{order_idx}/{total_cnt})", activeStepNum=4)
+        ai_res = call_gas(
+            {
+                "action": "runAutoAiForSingleCard",
+                "cardUuid": card_uuid,
+                "queueUuid": queue_uuid,
+                "preferredKeyIndex": (order_idx - 1),
+            },
+            timeout=240,
+            retries=1,
+        )
+        if ai_res.get("ok"):
+            log_cmd(f"[HOAN TAT] Xong 11 Khoi + Drive & Excel cho '{vtitle[:45]}' ✓")
+            return {
+                "ok": True,
+                "status": "DONE",
+                "id": vid,
+                "title": vtitle,
+                "cardUuid": card_uuid,
+                "driveUrl": ai_res.get("driveFileUrl") or drive_media_url,
+                "excelUrl": ai_res.get("channelExcelUrl") or "",
+                "note": "Hoan tat 11 Khoi + Drive ✓" + (" (Co MP4/Audio Drive)" if drive_media_url else ""),
+            }
+        else:
+            log_cmd(f"[WARNING] AI tam ban ({ai_res.get('error', '')[:90]}) -> Da xep Auto-AI 5 phut tu xu ly not!")
+            return {
+                "ok": True,
+                "status": "AI_WAIT",
+                "id": vid,
+                "title": vtitle,
+                "cardUuid": card_uuid,
+                "driveUrl": drive_media_url,
+                "note": "Da boc bang xong — Auto-AI 5 phut se chay tiep 11 Khoi!",
+            }
+    finally:
+        shutil.rmtree(work_dir, ignore_errors=True)
+
+
+# -----------------------------------------------------------------------------
+# XU LY 1 TASK HANG DOI (VIDEO DON HOAC CA PLAYLIST)
+# -----------------------------------------------------------------------------
+def process_queue_task(task: Dict[str, Any]) -> bool:
+    qid = str(task.get("QueueUUID") or "").strip()
+    url = str(task.get("Url") or "").strip()
+    stream_type = str(task.get("StreamType") or "STREAM_1_FAST_SUB_DRIVE").upper()
+    if not qid or not url:
+        return False
+
+    log_cmd(f"=== BAT DAU TASK [{stream_type}]: {url} ===")
+    set_hb(
+        isBusy=True,
+        activeQueueUuid=qid,
+        activePhase="Buoc 2/5: Dang quet danh sach Playlist...",
+        activeStepNum=2,
+        activePercent=12,
+        activeNote=url[:80],
+    )
+
+    comp_res = call_gas({"action": "getCompletedVideoIds"}, timeout=45)
+    completed_map = comp_res.get("completedMap") or {}
+
+    pl_title, pl_channel, entries = probe_playlist_entries(url)
+    if not entries:
+        call_gas({
+            "action": "updateVideoTaskProgress",
+            "queueUuid": qid,
+            "status": "ERROR",
+            "currentStep": "Loi: Khong tim thay video nao tu link nay",
+            "progressPercent": 100,
+            "etaText": "Loi",
+            "progressNote": "Kiem tra lai link hoac video da bi xoa/rieng tu.",
+        })
+        return False
+
+    # Giu trang thai cu tu PlaylistItemsJson neu dang chay tiep (Resume)
+    prev_by_id: Dict[str, Dict[str, Any]] = {}
+    try:
+        prev_arr = json.loads(str(task.get("PlaylistItemsJson") or "[]"))
+        if isinstance(prev_arr, list):
+            for pi in prev_arr:
+                if isinstance(pi, dict) and pi.get("id"):
+                    prev_by_id[str(pi["id"])] = pi
+    except Exception:
+        pass
+
+    pl_items: List[Dict[str, Any]] = []
+    dup_hits: List[Dict[str, Any]] = []
+    for idx, e in enumerate(entries, start=1):
+        vid = str(e.get("id") or f"v{idx}")
+        done_info = completed_map.get(vid) if vid else None
+        prev_it = prev_by_id.get(vid)
+        if done_info and done_info.get("completedOnDrive") and stream_type != "STREAM_2_ARCHIVE":
+            pl_items.append({
+                "id": vid,
+                "title": e["title"],
+                "status": "SKIPPED",
+                "step": 5,
+                "cardUuid": done_info.get("cardUuid", ""),
+                "driveUrl": done_info.get("driveUrl", ""),
+                "excelUrl": done_info.get("excelUrl", ""),
+                "note": "Da co tren Drive -> Bo qua ✓",
+            })
+            dup_hits.append({"sourceUid": vid, "title": e["title"], "url": e["url"], "sourceType": detect_source_type(e["url"])})
+        elif prev_it and prev_it.get("status") in ("DONE", "SKIPPED"):
+            pl_items.append(prev_it)
+        else:
+            pl_items.append({
+                "id": vid,
+                "title": e["title"],
+                "status": "PENDING",
+                "step": 1,
+                "cardUuid": (prev_it or {}).get("cardUuid", ""),
+                "driveUrl": (prev_it or {}).get("driveUrl", ""),
+                "excelUrl": (prev_it or {}).get("excelUrl", ""),
+                "note": "Cho xu ly tren Cloud...",
+            })
+
+    if dup_hits:
+        call_gas({"action": "logDuplicateHits", "hits": dup_hits[:30]}, timeout=45, retries=1)
+
+    total = len(entries)
+    call_gas({
+        "action": "updatePlaylistItems",
+        "queueUuid": qid,
+        "playlistTitle": pl_title or task.get("PlaylistTitle") or url,
+        "items": pl_items,
+        "currentStep": f"Buoc 2/5: Tim thay {total} video — Bat dau xu ly Cloud...",
+        "progressPercent": 15,
+        "etaText": f"~{max(1, total)} phut",
+        "progressNote": f"Cloud Worker (GitHub Actions + Groq Whisper) dang xu ly {total} video",
+    })
+
+    timed_out_gracefully = False
+    err_count = 0
+    done_count = 0
+    last_card_uuid = ""
+
+    for i, entry in enumerate(entries):
+        if CANCEL_REQUESTED or SYSTEM_PAUSED:
+            log_cmd("[HE THONG] Nhan lenh Tam Dung / Huy tu Web App -> Dung an toan!")
+            break
+        if remaining_runtime_sec() < 300:
+            log_cmd("[HE THONG] Gan het thoi gian 1 phien GitHub Actions (45p) -> Luu tien do & ban giao phien ke tiep!")
+            timed_out_gracefully = True
+            break
+
+        item = pl_items[i]
+        if item.get("status") in ("DONE", "SKIPPED"):
+            done_count += 1
+            continue
+
+        order_idx = i + 1
+        base_pct = int(15 + (i / max(1, total)) * 80)
+        item["status"] = "DOWNLOADING"
+        item["step"] = 2
+        item["note"] = "Cloud Worker dang tai & boc bang..."
+        set_hb(activePercent=base_pct, activeItemTitle=entry["title"][:80], activePhase=f"Video #{order_idx}/{total}: {entry['title'][:45]}")
+        call_gas({
+            "action": "updatePlaylistItems",
+            "queueUuid": qid,
+            "items": pl_items,
+            "currentStep": f"Dang xu ly #{order_idx}/{total}: {entry['title'][:50]}",
+            "progressPercent": base_pct,
+            "etaText": f"Con {total - i} video",
+        }, retries=1)
+
+        res = process_single_video(qid, stream_type, entry, order_idx, total)
+        if res.get("ok"):
+            item["status"] = res.get("status", "DONE")
+            item["step"] = 5 if item["status"] in ("DONE", "SKIPPED") else 4
+            item["cardUuid"] = res.get("cardUuid") or item.get("cardUuid", "")
+            item["driveUrl"] = res.get("driveUrl") or item.get("driveUrl", "")
+            item["excelUrl"] = res.get("excelUrl") or item.get("excelUrl", "")
+            item["note"] = res.get("note", "Hoan tat ✓")
+            if item["cardUuid"]:
+                last_card_uuid = item["cardUuid"]
+            done_count += 1
+            with STATE_LOCK:
+                if stream_type == "STREAM_2_ARCHIVE":
+                    HEARTBEAT_STATE["stream2Count"] += 1
+                else:
+                    HEARTBEAT_STATE["stream1Count"] += 1
+        else:
+            err_count += 1
+            item["status"] = "ERROR"
+            item["step"] = 2
+            item["note"] = str(res.get("error") or "Loi tai video")[:140]
+
+        after_pct = int(15 + ((i + 1) / max(1, total)) * 82)
+        call_gas({
+            "action": "updatePlaylistItems",
+            "queueUuid": qid,
+            "items": pl_items,
+            "currentStep": f"Da xu ly {i + 1}/{total} video (Xong: {done_count}, Loi: {err_count})",
+            "progressPercent": min(98, after_pct),
+            "etaText": f"Con {max(0, total - i - 1)} video",
+        }, retries=1)
+
+    if timed_out_gracefully or SYSTEM_PAUSED:
+        call_gas({
+            "action": "updatePlaylistItems",
+            "queueUuid": qid,
+            "status": "PENDING",
+            "items": pl_items,
+            "currentStep": f"Tam dung / Ban giao phien ke tiep ({done_count}/{total} video da xong)",
+            "progressPercent": min(95, int((done_count / max(1, total)) * 100)),
+            "etaText": "Tu chay tiep...",
+            "progressNote": "Cloud Worker se tu dong tiep tuc phan con lai!",
+        })
+        return timed_out_gracefully
+
+    final_st = "PARTIAL_ERROR" if err_count > 0 else "DONE"
+    call_gas({
+        "action": "updatePlaylistItems",
+        "queueUuid": qid,
+        "status": final_st,
+        "items": pl_items,
+        "currentStep": "Buoc 5/5: Hoan tat 100% tren Cloud ✓" if err_count == 0 else f"Xong {done_count}/{total} (Con {err_count} video loi)",
+        "progressPercent": 100,
+        "etaText": "Da xong ✓" if err_count == 0 else "Can thu lai",
+        "progressNote": f"Cloud Worker hoan tat: {done_count} xong, {err_count} loi.",
+    })
+    if last_card_uuid:
+        call_gas({"action": "updateVideoTaskProgress", "queueUuid": qid, "resultCardUuid": last_card_uuid}, retries=1)
+    return False
+
+
+def trigger_self_continuation() -> None:
+    gh_tok = (os.environ.get("GH_DISPATCH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
+    gh_repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
+    if not gh_tok or not gh_repo:
+        return
+    try:
+        url = f"https://api.github.com/repos/{gh_repo}/actions/workflows/medflow-cloud-worker.yml/dispatches"
+        r = requests.post(
+            url,
+            headers={
+                "Authorization": f"Bearer {gh_tok}",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+            json={"ref": "main", "inputs": {"trigger_reason": "self_chain_continuation"}},
+            timeout=20,
+        )
+        log_cmd(f"[HE THONG] Tu kich hoat phien Cloud ke tiep (HTTP {r.status_code}).")
+    except Exception as e:
+        log_cmd(f"[WARNING] Khong tu chain duoc phien ke tiep (lich 15p se tu chay tiep): {e}")
+
+
+def main() -> None:
+    global STOP_HEARTBEAT
+    ver = get_ytdlp_version()
+    set_hb(ytdlpVersion=ver, hasFfmpeg=bool(shutil.which("ffmpeg")), activePhase="Cloud Worker san sang nhan viec...")
+    prepare_cookies()
+    log_cmd(f"=== MEDFLOW V8.6 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
+
+    hb_thread = threading.Thread(target=heartbeat_loop, daemon=True)
+    hb_thread.start()
+
+    need_chain = False
+    processed_tasks = 0
+    try:
+        while remaining_runtime_sec() > 320 and not CANCEL_REQUESTED and not SYSTEM_PAUSED:
+            # Uu tien nhan Luong 1 (AI + Drive) truoc, sau do den Luong 2 (Luu tru MP4 Drive)
+            claimed_task = None
+            for st_want in ("STREAM_1_AI", "STREAM_2_ARCHIVE"):
+                res = call_gas({"action": "claimPendingVideoTask", "streamType": st_want}, timeout=45, retries=2)
+                if res.get("paused"):
+                    log_cmd("[HE THONG] He thong dang PAUSE tren Web App -> Dung phien Cloud.")
+                    return
+                if res.get("claimed") and res.get("task"):
+                    claimed_task = res["task"]
+                    break
+
+            if not claimed_task:
+                log_cmd("[HE THONG] Hang doi Video dang trong (0 PENDING) -> Hoan tat phien Cloud sach se!")
+                break
+
+            processed_tasks += 1
+            hit_limit = process_queue_task(claimed_task)
+            if hit_limit:
+                need_chain = True
+                break
+
+        # Neu con ranh thoi gian -> kich them 1 luot Auto-AI tren Server de day nhanh bai READY_FOR_AI
+        if not CANCEL_REQUESTED and not SYSTEM_PAUSED:
+            log_cmd("[HE THONG] Kiem tra kich hoat 1 luot Auto-AI Server cho cac bai dang cho...")
+            ai_tick = call_gas({"action": "runAutoAiBatchNow"}, timeout=180, retries=1)
+            if ai_tick.get("ok"):
+                log_cmd(f"[HE THONG] Auto-AI Server xong: +{ai_tick.get('processed', 0)} bai, con cho: {ai_tick.get('remaining', 0)}.")
+    finally:
+        set_hb(
+            isBusy=False,
+            activeQueueUuid="",
+            activePhase=f"Cloud Worker tam nghi (Vua xong {processed_tasks} hang doi — tu chay lai khi co link moi!)",
+            activePercent=100,
+            activeEta="San sang",
+        )
+        STOP_HEARTBEAT = True
+        try:
+            send_heartbeat(ack_cancel=CANCEL_REQUESTED)
+        except Exception:
+            pass
+        if need_chain:
+            trigger_self_continuation()
+
+
+if __name__ == "__main__":
+    main()
