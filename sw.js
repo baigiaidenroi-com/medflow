@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v891-1click-auto-cookie';
+const CACHE_NAME = 'medflow-full-v900-user-own-drive-pro';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

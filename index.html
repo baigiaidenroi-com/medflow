@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V8.9.1 PRO — 1-Click Auto Cookie, Cloud-Only Lock & Dọn Sạch Lỗi + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.0.0 PRO — Google Drive Riêng Từng User (Phương Án B) & Cloud Auto + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -2078,7 +2078,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.9.1 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.0.0 PRO</span></div>
         </div>
       </div>
     </div>
@@ -2802,6 +2802,26 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         </div>
       </div>
 
+            <!-- V9.0.0 PRO: PHUONG AN B — KHO GOOGLE DRIVE RIENG CUA TUNG USER (0 TON DUNG LUONG DI DONG & 0 TON DRIVE ADMIN!) -->
+      <div id="v90UserOwnDriveBox" class="card" style="margin-bottom:12px;border-left:5px solid #059669;background:linear-gradient(135deg,#f0fdf4,#eff6ff);padding:11px 14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;">
+          <div>
+            <strong style="font-size:13.5px;color:#065f46;">☁️ Kho Google Drive Riêng Của Tôi (Phương Án B — 0 Tốn Dung Lượng Điện Thoại &amp; 0 Tốn Drive Admin)</strong>
+            <div class="muted" id="v90UserDriveStatusTxt" style="font-size:11.5px;">Kết nối 1 lần bằng chính tài khoản Google của bạn — máy ảo Cloud tự tải MP4/Audio từ YouTube rồi đẩy thẳng vào 15GB Drive của bạn (không cần mở sẵn Drive trên máy).</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+            <span class="pill pill-amber" id="v90UserDrivePill">⚪ Chưa gắn Drive riêng</span>
+            <button type="button" class="btn btn-green btn-sm" id="btnUserConnectOwnDriveOAuth">🔗 Kết Nối Google Drive Chính Chủ</button>
+            <a class="btn btn-sm" id="lnkUserOpenOwnDrive" href="https://drive.google.com" target="_blank" rel="noopener" style="display:none;">📂 Mở Drive Của Tôi ↗</a>
+            <button type="button" class="btn btn-sm btn-red" id="btnUserDisconnectDrive" style="display:none;">🔌 Ngắt</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <input id="inpUserOwnDriveUrl" class="input" autocomplete="off" data-lpignore="true" style="flex:1;min-width:220px;font-size:12.5px;padding:6px 9px;" placeholder="Dán link thư mục Google Drive riêng của bạn (tùy chọn — để trống App tự tạo MedFlow_Cua_Toi)...">
+          <button type="button" class="btn btn-primary btn-sm" id="btnUserSaveOwnDriveUrl">💾 Lưu Link Thư Mục Drive</button>
+        </div>
+      </div>
+
       <div class="grid-2" style="margin-bottom:14px;">
         <!-- LUỒNG 1 -->
         <div class="card stream-card-1">
@@ -2906,7 +2926,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       </div>
 
       <!-- KHUNG HIỂN THỊ ĐEN LIVE CMD TRỰC QUAN NGAY TRÊN WEB APP -->
-      <div class="cmd-panel">
+      <div class="cmd-panel" id="v90LiveCmdPanel">
         <div class="cmd-head">
           <div class="cmd-title"
             data-tip-title="Màn Hình Live CMD (Theo Dõi Trực Tiếp Tải & Bóc Băng)"
@@ -3345,7 +3365,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V8.9.1 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.0.0 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -3359,6 +3379,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         <div id="v8UserPortalHealthBox" style="margin-bottom:12px;"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
           <button type="button" class="btn btn-amber" id="btnUserPortalReportIssue">🔔 Báo Sự Cố Cookie / AI Cho Admin Ngay</button>
+          <button type="button" class="btn btn-green" id="btnUserPortalConnectDrive">☁️ Kết Nối Google Drive Riêng (0 Tốn Drive Admin)</button>
           <button type="button" class="btn btn-primary" id="btnUserPortalMemberHelp">👑 Tôi Có Tài Khoản Hội Viên YouTube — Cách Gửi Video?</button>
         </div>
         <div style="margin-bottom:14px;">
@@ -3749,6 +3770,27 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           </div>
           <div class="muted" id="hubAdminPinStatusTxt" style="font-size:11.5px;">Khi chia sẻ link cho nhiều user, bật PIN Admin để mọi người vẫn đọc, hỏi AI, gửi link YouTube bình thường nhưng không thể xóa nhầm kho phác đồ hay đổi cấu hình.</div>
         </div>
+
+        <!-- O 6: GOOGLE OAUTH 2.0 (PHUONG AN B — MOI USER LUU VAO 15GB DRIVE CHINH CHU, 0 TON DRIVE ADMIN!) -->
+        <div class="hub-tile" style="border-color:#93c5fd;background:#eff6ff;">
+          <div class="hub-tile-title">
+            <span style="color:#1e3a8a;">6. 🔑 Google Drive OAuth (Phương Án B — User Tự Dùng 15GB Riêng)</span>
+            <span class="pill" id="hubOAuthPill" style="font-size:10px;">Chưa cài</span>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+            <input id="inpOAuthRedirectUri" class="input" readonly style="flex:1;min-width:170px;font-family:var(--font-mono);font-size:11px;padding:4px 7px;background:#f8fafc;" placeholder="Redirect URI (/exec)...">
+            <button type="button" class="btn btn-sm" id="btnCopyOAuthRedirect">📋 Copy Redirect URI</button>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <input id="inpGoogleOAuthClientId" class="input" autocomplete="off" data-lpignore="true" style="flex:1;min-width:140px;font-size:12px;padding:5px 8px;" placeholder="Google OAuth Client ID (...apps.googleusercontent.com)">
+            <input id="inpGoogleOAuthClientSecret" type="password" autocomplete="new-password" data-lpignore="true" class="input" style="flex:1;min-width:130px;font-size:12px;padding:5px 8px;" placeholder="Client Secret (GOCSPX-...)">
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveGoogleOAuthCfg" style="flex:1;">💾 Lưu OAuth Phương Án B</button>
+            <a class="btn btn-sm" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Mở Google Cloud ↗</a>
+          </div>
+          <div class="muted" style="font-size:11px;">Cài 1 lần duy nhất tại Google Cloud Console (0đ) → bật Google Drive API → tạo OAuth Web Client → dán Redirect URI trên vào Authorized redirect URIs.</div>
+        </div>
       </div>
     </section>
           </div>
@@ -3979,7 +4021,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V8.9.1_1CLICK_AUTO_COOKIE_CLEAN',
+      BUILD_ID: 'MEDFLOW_V9.0.0_USER_OWN_DRIVE_OAUTH_PRO',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -11769,6 +11811,118 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
+      function renderUserOwnDriveBoxUI(ds) {
+        if (!ds) return;
+        st.myDriveStatus = ds;
+        var pill = document.getElementById('v90UserDrivePill');
+        var txt = document.getElementById('v90UserDriveStatusTxt');
+        var lnk = document.getElementById('lnkUserOpenOwnDrive');
+        var bDisc = document.getElementById('btnUserDisconnectDrive');
+        var bConn = document.getElementById('btnUserConnectOwnDriveOAuth');
+        if (!pill || !txt) return;
+
+        if (ds.mode === 'OAUTH_USER_OWN' && ds.oauthConnected) {
+          pill.className = 'pill pill-green';
+          pill.textContent = '🟢 Drive Chính Chủ (' + (ds.oauthEmail || 'Đã kết nối') + ')';
+          txt.innerHTML = '✅ <strong>Phương án B đang hoạt động:</strong> Mọi file MP4 / Audio / Phụ đề &amp; Bản in Word từ nay lưu trực tiếp vào <strong>15GB Drive của ' + MOD_01_UTILS.esc(ds.oauthEmail || 'bạn') + '</strong> (0 tốn điện thoại &amp; 0 tốn Drive Admin).';
+          if (bConn) bConn.textContent = '🔄 Đổi Tài Khoản Drive';
+          if (bDisc) bDisc.style.display = 'inline-flex';
+        } else if (ds.mode === 'SHARED_FOLDER') {
+          pill.className = 'pill pill-blue';
+          pill.textContent = '📁 Đang dùng Thư Mục Riêng (Share)';
+          txt.textContent = 'Đã gắn link thư mục Drive riêng của bạn. Để trừ dung lượng hoàn toàn vào 15GB Drive của bạn (không tốn Drive Admin), bấm "Kết Nối Google Drive Chính Chủ".';
+          if (bConn) bConn.textContent = '🔗 Kết Nối Google Drive Chính Chủ';
+          if (bDisc) bDisc.style.display = 'inline-flex';
+        } else {
+          pill.className = 'pill pill-amber';
+          pill.textContent = '⚪ Chưa gắn Drive riêng';
+          txt.textContent = ds.oauthAvailable
+            ? 'Bấm "🔗 Kết Nối Google Drive Chính Chủ" 1 lần (không cần mở sẵn Drive) để mọi file MP4/Audio lưu thẳng vào 15GB của bạn!'
+            : 'Bạn có thể dán link thư mục Drive riêng (chia sẻ Editor cho Gmail Admin) bên dưới, hoặc chờ Admin bật Google OAuth Phương án B.';
+          if (bConn) bConn.textContent = '🔗 Kết Nối Google Drive Chính Chủ';
+          if (bDisc) bDisc.style.display = 'none';
+        }
+        if (lnk) {
+          if (ds.driveWorkspaceUrl) { lnk.href = ds.driveWorkspaceUrl; lnk.style.display = 'inline-flex'; }
+          else lnk.style.display = 'none';
+        }
+      }
+
+      function startUserOwnDriveOAuthFlow(btnEl) {
+        var oldT = btnEl ? btnEl.textContent : '';
+        if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ Đang mở Google...'; }
+        var rUri = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbz71s6EwKxEJWI2sQCaW9UdEz0bnnNEsbqLDP09jNn0AnTweOT_sQ9iUCzyjmAHbuZlzA/exec').trim();
+        var fUrl = (document.getElementById('inpUserOwnDriveUrl') && document.getElementById('inpUserOwnDriveUrl').value || '').trim();
+        MOD_03_STORAGE.callGas({ action: 'userDriveStartOAuth', redirectUri: rUri, driveFolderUrl: fUrl }, 20000).then(function (r) {
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldT; }
+          if (!r || !r.ok || !r.authUrl) throw new Error((r && r.error) || 'Chưa cấu hình Google OAuth');
+          var pop = window.open(r.authUrl, 'medflow_user_drive_oauth', 'width=540,height=660');
+          if (!pop) window.location.href = r.authUrl;
+          MOD_01_UTILS.toast('Hãy chọn tài khoản Google của bạn và bấm Cho phép (Allow) trong cửa sổ vừa mở!', 'info');
+        }).catch(function (e) {
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldT; }
+          MOD_01_UTILS.toast(e.message, 'warn');
+        });
+      }
+
+      function bindV90UserDriveEvents() {
+        window.addEventListener('message', function (ev) {
+          if (ev && ev.data && ev.data.type === 'MF_USER_DRIVE_LINKED' && ev.data.ok) {
+            MOD_01_UTILS.toast('✅ Đã kết nối Google Drive chính chủ (' + (ev.data.email || '') + ') thành công!', 'ok');
+            MOD_03_STORAGE.callGas({ action: 'userDriveGetStatus' }, 15000).then(function (r) {
+              if (r && r.ok) renderUserOwnDriveBoxUI(r);
+            }).catch(function () {});
+          }
+        });
+
+        var bConn = document.getElementById('btnUserConnectOwnDriveOAuth');
+        if (bConn) bConn.onclick = function () { startUserOwnDriveOAuthFlow(this); };
+
+        var bSaveUDrv = document.getElementById('btnUserSaveOwnDriveUrl');
+        if (bSaveUDrv) bSaveUDrv.onclick = function () {
+          var u = (document.getElementById('inpUserOwnDriveUrl') && document.getElementById('inpUserOwnDriveUrl').value || '').trim();
+          if (!u) return MOD_01_UTILS.toast('Hãy dán link thư mục Google Drive của bạn vào ô trước!', 'warn');
+          bSaveUDrv.disabled = true; bSaveUDrv.textContent = '⏳ Đang kiểm tra...';
+          MOD_03_STORAGE.callGas({ action: 'userDriveSaveFolderUrl', driveFolderUrl: u }, 22000).then(function (r) {
+            bSaveUDrv.disabled = false; bSaveUDrv.textContent = '💾 Lưu Link Thư Mục Drive';
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi lưu thư mục Drive');
+            if (r.status) renderUserOwnDriveBoxUI(r.status);
+            MOD_01_UTILS.toast(r.message, 'ok');
+          }).catch(function (e) { bSaveUDrv.disabled = false; bSaveUDrv.textContent = '💾 Lưu Link Thư Mục Drive'; MOD_01_UTILS.toast(e.message, 'err'); });
+        };
+
+        var bDisc = document.getElementById('btnUserDisconnectDrive');
+        if (bDisc) bDisc.onclick = function () {
+          if (!confirm('Ngắt kết nối Google Drive riêng của bạn?')) return;
+          MOD_03_STORAGE.callGas({ action: 'userDriveDisconnect' }, 15000).then(function (r) {
+            if (r && r.ok && r.status) renderUserOwnDriveBoxUI(r.status);
+            MOD_01_UTILS.toast((r && r.message) || 'Đã ngắt kết nối.', 'info');
+          }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+        };
+
+        var bCopyR = document.getElementById('btnCopyOAuthRedirect');
+        if (bCopyR) bCopyR.onclick = function () {
+          var v = (document.getElementById('inpOAuthRedirectUri') && document.getElementById('inpOAuthRedirectUri').value || '').trim();
+          if (v) MOD_01_UTILS.copyText(v, 'Đã copy Authorized Redirect URI! Dán vào Google Cloud Console.');
+        };
+
+        var bSaveOAuth = document.getElementById('btnSaveGoogleOAuthCfg');
+        if (bSaveOAuth) bSaveOAuth.onclick = function () {
+          var cid = (document.getElementById('inpGoogleOAuthClientId') && document.getElementById('inpGoogleOAuthClientId').value || '').trim();
+          var csec = (document.getElementById('inpGoogleOAuthClientSecret') && document.getElementById('inpGoogleOAuthClientSecret').value || '').trim();
+          var ruri = (document.getElementById('inpOAuthRedirectUri') && document.getElementById('inpOAuthRedirectUri').value || '').trim();
+          if (!cid) return MOD_01_UTILS.toast('Hãy nhập Google OAuth Client ID!', 'warn');
+          bSaveOAuth.disabled = true; bSaveOAuth.textContent = '⏳ Đang lưu...';
+          MOD_03_STORAGE.callGas({ action: 'configureGoogleOAuth', clientId: cid, clientSecret: csec, redirectUri: ruri }, 18000).then(function (r) {
+            bSaveOAuth.disabled = false; bSaveOAuth.textContent = '💾 Lưu OAuth Phương Án B';
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi lưu Google OAuth');
+            MOD_01_UTILS.toast(r.message, 'ok');
+            var op = document.getElementById('hubOAuthPill');
+            if (op) { op.textContent = r.googleOAuthConfigured ? '✅ ĐÃ BẬT (Phương Án B)' : 'Chưa đủ'; op.className = r.googleOAuthConfigured ? 'pill pill-green' : 'pill pill-amber'; }
+          }).catch(function (e) { bSaveOAuth.disabled = false; bSaveOAuth.textContent = '💾 Lưu OAuth Phương Án B'; MOD_01_UTILS.toast(e.message, 'err'); });
+        };
+      }
+
       function bindV88MultiUserEvents() {
         var accChip = document.getElementById('btnTopAccountChip');
         if (accChip) accChip.onclick = function () {
@@ -11956,6 +12110,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               }).join('') : '<span class="muted">Bạn chưa gửi báo cáo sự cố nào.</span>';
             }).catch(function () { tBox.innerHTML = '<span class="muted">Không tải được lịch sử báo cáo.</span>'; });
           }
+          var bUpDrv = document.getElementById('btnUserPortalConnectDrive');
+          if (bUpDrv) bUpDrv.onclick = function () { closeSysCenter(); activateV8Workspace('ws_ingest', 'tab1'); var b = document.getElementById('v90UserOwnDriveBox'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
           var bMem = document.getElementById('btnUserPortalMemberHelp');
           if (bMem) bMem.onclick = function () { closeSysCenter(); openMemberContributionGuideModal(); };
           var bUnl = document.getElementById('btnUserPortalUnlockAdmin');
@@ -14895,18 +15051,33 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         };
 
         // Tab 1: 2-Stream Buttons (forceShow Global Visual Progress Bar!)
+        var _enqueueBusy = false;
         function enqueueStream(taId, streamType) {
+          if (_enqueueBusy) {
+            MOD_01_UTILS.toast('⏳ Đang gửi link vào hàng đợi, vui lòng chờ 2 giây...', 'info');
+            return Promise.resolve({ ok: false, busy: true });
+          }
           var ta = document.getElementById(taId);
-          var lines = (ta ? ta.value : '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+          var rawLines = (ta ? ta.value : '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+          var seenL = {}, lines = [];
+          rawLines.forEach(function (u) {
+            var norm = u.replace(/[?&]si=[^&#]+/gi, '').replace(/[?&]+$/, '');
+            if (!seenL[norm]) { seenL[norm] = true; lines.push(u); }
+          });
           if (!lines.length) {
             MOD_01_UTILS.toast('Hãy dán ít nhất 1 đường link Video hoặc Playlist!', 'warn');
             return Promise.resolve({ ok: false, empty: true });
           }
-          MOD_01_UTILS.toast('Đang lấy tên Playlist & đưa vào hàng đợi FIFO...', 'info');
+          _enqueueBusy = true;
+          var b1 = document.getElementById('btnAddStream1'), b2 = document.getElementById('btnAddStream2');
+          if (b1) b1.disabled = true;
+          if (b2) b2.disabled = true;
+
+          MOD_01_UTILS.toast('⏳ Đang lấy tên Playlist & đưa vào hàng đợi Cloud...', 'info');
           function sendAttempt(tryNo) {
-            return MOD_03_STORAGE.callGas({ action: 'enqueueVideoTasks', urls: lines, streamType: streamType }).then(function (r) {
+            return MOD_03_STORAGE.callGas({ action: 'enqueueVideoTasks', urls: lines, streamType: streamType }, 30000).then(function (r) {
               if ((!r || !r.ok) && tryNo < 2 && /đang bận/i.test(String((r && r.error) || ''))) {
-                MOD_01_UTILS.toast('Máy chủ vừa đồng bộ xong — tự thử đưa vào hàng đợi lần ' + (tryNo + 1) + '...', 'info');
+                MOD_01_UTILS.toast('Máy chủ vừa đồng bộ xong — tự thử lại lần ' + (tryNo + 1) + '...', 'info');
                 return new Promise(function (res) { setTimeout(res, 2200); }).then(function () { return sendAttempt(tryNo + 1); });
               }
               if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi xếp hàng đợi');
@@ -14916,25 +15087,25 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           return sendAttempt(1).then(function (r) {
             if (ta) ta.value = '';
             if (r.duplicateCount > 0) {
-              MOD_01_UTILS.toast('Phát hiện ' + r.duplicateCount + ' link TRÙNG LẶP -> Đã bỏ qua & lưu link kiểm tra trong nút "Trùng Lặp"!', 'warn');
+              MOD_01_UTILS.toast('Phát hiện ' + r.duplicateCount + ' link TRÙNG LẶP -> Đã bỏ qua tự động!', 'warn');
             }
             if (r.addedCount > 0) {
-              MOD_01_UTILS.toast('✅ Đã đưa ' + r.addedCount + ' link vào Hàng Đợi FIFO — PC Worker sẽ tự tải trong ~8 giây!', 'ok');
-              PROGRESS.update({
-                show: true, forceShow: true, stepNum: 1, percent: 10, tone: st.pcWorker.online ? '' : 'warn',
-                phaseTag: 'BƯỚC 1/5: ĐÃ XẾP HÀNG FIFO', eta: st.pcWorker.online ? 'PC tự nhận trong ~8s' : 'Chờ bật PC Worker',
-                detail: 'Đã đưa ' + r.addedCount + ' link vào Hàng Đợi Tuần Tự (FIFO) thành công!' + (r.duplicateCount ? (' Đã chặn ' + r.duplicateCount + ' link trùng.') : ''),
-                subInfo: 'Các Playlist sẽ tự chạy lần lượt #1 -> #2 -> #3 không đè nhau.'
-              });
+              var cd = r.cloudDispatch || null;
+              if (cd && cd.ok) {
+                MOD_01_UTILS.toast('✅ Đã xếp ' + r.addedCount + ' link & ĐÁNH THỨC CLOUD WORKER chạy ngay (bắt đầu tải sau ~30 giây)!', 'ok');
+              } else {
+                MOD_01_UTILS.toast('✅ Đã xếp ' + r.addedCount + ' link vào hàng đợi! Cloud Worker tự quét mỗi 15 phút (hoặc Admin gắn GitHub Token để chạy tức thì 30 giây).', 'ok');
+              }
             }
-            return MOD_03_STORAGE.syncAllWithSheets().then(function (sr) {
-              if (sr.pcWorker) renderPcWorkerStatus(sr.pcWorker);
-              if (sr.automation) renderAutomationHub(sr.automation);
-              return reloadAll();
-            }).then(function () { return r; });
+            return MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).then(function () { return r; });
           }).catch(function (e) {
-            MOD_01_UTILS.toast('Lỗi xếp hàng đợi: ' + e.message, 'err');
+            MOD_01_UTILS.toast('Lỗi thêm hàng đợi: ' + e.message, 'err');
             return { ok: false, error: e.message };
+          }).then(function (res) {
+            _enqueueBusy = false;
+            if (b1) b1.disabled = false;
+            if (b2) b2.disabled = false;
+            return res;
           });
         }
         document.getElementById('btnAddStream1').onclick = function () {
@@ -15332,6 +15503,25 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           bCo.textContent = isCo ? '☁️ Cloud-Only: ĐANG BẬT (Đã khóa PC cũ)' : '💻 Cho phép PC Worker (Bấm khóa)';
           bCo.className = isCo ? 'btn btn-green btn-sm' : 'btn btn-amber btn-sm';
         }
+        // Cap nhat UI OAuth Phuong an B (Admin)
+        var oPill = document.getElementById('hubOAuthPill');
+        var oRuri = document.getElementById('inpOAuthRedirectUri');
+        var oCid = document.getElementById('inpGoogleOAuthClientId');
+        var oCsec = document.getElementById('inpGoogleOAuthClientSecret');
+        if (oPill) {
+          oPill.textContent = auto.googleOAuthConfigured ? '✅ ĐÃ BẬT (Phương Án B)' : 'Chưa cài';
+          oPill.className = auto.googleOAuthConfigured ? 'pill pill-green' : 'pill pill-amber';
+        }
+        var defaultExec = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbz71s6EwKxEJWI2sQCaW9UdEz0bnnNEsbqLDP09jNn0AnTweOT_sQ9iUCzyjmAHbuZlzA/exec').trim();
+        if (oRuri) oRuri.value = auto.googleOAuthRedirectUri || defaultExec;
+        if (oCid && auto.googleOAuthClientId && !oCid.value) oCid.value = auto.googleOAuthClientId;
+        if (oCsec && auto.googleOAuthConfigured && !oCsec.value) oCsec.value = '__KEEP__';
+
+        // Cap nhat UI Kho Google Drive Rieng Cua User hien tai (Tab 1)
+        if (auto.myDriveStatus) renderUserOwnDriveBoxUI(auto.myDriveStatus);
+        // An khung CMD den Windows cua Admin doi voi User thuong cho sach & bao mat
+        var cmdP = document.getElementById('v90LiveCmdPanel');
+        if (cmdP) cmdP.style.display = isCurrentUserVerifiedAdmin() ? 'block' : 'none';
         if (pinPill) {
           pinPill.textContent = auto.adminPinEnabled ? '🔐 Khóa Admin: ĐANG BẬT' : '🔓 Khóa Admin: TẮT';
           pinPill.className = auto.adminPinEnabled ? 'pill pill-green' : 'pill';
@@ -15478,6 +15668,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         bindV80ClinicalSidebarProEvents();
         bindV82ProEvents();
         bindV88MultiUserEvents();
+        bindV90UserDriveEvents();
         var savedU = getCurrentLoggedUser();
         var savedTok = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim();
         if (savedU && savedTok) {
