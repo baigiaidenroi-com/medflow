@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V8.8.0 PRO — Đa Tài Khoản Tách Biệt 100% & Cookie Instant + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V8.9.0 PRO — Admin Command Center, GSheet CRM & Multi-User + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1983,6 +1983,91 @@
       .v88-acc-chip { height: 30px; padding: 0 7px; font-size: 11px; max-width: 105px; overflow: hidden; text-overflow: ellipsis; }
     }
 
+  
+    /* ============================================================================
+     * V8.9.0 PRO: EXECUTIVE FULL-WIDTH ADMIN COMMAND CENTER + INCIDENT INBOX + CRM
+     * ============================================================================ */
+    .v8-sys-modal {
+      width: 96vw !important;
+      max-width: 1380px !important;
+      height: 92vh !important;
+      transition: width .15s ease, height .15s ease, border-radius .15s ease;
+    }
+    .v8-sys-modal.is-fullscreen {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+    }
+    .v8-sys-body {
+      grid-template-columns: 245px minmax(0, 1fr) !important;
+    }
+    .v8-sys-content {
+      min-width: 0 !important;
+      padding: 16px 20px !important;
+    }
+    .v89-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .v89-kpi {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-top: 3.5px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .v89-kpi.k-red { border-top-color: #dc2626; background: #fef2f2; }
+    .v89-kpi.k-amber { border-top-color: #d97706; background: #fffbeb; }
+    .v89-kpi.k-green { border-top-color: #059669; background: #ecfdf5; }
+    .v89-kpi-v { font-size: 22px; font-weight: 900; line-height: 1.15; color: var(--text-main); }
+    .v89-kpi-l { font-size: 11.5px; color: var(--text-sub); font-weight: 700; margin-top: 2px; }
+
+    .v89-inc-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-left: 5px solid #dc2626;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      font-size: 12.5px;
+    }
+    .v89-inc-card.is-resolved {
+      border-left-color: #059669;
+      background: #f0fdf4;
+      opacity: 0.9;
+    }
+    .v89-adm-badge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .v89-adm-badge.show { display: inline-flex; animation: pulseLed 1.5s infinite; }
+    .v89-crm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+    @media (max-width: 900px) {
+      .v8-sys-body { grid-template-columns: minmax(0, 1fr) !important; }
+      .v89-crm-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    body.theme-dark .v89-kpi { background: #1e293b !important; border-color: #334155 !important; }
+    body.theme-dark .v89-inc-card { background: #111827 !important; border-color: #334155 !important; }
+    body.theme-dark .v89-inc-card.is-resolved { background: #052e16 !important; }
+
   </style>
 </head>
 <body>
@@ -1993,7 +2078,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.8.0 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.9.0 PRO</span></div>
         </div>
       </div>
     </div>
@@ -2030,6 +2115,7 @@
         data-tip-outcome="Giữ màn hình lâm sàng sạch thoáng 93% không bị rối mắt bởi thông số kỹ thuật.">
         <span class="v8-sys-dot ok" id="v8SysDot"></span>
         <span id="v8SysStatusText">Hệ Thống</span>
+        <span id="v89AdminAlertBadge" class="v89-adm-badge" title="Số phiếu báo sự cố chưa xử lý từ người dùng">0</span>
         <span>⚙️</span>
       </button>
     </div>
@@ -2430,7 +2516,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 </div>
                 <div class="field" style="margin-bottom:6px;">
                   <label style="font-size:11px;">API Key cá nhân (*Bắt buộc dán mới chạy được hãng này!):</label>
-                  <input id="inpChatSecKey" type="password" class="input" style="font-size:11.5px;" placeholder="sk-or-v1-... / gsk_... / csk-... / ghp_...">
+                  <input id="inpChatSecKey" type="password" autocomplete="new-password" data-lpignore="true" class="input" style="font-size:11.5px;" placeholder="sk-or-v1-... / gsk_... / csk-... / ghp_...">
                 </div>
                 <button type="button" class="btn btn-sm btn-green" id="btnSaveChatSecCfg" style="width:100%;">💾 Lưu Cấu Hình AI Phụ</button>
               </div>
@@ -3258,10 +3344,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.8.0 PRO — Quản Trị Admin)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V8.9.0 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
-        <button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button>
+        <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
       </div>
       <!-- PORTAL AN TOAN DANH CHO USER THUONG KHI ADMIN BAT KHOA PIN -->
       <div id="v8UserSysPortal" style="display:none;padding:18px;overflow-y:auto;flex:1;">
@@ -3274,11 +3360,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <button type="button" class="btn btn-amber" id="btnUserPortalReportIssue">🔔 Báo Sự Cố Cookie / AI Cho Admin Ngay</button>
           <button type="button" class="btn btn-primary" id="btnUserPortalMemberHelp">👑 Tôi Có Tài Khoản Hội Viên YouTube — Cách Gửi Video?</button>
         </div>
+        <div style="margin-bottom:14px;">
+          <strong style="font-size:13px;color:var(--primary);display:block;margin-bottom:6px;">📬 Lịch Sử Báo Lỗi &amp; Phản Hồi Từ Admin</strong>
+          <div id="v89UserMyTicketsBox" class="muted" style="font-size:12px;">Đang tải lịch sử báo cáo của bạn...</div>
+        </div>
         <div style="border-top:1px dashed var(--border-strong);padding-top:12px;margin-bottom:14px;">
           <strong style="font-size:13.5px;color:#065f46;display:block;margin-bottom:6px;">🔐 Đổi Mật Khẩu Tài Khoản Của Tôi &amp; Đăng Xuất</strong>
           <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;max-width:560px;margin-bottom:8px;">
-            <input id="inpUserChgOldPass" type="password" class="input" placeholder="Mật khẩu hiện tại">
-            <input id="inpUserChgNewPass" type="password" class="input" placeholder="Mật khẩu mới (≥4 ký tự)">
+            <input id="inpUserChgOldPass" type="password" autocomplete="new-password" data-lpignore="true" class="input" placeholder="Mật khẩu hiện tại">
+            <input id="inpUserChgNewPass" type="password" autocomplete="new-password" data-lpignore="true" class="input" placeholder="Mật khẩu mới (≥4 ký tự)">
             <button type="button" class="btn btn-green btn-sm" id="btnUserChgPassNow">💾 Đổi MK</button>
           </div>
           <button type="button" class="btn btn-red btn-sm" id="btnUserPortalLogout">🚪 Đăng Xuất Tài Khoản Này</button>
@@ -3294,16 +3384,63 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       </div>
       <div class="v8-sys-body" id="v8AdminSysBody">
         <aside class="v8-sys-tabs" id="v8SysTabs">
-          <button type="button" class="v8-sys-tab active" data-systab="keys">🔑 1. API Keys &amp; AI</button>
-          <button type="button" class="v8-sys-tab" data-systab="radar">📡 2. Radar &amp; Tác Vụ Live</button>
-          <button type="button" class="v8-sys-tab" data-systab="drive">☁️ 3. Drive, Sheets &amp; Auto-AI</button>
-          <button type="button" class="v8-sys-tab" data-systab="logs">🧾 4. Nhật Ký &amp; Trùng Lặp</button>
-          <button type="button" class="v8-sys-tab" data-systab="backup">💾 5. Sao Lưu &amp; Khôi Phục</button>
-          <button type="button" class="v8-sys-tab" data-systab="users">👥 6. Tài Khoản (Tách Biệt)</button>
+          <button type="button" class="v8-sys-tab active" data-systab="overview">📊 1. Tổng Quan &amp; Lỗi Users <span id="v89TabIncBadge" class="v89-adm-badge" style="margin-left:4px;">0</span></button>
+          <button type="button" class="v8-sys-tab" data-systab="users">👥 2. Quản Lý Tài Khoản &amp; GSheet</button>
+          <button type="button" class="v8-sys-tab" data-systab="keys">🔑 3. API Keys &amp; AI</button>
+          <button type="button" class="v8-sys-tab" data-systab="radar">📡 4. Radar &amp; Tác Vụ Live</button>
+          <button type="button" class="v8-sys-tab" data-systab="drive">☁️ 5. Drive, Cookie, Cloud &amp; Auto-AI</button>
+          <button type="button" class="v8-sys-tab" data-systab="logs">🧾 6. Nhật Ký &amp; Trùng Lặp</button>
+          <button type="button" class="v8-sys-tab" data-systab="backup">💾 7. Sao Lưu &amp; Khôi Phục</button>
         </aside>
         <div class="v8-sys-content">
-          <!-- SYS TAB 1: API KEYS & AI -->
-          <div class="v8-sys-pane active" id="sysPane_keys">
+          <!-- SYS TAB 1 (NEW): EXECUTIVE OVERVIEW + USER INCIDENT INBOX + PER-USER ERROR RADAR -->
+          <div class="v8-sys-pane active" id="sysPane_overview">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <div>
+                <h3 style="margin:0;font-size:16px;color:var(--text-main);">🏛️ Bảng Chỉ Huy Tổng Thể &amp; Radar Lỗi Theo Từng User</h3>
+                <span class="muted" style="font-size:12px;">Nhìn 1 giây biết ngay toàn hệ thống có bao nhiêu User, ai đang gặp lỗi tải video/AI, và xử lý ngay phiếu báo sự cố mới nhất.</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-red" id="btnAdmDashCookieQuick">🍪 Quản Lý Cookie 1-Click</button>
+                <a class="btn btn-sm" id="lnkAdmDashIncSheet" href="https://docs.google.com/spreadsheets" target="_blank" rel="noopener" style="display:none;">📊 Sheet 9_BaoCao_SuCo ↗</a>
+                <a class="btn btn-sm" id="lnkAdmDashUsersSheet" href="https://docs.google.com/spreadsheets" target="_blank" rel="noopener" style="display:none;">📋 Sheet 8_TaiKhoan ↗</a>
+                <button type="button" class="btn btn-sm btn-primary" id="btnAdmDashRefresh">🔄 Quét Live Toàn Hệ Thống</button>
+              </div>
+            </div>
+
+            <div id="v89AdminKpiStrip" class="v89-kpi-strip"></div>
+
+            <!-- HOP THU SU CO TU USERS (9_BaoCao_SuCo_Users) -->
+            <div class="card" style="margin-bottom:14px;border-left:4px solid #dc2626;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <div>
+                  <strong style="font-size:14.5px;color:#991b1b;">📬 Hộp Thư Báo Cáo Sự Cố Từ Người Dùng (Sheet <code>9_BaoCao_SuCo_Users</code>)</strong>
+                  <div class="muted" style="font-size:11.5px;">Khi bất kỳ User nào bấm "Báo Sự Cố Cho Admin", phiếu sẽ hiện ngay tại đây kèm thông số chẩn đoán để bạn trả lời &amp; xử lý.</div>
+                </div>
+                <div class="chip-row" id="v89IncFilterChips" style="margin:0;">
+                  <button type="button" class="chip-btn active" data-incf="OPEN">🚨 Chưa xử lý (OPEN)</button>
+                  <button type="button" class="chip-btn" data-incf="ALL">📋 Tất cả phiếu</button>
+                  <button type="button" class="chip-btn" data-incf="RESOLVED">✅ Đã xử lý</button>
+                </div>
+              </div>
+              <div id="v89AdminIncidentsBox"><div class="muted">Đang quét hộp thư sự cố...</div></div>
+            </div>
+
+            <!-- RADAR PHAT HIEN LOI LIVE THEO TUNG USER -->
+            <div class="card" style="border-left:4px solid #2563eb;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <div>
+                  <strong style="font-size:14.5px;color:#1e3a8a;">🔎 Giám Sát Sức Khỏe &amp; Phát Hiện Lỗi Tự Động Theo Từng Tài Khoản</strong>
+                  <div class="muted" style="font-size:11.5px;">Tự động tổng hợp từ toàn bộ 6 bảng dữ liệu (Video lỗi Cookie / Hội viên / AI Retry / Chờ AI) và đồng bộ ngược lên Sheet <code>8_TaiKhoan_Users</code>.</div>
+                </div>
+                <input id="inpAdmDashUserFilter" class="input" style="max-width:240px;font-size:12px;" placeholder="🔍 Lọc tên user hoặc lỗi...">
+              </div>
+              <div id="v89AdminPerUserHealthTable" style="overflow-x:auto;"><div class="muted">Đang quét dữ liệu từng tài khoản...</div></div>
+            </div>
+          </div>
+
+          <!-- SYS TAB 3: API KEYS & AI -->
+          <div class="v8-sys-pane" id="sysPane_keys">
             <div style="margin-bottom:10px;padding:9px 12px;background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;">
               <div class="key-led-bar" id="gpKeyLedStrip"
         data-tip-title="Đèn Trạng Thái Dàn API Key (An Toàn — Không Lộ Mã)"
@@ -3468,7 +3605,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         </div>
         <div class="field">
           <label>Mật khẩu Secret (tùy chọn):</label>
-          <input id="inpAppSecret" type="password" class="input" placeholder="Để trống nếu chưa cài">
+          <input id="inpAppSecret" type="password" autocomplete="new-password" data-lpignore="true" class="input" placeholder="Để trống nếu chưa cài">
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" id="btnSaveGas">Lưu Kết Nối</button>
@@ -3583,8 +3720,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             <span class="pill pill-purple" style="font-size:10px;">GITHUB ACTIONS</span>
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <input id="inpGhRepoCloud" class="input" style="font-size:12px;padding:5px 8px;flex:1;min-width:140px;" value="baigiaidenroi-com/medflow" placeholder="owner/repo (VD: baigiaidenroi-com/medflow)">
-            <input id="inpGhTokenCloud" type="password" class="input" style="font-size:12px;padding:5px 8px;flex:1;min-width:140px;" placeholder="GitHub PAT (ghp_... / github_pat_...)">
+            <input id="inpGhRepoCloud" class="input" autocomplete="off" data-lpignore="true" style="font-size:12px;padding:5px 8px;flex:1;min-width:140px;" value="baigiaidenroi-com/medflow" placeholder="owner/repo (VD: baigiaidenroi-com/medflow)">
+            <input id="inpGhTokenCloud" type="password" autocomplete="new-password" data-lpignore="true" class="input" style="font-size:12px;padding:5px 8px;flex:1;min-width:140px;" placeholder="GitHub PAT (ghp_... / github_pat_...)">
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn btn-purple btn-sm" id="btnSaveCloudCfg" style="flex:1;">💾 Lưu Cấu Hình Cloud</button>
@@ -3601,7 +3738,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             <span class="pill" id="hubAdminPinPill" style="font-size:10px;">🔓 TẮT</span>
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <input id="inpAdminPinLocal" type="password" class="input" style="font-size:12px;padding:5px 8px;flex:1;min-width:130px;" placeholder="Nhập Mã PIN Admin (≥4 ký tự)...">
+            <input id="inpAdminPinLocal" type="password" autocomplete="new-password" data-lpignore="true" class="input" style="font-size:12px;padding:5px 8px;flex:1;min-width:130px;" placeholder="Nhập Mã PIN Admin (≥4 ký tự)...">
             <button type="button" class="btn btn-primary btn-sm" id="btnUnlockAdminPin">🔑 Xác Thực Máy Này</button>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -3670,37 +3807,67 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         </div>
       </div>
     </div>
-  
-            </div>
-          </div>
+  </div>
 
-          <!-- SYS TAB 6: QUAN LY TAI KHOAN DA USER TACH BIET 100% (ADMIN ONLY) -->
+          <!-- SYS TAB 2: QUAN LY TAI KHOAN CRM & GSHEET TACH BIET 100% (ADMIN ONLY) -->
           <div class="v8-sys-pane" id="sysPane_users">
-            <div class="safety-banner SAFE_EVIDENCE" style="margin-bottom:10px;">
-              <strong>👥 Chế Độ Đa Tài Khoản Tách Biệt 100% (Multi-Tenant Isolation)</strong><br>
-              <span style="font-size:12px;">Mỗi tài khoản bạn tạo tại đây đều có <strong>Kho Phác Đồ riêng, Hàng Đợi Video riêng, Thư Mục Drive riêng (<code>USERS_WORKSPACES/&lt;username&gt;</code>) và IndexedDB riêng</strong>. Dùng chung 1 link <code>medflow-studio.vercel.app</code> nhưng KHÔNG BAO GIỜ thấy video hay tài liệu của nhau!</span>
-            </div>
-            <div class="card" style="margin-bottom:12px;border-left:4px solid #2563eb;">
-              <h3 style="margin:0 0 8px;font-size:14.5px;color:#1e3a8a;">➕ Tạo Tài Khoản Bác Sĩ / User Mới (Kho Riêng 100%)</h3>
-              <div style="display:grid;grid-template-columns:1fr 1.2fr 1fr auto;gap:7px;align-items:end;">
-                <div class="field" style="margin:0;"><label>Tên đăng nhập (không dấu):</label><input id="inpNewUserUname" class="input" placeholder="VD: bs_minh"></div>
-                <div class="field" style="margin:0;"><label>Tên hiển thị:</label><input id="inpNewUserDname" class="input" placeholder="VD: BS. Nguyễn Minh"></div>
-                <div class="field" style="margin:0;"><label>Mật khẩu ban đầu (≥4 kt):</label><input id="inpNewUserPass" type="text" class="input" placeholder="VD: 123456"></div>
-                <button type="button" class="btn btn-green" id="btnAdminCreateUserNow" style="height:36px;">+ Tạo User</button>
+            <div class="safety-banner SAFE_EVIDENCE" style="margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div>
+                  <strong>👥 Quản Lý Tài Khoản Đa Người Dùng (Tách Biệt 100% • Auto-Sync Google Sheets CRM)</strong><br>
+                  <span style="font-size:12px;">Mỗi tài khoản tự có <strong>Kho Phác Đồ riêng, Hàng Đợi Video riêng, Thư Mục Drive riêng (<code>USERS_WORKSPACES/&lt;username&gt;</code>)</strong> và được tự động lưu, sắp xếp &amp; thống kê khoa học tại Tab <code>8_TaiKhoan_Users</code>.</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <a class="btn btn-sm btn-primary" id="lnkUsersCrmSheet" href="https://docs.google.com/spreadsheets" target="_blank" rel="noopener">📊 Mở Sheet 8_TaiKhoan_Users ↗</a>
+                  <button type="button" class="btn btn-sm btn-green" id="btnAdminSyncCrmSheet">🔄 Chuẩn Hóa &amp; Đồng Bộ GSheet</button>
+                </div>
               </div>
             </div>
+
+            <div class="card" style="margin-bottom:12px;border-left:4px solid #2563eb;">
+              <h3 style="margin:0 0 10px;font-size:14.5px;color:#1e3a8a;">➕ Cấp Tài Khoản Bác Sĩ / User Mới (Tự Tạo Drive Riêng &amp; Lưu CRM GSheet)</h3>
+              <div class="v89-crm-grid">
+                <div class="field" style="margin:0;"><label>1. Tên đăng nhập (không dấu) *:</label><input id="inpNewUserUname" class="input" autocomplete="off" data-lpignore="true" placeholder="VD: bs_minh"></div>
+                <div class="field" style="margin:0;"><label>2. Tên hiển thị *:</label><input id="inpNewUserDname" class="input" autocomplete="off" data-lpignore="true" placeholder="VD: BS. Nguyễn Minh"></div>
+                <div class="field" style="margin:0;"><label>3. Mật khẩu ban đầu (≥4 kt) *:</label><input id="inpNewUserPass" type="text" class="input" autocomplete="off" data-lpignore="true" placeholder="VD: minh2026"></div>
+                <div class="field" style="margin:0;"><label>4. Liên hệ (Zalo / SĐT / Email):</label><input id="inpNewUserContact" class="input" autocomplete="off" placeholder="VD: 0909... / email@gmail.com"></div>
+                <div class="field" style="margin:0;"><label>5. Gói &amp; Quyền (Scale-Up):</label>
+                  <select id="selNewUserPlan" class="select">
+                    <option value="STANDARD">STANDARD (Chuẩn — 80 lượt AI/ngày)</option>
+                    <option value="PRO">PRO (Nâng cao — 200 lượt AI/ngày)</option>
+                    <option value="PREMIUM_MEMBER">PREMIUM_MEMBER (Hội viên — 500 lượt AI/ngày)</option>
+                  </select>
+                </div>
+                <div class="field" style="margin:0;"><label>6. Ghi chú / Chuyên khoa:</label><input id="inpNewUserNotes" class="input" autocomplete="off" placeholder="VD: Khoa Nhi BV Nhi Đồng 1"></div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:8px;align-items:center;">
+                <span class="muted" style="font-size:11.5px;margin-right:auto;">Tự động mã hóa SHA-256 mật khẩu &amp; ẩn cột PasswordHash trên Google Sheets.</span>
+                <button type="button" class="btn btn-green" id="btnAdminCreateUserNow">➕ Tạo Tài Khoản &amp; Cấp Drive Riêng</button>
+              </div>
+            </div>
+
             <div class="card" style="margin-bottom:12px;border-left:4px solid #d97706;">
-              <h3 style="margin:0 0 6px;font-size:14px;color:#92400e;">🔐 Đổi Mật Khẩu Admin Của Bạn</h3>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                <input id="inpAdmOldPass" type="password" class="input" style="max-width:200px;" placeholder="Mật khẩu Admin hiện tại">
-                <input id="inpAdmNewPass" type="password" class="input" style="max-width:220px;" placeholder="Mật khẩu Admin mới (≥4 kt)">
+              <h3 style="margin:0 0 8px;font-size:14px;color:#92400e;">🔐 Đổi Mật Khẩu Admin &amp; Phiên Quản Trị</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <input id="inpAdmOldPass" type="password" autocomplete="new-password" data-lpignore="true" class="input" style="max-width:210px;" placeholder="Mật khẩu Admin hiện tại">
+                <input id="inpAdmNewPass" type="password" autocomplete="new-password" data-lpignore="true" class="input" style="max-width:230px;" placeholder="Mật khẩu Admin mới (≥4 kt)">
                 <button type="button" class="btn btn-amber btn-sm" id="btnAdmChangeOwnPass">💾 Đổi Mật Khẩu Admin</button>
                 <button type="button" class="btn btn-red btn-sm" id="btnAdmLogoutNow" style="margin-left:auto;">🚪 Đăng Xuất Admin</button>
               </div>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
-              <strong style="font-size:13.5px;">📋 Danh Sách Tài Khoản Đang Hoạt Động</strong>
-              <button type="button" class="btn btn-sm" id="btnAdminRefreshUsers">🔄 Tải Lại DS</button>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <strong style="font-size:14px;">📋 Danh Sách Tài Khoản CRM (<span id="v89UsersTotalCnt">0</span> tài khoản)</strong>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <input id="inpAdminUserSearch" class="input" style="width:210px;font-size:12px;padding:4px 8px;" placeholder="🔍 Tìm tên, @user, SĐT...">
+                <select id="selAdminUserFilter" class="select" style="width:auto;font-size:12px;padding:4px 8px;">
+                  <option value="ALL">Tất cả trạng thái</option>
+                  <option value="ACTIVE">Đang hoạt động</option>
+                  <option value="LOCKED">Đang khóa</option>
+                  <option value="HAS_ERR">Đang có lỗi</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-primary" id="btnAdminRefreshUsers">🔄 Tải Lại DS</button>
+              </div>
             </div>
             <div id="adminUsersListBox"><div class="muted">Đang tải danh sách tài khoản...</div></div>
           </div>
@@ -3810,7 +3977,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V8.8.0_MULTIUSER_ISOLATED_PRO',
+      BUILD_ID: 'MEDFLOW_V8.9.0_ADMIN_COMMAND_CENTER_PRO',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -6288,9 +6455,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '</div>' +
           '</div>' +
           '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:10px;font-size:12px;">' +
-            '<strong>📋 Cách xuất Cookie sống dai &amp; dùng được tiện ích trong Ẩn danh:</strong><br>' +
-            '• <em>Mẹo bật tiện ích trong Ẩn danh (chỉ làm 1 lần):</em> Mở tab thường gõ <code>chrome://extensions</code> → bấm <strong>Chi tiết (Details)</strong> ở <strong>Get cookies.txt LOCALLY</strong> → bật công tắc <strong>Cho phép ở chế độ ẩn danh (Allow in Incognito)</strong>.<br>' +
-            '• <em>3 bước lấy file:</em> (1) Mở <strong>Ẩn danh (Ctrl+Shift+N)</strong> đăng nhập tài khoản YouTube phụ → (2) Bấm biểu tượng mảnh ghép 🧩 góc trên phải → <strong>Get cookies.txt LOCALLY</strong> → <strong>Export</strong> → (3) <strong>Đóng thẳng cửa sổ Ẩn danh (KHÔNG bấm Đăng xuất)</strong> rồi chọn file <code>cookies.txt</code> bên dưới.' +
+            '<strong>📋 Cách xuất Cookie sống dai &amp; DỄ NHẤT (Khuyên dùng Chrome Profile riêng thay vì Ẩn danh!):</strong><br>' +
+            '• <strong>Cách 1 — Chrome Profile riêng (Khuyên dùng, tiện ích chạy sẵn 100%):</strong> (1) Tạo 1 Profile Chrome phụ riêng tên <em>"YouTube Cookie Bot"</em> và đăng nhập 1 tài khoản Gmail phụ → (2) Cài <strong>Get cookies.txt LOCALLY</strong> ngay trên Profile đó → (3) Vào <code>youtube.com</code> bấm <strong>Export</strong> tải file <code>cookies.txt</code> → (4) <strong>Đóng hẳn cửa sổ Profile đó lại (KHÔNG bấm Đăng xuất, và không dùng Profile đó lướt YouTube nữa</strong> để Google không xoay vòng làm chết cookie!).<br>' +
+            '• <em>Lưu ý kỹ thuật:</em> Khi đóng cửa sổ Profile phụ hoặc Ẩn danh mà KHÔNG bấm Đăng xuất, Google vẫn giữ nguyên phiên sống trên máy chủ nên Cookie dùng được lâu. Nếu bạn vẫn tiếp tục mở YouTube trên cùng Profile đó, trình duyệt sẽ tự đổi mã bảo mật mới khiến bản file đã xuất bị hết hạn sớm.' +
           '</div>' +
           (isPinOn && !hasPinLocal ? '<div class="field"><label style="color:#dc2626;">🔐 Nhập Mã PIN Quản Trị Admin để lưu Cookie:</label><input id="inpCkAdminPin" type="password" class="input" placeholder="Nhập Mã PIN Admin..."></div>' : '') +
           '<div class="field"><label>📂 Chọn trực tiếp file <code>cookies.txt</code> từ máy tính:</label><input type="file" id="inpCookieFilePick" accept=".txt" class="input" style="padding:6px;"></div>' +
@@ -11078,15 +11245,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var bKeyChip = document.getElementById('v87LiveKeysChip');
         if (bKeyChip) bKeyChip.onclick = function () { openSysCenter('keys'); };
         var bNotAdm = document.getElementById('btnV87NotifyAdmin');
-        if (bNotAdm) bNotAdm.onclick = function () {
-          var b = this; b.disabled = true; b.textContent = '⏳ Đang báo Admin...';
-          var errs = collectAllVideoErrorsDetail();
-          var detail = 'Phát hiện ' + errs.length + ' video lỗi (Cookie: ' + errs.filter(function (e) { return e.category === 'COOKIE'; }).length + ', Hội viên: ' + errs.filter(function (e) { return e.category === 'MEMBER'; }).length + ') trên ' + window.location.host;
-          MOD_03_STORAGE.callGas({ action: 'reportSystemIssueToAdmin', issueType: 'COOKIE_OR_KEY_DIE', detail: detail }).then(function (r) {
-            b.disabled = false; b.textContent = '🔔 Báo Admin Ngay';
-            MOD_01_UTILS.toast((r && r.message) || 'Đã gửi báo lỗi cho Admin!', (r && r.ok) ? 'ok' : 'warn');
-          }).catch(function (e) { b.disabled = false; b.textContent = '🔔 Báo Admin Ngay'; MOD_01_UTILS.toast(e.message, 'err'); });
-        };
+        if (bNotAdm) bNotAdm.onclick = openUserReportIssueModal;
 
         var bHideSideIn = document.getElementById('btnHideSidebarInside');
         if (bHideSideIn) bHideSideIn.onclick = function () {
@@ -11207,18 +11366,209 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         else activateV8Workspace('ws_vault');
       }
 
+      var _v89DashCache = null;
+      var _v89IncFilter = 'OPEN';
+
       function switchSysCenterTab(tabKey) {
-        v8St.activeSysTab = tabKey || 'keys';
+        v8St.activeSysTab = tabKey || 'overview';
         Array.prototype.forEach.call(document.querySelectorAll('#v8SysTabs .v8-sys-tab'), function (b) {
           b.classList.toggle('active', b.getAttribute('data-systab') === v8St.activeSysTab);
         });
-        ['keys', 'radar', 'drive', 'logs', 'backup', 'users'].forEach(function (k) {
+        ['overview', 'users', 'keys', 'radar', 'drive', 'logs', 'backup'].forEach(function (k) {
           var p = document.getElementById('sysPane_' + k);
           if (p) p.classList.toggle('active', k === v8St.activeSysTab);
         });
+        if (v8St.activeSysTab === 'overview') loadAndRenderAdminCommandDashboard();
+        if (v8St.activeSysTab === 'users') loadAndRenderAdminUsersUI();
         if (v8St.activeSysTab === 'backup') renderBackupStatsUI();
         if (v8St.activeSysTab === 'radar') renderMissionControlRadar();
-        if (v8St.activeSysTab === 'users') loadAndRenderAdminUsersUI();
+      }
+
+      function updateAdminIncidentBadges(openCnt) {
+        var n = Math.max(0, Number(openCnt || 0));
+        var b1 = document.getElementById('v89AdminAlertBadge');
+        var b2 = document.getElementById('v89TabIncBadge');
+        [b1, b2].forEach(function (el) {
+          if (!el) return;
+          el.textContent = String(n);
+          el.classList.toggle('show', n > 0 && isCurrentUserVerifiedAdmin());
+        });
+      }
+
+      function renderAdminCommandDashboardData(data) {
+        _v89DashCache = data;
+        var t = data.totals || {};
+        updateAdminIncidentBadges(t.openIncidents || 0);
+
+        var lnkI = document.getElementById('lnkAdmDashIncSheet');
+        if (lnkI && data.incidentsSheetUrl) { lnkI.href = data.incidentsSheetUrl; lnkI.style.display = 'inline-flex'; }
+        var lnkU = document.getElementById('lnkAdmDashUsersSheet');
+        if (lnkU && data.usersSheetUrl) { lnkU.href = data.usersSheetUrl; lnkU.style.display = 'inline-flex'; }
+        var lnkCrm = document.getElementById('lnkUsersCrmSheet');
+        if (lnkCrm && data.usersSheetUrl) { lnkCrm.href = data.usersSheetUrl; }
+
+        var ckMeta = data.cookieVaultMeta || {};
+        var ckOk = Boolean(ckMeta.hasServerCookie && ckMeta.liveStatus !== 'DEAD');
+        var kpiBox = document.getElementById('v89AdminKpiStrip');
+        if (kpiBox) {
+          kpiBox.innerHTML =
+            '<div class="v89-kpi"><div class="v89-kpi-v">' + (t.activeUsers || 0) + '/' + (t.totalUsers || 0) + '</div><div class="v89-kpi-l">👥 Tài Khoản Hoạt Động</div></div>' +
+            '<div class="v89-kpi k-green"><div class="v89-kpi-v">' + (t.totalCards || 0) + '</div><div class="v89-kpi-l">📖 Tổng Giáo Trình Toàn Hệ Thống</div></div>' +
+            '<div class="v89-kpi"><div class="v89-kpi-v">' + (t.totalWaitAi || 0) + '</div><div class="v89-kpi-l">🤖 Tổng Bài Chờ AI (Mọi User)</div></div>' +
+            '<div class="v89-kpi ' + ((t.openIncidents || 0) > 0 ? 'k-red' : 'k-green') + '"><div class="v89-kpi-v" style="color:' + ((t.openIncidents || 0) > 0 ? '#dc2626' : '#059669') + ';">' + (t.openIncidents || 0) + '</div><div class="v89-kpi-l">📬 Phiếu Báo Lỗi Chưa Xử Lý</div></div>' +
+            '<div class="v89-kpi ' + ((t.totalUserErrors || 0) > 0 ? 'k-amber' : 'k-green') + '"><div class="v89-kpi-v" style="color:' + ((t.totalUserErrors || 0) > 0 ? '#b45309' : '#059669') + ';">' + (t.totalUserErrors || 0) + '</div><div class="v89-kpi-l">⚠️ Video / AI Lỗi Toàn Hệ Thống</div></div>' +
+            '<div class="v89-kpi ' + (ckOk ? 'k-green' : 'k-red') + '"><div class="v89-kpi-v" style="font-size:15px;">' + (ckOk ? '🟢 LIVE / SẴN SÀNG' : '🔴 CẦN CẬP NHẬT') + '</div><div class="v89-kpi-l">🍪 Cookie YouTube Máy Chủ</div></div>';
+        }
+
+        // 1. Render Incident Inbox
+        var incBox = document.getElementById('v89AdminIncidentsBox');
+        if (incBox) {
+          var allInc = Array.isArray(data.incidents) ? data.incidents : [];
+          var fltInc = allInc.filter(function (tk) {
+            var stt = String(tk.Status || 'OPEN').toUpperCase();
+            if (_v89IncFilter === 'OPEN') return stt === 'OPEN';
+            if (_v89IncFilter === 'RESOLVED') return stt === 'RESOLVED';
+            return true;
+          });
+          if (!fltInc.length) {
+            incBox.innerHTML = '<div class="muted" style="padding:12px;text-align:center;background:var(--bg-soft);border-radius:8px;">✅ Không có phiếu báo sự cố nào trong mục này!</div>';
+          } else {
+            incBox.innerHTML = fltInc.map(function (tk) {
+              var isRes = String(tk.Status || '').toUpperCase() === 'RESOLVED';
+              return '<div class="v89-inc-card ' + (isRes ? 'is-resolved' : '') + '">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">' +
+                  '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
+                    '<span class="pill ' + (isRes ? 'pill-green' : 'pill-red') + '">' + (isRes ? '✅ ĐÃ XỬ LÝ' : '🚨 MỚI (OPEN)') + '</span>' +
+                    '<span class="pill pill-purple">' + MOD_01_UTILS.esc(tk.IssueType || 'SỰ CỐ') + '</span>' +
+                    '<strong>👤 ' + MOD_01_UTILS.esc(tk.DisplayName || tk.Username) + ' (@' + MOD_01_UTILS.esc(tk.Username) + ')</strong>' +
+                  '</div>' +
+                  '<span class="muted" style="font-size:11px;">' + MOD_01_UTILS.esc(String(tk.CreatedAt || '').slice(0, 16).replace('T', ' ')) + ' • ' + MOD_01_UTILS.esc(tk.TicketID) + '</span>' +
+                '</div>' +
+                '<div style="margin-bottom:5px;font-weight:600;">' + MOD_01_UTILS.esc(tk.Message || '') + '</div>' +
+                (tk.AutoDiagnostics ? ('<div class="muted" style="font-size:11px;background:var(--bg-soft);padding:4px 7px;border-radius:5px;margin-bottom:6px;">🔧 Chẩn đoán tự động: ' + MOD_01_UTILS.esc(tk.AutoDiagnostics) + '</div>') : '') +
+                (tk.AdminReply ? ('<div style="font-size:12px;color:#065f46;margin-bottom:6px;">💬 <strong>Admin đã trả lời:</strong> ' + MOD_01_UTILS.esc(tk.AdminReply) + '</div>') : '') +
+                '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+                  (!isRes ? ('<input type="text" class="input" data-inc-reply-inp="' + MOD_01_UTILS.esc(tk.TicketID) + '" style="flex:1;min-width:180px;font-size:12px;padding:4px 8px;" placeholder="Nhập phản hồi cho user (VD: Admin đã thay Cookie mới, bạn bấm Resume nhé!)">' +
+                    '<button type="button" class="btn btn-sm btn-green" data-inc-resolve="' + MOD_01_UTILS.esc(tk.TicketID) + '">✅ Trả Lời &amp; Đóng Phiếu</button>') : '') +
+                  '<button type="button" class="btn btn-sm btn-red" data-inc-del="' + MOD_01_UTILS.esc(tk.TicketID) + '">🗑️ Xóa</button>' +
+                '</div>' +
+              '</div>';
+            }).join('');
+
+            Array.prototype.forEach.call(incBox.querySelectorAll('[data-inc-resolve]'), function (b) {
+              b.onclick = function () {
+                var tid = this.getAttribute('data-inc-resolve');
+                var rInp = incBox.querySelector('[data-inc-reply-inp="' + tid + '"]');
+                var rTxt = rInp ? rInp.value.trim() : 'Admin đã kiểm tra và xử lý xong!';
+                b.disabled = true; b.textContent = '⏳...';
+                MOD_03_STORAGE.callGas({ action: 'adminResolveIncident', ticketId: tid, status: 'RESOLVED', adminReply: rTxt || 'Admin đã xử lý xong!' }).then(function (r) {
+                  MOD_01_UTILS.toast((r && r.message) || 'Đã đóng phiếu sự cố!', 'ok');
+                  loadAndRenderAdminCommandDashboard();
+                }).catch(function (e) { b.disabled = false; b.textContent = '✅ Trả Lời & Đóng Phiếu'; MOD_01_UTILS.toast(e.message, 'err'); });
+              };
+            });
+            Array.prototype.forEach.call(incBox.querySelectorAll('[data-inc-del]'), function (b) {
+              b.onclick = function () {
+                var tid = this.getAttribute('data-inc-del');
+                if (!confirm('Xóa vĩnh viễn phiếu báo cáo ' + tid + '?')) return;
+                MOD_03_STORAGE.callGas({ action: 'adminDeleteIncident', ticketId: tid }).then(function () {
+                  MOD_01_UTILS.toast('Đã xóa phiếu báo cáo.', 'info');
+                  loadAndRenderAdminCommandDashboard();
+                }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+              };
+            });
+          }
+        }
+
+        // 2. Render Per-User Live Health Table
+        var tblWrap = document.getElementById('v89AdminPerUserHealthTable');
+        var qU = (document.getElementById('inpAdmDashUserFilter') && document.getElementById('inpAdmDashUserFilter').value || '').trim().toLowerCase();
+        if (tblWrap) {
+          var usersArr = (data.users || []).filter(function (u) {
+            if (!qU) return true;
+            return (u.displayName + ' ' + u.username + ' ' + u.contactInfo + ' ' + u.lastErrorSummary + ' ' + u.planTier).toLowerCase().indexOf(qU) !== -1;
+          });
+          tblWrap.innerHTML = '<table class="data-table"><thead><tr><th>Tài Khoản &amp; Gói</th><th>Kho Phác Đồ</th><th>Hàng Đợi Video</th><th>Phát Hiện Lỗi Live</th><th>Chi Tiết Lỗi Mới Nhất</th><th>Thao Tác Nhanh</th></tr></thead><tbody>' +
+            usersArr.map(function (u) {
+              var s = u.stats || {};
+              var hasErr = u.totalErrors > 0 || (s.openTickets || 0) > 0;
+              return '<tr style="' + (hasErr ? 'background:#fffbeb;' : '') + '">' +
+                '<td><strong>' + (u.role === 'ADMIN' ? '👑 ' : '👤 ') + MOD_01_UTILS.esc(u.displayName) + '</strong><br><span class="pill">@' + MOD_01_UTILS.esc(u.username) + '</span> <span class="pill pill-purple">' + MOD_01_UTILS.esc(u.planTier) + '</span>' + (u.contactInfo ? ('<div class="muted" style="font-size:11px;margin-top:2px;">📞 ' + MOD_01_UTILS.esc(u.contactInfo) + '</div>') : '') + '</td>' +
+                '<td><strong>' + (s.cardsDone || 0) + '</strong> xong' + ((s.cardsWaitAi || 0) > 0 ? ('<br><span class="pill pill-amber">⏳ ' + s.cardsWaitAi + ' chờ AI</span>') : '') + '</td>' +
+                '<td><strong>' + (s.queueTotal || 0) + '</strong> list' + ((s.queueActive || 0) > 0 ? ('<br><span class="pill pill-blue">⚡ ' + s.queueActive + ' đang tải</span>') : '') + '</td>' +
+                '<td>' +
+                  (u.totalErrors === 0 && !(s.openTickets > 0)
+                    ? '<span class="pill pill-green">✅ Khỏe (0 lỗi)</span>'
+                    : ((s.vidErrCookie > 0 ? '<span class="pill pill-red" style="margin:1px;">🍪 Cookie: ' + s.vidErrCookie + '</span> ' : '') +
+                       (s.vidErrMember > 0 ? '<span class="pill pill-purple" style="margin:1px;">🔒 Hội viên: ' + s.vidErrMember + '</span> ' : '') +
+                       (s.vidErrOther > 0 ? '<span class="pill pill-amber" style="margin:1px;">⚠️ Khác: ' + s.vidErrOther + '</span> ' : '') +
+                       (s.cardsRetryAi > 0 ? '<span class="pill pill-red" style="margin:1px;">🤖 AI lỗi: ' + s.cardsRetryAi + '</span> ' : '') +
+                       (s.openTickets > 0 ? '<span class="pill pill-red" style="margin:1px;">📬 ' + s.openTickets + ' phiếu</span>' : ''))) +
+                '</td>' +
+                '<td class="muted" style="max-width:220px;font-size:11.5px;">' + MOD_01_UTILS.esc(u.lastErrorSummary || '—') + '</td>' +
+                '<td style="white-space:nowrap;">' +
+                  (u.driveWorkspaceUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(u.driveWorkspaceUrl) + '" target="_blank" rel="noopener">📂 Drive ↗</a> ') : '') +
+                  ((s.cardsWaitAi || 0) > 0 ? ('<button type="button" class="btn btn-sm btn-green" data-adm-runai="' + MOD_01_UTILS.esc(u.userId) + '">⚡ Bù AI</button>') : '') +
+                '</td>' +
+              '</tr>';
+            }).join('') + '</tbody></table>';
+
+          Array.prototype.forEach.call(tblWrap.querySelectorAll('[data-adm-runai]'), function (b) {
+            b.onclick = function () {
+              var tid = this.getAttribute('data-adm-runai');
+              b.disabled = true; b.textContent = '⏳...';
+              MOD_03_STORAGE.callGas({ action: 'adminRunAiForUser', targetUserId: tid }, 120000).then(function (r) {
+                b.disabled = false; b.textContent = '⚡ Bù AI';
+                MOD_01_UTILS.toast((r && r.message) || 'Đã chạy bù AI!', (r && r.ok) ? 'ok' : 'err');
+                loadAndRenderAdminCommandDashboard();
+              }).catch(function (e) { b.disabled = false; b.textContent = '⚡ Bù AI'; MOD_01_UTILS.toast(e.message, 'err'); });
+            };
+          });
+        }
+      }
+
+      function loadAndRenderAdminCommandDashboard() {
+        var incBox = document.getElementById('v89AdminIncidentsBox');
+        if (incBox && !_v89DashCache) incBox.innerHTML = '<div class="muted">⏳ Đang quét toàn bộ tài khoản, lỗi video/AI &amp; hộp thư sự cố...</div>';
+        MOD_03_STORAGE.callGas({ action: 'adminGetCommandDashboard' }, 30000).then(function (r) {
+          if (!r || !r.ok) throw new Error((r && r.error) || 'Không tải được bảng chỉ huy Admin.');
+          renderAdminCommandDashboardData(r);
+        }).catch(function (e) {
+          if (incBox) incBox.innerHTML = '<div style="color:#dc2626;font-weight:700;">❌ ' + MOD_01_UTILS.esc(e.message) + '</div>';
+        });
+      }
+
+      function openUserReportIssueModal() {
+        var errs = collectAllVideoErrorsDetail();
+        var waitAi = (st.cards || []).filter(function (c) { var s = String(c.Status || '').toUpperCase(); return s === 'READY_FOR_AI' || s === 'RETRY_AI'; }).length;
+        var diagStr = 'Build=' + MOD_00_CONFIG.BUILD_ID + ' | Cards=' + (st.cards || []).length + ' | WaitAI=' + waitAi + ' | VidErr=' + errs.length + ' (Cookie=' + errs.filter(function (e) { return e.category === 'COOKIE'; }).length + ', Member=' + errs.filter(function (e) { return e.category === 'MEMBER'; }).length + ') | Mobile=' + (window.innerWidth <= 860 ? 'YES' : 'NO');
+        var body =
+          '<div class="field"><label>1. Chọn loại sự cố bạn đang gặp:</label>' +
+            '<select id="selRepIssueType" class="select">' +
+              '<option value="COOKIE_DIE">🍪 Lỗi tải video YouTube / Báo Cookie 18+ hết hạn</option>' +
+              '<option value="AI_ERROR">🤖 Lỗi AI không chạy / Báo hết lượt API Key</option>' +
+              '<option value="MEMBER_VIDEO">👑 Cần hỗ trợ tải Video Hội Viên (Members-Only)</option>' +
+              '<option value="UI_OR_SEARCH">📱 Lỗi hiển thị giao diện / Tìm kiếm</option>' +
+              '<option value="FEATURE_REQUEST">💡 Đề xuất thêm tính năng mới</option>' +
+            '</select></div>' +
+          '<div class="field"><label>2. Mô tả ngắn (dán link video lỗi nếu có):</label>' +
+            '<textarea id="inpRepIssueMsg" class="textarea" rows="3" placeholder="VD: Playlist Siêu âm tim bị báo lỗi Cookie từ video #15, nhờ Admin cập nhật giúp..."></textarea></div>' +
+          '<div class="muted" style="font-size:11px;background:var(--bg-soft);padding:6px 8px;border-radius:6px;">🔧 Hệ thống tự đính kèm chẩn đoán: <code>' + MOD_01_UTILS.esc(diagStr) + '</code></div>';
+        openModal('🔔 Gửi Báo Cáo Sự Cố Trực Tiếp Tới Admin Command Center', body,
+          '<button type="button" class="btn btn-red" id="btnSubmitUserIssueNow">🚀 Gửi Báo Cáo Cho Admin Ngay</button>');
+
+        var bSend = document.getElementById('btnSubmitUserIssueNow');
+        if (bSend) bSend.onclick = function () {
+          var tp = document.getElementById('selRepIssueType').value;
+          var msg = (document.getElementById('inpRepIssueMsg').value || '').trim() || ('Báo lỗi tự động: ' + tp);
+          bSend.disabled = true; bSend.textContent = '⏳ Đang gửi lên Hộp Thư Admin...';
+          MOD_03_STORAGE.callGas({ action: 'reportSystemIssueToAdmin', issueType: tp, detail: msg, autoDiagnostics: diagStr }, 22000).then(function (r) {
+            bSend.disabled = false; bSend.textContent = '🚀 Gửi Báo Cáo Cho Admin Ngay';
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi gửi báo cáo');
+            MOD_01_UTILS.toast(r.message, 'ok');
+            closeModal();
+          }).catch(function (e) { bSend.disabled = false; bSend.textContent = '🚀 Gửi Báo Cáo Cho Admin Ngay'; MOD_01_UTILS.toast(e.message, 'err'); });
+        };
       }
 
       function getCurrentLoggedUser() {
@@ -11270,55 +11620,104 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         MOD_01_UTILS.toast('Đã đăng xuất an toàn!', 'info');
       }
 
-      function loadAndRenderAdminUsersUI() {
+      function renderAdminUsersCrmList(usersList) {
         var box = document.getElementById('adminUsersListBox');
         if (!box) return;
-        box.innerHTML = '<div class="muted">⏳ Đang tải danh sách tài khoản...</div>';
-        MOD_03_STORAGE.callGas({ action: 'adminListUsers' }, 20000).then(function (r) {
-          if (!r || !r.ok) throw new Error((r && r.error) || 'Không tải được danh sách tài khoản.');
-          var list = r.users || [];
-          box.innerHTML = list.map(function (u) {
-            var isA = u.role === 'ADMIN';
-            var cls = isA ? 'is-admin' : (!u.isActive ? 'is-locked' : '');
-            return '<div class="v88-user-row ' + cls + '">' +
-              '<div>' +
-                '<div><strong>' + (isA ? '👑 ' : '👤 ') + MOD_01_UTILS.esc(u.displayName) + '</strong> <span class="pill">@' + MOD_01_UTILS.esc(u.username) + '</span> ' +
-                  '<span class="pill ' + (isA ? 'pill-amber' : 'pill-blue') + '">' + u.role + '</span> ' +
-                  (u.isActive ? '<span class="pill pill-green">Hoạt động</span>' : '<span class="pill pill-red">Đang khóa</span>') +
-                '</div>' +
-                '<div class="muted" style="font-size:11.5px;margin-top:3px;">📖 Kho riêng: <strong>' + u.cardCount + ' giáo trình</strong> • 🎬 Hàng đợi: <strong>' + u.queueCount + '</strong>' +
-                  (u.lastLoginAt ? (' • Đăng nhập gần nhất: ' + MOD_01_UTILS.esc(u.lastLoginAt.slice(0, 16).replace('T', ' '))) : '') +
-                '</div>' +
-              '</div>' +
-              '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
-                '<button type="button" class="btn btn-sm" data-ureset="' + MOD_01_UTILS.esc(u.userId) + '">🔑 Đổi MK</button>' +
-                (u.userId !== 'admin' ? ('<button type="button" class="btn btn-sm ' + (u.isActive ? 'btn-red' : 'btn-green') + '" data-utog="' + MOD_01_UTILS.esc(u.userId) + '" data-unext="' + (u.isActive ? '0' : '1') + '">' + (u.isActive ? '🔒 Khóa' : '🔓 Mở') + '</button>') : '') +
-              '</div>' +
-            '</div>';
-          }).join('');
+        var q = (document.getElementById('inpAdminUserSearch') && document.getElementById('inpAdminUserSearch').value || '').trim().toLowerCase();
+        var flt = (document.getElementById('selAdminUserFilter') && document.getElementById('selAdminUserFilter').value) || 'ALL';
+        var cntEl = document.getElementById('v89UsersTotalCnt');
+        if (cntEl) cntEl.textContent = String((usersList || []).length);
 
-          Array.prototype.forEach.call(box.querySelectorAll('[data-ureset]'), function (b) {
-            b.onclick = function () {
-              var tid = this.getAttribute('data-ureset');
-              var np = prompt('Nhập mật khẩu mới (≥4 ký tự) cho tài khoản "' + tid + '":');
-              if (!np || np.trim().length < 4) return;
-              MOD_03_STORAGE.callGas({ action: 'adminUpdateUser', targetUserId: tid, newPassword: np.trim() }).then(function (ur) {
-                MOD_01_UTILS.toast((ur && ur.message) || 'Đã đổi mật khẩu!', (ur && ur.ok) ? 'ok' : 'err');
-              }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
-            };
-          });
-          Array.prototype.forEach.call(box.querySelectorAll('[data-utog]'), function (b) {
-            b.onclick = function () {
-              var tid = this.getAttribute('data-utog');
-              var nextAct = this.getAttribute('data-unext') === '1';
-              MOD_03_STORAGE.callGas({ action: 'adminUpdateUser', targetUserId: tid, isActive: nextAct }).then(function (ur) {
-                MOD_01_UTILS.toast((ur && ur.message) || 'Đã cập nhật!', (ur && ur.ok) ? 'ok' : 'err');
-                loadAndRenderAdminUsersUI();
-              }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
-            };
-          });
+        var list = (usersList || []).filter(function (u) {
+          if (flt === 'ACTIVE' && !u.isActive) return false;
+          if (flt === 'LOCKED' && u.isActive) return false;
+          if (flt === 'HAS_ERR' && !(u.totalErrors > 0)) return false;
+          if (q && (u.displayName + ' ' + u.username + ' ' + u.contactInfo + ' ' + u.notes + ' ' + u.planTier).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        if (!list.length) {
+          box.innerHTML = '<div class="muted" style="padding:12px;text-align:center;">Không có tài khoản nào khớp bộ lọc.</div>';
+          return;
+        }
+        box.innerHTML = list.map(function (u) {
+          var isA = u.role === 'ADMIN';
+          var s = u.stats || {};
+          var cls = isA ? 'is-admin' : (!u.isActive ? 'is-locked' : '');
+          return '<div class="v88-user-row ' + cls + '">' +
+            '<div style="flex:1;min-width:260px;">' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
+                '<strong>' + (isA ? '👑 ' : '👤 ') + MOD_01_UTILS.esc(u.displayName) + '</strong>' +
+                '<span class="pill">@' + MOD_01_UTILS.esc(u.username) + '</span>' +
+                '<span class="pill ' + (isA ? 'pill-amber' : 'pill-purple') + '">' + MOD_01_UTILS.esc(u.planTier || u.role) + '</span>' +
+                (u.isActive ? '<span class="pill pill-green">Hoạt động</span>' : '<span class="pill pill-red">Đang khóa</span>') +
+                (u.totalErrors > 0 ? ('<span class="pill pill-red">⚠️ ' + u.totalErrors + ' lỗi</span>') : '') +
+              '</div>' +
+              '<div class="muted" style="font-size:11.5px;margin-top:4px;">' +
+                '📖 Kho riêng: <strong>' + (s.cardsTotal || 0) + ' bài</strong> (' + (s.cardsWaitAi || 0) + ' chờ AI) • 🎬 Hàng đợi: <strong>' + (s.queueTotal || 0) + '</strong> • Hạn mức AI: <strong>' + (u.dailyAiQuota || 80) + '/ngày</strong>' +
+                (u.contactInfo ? (' • 📞 ' + MOD_01_UTILS.esc(u.contactInfo)) : '') +
+                (u.notes ? (' • 📝 ' + MOD_01_UTILS.esc(u.notes)) : '') +
+                (u.lastLoginAt ? (' • Login cuối: ' + MOD_01_UTILS.esc(u.lastLoginAt.slice(0, 16).replace('T', ' '))) : '') +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+              (u.driveWorkspaceUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(u.driveWorkspaceUrl) + '" target="_blank" rel="noopener">📂 Drive Riêng ↗</a>') : '') +
+              '<button type="button" class="btn btn-sm" data-uedit-plan="' + MOD_01_UTILS.esc(u.userId) + '" data-ucurplan="' + MOD_01_UTILS.esc(u.planTier || 'STANDARD') + '" data-ucurquota="' + (u.dailyAiQuota || 80) + '">⚙️ Gói/Ghi chú</button>' +
+              '<button type="button" class="btn btn-sm" data-ureset="' + MOD_01_UTILS.esc(u.userId) + '">🔑 Đổi MK</button>' +
+              (u.userId !== 'admin' ? ('<button type="button" class="btn btn-sm ' + (u.isActive ? 'btn-red' : 'btn-green') + '" data-utog="' + MOD_01_UTILS.esc(u.userId) + '" data-unext="' + (u.isActive ? '0' : '1') + '">' + (u.isActive ? '🔒 Khóa' : '🔓 Mở') + '</button>') : '') +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        Array.prototype.forEach.call(box.querySelectorAll('[data-uedit-plan]'), function (b) {
+          b.onclick = function () {
+            var tid = this.getAttribute('data-uedit-plan');
+            var curP = this.getAttribute('data-ucurplan') || 'STANDARD';
+            var np = prompt('Nhập Gói mới cho @' + tid + ' (STANDARD / PRO / PREMIUM_MEMBER):', curP);
+            if (!np) return;
+            var nq = prompt('Giới hạn lượt AI/ngày (VD: 80, 200, 500):', this.getAttribute('data-ucurquota') || '80');
+            var nn = prompt('Ghi chú cập nhật (bỏ qua nếu giữ nguyên):', '');
+            var pl = { action: 'adminUpdateUser', targetUserId: tid, planTier: np.trim().toUpperCase(), dailyAiQuota: Number(nq || 80) };
+            if (nn !== null && nn !== '') pl.notes = nn;
+            MOD_03_STORAGE.callGas(pl).then(function (ur) {
+              MOD_01_UTILS.toast((ur && ur.message) || 'Đã cập nhật gói!', (ur && ur.ok) ? 'ok' : 'err');
+              loadAndRenderAdminUsersUI();
+            }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+          };
+        });
+        Array.prototype.forEach.call(box.querySelectorAll('[data-ureset]'), function (b) {
+          b.onclick = function () {
+            var tid = this.getAttribute('data-ureset');
+            var np = prompt('Nhập mật khẩu mới (≥4 ký tự) cho tài khoản "' + tid + '":');
+            if (!np || np.trim().length < 4) return;
+            MOD_03_STORAGE.callGas({ action: 'adminUpdateUser', targetUserId: tid, newPassword: np.trim() }).then(function (ur) {
+              MOD_01_UTILS.toast((ur && ur.message) || 'Đã đổi mật khẩu!', (ur && ur.ok) ? 'ok' : 'err');
+            }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+          };
+        });
+        Array.prototype.forEach.call(box.querySelectorAll('[data-utog]'), function (b) {
+          b.onclick = function () {
+            var tid = this.getAttribute('data-utog');
+            var nextAct = this.getAttribute('data-unext') === '1';
+            MOD_03_STORAGE.callGas({ action: 'adminUpdateUser', targetUserId: tid, isActive: nextAct }).then(function (ur) {
+              MOD_01_UTILS.toast((ur && ur.message) || 'Đã cập nhật!', (ur && ur.ok) ? 'ok' : 'err');
+              loadAndRenderAdminUsersUI();
+            }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+          };
+        });
+      }
+
+      function loadAndRenderAdminUsersUI() {
+        var box = document.getElementById('adminUsersListBox');
+        if (box && !_v89DashCache) box.innerHTML = '<div class="muted">⏳ Đang tải danh sách tài khoản CRM &amp; đồng bộ Google Sheets...</div>';
+        MOD_03_STORAGE.callGas({ action: 'adminGetCommandDashboard' }, 30000).then(function (r) {
+          if (!r || !r.ok) throw new Error((r && r.error) || 'Không tải được danh sách tài khoản.');
+          _v89DashCache = r;
+          var lnkCrm = document.getElementById('lnkUsersCrmSheet');
+          if (lnkCrm && r.usersSheetUrl) lnkCrm.href = r.usersSheetUrl;
+          renderAdminUsersCrmList(r.users || []);
         }).catch(function (e) {
-          box.innerHTML = '<div style="color:#dc2626;font-weight:700;">❌ ' + MOD_01_UTILS.esc(e.message) + '</div>';
+          if (box) box.innerHTML = '<div style="color:#dc2626;font-weight:700;">❌ ' + MOD_01_UTILS.esc(e.message) + '</div>';
         });
       }
 
@@ -11367,17 +11766,51 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var u = (document.getElementById('inpNewUserUname').value || '').trim();
           var d = (document.getElementById('inpNewUserDname').value || '').trim();
           var p = (document.getElementById('inpNewUserPass').value || '').trim();
-          bCreateU.disabled = true; bCreateU.textContent = '⏳...';
-          MOD_03_STORAGE.callGas({ action: 'adminCreateUser', username: u, displayName: d, password: p }).then(function (r) {
-            bCreateU.disabled = false; bCreateU.textContent = '+ Tạo User';
+          var ct = (document.getElementById('inpNewUserContact') && document.getElementById('inpNewUserContact').value || '').trim();
+          var pl = (document.getElementById('selNewUserPlan') && document.getElementById('selNewUserPlan').value) || 'STANDARD';
+          var nt = (document.getElementById('inpNewUserNotes') && document.getElementById('inpNewUserNotes').value || '').trim();
+          bCreateU.disabled = true; bCreateU.textContent = '⏳ Đang tạo & cấp Drive...';
+          MOD_03_STORAGE.callGas({ action: 'adminCreateUser', username: u, displayName: d, password: p, contactInfo: ct, planTier: pl, notes: nt }).then(function (r) {
+            bCreateU.disabled = false; bCreateU.textContent = '➕ Tạo Tài Khoản & Cấp Drive Riêng';
             if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi tạo tài khoản');
-            document.getElementById('inpNewUserUname').value = '';
-            document.getElementById('inpNewUserDname').value = '';
-            document.getElementById('inpNewUserPass').value = '';
+            ['inpNewUserUname', 'inpNewUserDname', 'inpNewUserPass', 'inpNewUserContact', 'inpNewUserNotes'].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ''; });
             MOD_01_UTILS.toast(r.message, 'ok');
             loadAndRenderAdminUsersUI();
-          }).catch(function (e) { bCreateU.disabled = false; bCreateU.textContent = '+ Tạo User'; MOD_01_UTILS.toast(e.message, 'err'); });
+          }).catch(function (e) { bCreateU.disabled = false; bCreateU.textContent = '➕ Tạo Tài Khoản & Cấp Drive Riêng'; MOD_01_UTILS.toast(e.message, 'err'); });
         };
+
+        var bSysFs = document.getElementById('btnToggleSysFullscreen');
+        if (bSysFs) bSysFs.onclick = function () {
+          var m = document.querySelector('#sysCenterOverlay .v8-sys-modal');
+          if (!m) return;
+          var isFs = m.classList.toggle('is-fullscreen');
+          this.textContent = isFs ? '🗗 Thu Nhỏ' : '⛶ Toàn Màn Hình';
+        };
+        var bDashRef = document.getElementById('btnAdmDashRefresh');
+        if (bDashRef) bDashRef.onclick = loadAndRenderAdminCommandDashboard;
+        var bDashCk = document.getElementById('btnAdmDashCookieQuick');
+        if (bDashCk) bDashCk.onclick = openAdminCookieVaultModal;
+        var bSyncCrm = document.getElementById('btnAdminSyncCrmSheet');
+        if (bSyncCrm) bSyncCrm.onclick = function () {
+          bSyncCrm.disabled = true; bSyncCrm.textContent = '⏳ Đang đồng bộ GSheet...';
+          MOD_03_STORAGE.callGas({ action: 'adminSyncUsersSheetFormat' }, 30000).then(function (r) {
+            bSyncCrm.disabled = false; bSyncCrm.textContent = '🔄 Chuẩn Hóa & Đồng Bộ GSheet';
+            if (r && r.ok) { renderAdminCommandDashboardData(r); renderAdminUsersCrmList(r.users || []); MOD_01_UTILS.toast('✅ Đã chuẩn hóa màu & đồng bộ KPI lên Sheet 8_TaiKhoan_Users!', 'ok'); }
+          }).catch(function (e) { bSyncCrm.disabled = false; bSyncCrm.textContent = '🔄 Chuẩn Hóa & Đồng Bộ GSheet'; MOD_01_UTILS.toast(e.message, 'err'); });
+        };
+        Array.prototype.forEach.call(document.querySelectorAll('#v89IncFilterChips [data-incf]'), function (b) {
+          b.onclick = function () {
+            _v89IncFilter = this.getAttribute('data-incf') || 'OPEN';
+            Array.prototype.forEach.call(document.querySelectorAll('#v89IncFilterChips [data-incf]'), function (x) { x.classList.toggle('active', x === b); });
+            if (_v89DashCache) renderAdminCommandDashboardData(_v89DashCache);
+          };
+        });
+        var iDashU = document.getElementById('inpAdmDashUserFilter');
+        if (iDashU) iDashU.oninput = function () { if (_v89DashCache) renderAdminCommandDashboardData(_v89DashCache); };
+        var iCrmS = document.getElementById('inpAdminUserSearch');
+        if (iCrmS) iCrmS.oninput = function () { if (_v89DashCache) renderAdminUsersCrmList(_v89DashCache.users || []); };
+        var sCrmF = document.getElementById('selAdminUserFilter');
+        if (sCrmF) sCrmF.onchange = function () { if (_v89DashCache) renderAdminUsersCrmList(_v89DashCache.users || []); };
 
         var bRefU = document.getElementById('btnAdminRefreshUsers');
         if (bRefU) bRefU.onclick = loadAndRenderAdminUsersUI;
@@ -11459,7 +11892,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '</div>';
           }
           var bRep = document.getElementById('btnUserPortalReportIssue');
-          if (bRep) bRep.onclick = function () { var x = document.getElementById('btnV87NotifyAdmin'); if (x) x.click(); };
+          if (bRep) bRep.onclick = function () { closeSysCenter(); openUserReportIssueModal(); };
+          var tBox = document.getElementById('v89UserMyTicketsBox');
+          if (tBox) {
+            tBox.innerHTML = '⏳ Đang tải lịch sử báo cáo...';
+            MOD_03_STORAGE.callGas({ action: 'userGetMyIncidents' }, 15000).then(function (tr) {
+              var arr = (tr && tr.ok && Array.isArray(tr.incidents)) ? tr.incidents : [];
+              tBox.innerHTML = arr.length ? arr.map(function (tk) {
+                var isR = String(tk.Status || '').toUpperCase() === 'RESOLVED';
+                return '<div style="padding:7px 9px;background:var(--bg-soft);border:1px solid var(--border);border-left:4px solid ' + (isR ? '#059669' : '#d97706') + ';border-radius:7px;margin-bottom:5px;font-size:12px;">' +
+                  '<div><span class="pill ' + (isR ? 'pill-green' : 'pill-amber') + '">' + (isR ? '✅ Đã xử lý' : '⏳ Chờ Admin') + '</span> <strong>' + MOD_01_UTILS.esc(tk.IssueType) + '</strong> <span class="muted">(' + MOD_01_UTILS.esc(String(tk.CreatedAt || '').slice(0, 16).replace('T', ' ')) + ')</span></div>' +
+                  '<div style="margin-top:3px;">' + MOD_01_UTILS.esc(tk.Message) + '</div>' +
+                  (tk.AdminReply ? ('<div style="margin-top:4px;color:#065f46;font-weight:700;">💬 Phản hồi của Admin: ' + MOD_01_UTILS.esc(tk.AdminReply) + '</div>') : '') +
+                '</div>';
+              }).join('') : '<span class="muted">Bạn chưa gửi báo cáo sự cố nào.</span>';
+            }).catch(function () { tBox.innerHTML = '<span class="muted">Không tải được lịch sử báo cáo.</span>'; });
+          }
           var bMem = document.getElementById('btnUserPortalMemberHelp');
           if (bMem) bMem.onclick = function () { closeSysCenter(); openMemberContributionGuideModal(); };
           var bUnl = document.getElementById('btnUserPortalUnlockAdmin');
@@ -11479,7 +11927,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           };
           return;
         }
-        switchSysCenterTab(tabKey || v8St.activeSysTab || 'keys');
+        switchSysCenterTab(tabKey || v8St.activeSysTab || 'overview');
       }
 
       function closeSysCenter() {
@@ -11523,7 +11971,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
 
         // System Control Center Modal
-        document.getElementById('btnOpenSysCenter').onclick = function () { openSysCenter('keys'); };
+        document.getElementById('btnOpenSysCenter').onclick = function () { openSysCenter('overview'); };
         document.getElementById('btnSideSysQuick').onclick = function () { openSysCenter('radar'); };
         document.getElementById('btnCloseSysCenter').onclick = closeSysCenter;
         document.getElementById('sysCenterOverlay').onclick = function (ev) { if (ev.target === this) closeSysCenter(); };
@@ -14829,6 +15277,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }
         var pinPill = document.getElementById('hubAdminPinPill');
         var pinSt = document.getElementById('hubAdminPinStatusTxt');
+        if (auto.openIncidentCount !== undefined) updateAdminIncidentBadges(auto.openIncidentCount);
         if (pinPill) {
           pinPill.textContent = auto.adminPinEnabled ? '🔐 Khóa Admin: ĐANG BẬT' : '🔓 Khóa Admin: TẮT';
           pinPill.className = auto.adminPinEnabled ? 'pill pill-green' : 'pill';
