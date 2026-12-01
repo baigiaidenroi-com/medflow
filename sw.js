@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v933-gemini-notebook-live-fair-queue';
+const CACHE_NAME = 'medflow-full-v934-hotfix-worker-trustedtypes';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

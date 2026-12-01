@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.3.3 PRO — Gemini Notebook Live Fix & Fair Multi-User Queue + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.3.4 PRO — Hotfix Worker Timezone & Gemini Notebook TrustedTypes + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -2209,7 +2209,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.3.3 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.3.4 PRO</span></div>
         </div>
       </div>
     </div>
@@ -3520,7 +3520,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.3.3 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.3.4 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -4234,7 +4234,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.3.3_GEMINI_NOTEBOOK_LIVE_FAIR_QUEUE',
+      BUILD_ID: 'MEDFLOW_V9.3.4_HOTFIX_WORKER_TRUSTEDTYPES',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -10793,7 +10793,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var sumChip = '<span class="pill ' + (liveCnt ? 'pill-green' : 'pill-red') + '" style="font-weight:800;">⚡ ' + liveCnt + ' Tab Live (' + readyCnt + ' Rảnh)</span>';
           box.innerHTML = sumChip + ' ' + chips.join('');
         } else {
-          box.innerHTML = '<span class="nlm-acc-chip off">🔴 Chưa thấy Tab NotebookLM nào — Cài Tampermonkey V9.3.3 &amp; bật Developer Mode Chrome rồi bấm "🚀 Bung Sổ"</span>';
+          box.innerHTML = '<span class="nlm-acc-chip off">🔴 Chưa thấy Tab NotebookLM nào — Cài Tampermonkey V9.3.4 &amp; bật Developer Mode Chrome rồi bấm "🚀 Bung Sổ"</span>';
         }
       }
 
