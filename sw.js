@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v862-highlight-links-pro';
+const CACHE_NAME = 'medflow-full-v870-mission-control-pro';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -58,14 +58,14 @@ COOKIE_DETAIL = "Chua nap Secret YT_COOKIES_B64 (tai video cong khai binh thuong
 STATE_LOCK = threading.Lock()
 LIVE_CMD_LINES: List[str] = []
 HEARTBEAT_STATE: Dict[str, Any] = {
-    "workerName": "Cloud Worker V8.6.2 (GitHub Actions + Groq Whisper)",
+    "workerName": "Cloud Worker V8.7.0 (GitHub Actions + Groq Whisper)",
     "ytdlpVersion": "",
     "hasFfmpeg": True,
     "jsRuntime": "node",
     "baseDir": "GitHub Actions Cloud Runner (Ubuntu)",
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V8.6.2...",
+    "activePhase": "Khoi dong Cloud Worker V8.7.0...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -187,13 +187,28 @@ def heartbeat_loop() -> None:
 def prepare_cookies() -> None:
     global COOKIE_PATH, COOKIE_STATE, COOKIE_DETAIL
     raw_txt = ""
-    if YT_COOKIES_B64:
-        try:
-            raw_txt = base64.b64decode(YT_COOKIES_B64).decode("utf-8", errors="ignore")
-        except Exception as e:
-            log_cmd(f"[WARNING] Khong giai ma duoc YT_COOKIES_B64: {e}")
-    elif YT_COOKIES_TXT:
-        raw_txt = YT_COOKIES_TXT
+    ck_source = ""
+
+    # UU TIEN 1 (V8.7.0 ZERO-GITHUB): Tu dong keo Cookie moi nhat Admin vua tha vao Web App (luu tren Apps Script Vault)
+    try:
+        res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_WORKER"}, timeout=35, retries=2)
+        if res_ck.get("ok") and res_ck.get("hasCookie") and res_ck.get("cookiesB64"):
+            raw_txt = base64.b64decode(res_ck["cookiesB64"]).decode("utf-8", errors="ignore")
+            ck_source = f"Web App Cookie Vault ({res_ck.get('updatedAt', '')[:16]})"
+    except Exception as e:
+        log_cmd(f"[WARNING] Chua keo duoc Cookie tu Apps Script Vault: {e}")
+
+    # UU TIEN 2 (DU PHONG): Lay tu GitHub Secrets neu chua nap qua Web App
+    if not raw_txt:
+        if YT_COOKIES_B64:
+            try:
+                raw_txt = base64.b64decode(YT_COOKIES_B64).decode("utf-8", errors="ignore")
+                ck_source = "GitHub Secret (YT_COOKIES_B64)"
+            except Exception as e:
+                log_cmd(f"[WARNING] Khong giai ma duoc YT_COOKIES_B64: {e}")
+        elif YT_COOKIES_TXT:
+            raw_txt = YT_COOKIES_TXT
+            ck_source = "GitHub Secret (YT_COOKIES_TXT)"
 
     if raw_txt and ("youtube.com" in raw_txt or "Netscape" in raw_txt) and len(raw_txt.strip()) > 60:
         cpath = os.path.join(tempfile.gettempdir(), "mf_yt_cookies.txt")
@@ -201,13 +216,13 @@ def prepare_cookies() -> None:
             f.write(raw_txt.strip() + "\n")
         COOKIE_PATH = cpath
         COOKIE_STATE = "READY"
-        COOKIE_DETAIL = "Da nap YouTube Cookies tu GitHub Secrets (ho tro 18+ & chong chan bot)."
-        set_hb(cookieState=COOKIE_STATE, cookieFile="GitHub Secret (cookies.txt)", cookieDetail=COOKIE_DETAIL, cookieCheckedAt=now_hms())
-        log_cmd("[HE THONG] Da nap thanh cong YouTube Cookies tu GitHub Secrets!")
+        COOKIE_DETAIL = f"Da nap YouTube Cookies tu {ck_source} (ho tro 18+ & chong chan bot)."
+        set_hb(cookieState=COOKIE_STATE, cookieFile=ck_source, cookieDetail=COOKIE_DETAIL, cookieCheckedAt=now_hms())
+        log_cmd(f"[HE THONG] Da nap thanh cong YouTube Cookies tu {ck_source}!")
     else:
         COOKIE_PATH = None
         COOKIE_STATE = "MISSING"
-        COOKIE_DETAIL = "Chua cai YT_COOKIES_B64 (neu YouTube hoi xac minh bot/18+, them Secret YT_COOKIES_B64 tren GitHub)."
+        COOKIE_DETAIL = "Chua co Cookie YouTube! Admin mo Web App -> bam nut Cap Nhat Cookie 1-Click de nap ngay."
         set_hb(cookieState=COOKIE_STATE, cookieFile="", cookieDetail=COOKIE_DETAIL, cookieCheckedAt=now_hms())
 
 
@@ -725,7 +740,7 @@ def process_single_video(
                     vurl,
                 ]
             rc, err_msg = run_ytdlp_streaming(cmd_dl, f"Buoc 2/5: Dang tai #{order_idx}/{total_cnt}")
-            # V8.6.2 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
+            # V8.7.0 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -1147,7 +1162,7 @@ def main() -> None:
     ver = get_ytdlp_version()
     set_hb(ytdlpVersion=ver, hasFfmpeg=bool(shutil.which("ffmpeg")), activePhase="Cloud Worker san sang nhan viec...")
     prepare_cookies()
-    log_cmd(f"=== MEDFLOW V8.6.2 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
+    log_cmd(f"=== MEDFLOW V8.7.0 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
 
     hb_thread = threading.Thread(target=heartbeat_loop, daemon=True)
     hb_thread.start()
