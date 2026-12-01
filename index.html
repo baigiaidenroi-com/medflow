@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.4.2 PRO — Xưởng Tài Liệu 1-Click Thông Minh & Viết Chủ Đề Bám Nguồn + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.4.3 PRO — Động Cơ Tải Max Speed 0 Treo 8% & Fair Queue + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -2394,7 +2394,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.4.2 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.4.3 PRO</span></div>
         </div>
       </div>
     </div>
@@ -3798,7 +3798,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.4.2 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.4.3 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -4465,7 +4465,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.4.2 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.4.3 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -4512,7 +4512,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.4.2_SMART_DOC_WORKFLOW_PRO',
+      BUILD_ID: 'MEDFLOW_V9.4.3_MAXSPEED_ZERO_DEADLOCK_PRO',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -6179,7 +6179,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (!it) return;
             it.Status = 'PENDING'; it.CurrentStep = 'Bước 1/5: Đã xếp hàng tải lại'; it.ProgressPercent = 8; it.EtaText = '~10 giây'; it.ProgressNote = 'Worker sẽ tự bỏ qua video đã xong & tải bù phần thiếu/lỗi!';
             MOD_03_STORAGE.put('video_queue', it).then(function () {
-              MOD_03_STORAGE.callGas({ action: 'updateVideoTaskProgress', queueUuid: qid, status: 'PENDING', currentStep: it.CurrentStep, progressPercent: 8, etaText: '~30 giây', progressNote: it.ProgressNote }).then(function (ur) {
+              MOD_03_STORAGE.callGas({ action: 'updateVideoTaskProgress', queueUuid: qid, status: 'PENDING', priorityBump: true, currentStep: 'Bước 1/5: Đã đẩy lên đầu hàng chờ — chuẩn bị tải ngay!', progressPercent: 10, etaText: '~5 giây', progressNote: 'Đã ưu tiên tải lại ngay lập tức!' }).then(function (ur) {
                 if (ur && ur.cloudDispatch && ur.cloudDispatch.ok) {
                   MOD_01_UTILS.toast('✅ Đã xếp hàng Tải Lại & đánh thức Cloud Worker chạy ngay!', 'ok');
                 } else {

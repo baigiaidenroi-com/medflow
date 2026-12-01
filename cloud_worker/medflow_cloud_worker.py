@@ -26,6 +26,8 @@ import subprocess
 import sys
 import tempfile
 import threading
+import traceback
+import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import time
 from pathlib import Path
@@ -50,17 +52,19 @@ IS_GITHUB_ACTIONS = str(os.environ.get("GITHUB_ACTIONS") or "").lower() == "true
 IS_TERMUX = os.path.exists("/data/data/com.termux")
 WORKER_MODE = (os.environ.get("WORKER_MODE") or ("CLOUD_ONCE" if IS_GITHUB_ACTIONS else "HOME_DAEMON")).strip().upper()
 IS_HOME_WORKER = (WORKER_MODE == "HOME_DAEMON") or IS_TERMUX or (not IS_GITHUB_ACTIONS)
-HOME_POLL_SEC = max(3, int(os.environ.get("HOME_POLL_SEC") or "4"))
+HOME_POLL_SEC = min(4, max(2, int(os.environ.get("HOME_POLL_SEC") or "3"))) if IS_HOME_WORKER else 5
 HOME_PARALLEL_DL = max(1, min(4, int(os.environ.get("HOME_PARALLEL_DL") or ("3" if IS_HOME_WORKER else "1"))))
 MAX_RUNTIME_SEC = int(os.environ.get("CLOUD_MAX_RUNTIME_SEC") or ("86400" if IS_HOME_WORKER else "2700"))
 POT_SERVER_URL = (os.environ.get("POT_SERVER_URL") or "http://127.0.0.1:4416").strip()
-CLOUD_PACING_SEC = float(os.environ.get("CLOUD_PACING_SEC") or ("0.3" if IS_HOME_WORKER else "2.0"))
-AI_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="mf_ai")
+CLOUD_PACING_SEC = min(0.3, float(os.environ.get("CLOUD_PACING_SEC") or "0.2")) if IS_HOME_WORKER else float(os.environ.get("CLOUD_PACING_SEC") or "2.0")
+AI_EXECUTOR = ThreadPoolExecutor(max_workers=3, thread_name_prefix="mf_ai")
 AI_FUTURES: List[Any] = []
 AI_FUTURES_LOCK = threading.Lock()
 PL_UPDATE_LOCK = threading.Lock()
 POT_SERVER_ALIVE = False
 HAS_DENO = bool(shutil.which("deno"))
+HAS_NODE = bool(shutil.which("node"))
+WORKER_INSTANCE_ID = f"w_{'tmx' if IS_TERMUX else ('home' if IS_HOME_WORKER else 'gh')}_{uuid.uuid4().hex[:10]}"
 HOME_WORKER_ONLINE_REMOTE = False
 START_TIME = time.time()
 
@@ -94,9 +98,9 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "isHomeWorker": IS_HOME_WORKER,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
     "workerName": (
-        "Android Home Worker V9.4.1 (IP Viet Nam 24/7)" if IS_TERMUX
-        else ("Home Worker V9.4.1 (IP Viet Nam 24/7)" if IS_HOME_WORKER
-              else "Cloud Worker V9.4.1 (GitHub Actions + Groq Whisper)")
+        "Android Home Worker V9.4.3 (IP Viet Nam 24/7)" if IS_TERMUX
+        else ("Home Worker V9.4.3 (IP Viet Nam 24/7)" if IS_HOME_WORKER
+              else "Cloud Worker V9.4.3 (GitHub Actions + Groq Whisper)")
     ),
     "ytdlpVersion": "",
     "hasFfmpeg": True,
@@ -104,7 +108,7 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "baseDir": ("Android Termux (IP Viet Nam 24/7)" if IS_TERMUX else ("Home PC (IP Viet Nam 24/7)" if IS_HOME_WORKER else "GitHub Actions Cloud Runner (Ubuntu)")),
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.4.1...",
+    "activePhase": "Khoi dong Cloud Worker V9.4.3...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -118,11 +122,12 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "cookieDetail": COOKIE_DETAIL,
     "cookieCheckedAt": "",
     "activeVideos": [],
+    "workerInstanceId": WORKER_INSTANCE_ID,
 }
 CANCEL_REQUESTED = False
 SYSTEM_PAUSED = False
 STOP_HEARTBEAT = False
-ACTIVE_SUBPROC: Optional[subprocess.Popen] = None
+ACTIVE_SUBPROCS: List[subprocess.Popen] = []
 
 
 def now_hms() -> str:
@@ -202,12 +207,14 @@ def send_heartbeat(ack_cancel: bool = False) -> None:
     if res.get("ok"):
         if res.get("cancelRequested"):
             CANCEL_REQUESTED = True
-            proc = ACTIVE_SUBPROC
-            if proc and proc.poll() is None:
-                try:
-                    proc.terminate()
-                except Exception:
-                    pass
+            with STATE_LOCK:
+                procs_snap = list(ACTIVE_SUBPROCS)
+            for proc in procs_snap:
+                if proc and proc.poll() is None:
+                    try:
+                        proc.terminate()
+                    except Exception:
+                        pass
         if res.get("systemPaused"):
             SYSTEM_PAUSED = True
 
@@ -218,7 +225,7 @@ def heartbeat_loop() -> None:
             send_heartbeat()
         except Exception:
             pass
-        for _ in range(12):
+        for _ in range(8 if IS_HOME_WORKER else 12):
             if STOP_HEARTBEAT:
                 break
             time.sleep(1)
@@ -304,7 +311,7 @@ def prepare_cookies() -> None:
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V9.4.1 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
+    # UU TIEN 1 (V9.4.3 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok"):
@@ -631,7 +638,7 @@ def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -
         "--no-warnings",
         "--ignore-errors",
         "--geo-bypass",
-        "--concurrent-fragments", "1" if is_fallback else ("3" if IS_HOME_WORKER else "2"),
+        "--concurrent-fragments", "1" if is_fallback else ("4" if IS_HOME_WORKER else "2"),
         "--retries", "3",
         "--fragment-retries", "4",
         "--socket-timeout", "30",
@@ -642,6 +649,8 @@ def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -
         flags += ["--sleep-requests", "1.2"]
     if HAS_DENO:
         flags += ["--js-runtimes", "deno", "--remote-components", "ejs:github"]
+    elif HAS_NODE:
+        flags += ["--js-runtimes", "node", "--remote-components", "ejs:github"]
     if POT_SERVER_ALIVE and POT_SERVER_URL:
         flags += ["--extractor-args", f"youtubepot-bgutilhttp:base_url={POT_SERVER_URL}"]
 
@@ -667,6 +676,92 @@ def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -
     return flags
 
 
+def is_members_only_youtube_error(err_msg: str) -> bool:
+    low = str(err_msg or "").lower()
+    member_markers = [
+        "members-only",
+        "members only",
+        "join this channel to get access",
+        "available to this channel's members",
+        "chi danh cho hoi vien",
+    ]
+    return any(m in low for m in member_markers)
+
+
+def is_permanent_dead_youtube_error(err_msg: str) -> bool:
+    if is_members_only_youtube_error(err_msg):
+        return False
+    low = str(err_msg or "").lower()
+    dead_markers = [
+        "this video is not available",
+        "video unavailable",
+        "private video",
+        "this video is private",
+        "video has been removed",
+        "removed by the uploader",
+        "account associated with this video has been terminated",
+        "copyright claim",
+    ]
+    return any(m in low for m in dead_markers)
+
+
+def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
+    # V9.4.3 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
+    cmd = ["yt-dlp", "--no-warnings", "--ignore-errors", "--flat-playlist", "-J", "--socket-timeout", "25"]
+    if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
+        cmd += ["--cookies", str(COOKIE_PATH)]
+    cmd.append(url)
+    log_cmd(f"[PLAYLIST] Dang quet nhanh danh sach video tu: {url[:75]}")
+    try:
+        out = subprocess.check_output(cmd, stderr=subprocess.PIPE, text=True, timeout=90)
+        data = json.loads(out)
+    except Exception as e:
+        log_cmd(f"[WARNING] Quet nhanh --flat-playlist bi loi ({str(e)[:90]}), xu ly nhu 1 video don.")
+        m_v = re.search(r"(?:v=|youtu\.be/)([A-Za-z0-9_\-]{11})", url)
+        return ("", "YouTube", [{"id": (m_v.group(1) if m_v else ""), "url": url, "title": url, "duration": 0, "channel": "YouTube"}])
+
+    pl_title = str(data.get("title") or "").strip()
+    pl_channel = str(data.get("uploader") or data.get("channel") or "").strip()
+    entries = data.get("entries")
+    if isinstance(entries, list) and len(entries) > 0:
+        out_list: List[Dict[str, Any]] = []
+        for idx, e in enumerate(entries):
+            if not isinstance(e, dict):
+                continue
+            vid = str(e.get("id") or "").strip()
+            vurl = str(e.get("webpage_url") or e.get("url") or "").strip()
+            if vurl and not vurl.startswith("http") and vid and "youtube" in url.lower():
+                vurl = f"https://www.youtube.com/watch?v={vid}"
+            if not vurl and vid:
+                vurl = f"https://www.youtube.com/watch?v={vid}"
+            if not vurl:
+                continue
+            vtitle = str(e.get("title") or f"Video #{idx + 1}").strip()
+            if vtitle in ("[Private video]", "[Deleted video]"):
+                continue
+            out_list.append({
+                "id": vid,
+                "url": vurl,
+                "title": vtitle,
+                "duration": e.get("duration") or 0,
+                "channel": str(e.get("uploader") or e.get("channel") or pl_channel or "YouTube").strip(),
+            })
+        return (pl_title or url, pl_channel or "YouTube", out_list)
+
+    vid = str(data.get("id") or "").strip()
+    vurl = str(data.get("webpage_url") or url).strip()
+    vtitle = str(data.get("title") or url).strip()
+    ch = str(data.get("uploader") or data.get("channel") or "YouTube").strip()
+    return (vtitle, ch, [{
+        "id": vid,
+        "url": vurl,
+        "title": vtitle,
+        "duration": data.get("duration") or 0,
+        "upload_date": str(data.get("upload_date") or ""),
+        "channel": ch,
+    }])
+
+
 def _parse_size_mb(val_str: str, unit_str: str) -> float:
     try:
         v = float(val_str)
@@ -681,7 +776,6 @@ def _parse_size_mb(val_str: str, unit_str: str) -> float:
 
 
 def run_ytdlp_streaming(cmd: List[str], phase_label: str, track_vkey: str = "") -> Tuple[int, str]:
-    global ACTIVE_SUBPROC
     err_tail: List[str] = []
     proc = subprocess.Popen(
         cmd,
@@ -691,7 +785,8 @@ def run_ytdlp_streaming(cmd: List[str], phase_label: str, track_vkey: str = "") 
         bufsize=1,
         universal_newlines=True,
     )
-    ACTIVE_SUBPROC = proc
+    with STATE_LOCK:
+        ACTIVE_SUBPROCS.append(proc)
     last_log_t = 0.0
     try:
         assert proc.stdout is not None
@@ -733,7 +828,9 @@ def run_ytdlp_streaming(cmd: List[str], phase_label: str, track_vkey: str = "") 
                 break
         rc = proc.wait(timeout=30)
     finally:
-        ACTIVE_SUBPROC = None
+        with STATE_LOCK:
+            if proc in ACTIVE_SUBPROCS:
+                ACTIVE_SUBPROCS.remove(proc)
     return rc, " | ".join(err_tail[-3:])
 
 
@@ -800,7 +897,7 @@ def process_single_video(
         sub_file: Optional[str] = None
         transcript = ""
 
-        # 1A. V9.4.1 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
+        # 1A. V9.4.3 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
         if (not want_archive_only) and vid:
             try:
                 g_res = call_gas(
@@ -825,7 +922,7 @@ def process_single_video(
             except Exception:
                 pass
 
-        # 1B. V9.4.1 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
+        # 1B. V9.4.3 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
         if (not want_archive_only) and (len(transcript.split()) < 35) and vid and ("youtube" in vurl.lower() or "youtu.be" in vurl.lower()):
             api_sub = fetch_transcript_via_api(vid)
             if api_sub and len(api_sub.split()) >= 25:
@@ -883,17 +980,16 @@ def process_single_video(
                     vurl,
                 ]
             else:
-                log_cmd(f"[download] Tai Audio M4A cho #{order_idx}/{total_cnt}: {vtitle[:55]}")
+                log_cmd(f"[download] Tai Audio goc toc do cao (0 nen lai CPU) cho #{order_idx}/{total_cnt}: {vtitle[:55]}")
                 cmd_dl = base_ytdlp_flags() + [
-                    "-f", "ba[ext=m4a]/ba/best",
-                    "--extract-audio", "--audio-format", "m4a",
+                    "-f", "ba[ext=m4a]/ba[acodec^=mp4a]/ba[ext=webm]/ba/best",
                     "--write-info-json",
                     "-o", out_tmpl,
                     vurl,
                 ]
             dl_lbl = "Tải MP4 1080p" if want_mp4 else "Tải Audio M4A"
             rc, err_msg = run_ytdlp_streaming(cmd_dl, dl_lbl, track_vkey=track_vkey)
-            # V9.4.1 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
+            # V9.4.3 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -1319,7 +1415,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             "status": "PROCESSING",
             "items": pl_items,
             "cardUuid": last_card_uuid,
-            "currentStep": f"Turbo V9.4.1: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
+            "currentStep": f"Turbo V9.4.3: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
             "progressPercent": pct_after,
             "etaText": f"Con {max(0, total - done_count)} vid",
         }, retries=1)
@@ -1398,7 +1494,7 @@ def main() -> None:
         return
 
     log_cmd(
-        f"=== MEDFLOW V9.4.1 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
+        f"=== MEDFLOW V9.4.3 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
         f"| PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ==="
     )
 
@@ -1439,6 +1535,7 @@ def main() -> None:
                         "action": "claimPendingVideoTask",
                         "streamType": st_want,
                         "workerRole": "MEDFLOW_CLOUD_WORKER",
+                        "workerInstanceId": WORKER_INSTANCE_ID,
                         "isCloudWorker": True,
                         "isHomeWorker": IS_HOME_WORKER,
                     },
@@ -1482,7 +1579,31 @@ def main() -> None:
             if IS_HOME_WORKER:
                 prepare_cookies()
             processed_tasks += 1
-            hit_limit = process_queue_task(claimed_task)
+            hit_limit = False
+            try:
+                hit_limit = process_queue_task(claimed_task)
+            except Exception as e_pq:
+                log_cmd(f"[ERROR-TASK] Loi ngoai le khi xu ly task {claimed_task.get('QueueUUID', '')}: {e_pq}")
+                log_cmd(traceback.format_exc().splitlines()[-1][:160])
+                try:
+                    call_gas({
+                        "action": "updateVideoTaskProgress",
+                        "queueUuid": str(claimed_task.get("QueueUUID") or ""),
+                        "status": "PENDING",
+                        "currentStep": "Tự phục hồi sau lỗi tạm thời...",
+                        "progressNote": f"Worker tự khôi phục sau lỗi: {str(e_pq)[:120]}",
+                    }, retries=1)
+                except Exception:
+                    pass
+            finally:
+                with STATE_LOCK:
+                    ACTIVE_VIDEOS.clear()
+                    HEARTBEAT_STATE["activeVideos"] = []
+                set_hb(isBusy=False, activeQueueUuid="", activePhase="Vừa xong lô — đang nhận bài tiếp theo...")
+                try:
+                    send_heartbeat()
+                except Exception:
+                    pass
             if hit_limit and not IS_HOME_WORKER:
                 need_chain = True
                 break

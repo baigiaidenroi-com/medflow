@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v942-smart-doc-workflow-pro';
+const CACHE_NAME = 'medflow-full-v943-maxspeed-zero-deadlock';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
