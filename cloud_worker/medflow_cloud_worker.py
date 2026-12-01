@@ -72,9 +72,9 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "isHomeWorker": IS_HOME_WORKER,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
     "workerName": (
-        "Android Home Worker V9.3.1 (IP Viet Nam 24/7)" if IS_TERMUX
-        else ("Home Worker V9.3.1 (IP Viet Nam 24/7)" if IS_HOME_WORKER
-              else "Cloud Worker V9.3.1 (GitHub Actions + Groq Whisper)")
+        "Android Home Worker V9.3.3 (IP Viet Nam 24/7)" if IS_TERMUX
+        else ("Home Worker V9.3.3 (IP Viet Nam 24/7)" if IS_HOME_WORKER
+              else "Cloud Worker V9.3.3 (GitHub Actions + Groq Whisper)")
     ),
     "ytdlpVersion": "",
     "hasFfmpeg": True,
@@ -82,7 +82,7 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "baseDir": ("Android Termux (IP Viet Nam 24/7)" if IS_TERMUX else ("Home PC (IP Viet Nam 24/7)" if IS_HOME_WORKER else "GitHub Actions Cloud Runner (Ubuntu)")),
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.3.1...",
+    "activePhase": "Khoi dong Cloud Worker V9.3.3...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -103,7 +103,7 @@ ACTIVE_SUBPROC: Optional[subprocess.Popen] = None
 
 
 def now_hms() -> str:
-    return datetime.datetime.utcnow().strftime("%H:%M:%S")
+    return datetime.datetime.now(timezone.utc).strftime("%H:%M:%S")
 
 
 def log_cmd(msg: str) -> None:
@@ -281,7 +281,7 @@ def prepare_cookies() -> None:
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V9.3.1 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
+    # UU TIEN 1 (V9.3.3 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok"):
@@ -857,7 +857,7 @@ def process_single_video(
                     vurl,
                 ]
             rc, err_msg = run_ytdlp_streaming(cmd_dl, f"Buoc 2/5: Dang tai #{order_idx}/{total_cnt}")
-            # V9.3.1 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
+            # V9.3.3 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -1177,13 +1177,18 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
     timed_out_gracefully = False
     err_count = 0
     done_count = 0
+    processed_this_slice = 0
     last_card_uuid = ""
 
     for i, entry in enumerate(entries):
         if CANCEL_REQUESTED or SYSTEM_PAUSED:
             log_cmd("[HE THONG] Nhan lenh Tam Dung / Huy tu Web App -> Dung an toan!")
             break
-        if remaining_runtime_sec() < 300:
+        if IS_HOME_WORKER and total > 8 and processed_this_slice >= 5:
+            log_cmd("[FAIR-QUEUE] Da tai xong lo 5 video cua playlist lon -> Tam nhuong luot cho cac User khac trong hang doi chung (se tu quay lai tai tiep)...")
+            timed_out_gracefully = True
+            break
+        if (not IS_HOME_WORKER) and remaining_runtime_sec() < 300:
             log_cmd("[HE THONG] Gan het thoi gian 1 phien GitHub Actions (45p) -> Luu tien do & ban giao phien ke tiep!")
             timed_out_gracefully = True
             break
@@ -1208,6 +1213,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             "etaText": f"Con {total - i} video",
         }, retries=1)
 
+        processed_this_slice += 1
         res = process_single_video(qid, stream_type, entry, order_idx, total, owner_uid=owner_uid)
         if res.get("ok"):
             item["status"] = res.get("status", "DONE")
@@ -1318,7 +1324,7 @@ def main() -> None:
         return
 
     log_cmd(
-        f"=== MEDFLOW V9.3.1 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
+        f"=== MEDFLOW V9.3.3 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
         f"| PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ==="
     )
 

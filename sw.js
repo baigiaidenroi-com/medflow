@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v932-nlm-multiacc-zero-overlap';
+const CACHE_NAME = 'medflow-full-v933-gemini-notebook-live-fair-queue';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
