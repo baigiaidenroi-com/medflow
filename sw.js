@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v940-maxspeed-cleanui-pro';
+const CACHE_NAME = 'medflow-full-v941-clean-ingest-live-mb-anti403';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

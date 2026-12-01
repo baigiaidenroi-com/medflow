@@ -72,15 +72,31 @@ COOKIE_DETAIL = "Chua nap Secret YT_COOKIES_B64 (tai video cong khai binh thuong
 # TRANG THAI LIVE HEARTBEAT + LIVE CMD BUFFER
 # -----------------------------------------------------------------------------
 STATE_LOCK = threading.Lock()
+ACTIVE_VIDEOS: Dict[str, Dict[str, Any]] = {}
+
+
+def set_active_video_progress(vkey: str, **kwargs: Any) -> None:
+    with STATE_LOCK:
+        cur = ACTIVE_VIDEOS.get(vkey) or {}
+        cur.update(kwargs)
+        cur["updatedAt"] = int(time.time())
+        ACTIVE_VIDEOS[vkey] = cur
+        HEARTBEAT_STATE["activeVideos"] = list(ACTIVE_VIDEOS.values())[:6]
+
+
+def clear_active_video_progress(vkey: str) -> None:
+    with STATE_LOCK:
+        ACTIVE_VIDEOS.pop(vkey, None)
+        HEARTBEAT_STATE["activeVideos"] = list(ACTIVE_VIDEOS.values())[:6]
 LIVE_CMD_LINES: List[str] = []
 HEARTBEAT_STATE: Dict[str, Any] = {
     "isCloudWorker": True,
     "isHomeWorker": IS_HOME_WORKER,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
     "workerName": (
-        "Android Home Worker V9.4.0 (IP Viet Nam 24/7)" if IS_TERMUX
-        else ("Home Worker V9.4.0 (IP Viet Nam 24/7)" if IS_HOME_WORKER
-              else "Cloud Worker V9.4.0 (GitHub Actions + Groq Whisper)")
+        "Android Home Worker V9.4.1 (IP Viet Nam 24/7)" if IS_TERMUX
+        else ("Home Worker V9.4.1 (IP Viet Nam 24/7)" if IS_HOME_WORKER
+              else "Cloud Worker V9.4.1 (GitHub Actions + Groq Whisper)")
     ),
     "ytdlpVersion": "",
     "hasFfmpeg": True,
@@ -88,7 +104,7 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "baseDir": ("Android Termux (IP Viet Nam 24/7)" if IS_TERMUX else ("Home PC (IP Viet Nam 24/7)" if IS_HOME_WORKER else "GitHub Actions Cloud Runner (Ubuntu)")),
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.4.0...",
+    "activePhase": "Khoi dong Cloud Worker V9.4.1...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -101,6 +117,7 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "cookieFile": "",
     "cookieDetail": COOKIE_DETAIL,
     "cookieCheckedAt": "",
+    "activeVideos": [],
 }
 CANCEL_REQUESTED = False
 SYSTEM_PAUSED = False
@@ -287,7 +304,7 @@ def prepare_cookies() -> None:
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V9.4.0 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
+    # UU TIEN 1 (V9.4.1 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok"):
@@ -505,6 +522,7 @@ def upload_file_to_drive_resumable(
     channel_name: str,
     media_kind: str,
     owner_uid: str = "admin",
+    track_vkey: str = "",
 ) -> str:
     if not local_path or not os.path.isfile(local_path):
         return ""
@@ -585,6 +603,16 @@ def upload_file_to_drive_resumable(
             pct = int((sent / file_size) * 100)
             if file_size > chunk_size:
                 log_cmd(f"[DRIVE] Da up {media_kind}: {pct}% ({sent / (1024*1024):.1f}/{file_size / (1024*1024):.1f} MB)")
+            if track_vkey:
+                set_active_video_progress(
+                    track_vkey,
+                    phase=f"Up Drive ({media_kind})",
+                    pct=int(min(100, round(sent * 100 / max(1, file_size)))),
+                    downloadedMb=round(sent / (1024 * 1024), 1),
+                    totalMb=round(file_size / (1024 * 1024), 1),
+                    speed="Google Drive",
+                    eta="",
+                )
 
     if file_id:
         url = f"https://drive.google.com/file/d/{file_id}/view"
@@ -597,16 +625,19 @@ def upload_file_to_drive_resumable(
 # CHAY YT-DLP CO STREAM LIVE CMD + TU DONG FALLBACK CLIENT CHONG BOT
 # -----------------------------------------------------------------------------
 def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -> List[str]:
+    is_fallback = client_profile != "default"
     flags = [
         "yt-dlp",
         "--no-warnings",
         "--ignore-errors",
         "--geo-bypass",
-        "--concurrent-fragments", "4" if IS_HOME_WORKER else "2",
+        "--concurrent-fragments", "1" if is_fallback else ("3" if IS_HOME_WORKER else "2"),
         "--retries", "3",
-        "--fragment-retries", "3",
+        "--fragment-retries", "4",
         "--socket-timeout", "30",
     ]
+    if is_fallback:
+        flags += ["--force-ipv4"]
     if not IS_HOME_WORKER:
         flags += ["--sleep-requests", "1.2"]
     if HAS_DENO:
@@ -614,7 +645,8 @@ def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -
     if POT_SERVER_ALIVE and POT_SERVER_URL:
         flags += ["--extractor-args", f"youtubepot-bgutilhttp:base_url={POT_SERVER_URL}"]
 
-    has_ck = use_cookie and bool(COOKIE_PATH and os.path.isfile(COOKIE_PATH))
+    allow_cookie = use_cookie and (client_profile not in ("fallback_android_vr", "fallback_ios", "fallback_nocookie"))
+    has_ck = allow_cookie and bool(COOKIE_PATH and os.path.isfile(COOKIE_PATH))
     if has_ck:
         flags += ["--cookies", str(COOKIE_PATH)]
     if client_profile == "default":
@@ -622,95 +654,33 @@ def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -
             flags += ["--extractor-args", "youtube:player_client=mweb,web,tv"]
         else:
             flags += ["--extractor-args", "youtube:player_client=android_vr,mweb,web"]
+    elif client_profile == "fallback_android_vr":
+        flags += ["--extractor-args", "youtube:player_client=android_vr"]
+    elif client_profile == "fallback_ios":
+        flags += ["--extractor-args", "youtube:player_client=ios,web_safari"]
+    elif client_profile == "fallback_tv":
+        flags += ["--extractor-args", "youtube:player_client=tv,web_embedded"]
     elif client_profile == "fallback_mobile":
-        flags += ["--extractor-args", "youtube:player_client=ios,android_vr,web_safari"]
+        flags += ["--extractor-args", "youtube:player_client=android_vr,ios,web_safari"]
     elif client_profile == "fallback_nocookie":
-        flags += ["--extractor-args", "youtube:player_client=tv,android_vr,ios"]
+        flags += ["--extractor-args", "youtube:player_client=android_vr,tv_embedded,web"]
     return flags
 
 
-def is_members_only_youtube_error(err_msg: str) -> bool:
-    low = str(err_msg or "").lower()
-    member_markers = [
-        "members-only",
-        "members only",
-        "join this channel to get access",
-        "available to this channel's members",
-        "chi danh cho hoi vien",
-    ]
-    return any(m in low for m in member_markers)
-
-
-def is_permanent_dead_youtube_error(err_msg: str) -> bool:
-    if is_members_only_youtube_error(err_msg):
-        return False
-    low = str(err_msg or "").lower()
-    dead_markers = [
-        "this video is not available",
-        "video unavailable",
-        "private video",
-        "this video is private",
-        "video has been removed",
-        "removed by the uploader",
-        "account associated with this video has been terminated",
-        "copyright claim",
-    ]
-    return any(m in low for m in dead_markers)
-
-
-def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
-    cmd = base_ytdlp_flags() + ["--flat-playlist", "-J", url]
-    log_cmd(f"[PLAYLIST] Dang quet danh sach video tu: {url[:75]}")
+def _parse_size_mb(val_str: str, unit_str: str) -> float:
     try:
-        out = subprocess.check_output(cmd, stderr=subprocess.PIPE, text=True, timeout=120)
-        data = json.loads(out)
-    except Exception as e:
-        log_cmd(f"[WARNING] Khong quet duoc --flat-playlist ({e}), xu ly nhu 1 video don.")
-        return ("", "YouTube", [{"id": "", "url": url, "title": url, "duration": 0, "channel": "YouTube"}])
-
-    pl_title = str(data.get("title") or "").strip()
-    pl_channel = str(data.get("uploader") or data.get("channel") or "").strip()
-    entries = data.get("entries")
-    if isinstance(entries, list) and len(entries) > 0:
-        out_list: List[Dict[str, Any]] = []
-        for idx, e in enumerate(entries):
-            if not isinstance(e, dict):
-                continue
-            vid = str(e.get("id") or "").strip()
-            vurl = str(e.get("webpage_url") or e.get("url") or "").strip()
-            if vurl and not vurl.startswith("http") and vid and "youtube" in url.lower():
-                vurl = f"https://www.youtube.com/watch?v={vid}"
-            if not vurl and vid:
-                vurl = f"https://www.youtube.com/watch?v={vid}"
-            if not vurl:
-                continue
-            vtitle = str(e.get("title") or f"Video #{idx + 1}").strip()
-            if vtitle in ("[Private video]", "[Deleted video]"):
-                continue
-            out_list.append({
-                "id": vid,
-                "url": vurl,
-                "title": vtitle,
-                "duration": e.get("duration") or 0,
-                "channel": str(e.get("uploader") or e.get("channel") or pl_channel or "YouTube").strip(),
-            })
-        return (pl_title or url, pl_channel or "YouTube", out_list)
-
-    vid = str(data.get("id") or "").strip()
-    vurl = str(data.get("webpage_url") or url).strip()
-    vtitle = str(data.get("title") or url).strip()
-    ch = str(data.get("uploader") or data.get("channel") or "YouTube").strip()
-    return (vtitle, ch, [{
-        "id": vid,
-        "url": vurl,
-        "title": vtitle,
-        "duration": data.get("duration") or 0,
-        "upload_date": str(data.get("upload_date") or ""),
-        "channel": ch,
-    }])
+        v = float(val_str)
+    except Exception:
+        return 0.0
+    u = (unit_str or "").lower()
+    if u.startswith("g"):
+        return round(v * 1024.0, 2)
+    if u.startswith("k"):
+        return round(v / 1024.0, 2)
+    return round(v, 2)
 
 
-def run_ytdlp_streaming(cmd: List[str], phase_label: str) -> Tuple[int, str]:
+def run_ytdlp_streaming(cmd: List[str], phase_label: str, track_vkey: str = "") -> Tuple[int, str]:
     global ACTIVE_SUBPROC
     err_tail: List[str] = []
     proc = subprocess.Popen(
@@ -734,11 +704,26 @@ def run_ytdlp_streaming(cmd: List[str], phase_label: str) -> Tuple[int, str]:
                 log_cmd(f"[ERROR] {ln[:160]}")
             elif "[download]" in ln:
                 now = time.time()
-                if now - last_log_t >= 2.5 or "100%" in ln:
+                m_pct = re.search(r"(\d+(?:\.\d+)?)%", ln)
+                m_tot = re.search(r"of\s+~?\s*(\d+(?:\.\d+)?)\s*([KMG]i?B)", ln, re.I)
+                m_spd = re.search(r"at\s+(\S+/s)", ln)
+                m_eta = re.search(r"ETA\s+(\S+)", ln)
+                if track_vkey and m_pct:
+                    pct_f = float(m_pct.group(1))
+                    tot_mb = _parse_size_mb(m_tot.group(1), m_tot.group(2)) if m_tot else 0.0
+                    dl_mb = round(tot_mb * (pct_f / 100.0), 1) if tot_mb > 0 else 0.0
+                    set_active_video_progress(
+                        track_vkey,
+                        phase=phase_label,
+                        pct=int(round(pct_f)),
+                        downloadedMb=dl_mb,
+                        totalMb=round(tot_mb, 1),
+                        speed=(m_spd.group(1) if m_spd else ""),
+                        eta=(m_eta.group(1) if m_eta else ""),
+                    )
+                if now - last_log_t >= 2.0 or "100%" in ln:
                     last_log_t = now
                     log_cmd(ln[:165])
-                    m_pct = re.search(r"(\d+(?:\.\d+)?)%", ln)
-                    m_eta = re.search(r"ETA\s+(\S+)", ln)
                     if m_pct:
                         set_hb(activePhase=phase_label, activeEta=(m_eta.group(1) if m_eta else ""))
             elif "[Merger]" in ln or "[Subtitles]" in ln or "Writing video subtitles" in ln:
@@ -790,6 +775,22 @@ def process_single_video(
     want_drive_upload = want_archive_only or ("DRIVE" in stream_type)
 
     work_dir = tempfile.mkdtemp(prefix=f"mf_vid_{order_idx}_")
+    track_vkey = f"{queue_uuid}_{vid or order_idx}"
+    set_active_video_progress(
+        track_vkey,
+        id=vid,
+        queueUuid=queue_uuid,
+        orderIdx=order_idx,
+        totalCnt=total_cnt,
+        title=vtitle[:70],
+        ownerUid=owner_uid,
+        phase="Đang lấy phụ đề",
+        pct=5,
+        downloadedMb=0.0,
+        totalMb=0.0,
+        speed="",
+        eta="",
+    )
     try:
         out_tmpl = os.path.join(work_dir, "media.%(ext)s")
         info_json_path = os.path.join(work_dir, "media.info.json")
@@ -799,7 +800,7 @@ def process_single_video(
         sub_file: Optional[str] = None
         transcript = ""
 
-        # 1A. V9.4.0 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
+        # 1A. V9.4.1 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
         if (not want_archive_only) and vid:
             try:
                 g_res = call_gas(
@@ -824,7 +825,7 @@ def process_single_video(
             except Exception:
                 pass
 
-        # 1B. V9.4.0 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
+        # 1B. V9.4.1 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
         if (not want_archive_only) and (len(transcript.split()) < 35) and vid and ("youtube" in vurl.lower() or "youtu.be" in vurl.lower()):
             api_sub = fetch_transcript_via_api(vid)
             if api_sub and len(api_sub.split()) >= 25:
@@ -890,18 +891,25 @@ def process_single_video(
                     "-o", out_tmpl,
                     vurl,
                 ]
-            rc, err_msg = run_ytdlp_streaming(cmd_dl, f"Buoc 2/5: Dang tai #{order_idx}/{total_cnt}")
-            # V9.4.0 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
+            dl_lbl = "Tải MP4 1080p" if want_mp4 else "Tải Audio M4A"
+            rc, err_msg = run_ytdlp_streaming(cmd_dl, dl_lbl, track_vkey=track_vkey)
+            # V9.4.1 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
             ]
             if not cands_try1 and rc != 0 and not CANCEL_REQUESTED and not SYSTEM_PAUSED:
                 tail_args = cmd_dl[len(base_ytdlp_flags()):]
-                for fb_prof, fb_ck in [("fallback_mobile", True), ("fallback_nocookie", False)]:
-                    log_cmd(f"[RETRY-CLIENT] Thu lai voi client {fb_prof} cho #{order_idx}/{total_cnt}...")
+                for fb_prof, fb_ck in [
+                    ("fallback_android_vr", False),
+                    ("fallback_ios", False),
+                    ("fallback_tv", True),
+                    ("fallback_nocookie", False),
+                ]:
+                    log_cmd(f"[ANTI-403 RETRY] Thu lai voi {fb_prof} cho #{order_idx}/{total_cnt}...")
+                    set_active_video_progress(track_vkey, phase=f"Thử lại ({fb_prof})", pct=10)
                     cmd_fb = base_ytdlp_flags(fb_prof, use_cookie=fb_ck) + tail_args
-                    rc, err_fb = run_ytdlp_streaming(cmd_fb, f"Buoc 2/5: Thu client {fb_prof} (#{order_idx}/{total_cnt})")
+                    rc, err_fb = run_ytdlp_streaming(cmd_fb, f"{dl_lbl} ({fb_prof})", track_vkey=track_vkey)
                     if err_fb:
                         err_msg = err_fb
                     cands_fb = [
@@ -909,7 +917,7 @@ def process_single_video(
                         if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
                     ]
                     if cands_fb:
-                        log_cmd(f"[RETRY-CLIENT] Vuot thanh cong bang {fb_prof} ✓")
+                        log_cmd(f"[ANTI-403 OK] Vuot thanh cong bang {fb_prof} ✓")
                         break
             # Cap nhat lai info.json neu luc truoc chua lay duoc
             if os.path.isfile(info_json_path):
@@ -970,12 +978,15 @@ def process_single_video(
                         "title": vtitle,
                         "note": "Video da bi xoa / Rieng tu tren YouTube -> Tu dong bo qua ✓",
                     }
-                return {
-                    "ok": False,
-                    "error": err_msg or f"yt-dlp loi ma {rc}",
-                    "title": vtitle,
-                    "id": vid,
-                }
+                if (not want_mp4) and (not need_whisper) and len(transcript.split()) >= 35:
+                    log_cmd(f"[ANTI-403 RESCUE] Da co san phu de ({len(transcript)} ky tu) -> Bo qua audio 403, tiep tuc tao 11 Khoi & luu Drive ✓")
+                else:
+                    return {
+                        "ok": False,
+                        "error": err_msg or f"yt-dlp loi ma {rc}",
+                        "title": vtitle,
+                        "id": vid,
+                    }
 
         # 2. Neu chua co phu de -> Boc bang sieu toc bang Groq Whisper!
         if need_whisper and media_file:
@@ -996,7 +1007,7 @@ def process_single_video(
             m_kind = "VIDEO" if ext.lower() in (".mp4", ".mkv", ".webm") else "AUDIO"
             set_hb(activePhase=f"Buoc 3/5: Upload {m_kind} len Drive (#{order_idx}/{total_cnt})")
             drive_media_url = upload_file_to_drive_resumable(
-                media_file, f"{safe_base}{ext}", src_type, channel, m_kind, owner_uid=owner_uid
+                media_file, f"{safe_base}{ext}", src_type, channel, m_kind, owner_uid=owner_uid, track_vkey=track_vkey
             )
 
         if want_drive_upload and sub_file:
@@ -1108,6 +1119,7 @@ def process_single_video(
             "note": "Da tai & boc bang xong ✓ (AI 11 Khoi dang viet song song!)",
         }
     finally:
+        clear_active_video_progress(track_vkey)
         shutil.rmtree(work_dir, ignore_errors=True)
 
 
@@ -1307,7 +1319,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             "status": "PROCESSING",
             "items": pl_items,
             "cardUuid": last_card_uuid,
-            "currentStep": f"Turbo V9.4.0: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
+            "currentStep": f"Turbo V9.4.1: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
             "progressPercent": pct_after,
             "etaText": f"Con {max(0, total - done_count)} vid",
         }, retries=1)
@@ -1386,7 +1398,7 @@ def main() -> None:
         return
 
     log_cmd(
-        f"=== MEDFLOW V9.4.0 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
+        f"=== MEDFLOW V9.4.1 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
         f"| PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ==="
     )
 
