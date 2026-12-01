@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.3.1 PRO — 1-Click Android Home Worker 24/7 & Hybrid Cloud + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.3.2 PRO — Multi-Acc NotebookLM 1-Click & Android Home Worker + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -2209,7 +2209,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.3.1 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.3.2 PRO</span></div>
         </div>
       </div>
     </div>
@@ -3224,9 +3224,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             <option value="same:1">1 Gmail × 1 sổ</option>
             <option value="same:2" selected>1 Gmail × 2 sổ song song</option>
             <option value="same:3">1 Gmail × 3 sổ song song</option>
-            <option value="multi:2">👥 2 Acc Gmail (authuser=0,1)</option>
-            <option value="multi:3">👥 3 Acc Gmail (authuser=0,1,2)</option>
-            <option value="multi:4">👥 4 Acc Gmail (authuser=0,1,2,3)</option>
+            <option value="multi:2">👥 2 Acc Gmail × 1 sổ (2 luồng)</option>
+            <option value="multi:3">👥 3 Acc Gmail × 1 sổ (3 luồng)</option>
+            <option value="matrix:2:2">🚀 2 Acc × 2 sổ (4 luồng song song)</option>
+            <option value="matrix:3:2">🔥 3 Acc × 2 sổ (6 luồng song song)</option>
+            <option value="matrix:4:2">⚡ 4 Acc × 2 sổ (8 luồng song song)</option>
           </select>
           <button type="button" class="btn btn-purple btn-sm" id="btnNlmOpenTab" data-tip-title="🚀 Bung Nhiều Tab NotebookLM Song Song" data-tip-what="Bấm để mở tự động các tab NotebookLM (nhớ bấm Cho phép Pop-up trên thanh địa chỉ Chrome nếu bị chặn).">🚀 Bung Sổ</button>
           <button type="button" class="btn btn-primary btn-sm" id="btnNlmPingAccs">🔬 Live</button>
@@ -3518,7 +3520,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.3.1 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.3.2 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -4232,7 +4234,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.3.1_1CLICK_ANDROID_HOME_HYBRID',
+      BUILD_ID: 'MEDFLOW_V9.3.2_NLM_MULTIACC_ZERO_OVERLAP',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -10761,20 +10763,38 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (!box) return;
         var hbs = nlmSt.heartbeats || {};
         var now = nlmSt.serverNowMs || Date.now();
-        var seen = {}, chips = [];
-        Object.keys(hbs).forEach(function (k) {
+        var seen = {}, chips = [], liveCnt = 0, readyCnt = 0;
+        Object.keys(hbs).sort().forEach(function (k) {
           var hb = hbs[k];
           if (!hb || !hb.workerKey || seen[hb.workerKey]) return;
           seen[hb.workerKey] = true;
           var age = Math.max(0, Math.round((now - (hb.ts || 0)) / 1000));
+          if (age > 150) return;
           var on = age <= 45;
+          if (on) liveCnt++;
+          var inNb = (hb.pageMode === 'IN_NOTEBOOK' || hb.pageMode === 'NOTEBOOK_PAGE' || Boolean(hb.notebookId));
+          var isReady = on && !hb.activeJobKey && inNb;
+          if (isReady) readyCnt++;
           var pong = nlmSt.lastPingToken && hb.pongToken === nlmSt.lastPingToken;
-          var cls = !on ? 'off' : (hb.activeJobKey ? 'busy' : (hb.pageMode === 'IN_NOTEBOOK' && hb.hasChatBox ? 'ready' : 'busy'));
-          var stTxt = !on ? ('🔴 Offline (' + age + 's)') : (hb.activeJobKey ? ('🔥 Viết ' + hb.activeJobKey.slice(0, 14)) : (hb.pageMode === 'IN_NOTEBOOK' && hb.hasChatBox ? ('🟢 READY • ' + age + 's' + (pong ? ' • Pong✓' : '')) : '🟡 Trang chủ (Tự mở sổ mới khi có bài)'));
-          var lbl = hb.notebookId ? ('Sổ ' + hb.notebookId.slice(0, 6)) : hb.accSlot;
-          chips.push('<span class="nlm-acc-chip ' + cls + '">' + MOD_01_UTILS.esc(lbl) + ': ' + MOD_01_UTILS.esc(stTxt) + '</span>');
+          var cls = !on ? 'off' : (hb.activeJobKey ? 'busy' : (inNb ? 'ready' : 'busy'));
+          var stTxt = !on
+            ? ('🔴 Offline (' + age + 's)')
+            : (hb.activeJobKey
+                ? ('🔥 Viết ' + hb.activeJobKey.slice(0, 14))
+                : (inNb
+                    ? ('🟢 READY • ' + age + 's' + (pong ? ' • Pong✓' : ''))
+                    : ('🟡 Trang chủ • ' + age + 's (Tự mở sổ khi có bài)')));
+          var accNum = String(hb.accSlot || 'authuser=0').replace('authuser=', '');
+          var accShort = hb.accEmail ? hb.accEmail.split('@')[0].slice(0, 10) : ('Acc' + accNum);
+          var lbl = accShort + '•S' + (hb.slotNum || '1') + (hb.notebookId ? (' (' + hb.notebookId.slice(0, 4) + ')') : '');
+          chips.push('<span class="nlm-acc-chip ' + cls + '" title="' + MOD_01_UTILS.esc((hb.accEmail || hb.accSlot) + ' | ' + (hb.statusText || '')) + '">' + MOD_01_UTILS.esc(lbl) + ': ' + MOD_01_UTILS.esc(stTxt) + '</span>');
         });
-        box.innerHTML = chips.length ? chips.join('') : '<span class="nlm-acc-chip off">🔴 Chưa thấy Tab NotebookLM nào — Bấm "🚀 Bung Sổ Song Song"</span>';
+        if (chips.length) {
+          var sumChip = '<span class="pill ' + (liveCnt ? 'pill-green' : 'pill-red') + '" style="font-weight:800;">⚡ ' + liveCnt + ' Tab Live (' + readyCnt + ' Rảnh)</span>';
+          box.innerHTML = sumChip + ' ' + chips.join('');
+        } else {
+          box.innerHTML = '<span class="nlm-acc-chip off">🔴 Chưa thấy Tab NotebookLM nào — Cài Tampermonkey V9.3.2 &amp; bật Developer Mode Chrome rồi bấm "🚀 Bung Sổ"</span>';
+        }
       }
 
       function nlmMdToBookHtml(md) {
@@ -11238,19 +11258,41 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         document.getElementById('btnNlmOpenTab').onclick = function () {
           var rawVal = String(document.getElementById('selNlmSpawnCount').value || 'same:2');
           var parts = rawVal.split(':');
-          var mode = parts[0], cnt = Math.max(1, Math.min(4, Number(parts[1] || 2)));
+          var mode = parts[0];
+          var gasUrl = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbz71s6EwKxEJWI2sQCaW9UdEz0bnnNEsbqLDP09jNn0AnTweOT_sQ9iUCzyjmAHbuZlzA/exec').trim();
+          var appSec = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.SECRET, '').trim();
+          var hashCfg = '#mf_gas=' + encodeURIComponent(gasUrl) + (appSec ? ('&mf_sec=' + encodeURIComponent(appSec)) : '');
+
+          var urls = [];
+          if (mode === 'matrix') {
+            var accCnt = Math.max(1, Math.min(4, Number(parts[1] || 2)));
+            var perAcc = Math.max(1, Math.min(3, Number(parts[2] || 2)));
+            for (var a = 0; a < accCnt; a++) {
+              for (var s = 1; s <= perAcc; s++) {
+                urls.push('https://notebooklm.google.com/?authuser=' + a + '&mf_autonew=1&slot=' + s + hashCfg);
+              }
+            }
+          } else if (mode === 'multi') {
+            var mCnt = Math.max(1, Math.min(4, Number(parts[1] || 2)));
+            for (var mi = 0; mi < mCnt; mi++) {
+              urls.push('https://notebooklm.google.com/?authuser=' + mi + '&mf_autonew=1&slot=1' + hashCfg);
+            }
+          } else {
+            var sCnt = Math.max(1, Math.min(3, Number(parts[1] || 2)));
+            for (var si = 1; si <= sCnt; si++) {
+              urls.push('https://notebooklm.google.com/?authuser=0&mf_autonew=1&slot=' + si + hashCfg);
+            }
+          }
+
           var blocked = 0;
-          for (var i = 0; i < cnt; i++) {
-            var u = mode === 'multi'
-              ? ('https://notebooklm.google.com/?authuser=' + i + '&mf_autonew=1')
-              : ('https://notebooklm.google.com/?mf_autonew=1&slot=' + (i + 1));
+          urls.forEach(function (u) {
             var win = window.open(u, '_blank', 'noopener');
             if (!win) blocked++;
-          }
+          });
           if (blocked > 0) {
-            MOD_01_UTILS.toast('⚠️ Chrome đang chặn bung nhiều tab! Hãy bấm biểu tượng Pop-up bị chặn ở góc phải thanh địa chỉ -> "Luôn cho phép" rồi bấm lại!', 'warn');
+            MOD_01_UTILS.toast('⚠️ Chrome đang chặn mở ' + blocked + ' tab! Hãy bấm biểu tượng Pop-up bị chặn ở góc phải thanh địa chỉ -> "Luôn cho phép" rồi bấm lại!', 'warn');
           } else {
-            MOD_01_UTILS.toast('🚀 Đã bung ' + cnt + (mode === 'multi' ? ' tài khoản Gmail (authuser=0..' + (cnt - 1) + ')' : ' sổ NotebookLM song song') + '! Tampermonkey v6.5 sẽ tự mở sổ mới & nhận việc!', 'ok');
+            MOD_01_UTILS.toast('🚀 Đã bung ' + urls.length + ' tab NotebookLM song song (tự đồng bộ link MedFlow 1-Click)! Chờ 5 giây sẽ hiện đèn 🟢 LIVE!', 'ok');
           }
         };
         document.getElementById('btnNlmPauseAll').onclick = function () {

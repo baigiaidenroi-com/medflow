@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v931-1click-android-home-worker';
+const CACHE_NAME = 'medflow-full-v932-nlm-multiacc-zero-overlap';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
