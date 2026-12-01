@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.4.1 PRO — Clean Ingest Tab 1+3, Live MB/% & Anti-403 Rescue + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.4.2 PRO — Xưởng Tài Liệu 1-Click Thông Minh & Viết Chủ Đề Bám Nguồn + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -2336,6 +2336,54 @@
     }
     .v941-more-pop .btn, .v941-more-pop a.btn { width: 100%; justify-content: flex-start; text-align: left; }
 
+  
+    /* === V9.4.2 PRO: ZERO-OVERFLOW SMART DOC WORKFLOW (MODE 1: 1-CLICK FILE | MODE 2: TOPIC + DATA SOURCES) === */
+    #tab4, #tab4 .card, #tab4 .v941-nlm-live-card { min-width: 0; max-width: 100%; box-sizing: border-box; }
+    #tab4 .field { min-width: 0; }
+    #tab4 .input, #tab4 .select, #tab4 .textarea { min-width: 0; max-width: 100%; box-sizing: border-box; }
+    .v942-step-box {
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      background: var(--bg-soft); margin-bottom: 9px;
+    }
+    .v942-step-box.s-upload {
+      border: 1.5px solid #c4b5fd; background: #faf8ff;
+    }
+    body.theme-dark .v942-step-box.s-upload { background: #1e1b4b !important; border-color: #6d28d9 !important; }
+    .v942-step-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 7px; font-size: 12.5px; font-weight: 800; color: #0f172a;
+    }
+    body.theme-dark .v942-step-hdr { color: #f8fafc !important; }
+    .v942-step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 999px; background: #7c3aed; color: #fff;
+      font-size: 11px; font-weight: 900; margin-right: 5px; flex-shrink: 0;
+    }
+    .v942-step-num.n-blue { background: #2563eb; }
+    .v942-grid-2 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px;
+    }
+    .v942-grid-3 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px;
+    }
+    .v942-auto-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 6px 10px; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0;
+      font-size: 12px; color: #065f46; margin-top: 7px;
+    }
+    body.theme-dark .v942-auto-strip { background: #064e3b !important; border-color: #10b981 !important; color: #d1fae5 !important; }
+    .v942-adv-details {
+      border: 1px dashed var(--border-strong); border-radius: 9px; padding: 7px 10px;
+      background: var(--bg-card); margin-bottom: 9px;
+    }
+    .v942-adv-details > summary {
+      cursor: pointer; font-size: 12px; font-weight: 700; color: var(--text-sub);
+      list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+    .v942-adv-details > summary::-webkit-details-marker { display: none; }
+    .v942-adv-body { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .v92-prof-preview { overflow-wrap: anywhere; word-break: break-word; }
+
   </style>
 </head>
 <body>
@@ -2346,7 +2394,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.4.1 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.4.2 PRO</span></div>
         </div>
       </div>
     </div>
@@ -3365,29 +3413,29 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       </div>
     </section>
           <section id="tab4" class="tab-panel">
-      <!-- BỘ CHUYỂN 2 PHÂN KHU HOÀN TOÀN RIÊNG BIỆT (KHÔNG TRỘN LẪN, CỰC DỄ NHÌN!) -->
+      <!-- BỘ CHUYỂN 2 PHÂN KHU RÕ RÀNG — ĐÚNG QUY TRÌNH LÂM SÀNG -->
       <div class="v941-doc-tabs" id="nlmDualModeSwitch">
         <button type="button" class="v941-doc-tab-btn t-doc active" id="btnNlmModeDocs" data-nlm-mode="DOCS_NLM">
           <div style="font-size:24px;line-height:1;">📂</div>
-          <div>
-            <strong style="display:block;font-size:13.5px;color:#5b21b6;">1. Nạp Tài Liệu (PDF / Word / Ảnh) → OCR → NotebookLM</strong>
-            <span class="muted" style="font-size:11.5px;">Tự cắt 15 trang/mẻ + gối đầu 1 trang → Smart OCR → Prompt 12 hồ sơ → 12 Khối + Ưu tiên Super Brain</span>
+          <div style="min-width:0;">
+            <strong style="display:block;font-size:13.5px;color:#5b21b6;">1. Xử Lý File Tài Liệu (Thả File → Chọn Loại → 1-Click)</strong>
+            <span class="muted" style="font-size:11.5px;">Không cần gõ từ khóa/chuyên khoa — thả PDF/Word/Ảnh, chọn loại là tự cắt 15tr → OCR → NotebookLM → trả 12 Khối về App!</span>
           </div>
         </button>
         <button type="button" class="v941-doc-tab-btn t-kw" id="btnNlmModeKeyword" data-nlm-mode="KEYWORD_CLOUD">
           <div style="font-size:24px;line-height:1;">✍️</div>
-          <div>
-            <strong style="display:block;font-size:13.5px;color:#1d4ed8;">2. Viết Bài Y Khoa Từ Chủ Đề (Cloud Deep — Không Cần File)</strong>
-            <span class="muted" style="font-size:11.5px;">Chỉ nhập Từ khóa + Chuyên khoa + 12 loại tài liệu → Cloud Deep 5-Pass tự viết 12 Khối + lưu Super Brain</span>
+          <div style="min-width:0;">
+            <strong style="display:block;font-size:13.5px;color:#1d4ed8;">2. Viết Bài Theo Chủ Đề &amp; Nguồn Data (Chuẩn 100% Nguồn)</strong>
+            <span class="muted" style="font-size:11.5px;">Nhập chủ đề + yêu cầu riêng + thả nhiều file nguồn (cắt 15tr → OCR → NotebookLM viết sát 100% nguồn, hoặc bỏ trống file cho Cloud Deep)!</span>
           </div>
         </button>
       </div>
 
-      <!-- PHÂN KHU RIÊNG CỦA CHẾ ĐỘ 1 (NẠP TÀI LIỆU): THANH LIVE NOTEBOOKLM CÂN ĐỐI 2 DÒNG SẠCH SẼ -->
+      <!-- THANH TRẠNG THÁI TAB NOTEBOOKLM (DÙNG CHUNG CẢ 2 PHÂN KHU — GỌN 2 DÒNG CÂN ĐỐI) -->
       <div id="v941NlmLiveSection" class="v941-nlm-live-card">
         <div class="v941-nlm-live-top">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;min-width:240px;">
-            <strong style="color:#5b21b6;font-size:13px;white-space:nowrap;">🤖 Trạng Thái Tab NotebookLM:</strong>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;min-width:200px;">
+            <strong style="color:#5b21b6;font-size:13px;white-space:nowrap;">🤖 Tab NotebookLM:</strong>
             <div id="nlmAccsChips">
               <span class="muted" style="font-size:12px;">Đang dò tab NotebookLM trên Chrome...</span>
             </div>
@@ -3397,8 +3445,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         <div class="v941-nlm-live-actions">
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <select id="nlmEngineModeTopSel" class="select" style="width:auto;padding:4px 8px;font-size:11.5px;font-weight:800;border-color:#7c3aed;background:#f5f3ff;color:#4c1d95;" title="Chọn động cơ viết 12 Khối">
-              <option value="NOTEBOOKLM" selected>⚙️ Chạy: 🤖 NotebookLM Chrome (0đ)</option>
-              <option value="CLOUD_DEEP">⚙️ Chạy: ☁️ Cloud Deep (API Key)</option>
+              <option value="NOTEBOOKLM" selected>⚙️ Động cơ: 🤖 NotebookLM Chrome (0đ)</option>
+              <option value="CLOUD_DEEP">⚙️ Động cơ: ☁️ Cloud Deep (API Key)</option>
             </select>
             <select id="selNlmSpawnCount" class="select" style="width:auto;padding:4px 8px;font-size:11.5px;" data-tip-title="Chế Độ Bung Sổ NotebookLM" data-tip-what="Mở nhiều sổ trên 1 Gmail hoặc nhiều tài khoản Gmail song song.">
               <option value="same:1">1 Gmail × 1 sổ</option>
@@ -3421,93 +3469,135 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         </div>
       </div>
 
-      <!-- FORM XƯỞNG VIẾT BÀI (TỰ BIẾN HÌNH GỌN SẠCH THEO ĐÚNG PHÂN KHU ĐANG CHỌN!) -->
+      <!-- XƯỞNG CHÍNH (TỰ ĐỔI QUY TRÌNH CHUẨN 2 BƯỚC HOẶC 3 BƯỚC THEO PHÂN KHU!) -->
       <div class="card" id="v941DocStudioCard" style="margin-bottom:10px;border-top:3px solid #7c3aed;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <div>
-            <h2 id="v941StudioHeading" style="margin:0;font-size:15.5px;color:#0f172a;">📂 Phân Khu Nạp Tài Liệu Nguồn → Cắt 15tr → OCR → NotebookLM (Đa Luồng)</h2>
-            <span id="v941StudioSub" class="muted" style="font-size:12px;">Thả file PDF / Word / Ảnh → bấm <strong>✨ Tự Nhận Diện</strong> → bấm 1 nút là tự cắt mẻ, OCR và đẩy sang NotebookLM viết 12 Khối.</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;">
+          <div style="min-width:0;flex:1;">
+            <h2 id="v941StudioHeading" style="margin:0;font-size:15.5px;color:#0f172a;">📂 Phân Khu 1: Nạp File Tài Liệu → Tự Cắt 15tr &amp; OCR → NotebookLM (1-Click)</h2>
+            <span id="v941StudioSub" class="muted" style="font-size:12px;">Chỉ cần <strong>Bước 1: Thả file</strong> + <strong>Bước 2: Chọn loại tài liệu</strong> → Bấm chạy! Hệ thống tự lấy tên bài &amp; chuyên khoa từ file, không cần nhập tay.</span>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <span class="pill pill-purple" id="nlmFileCountPill">0 file nguồn</span>
-            <button type="button" class="btn btn-sm" id="btnNlmToggleHistoryKw" style="display:none;">📋 Lịch Sử</button>
+          <span class="pill pill-purple" id="nlmFileCountPill">0 file nguồn</span>
+        </div>
+
+        <!-- [CHỈ HIỆN Ở PHÂN KHU 2] BƯỚC 1: NHẬP CHỦ ĐỀ / TỪ KHÓA & YÊU CẦU CHI TIẾT -->
+        <div id="v942TopicInputBox" class="v942-step-box" style="display:none;border-color:#93c5fd;background:#eff6ff;">
+          <div class="v942-step-hdr">
+            <span><span class="v942-step-num n-blue">1</span> Nhập Chủ Đề / Từ Khóa Cần Viết (*) &amp; Trọng Tâm Khai Thác</span>
+            <span class="pill pill-blue" id="v942TopicModeBadge" style="font-size:10.5px;">☁️ Chưa có file → Cloud Deep tự viết EBM</span>
+          </div>
+          <div class="v942-grid-2" style="margin-bottom:7px;">
+            <div class="field" style="margin:0;">
+              <label>Chủ đề / Từ khóa Y khoa (*):</label>
+              <input id="nlmKeywordInp" class="input" style="background:#fff;" placeholder="VD: Xử trí Sốc sốt xuất huyết Dengue trẻ em có suy gan">
+            </div>
+            <div class="field" style="margin:0;">
+              <label>Chuyên khoa (18 khoa):</label>
+              <select id="nlmSpecSel" class="select" style="background:#fff;"></select>
+            </div>
+          </div>
+          <div class="field" style="margin:0;">
+            <label>Yêu cầu chi tiết muốn AI bám sát khi viết (tùy chọn):</label>
+            <textarea id="nlmReqInp" class="textarea" rows="2" style="background:#fff;" placeholder="VD: Chỉ bám sát 100% số liệu, liều mg/kg và phác đồ trong các file nguồn nạp bên dưới; làm nổi bật bảng phân độ, chống chỉ định và cờ đỏ chuyển tuyến..."></textarea>
           </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:1.5fr 1fr 1.25fr 1fr;gap:8px;margin-bottom:8px;">
-          <div class="field" style="margin:0;">
-            <label>1. Từ khóa / Chủ đề Y khoa (*):</label>
-            <input id="nlmKeywordInp" class="input" placeholder="VD: Sốt xuất huyết Dengue trẻ em / Sốc phản vệ">
+        <!-- KHU VỰC NẠP FILE NGUỒN (DÙNG CHO CẢ 2 PHÂN KHU — BƯỚC 1 CỦA PHÂN KHU 1 / BƯỚC 2 CỦA PHÂN KHU 2!) -->
+        <div id="v941DocsUploadSection" class="v942-step-box s-upload">
+          <div class="v942-step-hdr">
+            <span id="v942UploadStepTitle"><span class="v942-step-num">1</span> Thả File Tài Liệu Nguồn (.PDF, .DOCX, .TXT, Ảnh)</span>
+            <button type="button" class="btn btn-sm btn-purple" id="btnNlmAutoClassify" style="padding:2px 8px;font-size:11px;" title="AI đọc 3 trang đầu file để gợi ý chính xác Loại tài liệu, Chuyên khoa &amp; Tên bài">✨ AI Đọc 3 Trang Đầu</button>
           </div>
-          <div class="field" style="margin:0;">
-            <label>2. Chuyên khoa (18 khoa):</label>
-            <select id="nlmSpecSel" class="select"></select>
-          </div>
-          <div class="field" style="margin:0;">
-            <label style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
-              <span>3. Loại tài liệu (12 nhóm):</span>
-              <button type="button" class="btn btn-sm btn-purple" id="btnNlmAutoClassify" style="padding:1px 6px;font-size:10.5px;">✨ Tự Nhận Diện</button>
-            </label>
-            <select id="nlmPresetSel" class="select">
-              <option value="GUIDELINE" selected>1. 📋 Phác đồ / Guideline (BYT, WHO, ESC, AAP)</option>
-              <option value="THEORY_TEXTBOOK">2. 📚 Lý thuyết &amp; Giáo trình (Y3–Y6, CKI/CKII)</option>
-              <option value="CLINICAL_CASE">3. 🏥 Ca lâm sàng / Bệnh án / Bình bệnh án</option>
-              <option value="RESEARCH_RCT">4. 🔬 Nghiên cứu Khoa học / RCT / Meta-analysis</option>
-              <option value="PHARMACOLOGY">5. 💊 Dược thư / Dược lâm sàng &amp; Thuốc</option>
-              <option value="DIAGNOSTICS_IMAGING">6. 🩻 Cận lâm sàng &amp; CĐHA (Siêu âm, XQ, CT, ECG)</option>
-              <option value="PROCEDURE_SOP">7. 🛠️ Quy trình kỹ thuật / Thủ thuật / SOP</option>
-              <option value="EXAM_REVIEW">8. 🎯 Đề cương Ôn thi Nội trú / CKI / USMLE</option>
-              <option value="NURSING_CARE">9. 🩺 Điều dưỡng &amp; Chăm sóc người bệnh (NANDA)</option>
-              <option value="EPIDEMIOLOGY_IPC">10. 🛡️ Dịch tễ / Tiêm chủng / KSNK</option>
-              <option value="NUTRITION_REHAB_PSYCH">11. 🥗 Dinh dưỡng / PHCN / Tâm lý trị liệu</option>
-              <option value="HOSPITAL_LEGAL_QA">12. ⚖️ Quản lý BV / Pháp lý Y tế / GDSK</option>
-            </select>
-          </div>
-          <div class="field" style="margin:0;">
-            <label>4. Độ sâu xé lẻ:</label>
-            <select id="nlmWriteModeSel" class="select">
-              <option value="DEEP_5_PASS" selected>🔥 Xé lẻ 5 Lượt (Sâu &amp; Dài nhất)</option>
-              <option value="MULTI_3">📚 Xé lẻ 3 Lượt (Chuyên sâu vừa)</option>
-              <option value="SINGLE">⚡ 1 Lượt nhanh (Ngắn gọn)</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="nlmDocProfilePreviewBox" class="v92-prof-preview"></div>
-
-        <div style="margin-bottom:8px;">
-          <textarea id="nlmReqInp" class="textarea" rows="2" style="background:#fff;" placeholder="Yêu cầu riêng (tùy chọn): VD tập trung phác đồ phân độ nhẹ–nặng, bảng liều mg/kg/ngày, chống chỉ định tuyệt đối và cờ đỏ chuyển tuyến..."></textarea>
-        </div>
-
-        <div id="v941DocsUploadSection" style="border:1.5px solid #c4b5fd;border-radius:10px;padding:10px;background:#faf8ff;margin-bottom:10px;">
-          <div id="nlmDropZone" class="nlm-drop" style="padding:11px;">
+          <div id="nlmDropZone" class="nlm-drop" style="padding:12px;">
             📂 KÉO THẢ HÀNG LOẠT FILE NGUỒN VÀO ĐÂY (hoặc bấm chọn nhiều file: .PDF, .DOCX, .TXT, .PNG, .JPG)
           </div>
           <input type="file" id="nlmFileInput" multiple accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.webp" style="display:none;">
           <div id="nlmSelectedFilesBox" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;"></div>
+          <!-- DÒNG TỰ ĐỘNG NHẬN DIỆN TÊN BÀI & CHUYÊN KHOA (HIỆN NGAY KHI THẢ FILE Ở PHÂN KHU 1!) -->
+          <div id="v942AutoDetectedStrip" class="v942-auto-strip" style="display:none;">
+            <span id="v942AutoDetectedTxt"></span>
+            <span class="muted" style="font-size:11px;">(Tự động nhận diện — bấm chạy luôn không cần gõ!)</span>
+          </div>
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;background:#0f172a;color:#f8fafc;border-radius:9px;">
-          <div id="v941DocsOcrOptionsRow" style="display:flex;align-items:center;gap:11px;flex-wrap:wrap;font-size:12px;">
-            <span>✂️ Cắt: <input type="number" id="nlmChunkPagesInp" value="15" min="5" max="30" style="width:44px;padding:2px 5px;border-radius:5px;border:1px solid #475569;background:#1e293b;color:#fff;"> tr/mẻ</span>
-            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin:0;color:#93c5fd;">
-              <input type="checkbox" id="nlmOverlapPageChk" checked> 🔗 Gối đầu 1tr
-            </label>
-            <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin:0;color:#fde68a;">
-              <input type="checkbox" id="nlmForceOcrChk" checked> 🧠 Smart OCR
-            </label>
-            <select id="nlmEngineModeSel" style="padding:3px 7px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#4ade80;font-weight:700;font-size:11.5px;">
-              <option value="NOTEBOOKLM" selected>🤖 NotebookLM Chrome V9.3.4</option>
-              <option value="CLOUD_DEEP">☁️ Cloud Deep 5-Pass (API)</option>
-            </select>
+        <!-- BƯỚC CHỌN LOẠI TÀI LIỆU (12 NHÓM — QUYẾT ĐỊNH PROMPT 12 KHỐI TƯƠNG ỨNG!) -->
+        <div class="v942-step-box">
+          <div class="v942-step-hdr">
+            <span id="v942TypeStepTitle"><span class="v942-step-num">2</span> Chọn Loại Tài Liệu (12 Nhóm Chuẩn Y Khoa → Tự Chọn Đúng Bộ Prompt 12 Khối)</span>
           </div>
-          <div id="v941KwModeHintRow" style="display:none;font-size:12px;color:#93c5fd;font-weight:600;">
-            ☁️ Động cơ <strong>Cloud Deep 5-Pass</strong> sẽ viết trực tiếp 12 Khối chuẩn Y học chứng cứ (BYT/WHO/ESC/AAP) và tự lưu Kho + Super Brain.
+          <div class="v942-grid-2" style="margin-bottom:7px;">
+            <div class="field" style="margin:0;">
+              <select id="nlmPresetSel" class="select" style="background:#fff;font-weight:700;">
+                <option value="GUIDELINE" selected>1. 📋 Phác đồ / Guideline (BYT, WHO, ESC, AAP)</option>
+                <option value="THEORY_TEXTBOOK">2. 📚 Lý thuyết &amp; Giáo trình (Y3–Y6, CKI/CKII)</option>
+                <option value="CLINICAL_CASE">3. 🏥 Ca lâm sàng / Bệnh án / Bình bệnh án</option>
+                <option value="RESEARCH_RCT">4. 🔬 Nghiên cứu Khoa học / RCT / Meta-analysis</option>
+                <option value="PHARMACOLOGY">5. 💊 Dược thư / Dược lâm sàng &amp; Thuốc</option>
+                <option value="DIAGNOSTICS_IMAGING">6. 🩻 Cận lâm sàng &amp; CĐHA (Siêu âm, XQ, CT, ECG)</option>
+                <option value="PROCEDURE_SOP">7. 🛠️ Quy trình kỹ thuật / Thủ thuật / SOP</option>
+                <option value="EXAM_REVIEW">8. 🎯 Đề cương Ôn thi Nội trú / CKI / USMLE</option>
+                <option value="NURSING_CARE">9. 🩺 Điều dưỡng &amp; Chăm sóc người bệnh (NANDA)</option>
+                <option value="EPIDEMIOLOGY_IPC">10. 🛡️ Dịch tễ / Tiêm chủng / KSNK</option>
+                <option value="NUTRITION_REHAB_PSYCH">11. 🥗 Dinh dưỡng / PHCN / Tâm lý trị liệu</option>
+                <option value="HOSPITAL_LEGAL_QA">12. ⚖️ Quản lý BV / Pháp lý Y tế / GDSK</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0;">
+              <select id="nlmWriteModeSel" class="select" style="background:#fff;">
+                <option value="DEEP_5_PASS" selected>🔥 Xé lẻ 5 Lượt (2–3 Khối/lần — Sâu &amp; Dài nhất)</option>
+                <option value="MULTI_3">📚 Xé lẻ 3 Lượt (Chuyên sâu vừa)</option>
+                <option value="SINGLE">⚡ 1 Lượt nhanh (Tài liệu ngắn)</option>
+              </select>
+            </div>
+          </div>
+          <div id="nlmDocProfilePreviewBox" class="v92-prof-preview" style="margin-bottom:0;"></div>
+        </div>
+
+        <!-- TÙY CHỈNH NÂNG CAO THU GỌN (KHÔNG LÀM RỐI MÀN HÌNH CHÍNH!) -->
+        <details class="v942-adv-details" id="v942AdvDetails">
+          <summary>
+            <span>⚙️ Tùy chỉnh nâng cao <span class="muted" style="font-weight:500;">(Mặc định tối ưu: Cắt 15tr/mẻ • Gối đầu 1tr • Smart OCR • Tự đặt tên bài &amp; chuyên khoa)</span></span>
+            <span style="color:var(--primary);font-size:11px;">▾ Bấm mở nếu cần đổi</span>
+          </summary>
+          <div class="v942-adv-body">
+            <div id="v942DocsOverrideRow" class="v942-grid-2" style="margin-bottom:8px;">
+              <div class="field" style="margin:0;">
+                <label style="font-size:11.5px;">Đổi tên bài hiển thị (để trống = tự lấy theo tên file):</label>
+                <input id="nlmDocCustomTitleInp" class="input" placeholder="Để trống hệ thống tự đặt tên sạch từ file...">
+              </div>
+              <div class="field" style="margin:0;">
+                <label style="font-size:11.5px;">Đổi chuyên khoa (để trống = tự nhận diện):</label>
+                <select id="nlmDocSpecOverrideSel" class="select"></select>
+              </div>
+            </div>
+            <div id="v942DocsExtraNoteRow" class="field" style="margin:0 0 8px 0;">
+              <label style="font-size:11.5px;">Ghi chú thêm cho AI (tùy chọn):</label>
+              <input id="nlmDocExtraReqInp" class="input" placeholder="VD: Nhấn mạnh bảng liều thuốc và chống chỉ định ở trẻ sơ sinh...">
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;">
+              <span>✂️ Cắt mẻ: <input type="number" id="nlmChunkPagesInp" value="15" min="5" max="30" style="width:48px;padding:2px 5px;border-radius:5px;border:1px solid var(--border-strong);"> trang/mẻ</span>
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin:0;font-weight:600;">
+                <input type="checkbox" id="nlmOverlapPageChk" checked> 🔗 Gối đầu 1 trang
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin:0;font-weight:600;">
+                <input type="checkbox" id="nlmForceOcrChk" checked> 🧠 Smart Auto-OCR (Chỉ OCR ảnh &amp; PDF scan)
+              </label>
+            </div>
+          </div>
+        </details>
+
+        <!-- THANH CHẠY 1-CLICK GỌN ĐẸP -->
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:#0f172a;color:#f8fafc;border-radius:9px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;">
+            <span style="color:#94a3b8;font-weight:700;">⚙️ Động cơ:</span>
+            <select id="nlmEngineModeSel" style="padding:4px 8px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#4ade80;font-weight:700;font-size:12px;">
+              <option value="NOTEBOOKLM" selected>🤖 NotebookLM Chrome V9.3.4 (0đ • Bám nguồn)</option>
+              <option value="CLOUD_DEEP">☁️ Cloud Deep 5-Pass (API Key • Chạy cả trên ĐT)</option>
+            </select>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn btn-sm" id="btnNlmClearFiles" style="background:#334155;color:#fff;border-color:#475569;">🧹 Xóa File</button>
             <button type="button" class="btn btn-amber btn-sm" id="btnNlmResumeOcr">♻️ Resume</button>
-            <button type="button" class="btn btn-green" id="btnNlmStartPipeline" style="padding:8px 16px;font-size:13px;font-weight:800;">🚀 ĐƯA TÀI LIỆU VÀO XƯỞNG &amp; CHẠY SONG SONG (1-CLICK)</button>
+            <button type="button" class="btn btn-green" id="btnNlmStartPipeline" style="padding:8px 18px;font-size:13.5px;font-weight:800;">🚀 1-CLICK: CẮT MẺ → OCR → ĐẨY NOTEBOOKLM</button>
           </div>
         </div>
 
@@ -3532,12 +3622,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         </div>
       </div>
 
-      <!-- TRÌNH ĐỌC & SỬA TRỰC TIẾP GỌN SẠCH (3 NÚT CHÍNH + 1 MENU "⋯ THÊM THAO TÁC", KHÔNG RỐI MẮT!) -->
+      <!-- TRÌNH ĐỌC & SỬA TRỰC TIẾP GỌN SẠCH (3 NÚT CHÍNH + 1 MENU "⋯ THÊM THAO TÁC") -->
       <div class="card" id="nlmReaderCard">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
           <div style="min-width:220px;flex:1;">
             <h2 style="margin:0;font-size:15px;" id="nlmReaderTitle">📖 Xem Trước Thành Phẩm (Chế Độ Đọc &amp; Sửa Trực Tiếp)</h2>
-            <div class="muted" id="nlmReaderMeta" style="font-size:11.5px;margin-top:2px;">Bài hoàn tất sẽ tự động lưu vào <strong>Kho Phác Đồ (Tab 3)</strong>, <strong>Super Brain</strong> và <strong>Google Drive</strong>.</div>
+            <div class="muted" id="nlmReaderMeta" style="font-size:11.5px;margin-top:2px;">Bài hoàn tất tự động lưu vào <strong>Kho Phác Đồ (Tab 3)</strong>, <strong>Super Brain (Ưu tiên #1)</strong> và <strong>Google Drive</strong>.</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn btn-sm btn-green" id="btnNlmSaveToTab3">📥 Lưu / Mở Kho (Tab 3)</button>
@@ -3708,7 +3798,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.4.1 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.4.2 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -4375,7 +4465,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.4.1 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.4.2 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -4422,7 +4512,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.4.1_CLEAN_INGEST_LIVE_MB_ANTI403',
+      BUILD_ID: 'MEDFLOW_V9.4.2_SMART_DOC_WORKFLOW_PRO',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -10480,11 +10570,123 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
+      function nlmGuessMetaFromFilename(fname) {
+        var raw = String(fname || '').replace(/\.[^.]+$/, '');
+        var low = raw.toLowerCase();
+        var prof = '';
+        if (/research|rct|meta|trial|dapa|empa|study|nghien.?cuu|thu.?nghiem/i.test(low)) prof = 'RESEARCH_RCT';
+        else if (/case|benh.?an|ca.?lam.?sang|binh.?benh/i.test(low)) prof = 'CLINICAL_CASE';
+        else if (/pharm|duoc|thuoc|drug|khang.?sinh/i.test(low)) prof = 'PHARMACOLOGY';
+        else if (/diag|imaging|cdha|sieu.?am|x.?quang|ct|mri|ecg|cls/i.test(low)) prof = 'DIAGNOSTICS_IMAGING';
+        else if (/sop|procedure|quy.?trinh|thu.?thuat/i.test(low)) prof = 'PROCEDURE_SOP';
+        else if (/exam|review|on.?thi|noi.?tru|usmle|de.?cuong/i.test(low)) prof = 'EXAM_REVIEW';
+        else if (/nurs|dieu.?duong|nanda|cham.?soc/i.test(low)) prof = 'NURSING_CARE';
+        else if (/epidem|ipc|dich.?te|tiem.?chung|ksnk/i.test(low)) prof = 'EPIDEMIOLOGY_IPC';
+        else if (/nutri|rehab|psych|dinh.?duong|phcn|tam.?ly/i.test(low)) prof = 'NUTRITION_REHAB_PSYCH';
+        else if (/legal|hospital|qa|phap.?ly|quan.?ly|gdsk/i.test(low)) prof = 'HOSPITAL_LEGAL_QA';
+        else if (/theory|textbook|giao.?trinh|ly.?thuyet|bai.?giang/i.test(low)) prof = 'THEORY_TEXTBOOK';
+        else if (/guideline|phac.?do|byt|who|esc|aap|aha/i.test(low)) prof = 'GUIDELINE';
+
+        var spec = '';
+        if (/nhi|tre.?em|so.?sinh|imci|pediatr/i.test(low)) spec = 'Nhi Khoa';
+        else if (/tim|suy.?tim|mach|ecg|tang.?huyet|dapa|sglt2|cardio/i.test(low)) spec = 'Tim Mạch';
+        else if (/ho.?hap|phoi|hen|copd|lao/i.test(low)) spec = 'Hô Hấp';
+        else if (/icu|cap.?cuu|hoi.?suc|soc|sepsis|dot.?quy/i.test(low)) spec = 'Hồi Sức – Cấp Cứu';
+        else if (/san|thai|phu.?khoa|tien.?san/i.test(low)) spec = 'Sản Phụ Khoa';
+        else if (/tieu.?hoa|gan|da.?day|viem.?tuy/i.test(low)) spec = 'Tiêu Hóa – Gan Mật';
+        else if (/than.?kinh|neuro|dong.?kinh|u.?nao/i.test(low)) spec = 'Thần Kinh';
+        else if (/truyen.?nhiem|dengue|sot.?xuat.?huyet|nhiem.?khuan/i.test(low)) spec = 'Truyền Nhiễm';
+        else if (/noi.?tiet|dai.?thao.?duong|tuyen.?giap/i.test(low)) spec = 'Nội Tiết';
+        else if (/than|tiet.?nieu|suy.?than/i.test(low)) spec = 'Thận – Tiết Niệu';
+        else if (/ngoai|phau.?thuat|chan.?thuong/i.test(low)) spec = 'Ngoại Khoa';
+        else if (/da.?lieu|di.?ung/i.test(low)) spec = 'Da Liễu';
+        else if (/cdha|sieu.?am|x.?quang|ct|mri/i.test(low)) spec = 'Chẩn Đoán Hình Ảnh';
+
+        var cleanTitle = raw
+          .replace(/^\d{1,2}[_\-\s]+/, '')
+          .replace(/^(?:GUIDELINE|THEORY_TEXTBOOK|CLINICAL_CASE|RESEARCH_RCT|PHARMACOLOGY|DIAGNOSTICS_IMAGING|PROCEDURE_SOP|EXAM_REVIEW|NURSING_CARE|EPIDEMIOLOGY_IPC|NUTRITION_REHAB_PSYCH|HOSPITAL_LEGAL_QA)[_\-\s]+/i, '')
+          .replace(/[_\-\s]+(?:Mau|Sample|Final|v\d+|\d+Trang)$/i, '')
+          .replace(/[_]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!cleanTitle) cleanTitle = raw.replace(/[_]+/g, ' ').trim();
+        return { title: cleanTitle, docProfileCode: prof, specialty: spec };
+      }
+
+      function nlmSyncTopicModeBadge() {
+        var isKw = (nlmSt.workMode === 'KEYWORD_CLOUD');
+        var hasF = nlmSt.files.length > 0;
+        var bdg = document.getElementById('v942TopicModeBadge');
+        var strip = document.getElementById('v942AutoDetectedStrip');
+        var stripTxt = document.getElementById('v942AutoDetectedTxt');
+        var engBot = document.getElementById('nlmEngineModeSel');
+        var engTop = document.getElementById('nlmEngineModeTopSel');
+        var bStart = document.getElementById('btnNlmStartPipeline');
+
+        if (isKw) {
+          if (strip) strip.style.display = 'none';
+          if (bdg) {
+            bdg.className = 'pill ' + (hasF ? 'pill-purple' : 'pill-blue');
+            bdg.textContent = hasF
+              ? ('🎯 Bám 100% nguồn (' + nlmSt.files.length + ' file → Cắt 15tr → OCR → NotebookLM)')
+              : '☁️ Chưa có file → Cloud Deep tự viết EBM';
+          }
+          if (bStart) bStart.textContent = hasF
+            ? '🚀 VIẾT CHỦ ĐỀ BÁM 100% NGUỒN DATA (CẮT → OCR → NOTEBOOKLM)'
+            : '🚀 VIẾT BÀI 12 KHỐI TỪ CHỦ ĐỀ (CLOUD DEEP 5-PASS)';
+          if (!hasF && engBot && engBot.value === 'NOTEBOOKLM') {
+            engBot.value = 'CLOUD_DEEP';
+            if (engTop) engTop.value = 'CLOUD_DEEP';
+          } else if (hasF && engBot && nlmSt._autoSwitchedKwNoFile) {
+            engBot.value = 'NOTEBOOKLM';
+            if (engTop) engTop.value = 'NOTEBOOKLM';
+          }
+          nlmSt._autoSwitchedKwNoFile = !hasF;
+        } else {
+          if (hasF) {
+            var meta = nlmGuessMetaFromFilename(nlmSt.files[0].name);
+            var curSpec = (document.getElementById('nlmDocSpecOverrideSel') && document.getElementById('nlmDocSpecOverrideSel').value) || meta.specialty || 'Đa Khoa';
+            var curTitle = (document.getElementById('nlmDocCustomTitleInp') && document.getElementById('nlmDocCustomTitleInp').value.trim()) || meta.title;
+            if (strip && stripTxt) {
+              strip.style.display = 'flex';
+              stripTxt.innerHTML = '📌 <strong>Tên bài tự nhận:</strong> ' + MOD_01_UTILS.esc(curTitle) + ' &nbsp;•&nbsp; <strong>Chuyên khoa:</strong> ' + MOD_01_UTILS.esc(curSpec);
+            }
+          } else if (strip) {
+            strip.style.display = 'none';
+          }
+          if (bStart) bStart.textContent = '🚀 1-CLICK: CẮT MẺ → OCR → ĐẨY NOTEBOOKLM';
+        }
+      }
+
       function nlmAddFiles(fileList) {
+        var addedFirst = null;
         Array.prototype.slice.call(fileList || []).forEach(function (f) {
-          if (!nlmSt.files.some(function (x) { return x.name === f.name && x.size === f.size; })) nlmSt.files.push(f);
+          if (!nlmSt.files.some(function (x) { return x.name === f.name && x.size === f.size; })) {
+            nlmSt.files.push(f);
+            if (!addedFirst) addedFirst = f;
+          }
         });
+        if (addedFirst) {
+          var g = nlmGuessMetaFromFilename(addedFirst.name);
+          var pSel = document.getElementById('nlmPresetSel');
+          if (pSel && g.docProfileCode) {
+            pSel.value = g.docProfileCode;
+            nlmRenderDocProfilePreview();
+          }
+          if (g.specialty) {
+            var spOvr = document.getElementById('nlmDocSpecOverrideSel');
+            if (spOvr && !spOvr.value) spOvr.value = g.specialty;
+            var spMain = document.getElementById('nlmSpecSel');
+            if (spMain && nlmSt.workMode !== 'KEYWORD_CLOUD') spMain.value = g.specialty;
+          }
+          if (nlmSt.workMode === 'KEYWORD_CLOUD') {
+            var engB = document.getElementById('nlmEngineModeSel'), engT = document.getElementById('nlmEngineModeTopSel');
+            if (engB) engB.value = 'NOTEBOOKLM';
+            if (engT) engT.value = 'NOTEBOOKLM';
+          }
+        }
         nlmRenderSelectedFiles();
+        nlmSyncTopicModeBadge();
       }
 
       function nlmParseDocxOrdered(arrayBuf) {
@@ -10831,40 +11033,65 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function nlmEnqueueMultitaskJob(isResume) {
-        var kw = (document.getElementById('nlmKeywordInp').value || '').trim();
-        if (!kw) return MOD_01_UTILS.toast('Hãy nhập Từ khóa / Chủ đề Y khoa trước!', 'warn');
-        var isKwMode = Boolean(nlmSt.workMode === 'KEYWORD_CLOUD') || (!nlmSt.files.length && ((document.getElementById('nlmEngineModeSel') && document.getElementById('nlmEngineModeSel').value) === 'CLOUD_DEEP'));
-        if (!nlmSt.files.length && !isKwMode) {
-          return MOD_01_UTILS.toast('Đang ở Chế độ Nạp Tài Liệu (NotebookLM) — hãy thả ít nhất 1 file PDF/Word hoặc bấm chuyển sang "✍️ Chế Độ 1: Viết Bài Từ Từ Khóa"!', 'warn');
+        var isKwMode = (nlmSt.workMode === 'KEYWORD_CLOUD');
+        var kw = '', spec = 'Đa Khoa', req = '';
+
+        if (!isKwMode) {
+          // PHÂN KHU 1: NẠP TÀI LIỆU -> CHỈ CẦN FILE + LOẠI TÀI LIỆU, 0 BẮT NHẬP TỪ KHÓA / CHUYÊN KHOA!
+          if (!nlmSt.files.length) {
+            return MOD_01_UTILS.toast('Hãy kéo thả ít nhất 1 file tài liệu (.PDF, .DOCX, .TXT, Ảnh) vào Bước 1 trước!', 'warn');
+          }
+          var autoG = nlmGuessMetaFromFilename(nlmSt.files[0].name);
+          var custT = (document.getElementById('nlmDocCustomTitleInp') && document.getElementById('nlmDocCustomTitleInp').value || '').trim();
+          var custSp = (document.getElementById('nlmDocSpecOverrideSel') && document.getElementById('nlmDocSpecOverrideSel').value || '').trim();
+          var custRq = (document.getElementById('nlmDocExtraReqInp') && document.getElementById('nlmDocExtraReqInp').value || '').trim();
+          kw = custT || autoG.title || nlmSt.files[0].name.replace(/\.[^.]+$/, '');
+          spec = custSp || autoG.specialty || (document.getElementById('nlmSpecSel') && document.getElementById('nlmSpecSel').value) || 'Đa Khoa';
+          req = custRq;
+        } else {
+          // PHÂN KHU 2: VIẾT BÀI THEO CHỦ ĐỀ + NGUỒN DATA (CÓ FILE => CẮT 15TR -> OCR -> NOTEBOOKLM/CLOUD DEEP; 0 FILE => CLOUD DEEP!)
+          kw = (document.getElementById('nlmKeywordInp').value || '').trim();
+          if (!kw) return MOD_01_UTILS.toast('Hãy nhập Chủ đề / Từ khóa Y khoa cần viết ở Bước 1 trước!', 'warn');
+          spec = (document.getElementById('nlmSpecSel') && document.getElementById('nlmSpecSel').value) || 'Đa Khoa';
+          req = (document.getElementById('nlmReqInp') && document.getElementById('nlmReqInp').value || '').trim();
+          if (!nlmSt.files.length) {
+            var engSel0 = document.getElementById('nlmEngineModeSel');
+            if (engSel0) engSel0.value = 'CLOUD_DEEP';
+            var engTop0 = document.getElementById('nlmEngineModeTopSel');
+            if (engTop0) engTop0.value = 'CLOUD_DEEP';
+          }
         }
-        if (isKwMode && !nlmSt.files.length) {
-          var engSel0 = document.getElementById('nlmEngineModeSel');
-          if (engSel0) engSel0.value = 'CLOUD_DEEP';
-          var engTop0 = document.getElementById('nlmEngineModeTopSel');
-          if (engTop0) engTop0.value = 'CLOUD_DEEP';
-        }
+
+        var chosenEngine = (document.getElementById('nlmEngineModeSel') && document.getElementById('nlmEngineModeSel').value) || (nlmSt.files.length ? 'NOTEBOOKLM' : 'CLOUD_DEEP');
+        if (!nlmSt.files.length) chosenEngine = 'CLOUD_DEEP';
 
         var taskSnap = {
           tempId: 'TMP_' + Date.now() + '_' + Math.floor(Math.random() * 999),
           isResume: Boolean(isResume),
           resumeJobKey: isResume ? nlmSt.lastCreatedJobKey : '',
           keyword: kw,
-          specialty: document.getElementById('nlmSpecSel').value,
+          specialty: spec,
           docProfileCode: document.getElementById('nlmPresetSel').value,
           presetType: document.getElementById('nlmPresetSel').value,
           writeMode: document.getElementById('nlmWriteModeSel').value,
-          requirement: (document.getElementById('nlmReqInp').value || '').trim(),
+          requirement: req,
           chunkPages: Math.max(5, parseInt(document.getElementById('nlmChunkPagesInp').value || '15', 10) || 15),
           overlapPages: (document.getElementById('nlmOverlapPageChk') && document.getElementById('nlmOverlapPageChk').checked) ? 1 : 0,
-          executionEngine: (document.getElementById('nlmEngineModeSel') && document.getElementById('nlmEngineModeSel').value) || 'CLOUD_DEEP',
+          executionEngine: chosenEngine,
           smartOcr: Boolean(document.getElementById('nlmForceOcrChk').checked),
           files: nlmSt.files.slice()
         };
 
-        // Giai phong ngay form de bac si co the nhap tiep tu khoa thu 2, 3, 4 chay MULTITASK SONG SONG!
-        document.getElementById('nlmKeywordInp').value = '';
+        // Giải phóng form ngay để tiếp tục nạp bài mới chạy song song!
+        if (isKwMode) {
+          document.getElementById('nlmKeywordInp').value = '';
+        } else {
+          var ctEl = document.getElementById('nlmDocCustomTitleInp'); if (ctEl) ctEl.value = '';
+          var crEl = document.getElementById('nlmDocExtraReqInp'); if (crEl) crEl.value = '';
+        }
         nlmSt.files = [];
         nlmRenderSelectedFiles();
+        nlmSyncTopicModeBadge();
 
         nlmSt.localOcrJobs[taskSnap.tempId] = {
           keyword: taskSnap.keyword, pct: 4,
@@ -11069,8 +11296,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (!hb || !hb.workerKey || seen[hb.workerKey]) return;
           seen[hb.workerKey] = true;
           var age = Math.max(0, Math.round((now - (hb.ts || 0)) / 1000));
-          if (age > 150) return;
-          var on = age <= 45;
+          if (age > 300) return;
+          var on = age <= 125;
           if (on) liveCnt++;
           var inNb = (hb.pageMode === 'IN_NOTEBOOK' || hb.pageMode === 'NOTEBOOK_PAGE' || Boolean(hb.notebookId));
           var isReady = on && !hb.activeJobKey && inNb;
@@ -11539,6 +11766,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (spSel && r.specialty) spSel.value = r.specialty;
           var kwInp = document.getElementById('nlmKeywordInp');
           if (kwInp && !kwInp.value.trim() && r.suggestedKeyword) kwInp.value = r.suggestedKeyword;
+          var ctOvr = document.getElementById('nlmDocCustomTitleInp');
+          if (ctOvr && r.suggestedKeyword) ctOvr.value = r.suggestedKeyword;
+          var spOvr2 = document.getElementById('nlmDocSpecOverrideSel');
+          if (spOvr2 && r.specialty) spOvr2.value = r.specialty;
+          nlmSyncTopicModeBadge();
           var rqInp = document.getElementById('nlmReqInp');
           if (rqInp && !rqInp.value.trim() && r.suggestedRequirement) rqInp.value = r.suggestedRequirement;
           MOD_01_UTILS.toast('✨ Đã nhận diện: ' + (r.docProfileLabel || r.docProfileCode) + ' • ' + (r.specialty || '') + (r.reason ? (' (' + r.reason + ')') : ''), 'ok');
@@ -11648,60 +11880,71 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var bModeDoc = document.getElementById('btnNlmModeDocs');
         var bModeKw = document.getElementById('btnNlmModeKeyword');
         var applyNlmDualMode = function (mode) {
+          var prevMode = nlmSt.workMode || 'DOCS_NLM';
+          if (prevMode !== mode) {
+            // Tách riêng danh sách file của 2 phân khu -> KHÔNG BAO GIỜ bị chạy nhầm file của phân khu kia!
+            if (prevMode === 'KEYWORD_CLOUD') nlmSt._savedFilesTopic = nlmSt.files.slice();
+            else nlmSt._savedFilesDocs = nlmSt.files.slice();
+            nlmSt.files = (mode === 'KEYWORD_CLOUD') ? (nlmSt._savedFilesTopic || []).slice() : (nlmSt._savedFilesDocs || []).slice();
+          }
           nlmSt.workMode = mode;
           var isKw = (mode === 'KEYWORD_CLOUD');
           if (bModeDoc) bModeDoc.classList.toggle('active', !isKw);
           if (bModeKw) bModeKw.classList.toggle('active', isKw);
-          var targetEng = isKw ? 'CLOUD_DEEP' : 'NOTEBOOKLM';
+
+          var topicBox = document.getElementById('v942TopicInputBox');
+          var upTitle = document.getElementById('v942UploadStepTitle');
+          var typeTitle = document.getElementById('v942TypeStepTitle');
+          var ovrRow = document.getElementById('v942DocsOverrideRow');
+          var noteRow = document.getElementById('v942DocsExtraNoteRow');
+          var hTitle = document.getElementById('v941StudioHeading');
+          var hSub = document.getElementById('v941StudioSub');
+          var cardSt = document.getElementById('v941DocStudioCard');
+
+          if (topicBox) topicBox.style.display = isKw ? 'block' : 'none';
+          if (ovrRow) ovrRow.style.display = isKw ? 'none' : 'grid';
+          if (noteRow) noteRow.style.display = isKw ? 'none' : 'block';
+          if (cardSt) cardSt.style.borderTopColor = isKw ? '#2563eb' : '#7c3aed';
+          if (upTitle) upTitle.innerHTML = isKw
+            ? '<span class="v942-step-num n-blue">2</span> Nạp Nguồn Data Đối Chiếu (.PDF, .DOCX, .TXT, Ảnh — <em>Khuyên dùng để NotebookLM viết chuẩn 100% nguồn; bỏ trống = Cloud Deep tự viết EBM</em>)'
+            : '<span class="v942-step-num">1</span> Thả File Tài Liệu Nguồn (.PDF, .DOCX, .TXT, Ảnh)';
+          if (typeTitle) typeTitle.innerHTML = isKw
+            ? '<span class="v942-step-num n-blue">3</span> Chọn Loại Bài (12 Nhóm) &amp; Độ Sâu Xé Lẻ'
+            : '<span class="v942-step-num">2</span> Chọn Loại Tài Liệu (12 Nhóm Chuẩn Y Khoa → Tự Chọn Đúng Bộ Prompt 12 Khối)';
+          if (hTitle) hTitle.textContent = isKw
+            ? '✍️ Phân Khu 2: Viết Bài Y Khoa Theo Chủ Đề + Nguồn Data (Chuẩn 100% Nguồn)'
+            : '📂 Phân Khu 1: Nạp File Tài Liệu → Tự Cắt 15tr & OCR → NotebookLM (1-Click)';
+          if (hSub) hSub.innerHTML = isKw
+            ? 'Nhập <strong>Chủ đề + Yêu cầu</strong> → Thả các file nguồn data (tự cắt 15tr → OCR → NotebookLM viết chính xác bám nguồn) hoặc bỏ trống file để Cloud Deep viết EBM.'
+            : 'Chỉ cần <strong>Bước 1: Thả file</strong> + <strong>Bước 2: Chọn loại tài liệu</strong> → Bấm chạy! Hệ thống tự lấy tên bài &amp; chuyên khoa từ file, không cần nhập tay.';
+
+          var targetEng = (isKw && !nlmSt.files.length) ? 'CLOUD_DEEP' : 'NOTEBOOKLM';
           if (engBot) engBot.value = targetEng;
           if (engTop) engTop.value = targetEng;
 
-          var liveSec = document.getElementById('v941NlmLiveSection');
-          var upSec = document.getElementById('v941DocsUploadSection');
-          var ocrRow = document.getElementById('v941DocsOcrOptionsRow');
-          var kwHint = document.getElementById('v941KwModeHintRow');
-          var fPill = document.getElementById('nlmFileCountPill');
-          var bClrF = document.getElementById('btnNlmClearFiles');
-          var bResF = document.getElementById('btnNlmResumeOcr');
-          var bAutoC = document.getElementById('btnNlmAutoClassify');
-          var bHistKw = document.getElementById('btnNlmToggleHistoryKw');
-          var hTitle = document.getElementById('v941StudioHeading');
-          var hSub = document.getElementById('v941StudioSub');
-          var bStart = document.getElementById('btnNlmStartPipeline');
-          var cardSt = document.getElementById('v941DocStudioCard');
-
-          if (liveSec) liveSec.style.display = isKw ? 'none' : 'block';
-          if (upSec) upSec.style.display = isKw ? 'none' : 'block';
-          if (ocrRow) ocrRow.style.display = isKw ? 'none' : 'flex';
-          if (kwHint) kwHint.style.display = isKw ? 'block' : 'none';
-          if (fPill) fPill.style.display = isKw ? 'none' : 'inline-flex';
-          if (bClrF) bClrF.style.display = isKw ? 'none' : 'inline-flex';
-          if (bResF) bResF.style.display = isKw ? 'none' : 'inline-flex';
-          if (bAutoC) bAutoC.style.display = isKw ? 'none' : 'inline-flex';
-          if (bHistKw) bHistKw.style.display = isKw ? 'inline-flex' : 'none';
-          if (cardSt) cardSt.style.borderTopColor = isKw ? '#2563eb' : '#7c3aed';
-          if (hTitle) hTitle.textContent = isKw
-            ? '✍️ Phân Khu Viết Bài Y Khoa Từ Từ Khóa / Chủ Đề (Cloud Deep 5-Pass)'
-            : '📂 Phân Khu Nạp Tài Liệu Nguồn → Cắt 15tr → OCR → NotebookLM (Đa Luồng)';
-          if (hSub) hSub.innerHTML = isKw
-            ? 'Không cần đính kèm file — chỉ cần nhập Từ khóa + Chuyên khoa + 12 loại tài liệu rồi bấm 1 nút.'
-            : 'Thả file PDF / Word / Ảnh → bấm <strong>✨ Tự Nhận Diện</strong> → bấm 1 nút là tự cắt mẻ, OCR và đẩy sang NotebookLM viết 12 Khối.';
-          if (bStart) bStart.textContent = isKw
-            ? '🚀 VIẾT BÀI 12 KHỐI TỪ CHỦ ĐỀ (CLOUD DEEP)'
-            : '🚀 ĐƯA TÀI LIỆU VÀO XƯỞNG & CHẠY SONG SONG (1-CLICK)';
+          nlmRenderSelectedFiles();
+          nlmSyncTopicModeBadge();
         };
-        var bHistKwBind = document.getElementById('btnNlmToggleHistoryKw');
-        if (bHistKwBind) bHistKwBind.onclick = function () {
-          var bOrg = document.getElementById('btnNlmToggleHistory');
-          if (bOrg) bOrg.click();
+        // Đồng bộ danh sách 18 chuyên khoa vào dropdown tùy chỉnh nâng cao của Phân khu 1
+        var spSrc = document.getElementById('nlmSpecSel'), spDst = document.getElementById('nlmDocSpecOverrideSel');
+        if (spSrc && spDst) {
+          spDst.innerHTML = '<option value="">✨ Tự nhận diện theo file</option>' + spSrc.innerHTML;
+          spDst.onchange = nlmSyncTopicModeBadge;
+        }
+        var ctInp = document.getElementById('nlmDocCustomTitleInp');
+        if (ctInp) ctInp.oninput = nlmSyncTopicModeBadge;
+        document.getElementById('btnNlmClearFiles').onclick = function () {
+          nlmSt.files = [];
+          nlmRenderSelectedFiles();
+          nlmSyncTopicModeBadge();
         };
         if (bModeDoc) bModeDoc.onclick = function () {
           applyNlmDualMode('DOCS_NLM');
-          MOD_01_UTILS.toast('📂 Chế Độ 2: Thả file Word/PDF → tự cắt 15tr/mẻ → OCR → đẩy NotebookLM V9.3.4!', 'ok');
+          MOD_01_UTILS.toast('📂 Phân Khu 1: Chỉ cần thả file + chọn loại tài liệu rồi bấm 1-Click chạy ngay (0 cần nhập từ khóa)!', 'ok');
         };
         if (bModeKw) bModeKw.onclick = function () {
           applyNlmDualMode('KEYWORD_CLOUD');
-          MOD_01_UTILS.toast('✍️ Chế Độ 1: Nhập Từ khóa / Chủ đề (không cần file) → Cloud Deep 5-Pass tự viết 12 Khối!', 'ok');
+          MOD_01_UTILS.toast('✍️ Phân Khu 2: Nhập Chủ đề + thả file nguồn data (cắt 15tr → OCR → NotebookLM viết chuẩn 100% nguồn) hoặc để trống file cho Cloud Deep!', 'ok');
         };
         if (engTop && engBot) {
           engTop.onchange = function () { engBot.value = this.value; };
