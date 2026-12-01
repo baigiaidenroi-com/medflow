@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v934-hotfix-worker-trustedtypes';
+const CACHE_NAME = 'medflow-full-v940-maxspeed-cleanui-pro';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -26,6 +26,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -49,10 +50,15 @@ IS_GITHUB_ACTIONS = str(os.environ.get("GITHUB_ACTIONS") or "").lower() == "true
 IS_TERMUX = os.path.exists("/data/data/com.termux")
 WORKER_MODE = (os.environ.get("WORKER_MODE") or ("CLOUD_ONCE" if IS_GITHUB_ACTIONS else "HOME_DAEMON")).strip().upper()
 IS_HOME_WORKER = (WORKER_MODE == "HOME_DAEMON") or IS_TERMUX or (not IS_GITHUB_ACTIONS)
-HOME_POLL_SEC = max(3, int(os.environ.get("HOME_POLL_SEC") or "5"))
+HOME_POLL_SEC = max(3, int(os.environ.get("HOME_POLL_SEC") or "4"))
+HOME_PARALLEL_DL = max(1, min(4, int(os.environ.get("HOME_PARALLEL_DL") or ("3" if IS_HOME_WORKER else "1"))))
 MAX_RUNTIME_SEC = int(os.environ.get("CLOUD_MAX_RUNTIME_SEC") or ("86400" if IS_HOME_WORKER else "2700"))
 POT_SERVER_URL = (os.environ.get("POT_SERVER_URL") or "http://127.0.0.1:4416").strip()
-CLOUD_PACING_SEC = float(os.environ.get("CLOUD_PACING_SEC") or ("1.2" if IS_HOME_WORKER else "2.5"))
+CLOUD_PACING_SEC = float(os.environ.get("CLOUD_PACING_SEC") or ("0.3" if IS_HOME_WORKER else "2.0"))
+AI_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="mf_ai")
+AI_FUTURES: List[Any] = []
+AI_FUTURES_LOCK = threading.Lock()
+PL_UPDATE_LOCK = threading.Lock()
 POT_SERVER_ALIVE = False
 HAS_DENO = bool(shutil.which("deno"))
 HOME_WORKER_ONLINE_REMOTE = False
@@ -72,9 +78,9 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "isHomeWorker": IS_HOME_WORKER,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
     "workerName": (
-        "Android Home Worker V9.3.4 (IP Viet Nam 24/7)" if IS_TERMUX
-        else ("Home Worker V9.3.4 (IP Viet Nam 24/7)" if IS_HOME_WORKER
-              else "Cloud Worker V9.3.4 (GitHub Actions + Groq Whisper)")
+        "Android Home Worker V9.4.0 (IP Viet Nam 24/7)" if IS_TERMUX
+        else ("Home Worker V9.4.0 (IP Viet Nam 24/7)" if IS_HOME_WORKER
+              else "Cloud Worker V9.4.0 (GitHub Actions + Groq Whisper)")
     ),
     "ytdlpVersion": "",
     "hasFfmpeg": True,
@@ -82,7 +88,7 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "baseDir": ("Android Termux (IP Viet Nam 24/7)" if IS_TERMUX else ("Home PC (IP Viet Nam 24/7)" if IS_HOME_WORKER else "GitHub Actions Cloud Runner (Ubuntu)")),
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.3.4...",
+    "activePhase": "Khoi dong Cloud Worker V9.4.0...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -281,7 +287,7 @@ def prepare_cookies() -> None:
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V9.3.4 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
+    # UU TIEN 1 (V9.4.0 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok"):
@@ -596,11 +602,13 @@ def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -
         "--no-warnings",
         "--ignore-errors",
         "--geo-bypass",
-        "--sleep-requests", "1.2",
+        "--concurrent-fragments", "4" if IS_HOME_WORKER else "2",
         "--retries", "3",
         "--fragment-retries", "3",
         "--socket-timeout", "30",
     ]
+    if not IS_HOME_WORKER:
+        flags += ["--sleep-requests", "1.2"]
     if HAS_DENO:
         flags += ["--js-runtimes", "deno", "--remote-components", "ejs:github"]
     if POT_SERVER_ALIVE and POT_SERVER_URL:
@@ -786,8 +794,47 @@ def process_single_video(
         out_tmpl = os.path.join(work_dir, "media.%(ext)s")
         info_json_path = os.path.join(work_dir, "media.info.json")
 
-        # 1. Thu tai phu de + info.json truoc (nhe & nhanh)
-        if not want_archive_only:
+        dur_str = format_ts(entry.get("duration") or 0) if entry.get("duration") else ""
+        up_date = format_upload_date_vn(entry.get("upload_date") or "")
+        sub_file: Optional[str] = None
+        transcript = ""
+
+        # 1A. V9.4.0 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
+        if (not want_archive_only) and vid:
+            try:
+                g_res = call_gas(
+                    {"action": "lookupGlobalVideoTranscript", "workerRole": "MEDFLOW_CLOUD_WORKER", "videoId": vid},
+                    timeout=18,
+                    retries=1,
+                )
+                if g_res.get("ok") and g_res.get("found") and len(str(g_res.get("transcript") or "").split()) >= 25:
+                    transcript = str(g_res["transcript"]).strip()
+                    if g_res.get("title") and (vtitle.startswith("Video #") or len(vtitle) < 4):
+                        vtitle = str(g_res["title"]).strip()
+                    if g_res.get("channel") and channel == "YouTube":
+                        channel = str(g_res["channel"]).strip()
+                    if g_res.get("durationText") and not dur_str:
+                        dur_str = str(g_res["durationText"]).strip()
+                    if g_res.get("uploadDate") and not up_date:
+                        up_date = str(g_res["uploadDate"]).strip()
+                    gen_cache_sub = os.path.join(work_dir, "cached_transcript.txt")
+                    Path(gen_cache_sub).write_text(transcript, encoding="utf-8")
+                    sub_file = gen_cache_sub
+                    log_cmd(f"[TURBO-CACHE] Tai su dung ban boc bang co san ({len(transcript)} ky tu) trong 0.5s ✓")
+            except Exception:
+                pass
+
+        # 1B. V9.4.0 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
+        if (not want_archive_only) and (len(transcript.split()) < 35) and vid and ("youtube" in vurl.lower() or "youtu.be" in vurl.lower()):
+            api_sub = fetch_transcript_via_api(vid)
+            if api_sub and len(api_sub.split()) >= 25:
+                transcript = api_sub
+                gen_api_sub = os.path.join(work_dir, "api_transcript.txt")
+                Path(gen_api_sub).write_text(transcript, encoding="utf-8")
+                sub_file = gen_api_sub
+
+        # 1C. Chi chay yt-dlp --write-subs khi chua co phu de tu Cache/Transcript-API
+        if (not want_archive_only) and (len(transcript.split()) < 35):
             cmd_sub = base_ytdlp_flags() + [
                 "--skip-download",
                 "--write-info-json",
@@ -800,37 +847,24 @@ def process_single_video(
             ]
             run_ytdlp_streaming(cmd_sub, f"Buoc 2/5: Lay phu de #{order_idx}/{total_cnt}")
 
-        # Doc metadata chinh xac tu info.json neu co
-        dur_str = format_ts(entry.get("duration") or 0) if entry.get("duration") else ""
-        up_date = format_upload_date_vn(entry.get("upload_date") or "")
-        if os.path.isfile(info_json_path):
-            try:
-                meta = json.loads(Path(info_json_path).read_text(encoding="utf-8", errors="ignore"))
-                vtitle = str(meta.get("title") or vtitle).strip()
-                channel = str(meta.get("uploader") or meta.get("channel") or channel).strip()
-                vid = str(meta.get("id") or vid).strip()
-                if meta.get("duration"):
-                    dur_str = format_ts(float(meta["duration"]))
-                if meta.get("upload_date"):
-                    up_date = format_upload_date_vn(meta["upload_date"])
-            except Exception:
-                pass
+            if os.path.isfile(info_json_path):
+                try:
+                    meta = json.loads(Path(info_json_path).read_text(encoding="utf-8", errors="ignore"))
+                    vtitle = str(meta.get("title") or vtitle).strip()
+                    channel = str(meta.get("uploader") or meta.get("channel") or channel).strip()
+                    vid = str(meta.get("id") or vid).strip()
+                    if meta.get("duration"):
+                        dur_str = format_ts(float(meta["duration"]))
+                    if meta.get("upload_date"):
+                        up_date = format_upload_date_vn(meta["upload_date"])
+                except Exception:
+                    pass
 
-        sub_file = pick_best_subtitle_file(work_dir)
-        transcript = ""
-        if sub_file:
-            raw_sub = Path(sub_file).read_text(encoding="utf-8", errors="ignore")
-            transcript = clean_vtt_to_transcript(raw_sub)
-            log_cmd(f"[BOC BANG] Doc sach phu de san co: {len(transcript)} ky tu ({len(transcript.split())} tu).")
-
-        if (not want_archive_only) and (len(transcript.split()) < 35) and vid and "youtube" in vurl.lower():
-            api_sub = fetch_transcript_via_api(vid)
-            if api_sub and len(api_sub.split()) >= 25:
-                transcript = api_sub
-                gen_api_sub = os.path.join(work_dir, "api_transcript.txt")
-                Path(gen_api_sub).write_text(transcript, encoding="utf-8")
-                if not sub_file:
-                    sub_file = gen_api_sub
+            sub_file = pick_best_subtitle_file(work_dir)
+            if sub_file:
+                raw_sub = Path(sub_file).read_text(encoding="utf-8", errors="ignore")
+                transcript = clean_vtt_to_transcript(raw_sub)
+                log_cmd(f"[BOC BANG] Doc sach phu de san co: {len(transcript)} ky tu ({len(transcript.split())} tu).")
 
         need_whisper = (not want_archive_only) and (len(transcript.split()) < 35)
         need_media_file = want_mp4 or want_drive_upload or need_whisper
@@ -857,7 +891,7 @@ def process_single_video(
                     vurl,
                 ]
             rc, err_msg = run_ytdlp_streaming(cmd_dl, f"Buoc 2/5: Dang tai #{order_idx}/{total_cnt}")
-            # V9.3.4 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
+            # V9.4.0 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -1036,43 +1070,43 @@ def process_single_video(
             }
 
         card_uuid = str(push_res.get("cardUuid") or "")
-        log_cmd(f"[DAY WEB APP OK] Da gui bai '{vtitle[:45]}' -> Kich hoat AI 11 Khoi...")
+        log_cmd(f"[DAY WEB APP OK] Da gui bai '{vtitle[:45]}' -> Day sang luong AI 11 Khoi chay ngam song song!")
 
-        # 5. Kich hoat Server Google chay AI 11 Khoi + Luu Word & Excel Kenh ngay!
-        set_hb(activePhase=f"Buoc 4/5: AI tao 11 Khoi Y Khoa (#{order_idx}/{total_cnt})", activeStepNum=4)
-        ai_res = call_gas(
-            {
-                "action": "runAutoAiForSingleCard",
-                "cardUuid": card_uuid,
-                "queueUuid": queue_uuid,
-                "preferredKeyIndex": (order_idx - 1),
-            },
-            timeout=240,
-            retries=1,
-        )
-        if ai_res.get("ok"):
-            log_cmd(f"[HOAN TAT] Xong 11 Khoi + Drive & Excel cho '{vtitle[:45]}' ✓")
-            return {
-                "ok": True,
-                "status": "DONE",
-                "id": vid,
-                "title": vtitle,
-                "cardUuid": card_uuid,
-                "driveUrl": ai_res.get("driveFileUrl") or drive_media_url,
-                "excelUrl": ai_res.get("channelExcelUrl") or "",
-                "note": "Hoan tat 11 Khoi + Drive ✓" + (" (Co MP4/Audio Drive)" if drive_media_url else ""),
-            }
-        else:
-            log_cmd(f"[WARNING] AI tam ban ({ai_res.get('error', '')[:90]}) -> Da xep Auto-AI 5 phut tu xu ly not!")
-            return {
-                "ok": True,
-                "status": "AI_WAIT",
-                "id": vid,
-                "title": vtitle,
-                "cardUuid": card_uuid,
-                "driveUrl": drive_media_url,
-                "note": "Da boc bang xong — Auto-AI 5 phut se chay tiep 11 Khoi!",
-            }
+        def _run_bg_ai(c_uuid: str, q_uuid: str, pref_idx: int, title_short: str) -> None:
+            try:
+                ai_r = call_gas(
+                    {
+                        "action": "runAutoAiForSingleCard",
+                        "cardUuid": c_uuid,
+                        "queueUuid": q_uuid,
+                        "preferredKeyIndex": pref_idx,
+                    },
+                    timeout=240,
+                    retries=1,
+                )
+                if ai_r.get("ok"):
+                    log_cmd(f"[AI-NGAM XONG] Hoan tat 11 Khoi + Drive cho '{title_short}' ✓")
+                else:
+                    log_cmd(f"[AI-NGAM CHO] '{title_short}' tam xep Auto-AI 5p ({str(ai_r.get('error', ''))[:65]})")
+            except Exception as e_ai:
+                log_cmd(f"[AI-NGAM ERR] '{title_short}': {e_ai}")
+
+        fut = AI_EXECUTOR.submit(_run_bg_ai, card_uuid, queue_uuid, (order_idx - 1), vtitle[:45])
+        with AI_FUTURES_LOCK:
+            AI_FUTURES.append(fut)
+            if len(AI_FUTURES) > 30:
+                AI_FUTURES[:] = [x for x in AI_FUTURES if not x.done()]
+
+        return {
+            "ok": True,
+            "status": "DONE",
+            "id": vid,
+            "title": vtitle,
+            "cardUuid": card_uuid,
+            "driveUrl": drive_media_url,
+            "excelUrl": "",
+            "note": "Da tai & boc bang xong ✓ (AI 11 Khoi dang viet song song!)",
+        }
     finally:
         shutil.rmtree(work_dir, ignore_errors=True)
 
@@ -1180,12 +1214,33 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
     processed_this_slice = 0
     last_card_uuid = ""
 
+    pending_indices: List[int] = []
     for i, entry in enumerate(entries):
+        if pl_items[i].get("status") in ("DONE", "SKIPPED"):
+            done_count += 1
+        else:
+            pending_indices.append(i)
+
+    batch_sz = HOME_PARALLEL_DL if IS_HOME_WORKER else 1
+    slice_cap = 6 if (IS_HOME_WORKER and total > 8) else len(pending_indices)
+
+    def _run_one_slot(idx_slot: int) -> Tuple[int, Dict[str, Any]]:
+        ent = entries[idx_slot]
+        o_idx = idx_slot + 1
+        with PL_UPDATE_LOCK:
+            pl_items[idx_slot]["status"] = "DOWNLOADING"
+            pl_items[idx_slot]["step"] = 2
+            pl_items[idx_slot]["note"] = f"Turbo Worker ({batch_sz} luong) dang tai & boc bang..."
+        r_one = process_single_video(qid, stream_type, ent, o_idx, total, owner_uid=owner_uid)
+        return idx_slot, r_one
+
+    ptr = 0
+    while ptr < len(pending_indices):
         if CANCEL_REQUESTED or SYSTEM_PAUSED:
             log_cmd("[HE THONG] Nhan lenh Tam Dung / Huy tu Web App -> Dung an toan!")
             break
-        if IS_HOME_WORKER and total > 8 and processed_this_slice >= 5:
-            log_cmd("[FAIR-QUEUE] Da tai xong lo 5 video cua playlist lon -> Tam nhuong luot cho cac User khac trong hang doi chung (se tu quay lai tai tiep)...")
+        if IS_HOME_WORKER and total > 8 and processed_this_slice >= slice_cap:
+            log_cmd(f"[FAIR-QUEUE] Da xu ly nhanh lo {processed_this_slice} video cua playlist lon -> Nhuong luot cho User khac (se tu quay lai)...")
             timed_out_gracefully = True
             break
         if (not IS_HOME_WORKER) and remaining_runtime_sec() < 300:
@@ -1193,65 +1248,72 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             timed_out_gracefully = True
             break
 
-        item = pl_items[i]
-        if item.get("status") in ("DONE", "SKIPPED"):
-            done_count += 1
-            continue
+        remain_slice = slice_cap - processed_this_slice if (IS_HOME_WORKER and total > 8) else batch_sz
+        take_n = max(1, min(batch_sz, remain_slice, len(pending_indices) - ptr))
+        cur_batch = pending_indices[ptr : ptr + take_n]
+        ptr += take_n
 
-        order_idx = i + 1
-        base_pct = int(15 + (i / max(1, total)) * 80)
-        item["status"] = "DOWNLOADING"
-        item["step"] = 2
-        item["note"] = "Cloud Worker dang tai & boc bang..."
-        set_hb(activePercent=base_pct, activeItemTitle=entry["title"][:80], activePhase=f"Video #{order_idx}/{total}: {entry['title'][:45]}")
-        call_gas({
-            "action": "updatePlaylistItems",
-            "queueUuid": qid,
-            "items": pl_items,
-            "currentStep": f"Dang xu ly #{order_idx}/{total}: {entry['title'][:50]}",
-            "progressPercent": base_pct,
-            "etaText": f"Con {total - i} video",
-        }, retries=1)
+        first_o = cur_batch[0] + 1
+        last_o = cur_batch[-1] + 1
+        lbl_range = f"#{first_o}" if take_n == 1 else f"#{first_o}–#{last_o} ({take_n} luong)"
+        base_pct = int(15 + (done_count / max(1, total)) * 80)
+        rem_cnt = max(0, total - done_count)
+        set_hb(
+            isBusy=True,
+            activeQueueUuid=qid,
+            activePhase=f"Dang tai {take_n} vid ({lbl_range}/{total} • con {rem_cnt} vid)...",
+            activeStepNum=2,
+            activePercent=min(95, base_pct),
+            activeEta=f"Con {rem_cnt} vid",
+        )
 
-        processed_this_slice += 1
-        res = process_single_video(qid, stream_type, entry, order_idx, total, owner_uid=owner_uid)
-        if res.get("ok"):
-            item["status"] = res.get("status", "DONE")
-            item["step"] = 5 if item["status"] in ("DONE", "SKIPPED") else 4
-            item["cardUuid"] = res.get("cardUuid") or item.get("cardUuid", "")
-            item["driveUrl"] = res.get("driveUrl") or item.get("driveUrl", "")
-            item["excelUrl"] = res.get("excelUrl") or item.get("excelUrl", "")
-            item["note"] = res.get("note", "Hoan tat ✓")
-            if item["cardUuid"]:
-                last_card_uuid = item["cardUuid"]
-            done_count += 1
-            with STATE_LOCK:
-                if stream_type == "STREAM_2_ARCHIVE":
-                    HEARTBEAT_STATE["stream2Count"] += 1
-                else:
-                    HEARTBEAT_STATE["stream1Count"] += 1
+        if take_n > 1:
+            with ThreadPoolExecutor(max_workers=take_n, thread_name_prefix="mf_dl") as dl_pool:
+                futs = [dl_pool.submit(_run_one_slot, idx_s) for idx_s in cur_batch]
+                batch_results = [f.result() for f in as_completed(futs)]
         else:
-            err_count += 1
-            item["url"] = res.get("url") or item.get("url") or entry["url"]
-            item["status"] = "MEMBERS_ONLY" if res.get("isMembersOnly") else "ERROR"
-            item["step"] = 2
-            item["note"] = str(res.get("error") or "Loi tai video")[:155]
+            batch_results = [_run_one_slot(cur_batch[0])]
 
-        if not res.get("ok") and not res.get("isMembersOnly"):
-            err_s = str(res.get("error") or "")
-            if "Sign in to confirm" not in err_s and "not a bot" not in err_s.lower():
-                report_auto_error("YT_DOWNLOAD_ERR", owner_uid, f"{entry.get('title', '')[:80]} | {entry.get('url', '')}", err_s, severity="ERROR")
-        if CLOUD_PACING_SEC > 0 and i + 1 < total and not CANCEL_REQUESTED and not SYSTEM_PAUSED:
-            time.sleep(CLOUD_PACING_SEC)
-        after_pct = int(15 + ((i + 1) / max(1, total)) * 82)
+        for idx_s, res in batch_results:
+            processed_this_slice += 1
+            item = pl_items[idx_s]
+            if res.get("ok"):
+                st_r = res.get("status", "DONE")
+                item["status"] = st_r
+                item["step"] = 5 if st_r in ("DONE", "SKIPPED") else 4
+                item["cardUuid"] = res.get("cardUuid", item.get("cardUuid", ""))
+                item["driveUrl"] = res.get("driveUrl", item.get("driveUrl", ""))
+                item["excelUrl"] = res.get("excelUrl", item.get("excelUrl", ""))
+                item["note"] = res.get("note", "Hoan tat ✓")
+                if item["cardUuid"]:
+                    last_card_uuid = item["cardUuid"]
+                done_count += 1
+                if stream_type == "STREAM_2_ARCHIVE":
+                    with STATE_LOCK:
+                        HEARTBEAT_STATE["stream2Count"] = int(HEARTBEAT_STATE.get("stream2Count", 0)) + 1
+                else:
+                    with STATE_LOCK:
+                        HEARTBEAT_STATE["stream1Count"] = int(HEARTBEAT_STATE.get("stream1Count", 0)) + 1
+            else:
+                err_count += 1
+                item["status"] = "MEMBERS_ONLY" if res.get("isMembersOnly") else "ERROR"
+                item["step"] = 2
+                item["note"] = str(res.get("error") or "Loi tai video")[:220]
+
+        pct_after = min(98, int(15 + (done_count / max(1, total)) * 83))
         call_gas({
             "action": "updatePlaylistItems",
             "queueUuid": qid,
+            "status": "PROCESSING",
             "items": pl_items,
-            "currentStep": f"Da xu ly {i + 1}/{total} video (Xong: {done_count}, Loi: {err_count})",
-            "progressPercent": min(98, after_pct),
-            "etaText": f"Con {max(0, total - i - 1)} video",
+            "cardUuid": last_card_uuid,
+            "currentStep": f"Turbo V9.4.0: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
+            "progressPercent": pct_after,
+            "etaText": f"Con {max(0, total - done_count)} vid",
         }, retries=1)
+
+        if CLOUD_PACING_SEC > 0 and ptr < len(pending_indices) and not CANCEL_REQUESTED and not SYSTEM_PAUSED:
+            time.sleep(CLOUD_PACING_SEC)
 
     if timed_out_gracefully or SYSTEM_PAUSED:
         call_gas({
@@ -1324,7 +1386,7 @@ def main() -> None:
         return
 
     log_cmd(
-        f"=== MEDFLOW V9.3.4 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
+        f"=== MEDFLOW V9.4.0 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
         f"| PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ==="
     )
 
@@ -1429,6 +1491,16 @@ def main() -> None:
             activePercent=100,
             activeEta="San sang",
         )
+        if not IS_HOME_WORKER:
+            with AI_FUTURES_LOCK:
+                pending_ai = [x for x in AI_FUTURES if not x.done()]
+            if pending_ai:
+                log_cmd(f"[AI-NGAM] Dang cho {len(pending_ai)} luong AI 11 Khoi chay not truoc khi dong phien Cloud...")
+                for f_ai in pending_ai:
+                    try:
+                        f_ai.result(timeout=75)
+                    except Exception:
+                        pass
         STOP_HEARTBEAT = True
         try:
             send_heartbeat(ack_cancel=CANCEL_REQUESTED)

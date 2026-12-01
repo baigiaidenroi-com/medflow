@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -e
 echo "========================================================================="
-echo "  MEDFLOW STUDIO V9.3.1 — CAI DAT TU DONG 1-CLICK ANDROID WORKER 24/7"
+echo "  MEDFLOW STUDIO V9.4.0 MAX SPEED — CAI DAT TU DONG 1-CLICK ANDROID WORKER 24/7"
 echo "  (0 VND • IP Viet Nam Khong Chan Bot • Khong Can Sua Key • Tu Chay 24/7)"
 echo "========================================================================="
 
@@ -17,7 +17,7 @@ pkg install -y python ffmpeg curl git || true
 pip install --upgrade pip || true
 pip install --upgrade yt-dlp requests youtube-transcript-api
 
-# 4. Tao thu muc MedFlow & tai file worker V9.3.1 moi nhat
+# 4. Tao thu muc MedFlow & tai file worker V9.4.0 MAX SPEED moi nhat
 mkdir -p "$HOME/medflow" "$HOME/.termux/boot"
 RAW_BASE="https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/cloud_worker"
 curl -fsSL "$RAW_BASE/medflow_cloud_worker.py" -o "$HOME/medflow/worker.py"
@@ -27,8 +27,9 @@ cat << 'EOF' > "$HOME/medflow/start_247.sh"
 #!/data/data/com.termux/files/usr/bin/bash
 termux-wake-lock || true
 export WORKER_MODE="HOME_DAEMON"
-export HOME_POLL_SEC="5"
-export CLOUD_PACING_SEC="1.2"
+export HOME_POLL_SEC="4"
+export HOME_PARALLEL_DL="3"
+export CLOUD_PACING_SEC="0.3"
 export CLOUD_MAX_RUNTIME_SEC="86400"
 RAW_URL="https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/cloud_worker/medflow_cloud_worker.py"
 while true; do

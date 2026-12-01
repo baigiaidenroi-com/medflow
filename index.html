@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.3.4 PRO — Hotfix Worker Timezone & Gemini Notebook TrustedTypes + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.4.0 PRO — Max Speed Turbo 3-Luồng, Super Brain Ưu Tiên Tài Liệu & Clean UI + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -389,9 +389,9 @@
     }
     .pc-banner.online { border-color: #6ee7b7; background: var(--green-soft); color: #065f46; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 14px; }
-    .kpi-val { font-size: 22px; font-weight: 800; line-height: 1.2; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; margin-bottom: 7px; }
+    .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 11px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .kpi-val { font-size: 17px; font-weight: 800; line-height: 1.15; }
     .kpi-lbl { font-size: 11.5px; color: var(--text-sub); font-weight: 600; }
 
     .split-layout { display: grid; grid-template-columns: 33% 1fr; gap: 14px; align-items: start; }
@@ -551,6 +551,7 @@
     .q15-card { background: linear-gradient(135deg, #f8fafc, #eff6ff); border: 1.5px solid #93c5fd; border-left: 5px solid #2563eb; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
     .q15-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .q15-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    @media (max-width: 1460px) { .q15-grid { grid-template-columns: 1fr; } .q15-col { border-top: 1px solid var(--border); border-left: 4px solid #2563eb; } .q15-col.col-tx { border-left-color: #059669; } .q15-col.col-rf { border-left-color: #dc2626; } }
     .q15-col { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.48; }
     .q15-col.col-dx { border-top: 3px solid #2563eb; }
     .q15-col.col-tx { border-top: 3px solid #059669; }
@@ -1103,8 +1104,8 @@
 
     /* TAB 3 DUAL-SCROLL INDEPENDENT MASTER-DETAIL (ZERO ENDLESS LIST & ZERO GREY VOID!) */
     #tab3 .split-layout {
-      display: grid; grid-template-columns: 350px 1fr; gap: 12px;
-      align-items: stretch; height: calc(100vh - 205px); min-height: 540px;
+      display: grid; grid-template-columns: 380px 1fr; gap: 12px;
+      align-items: stretch; height: calc(100vh - 135px); min-height: 580px;
     }
     @media (max-width: 1024px) { #tab3 .split-layout { grid-template-columns: 1fr; height: auto; } }
     #tab3 .split-layout > aside.card {
@@ -2199,6 +2200,67 @@
     body.theme-dark .v93-focus-hit { background: #422006 !important; color: #fef3c7 !important; }
     body.theme-dark .v93-md-tbl th { background: #1e293b !important; color: #93c5fd !important; border-color: #334155 !important; }
 
+  
+    /* === V9.4.0 PRO: CLEAN UI — SPACIOUS TAB 3 VAULT + EXPANDABLE LIBRARY GRID + SLEEK TAB 5 AI CHAT === */
+    #tab3 .split-layout.vault-wide-mode { grid-template-columns: 1fr !important; height: auto !important; }
+    #tab3 .split-layout.vault-wide-mode > aside.card { max-height: none !important; overflow: visible !important; }
+    #tab3 .split-layout.vault-wide-mode > article#tab3Detail { display: none !important; }
+    #tab3 .split-layout.vault-wide-mode #tab3List {
+      display: grid !important; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+      gap: 9px !important; overflow: visible !important; max-height: none !important;
+    }
+    #tab3 .t3-filter-drawer {
+      display: none; background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px; margin-bottom: 6px;
+    }
+    #tab3 .t3-filter-drawer.open { display: block; }
+    #tab3 .v82-vitem { padding: 6px 9px !important; }
+    #tab3 .v82-vt-title { font-size: 12.5px !important; line-height: 1.32 !important; }
+    .v94-mode-seg {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+    }
+    @media (max-width: 720px) { .v94-mode-seg { grid-template-columns: 1fr; } }
+    .v94-mode-card {
+      text-align: left; padding: 9px 12px; border-radius: 10px; cursor: pointer;
+      border: 2px solid var(--border-strong); background: var(--bg-card); transition: .15s;
+    }
+    .v94-mode-card.active {
+      border-color: #2563eb; background: #eff6ff; box-shadow: 0 3px 10px rgba(37,99,235,0.14);
+    }
+    .v94-mode-card.m-doc.active {
+      border-color: #7c3aed; background: #f5f3ff; box-shadow: 0 3px 10px rgba(124,58,237,0.14);
+    }
+    body.theme-dark .v94-mode-card.active { background: #1e3a8a !important; color: #f8fafc !important; }
+    body.theme-dark .v94-mode-card.m-doc.active { background: #3b0764 !important; color: #f8fafc !important; }
+
+    /* Tab 5 Trợ Lý AI — Clean Spacious Workspace with Tabbed/Collapsible Left Drawer */
+    .chat-shell { grid-template-columns: 270px 1fr !important; gap: 10px !important; }
+    .chat-shell.side-collapsed { grid-template-columns: 1fr !important; }
+    .chat-shell.side-collapsed > .chat-side { display: none !important; }
+    .chat-main { height: calc(100vh - 140px) !important; min-height: 540px !important; }
+    .v94-chat-side-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 8px;
+      background: var(--bg-soft); padding: 3px; border-radius: 8px; border: 1px solid var(--border);
+    }
+    .v94-cs-tab {
+      border: none; background: transparent; padding: 5px 6px; border-radius: 6px;
+      font-size: 11.5px; font-weight: 800; cursor: pointer; color: var(--text-sub);
+    }
+    .v94-cs-tab.active { background: var(--bg-card); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .v94-cs-pane { display: none; }
+    .v94-cs-pane.active { display: block; }
+
+    /* Interactive Clickable Progress Bar & Polished Markdown Tables */
+    .v8-live-strip-clickable { cursor: pointer; transition: box-shadow .15s; }
+    .v8-live-strip-clickable:hover { box-shadow: 0 0 0 2px rgba(37,99,235,0.28); }
+    .v93-md-tbl-wrap {
+      overflow-x: auto; margin: 10px 0; border-radius: 8px;
+      border: 1px solid #cbd5e1; box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+    }
+    .v93-md-tbl tr:nth-child(even) td { background: rgba(241,245,249,0.55); }
+    body.theme-dark .v93-md-tbl tr:nth-child(even) td { background: rgba(30,41,59,0.5); }
+    body.theme-dark .v93-md-tbl th { background: #1e3a8a !important; color: #f8fafc !important; border-color: #3b82f6 !important; }
+
   </style>
 </head>
 <body>
@@ -2209,7 +2271,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.3.4 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.4.0 PRO</span></div>
         </div>
       </div>
     </div>
@@ -2504,16 +2566,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <!-- KHU ĐỌC CHÍNH: TỦ HỒ SƠ 2 CẤP (CỘT TRÁI) + CHI TIẾT 11 KHỐI (CỘT PHẢI) -->
       <div class="split-layout">
         <aside class="card">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title" style="font-size:14.5px;">Tủ Hồ Sơ Y Khoa <button type="button" class="btn btn-sm" id="btnToggleCabTree" style="padding:1px 6px;font-size:10.5px;margin-left:4px;">▾ Cây TM</button><button type="button" class="btn btn-sm" id="btnHideTab3List" style="padding:1px 6px;font-size:10.5px;margin-left:4px;" title="Ẩn cột danh sách video để đọc phác đồ tràn 100% màn hình">◀ Ẩn DS</button></h2>
-              <span class="muted">Nhìn màu bên trái biết ngay nguồn tài liệu</span>
+          <div class="card-head" style="margin-bottom:6px;gap:4px;">
+            <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;width:100%;justify-content:space-between;">
+              <strong style="font-size:13.5px;color:#0f172a;">📚 Tủ Hồ Sơ</strong>
+              <div style="display:flex;gap:3px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="btnToggleCabTree" style="padding:2px 6px;font-size:10.5px;" title="Đóng/mở cây thư mục nguồn">▾ Nguồn</button>
+                <button type="button" class="btn btn-sm" id="btnToggleTab3Filters" style="padding:2px 6px;font-size:10.5px;" title="Mở bộ lọc mức độ an toàn, đối tượng &amp; sắp xếp">🎛️ Lọc</button>
+                <button type="button" class="btn btn-sm btn-primary" id="btnToggleVaultWideGrid" style="padding:2px 6px;font-size:10.5px;" title="Mở rộng toàn màn hình dạng lưới để xem cùng lúc nhiều nguồn &amp; video">⊞ Mở Rộng</button>
+                <button type="button" class="btn btn-sm" id="btnHideTab3List" style="padding:2px 6px;font-size:10.5px;" title="Ẩn cột danh sách để đọc bài tràn 100% màn hình">◀ Ẩn</button>
+                <button type="button" class="btn btn-green btn-sm" id="btnLoadDemoMedical" style="padding:2px 6px;font-size:10.5px;" title="Nạp 1 ca mẫu Y khoa minh họa">Mẫu</button>
+              </div>
             </div>
-            <button type="button" class="btn btn-green btn-sm" id="btnLoadDemoMedical"
-              data-tip-title="Nạp 1 Ca Mẫu Y Khoa Minh Họa"
-              data-tip-what="Tạo ngay 1 giáo trình mẫu chuẩn đủ 11 khối + Cờ Đỏ + Thi OSCE (0 tốn API Key)."
-              data-tip-task="Giúp bạn xem trước toàn bộ tính năng của App chỉ trong 1 giây."
-              data-tip-outcome="Ca mẫu Sốc Phản Vệ hiện ngay ở khung đọc bên phải.">Nạp Ca Mẫu</button>
           </div>
 
           <!-- CHUYỂN CHẾ ĐỘ XEM TỦ HỒ SƠ -->
@@ -2527,6 +2590,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <!-- CÂY TỦ HỒ SƠ 2 CẤP ĐÓNG/MỞ -->
           <div id="cabinetTreeWrap" class="cabinet-tree"></div>
 
+          <div id="tab3FilterDrawer" class="t3-filter-drawer">
           <div class="t3-flt-row" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
             <select id="fltSafety" class="select" style="font-size:12px;">
               <option value="ALL">Mọi mức độ an toàn</option>
@@ -2555,6 +2619,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               <option value="Mọi lứa tuổi">🌐 Mọi lứa tuổi</option>
             </select>
           </div>
+          </div>
           <div id="tab3ActiveFolderNote" class="muted" style="margin-bottom:6px;font-size:11.5px;display:none;justify-content:space-between;align-items:center;background:var(--primary-soft);padding:4px 8px;border-radius:6px;">
             <span id="tab3ActiveFolderTxt"></span>
             <button type="button" class="btn btn-sm" id="btnResetCabinetFilter" style="padding:2px 6px;font-size:10.5px;">Xem Tất Cả</button>
@@ -2575,7 +2640,24 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <section id="tab5" class="tab-panel">
       <div class="chat-shell">
         <!-- CỘT TRÁI: SUPER BRAIN MANAGER + PHIÊN HỘI THOẠI + CẤU HÌNH AI ĐA MÔ HÌNH BYOK 0đ -->
-        <aside class="chat-side">
+        <aside class="chat-side" id="v94ChatSide">
+          <div class="v94-chat-side-tabs">
+            <button type="button" class="v94-cs-tab active" id="btnCsTabHist">💬 Hội Chẩn</button>
+            <button type="button" class="v94-cs-tab" id="btnCsTabBrain">🧠 Nguồn &amp; AI</button>
+          </div>
+          <div class="v94-cs-pane active" id="csPaneHist">
+            <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:6px 8px;margin-bottom:8px;font-size:11px;color:#4c1d95;">
+              📄 <strong>Ưu tiên #1:</strong> Tài liệu Word / PDF / Phác đồ chuẩn nguồn → mới đến Video YT.
+            </div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:13.5px;color:#1e3a8a;">💬 Phiên Hội Chẩn AI</strong>
+            <button type="button" class="btn btn-primary btn-sm" id="btnChatNewSession">+ Ca / Chat Mới</button>
+          </div>
+          <div id="chatSessionsList" style="max-height:calc(100vh - 255px);overflow-y:auto;margin-bottom:10px;"></div>
+
+                    </div>
+          <div class="v94-cs-pane" id="csPaneBrain">
+
           <div class="sb-panel">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:5px;">
               <strong style="font-size:13px;color:#5b21b6;">🧠 SUPER BRAIN (07_SUPER_BRAIN)</strong>
@@ -2588,12 +2670,6 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             </div>
             <div id="sbDriveLinksWrap" style="margin-top:5px;font-size:11px;"></div>
           </div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong style="font-size:13.5px;color:#1e3a8a;">💬 Phiên Hội Chẩn AI</strong>
-            <button type="button" class="btn btn-primary btn-sm" id="btnChatNewSession">+ Ca / Chat Mới</button>
-          </div>
-          <div id="chatSessionsList" style="max-height:210px;overflow-y:auto;margin-bottom:10px;"></div>
 
           <div style="border-top:1px dashed var(--border-strong);padding-top:10px;">
             <strong style="font-size:12.5px;color:#5b21b6;display:block;margin-bottom:6px;">🧠 Bộ Não Đa Mô Hình (BYOK 0đ)</strong>
@@ -2654,6 +2730,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               </div>
             </details>
           </div>
+                  </div>
         </aside>
 
         <!-- CỘT PHẢI: KHUNG CHAT HỘI THOẠI THÔNG MINH -->
@@ -2664,6 +2741,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               <div class="muted" style="font-size:11.5px;">Hỏi tự nhiên bằng chữ hoặc <strong>🎙️ Giọng nói Tiếng Việt</strong> • Tự đối chiếu kho bài giảng + trích dẫn link mở bài gốc. <em>(Chỉ hỗ trợ tham khảo CDS, không thay bác sĩ ra y lệnh)</em>.</div>
             </div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="btnToggleChatSide" title="Thu gọn/mở cột trái để khung hội chẩn rộng 100%">◀ Cột Trái</button>
               <button type="button" class="btn btn-sm" id="btnChatStopTts" style="display:none;background:#fee2e2;color:#991b1b;border-color:#fca5a5;">⏹ Dừng Đọc</button>
               <button type="button" class="btn btn-sm" id="btnChatExportTxt">📋 Copy Phiên Chat</button>
               <button type="button" class="btn btn-sm btn-red" id="btnChatClearCurrent">🗑 Xóa Chat Này</button>
@@ -3220,6 +3298,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           </div>
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+          <select id="nlmEngineModeTopSel" class="select" style="width:auto;padding:4px 8px;font-size:11.5px;font-weight:800;border-color:#7c3aed;background:#f5f3ff;color:#4c1d95;" title="Chọn động cơ viết 12 Khối: Cloud Deep (API Key) hoặc NotebookLM Chrome (0đ)">
+            <option value="CLOUD_DEEP" selected>⚙️ Động cơ: ☁️ Cloud Deep (API)</option>
+            <option value="NOTEBOOKLM">⚙️ Động cơ: 🤖 NotebookLM Chrome (0đ)</option>
+          </select>
           <select id="selNlmSpawnCount" class="select" style="width:auto;padding:4px 8px;font-size:11.5px;" data-tip-title="Chế Độ Bung Sổ NotebookLM (1 Gmail hoặc Nhiều Tài Khoản Gmail)" data-tip-what="Chọn mở nhiều sổ trên 1 Gmail (slot 1..3) hoặc mở song song nhiều tài khoản Gmail khác nhau đã đăng nhập trên Chrome (authuser=0, 1, 2, 3) để nhân hạn mức miễn phí!">
             <option value="same:1">1 Gmail × 1 sổ</option>
             <option value="same:2" selected>1 Gmail × 2 sổ song song</option>
@@ -3249,7 +3331,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <span class="pill pill-purple" id="nlmFileCountPill">0 file nguồn</span>
         </div>
 
-        <div style="display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:8px;margin-bottom:8px;">
+        <div class="v94-mode-seg" id="nlmDualModeSwitch">
+            <button type="button" class="v94-mode-card m-doc active" id="btnNlmModeDocs" data-nlm-mode="DOCS_NLM">
+              <strong style="display:block;font-size:12.5px;color:#5b21b6;">📂 Chế Độ 2: Nạp Tài Liệu (PDF / Word / Ảnh) → Cắt 15tr → OCR → NotebookLM</strong>
+              <span class="muted" style="font-size:11px;">Tự cắt 15 trang/mẻ + gối đầu 1 trang → OCR → dùng đúng Prompt 12 hồ sơ → 12 Khối + Ưu tiên Super Brain.</span>
+            </button>
+            <button type="button" class="v94-mode-card" id="btnNlmModeKeyword" data-nlm-mode="KEYWORD_CLOUD">
+              <strong style="display:block;font-size:12.5px;color:#1d4ed8;">✍️ Chế Độ 1: Viết Bài Từ Từ Khóa / Chủ Đề (Cloud Deep — Không Cần File)</strong>
+              <span class="muted" style="font-size:11px;">Chỉ cần nhập Từ khóa + Chuyên khoa + 12 loại tài liệu → Cloud Deep 5-Pass tự viết 12 Khối + lưu Super Brain!</span>
+            </button>
+          </div>
+          <div style="display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:8px;margin-bottom:8px;">
           <div class="field" style="margin:0;">
             <label>1. Từ khóa / Chủ đề Y khoa (*):</label>
             <input id="nlmKeywordInp" class="input" placeholder="VD: Sốt xuất huyết Dengue trẻ em / Sốc phản vệ">
@@ -3520,7 +3612,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.3.4 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.4.0 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -4187,7 +4279,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V8.8.0 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.4.0 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -4234,7 +4326,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.3.4_HOTFIX_WORKER_TRUSTEDTYPES',
+      BUILD_ID: 'MEDFLOW_V9.4.0_MAXSPEED_CLEANUI_PRO',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -6453,10 +6545,27 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         // 6. Vẽ 6 Ô Đèn Giao Thông Trực Quan (Click nhảy thẳng tới nơi xử lý!)
         var tiles = [
           {
-            id: 'dl', icon: '📥', title: '1. Tải Video (PC)',
+            id: 'dl', icon: '📥', title: '1. Tải Video (Turbo)',
             cls: (pcBusy && !isWhispering) ? 't-run' : (qPending > 0 ? 't-warn' : 't-ok'),
-            val: (pcBusy && !isWhispering) ? '⚡ Đang tải live' : (qPending > 0 ? ('⏳ ' + qPending + ' hàng chờ') : '✓ 0 chờ / Xong hết'),
-            sub: pcOn ? ('PC Online • ' + (qActive + qPending) + ' list tồn') : 'PC đang tắt (Offline)'
+            val: (function () {
+              var dlNow = 0, remVids = 0;
+              (st.videoQueue || []).forEach(function (q) {
+                if (q.Status !== 'PROCESSING' && q.Status !== 'PENDING') return;
+                try {
+                  var arr = JSON.parse(q.PlaylistItemsJson || '[]');
+                  if (Array.isArray(arr) && arr.length) {
+                    arr.forEach(function (it) {
+                      if (it.status === 'DOWNLOADING') dlNow++;
+                      if (it.status === 'PENDING' || it.status === 'DOWNLOADING') remVids++;
+                    });
+                  } else { remVids += Math.max(1, Number(q.TotalVideos || 1)); }
+                } catch (eQ) { remVids += 1; }
+              });
+              if (pcBusy && !isWhispering) return '⚡ Đang tải ' + Math.max(1, dlNow) + ' vid • Còn ' + remVids + ' vid';
+              if (qPending > 0 || remVids > 0) return '⏳ Còn ' + remVids + ' vid (' + (qActive + qPending) + ' list)';
+              return '✓ 0 chờ / Xong hết';
+            })(),
+            sub: pcOn ? ((st.pcWorker && st.pcWorker.isHomeWorker ? '📱 Home IP VN' : '☁️ Cloud') + ' • Bấm nhảy thẳng hàng đợi') : 'Worker đang nghỉ'
           },
           {
             id: 'wh', icon: '🎙️', title: '2. Bóc Băng Whisper',
@@ -6533,21 +6642,50 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           b.onclick = function () {
             var k = this.getAttribute('data-radar-jump');
             if (k === 'dl' || k === 'wh') {
-              document.querySelector('.tab-btn[data-tab="tab1"]').click();
+              activateV8Workspace('ws_ingest', 'tab1');
+              setTimeout(function () {
+                var targetQ = document.querySelector('#queueListWrap .pl-card') || document.getElementById('queueListWrap');
+                if (targetQ) targetQ.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }, 120);
             } else if (k === 'err') {
               openVideoErrorTriageModal();
             } else if (k === 'ai') {
               openAiQueueInspectorModal();
             } else if (k === 'drv') {
-              document.querySelector('.tab-btn[data-tab="tab3"]').click();
-              if (missingDriveCards.length > 0) document.getElementById('btnBulkPublishDrive').click();
+              activateV8Workspace('ws_vault');
+              if (missingDriveCards.length > 0) {
+                var bPub = document.getElementById('btnBulkPublishDrive');
+                if (bPub) bPub.click();
+              }
             } else if (k === 'fb') {
               st.fbBin = 'LEAD_MAGNET';
-              document.querySelector('.tab-btn[data-tab="tab2"]').click();
+              activateV8Workspace('ws_ingest', 'tab2');
               renderTab2Fb();
             }
           };
         });
+        if (topVer) {
+          topVer.style.cursor = 'pointer';
+          topVer.onclick = function () {
+            if (vidErrCnt > 0) openVideoErrorTriageModal();
+            else if (pcBusy || qActive > 0 || qPending > 0) {
+              activateV8Workspace('ws_ingest', 'tab1');
+              setTimeout(function () { var tq = document.getElementById('queueListWrap'); if (tq) tq.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+            } else if (waitAiCards.length > 0) openAiQueueInspectorModal();
+            else activateV8Workspace('ws_vault');
+          };
+        }
+        var gBar = document.getElementById('v8LiveStrip') || document.getElementById('globalProgressBar');
+        if (gBar && !gBar.dataset.v94JumpBound) {
+          gBar.dataset.v94JumpBound = '1';
+          gBar.classList.add('v8-live-strip-clickable');
+          gBar.title = 'Bấm vào đây để nhảy thẳng tới phần tác vụ đang thực hiện!';
+          gBar.onclick = function (ev) {
+            if (ev.target && ev.target.closest('button')) return;
+            activateV8Workspace('ws_ingest', 'tab1');
+            setTimeout(function () { var tq = document.getElementById('queueListWrap'); if (tq) tq.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+          };
+        }
         renderLiveHealthAlertBanner();
       }
 
@@ -7813,6 +7951,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             st.selectedFolderKey = picking ? k : 'ALL';
             st.tab3Limit = 100;
             renderTab3Vault();
+            var trAuto = document.getElementById('cabinetTreeWrap');
+            var btAuto = document.getElementById('btnToggleCabTree');
+            if (trAuto && picking) {
+              trAuto.classList.add('tree-collapsed');
+              if (btAuto) btAuto.textContent = '▸ Đổi Nguồn';
+            }
             if (picking && window.innerWidth <= 860) {
               setTimeout(function () {
                 var target = document.getElementById('tab3ActiveFolderNote');
@@ -10542,7 +10686,16 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       function nlmEnqueueMultitaskJob(isResume) {
         var kw = (document.getElementById('nlmKeywordInp').value || '').trim();
         if (!kw) return MOD_01_UTILS.toast('Hãy nhập Từ khóa / Chủ đề Y khoa trước!', 'warn');
-        if (!nlmSt.files.length) return MOD_01_UTILS.toast('Hãy kéo thả ít nhất 1 file nguồn (.pdf / .docx / .txt / ảnh)!', 'warn');
+        var isKwMode = Boolean(nlmSt.workMode === 'KEYWORD_CLOUD') || (!nlmSt.files.length && ((document.getElementById('nlmEngineModeSel') && document.getElementById('nlmEngineModeSel').value) === 'CLOUD_DEEP'));
+        if (!nlmSt.files.length && !isKwMode) {
+          return MOD_01_UTILS.toast('Đang ở Chế độ Nạp Tài Liệu (NotebookLM) — hãy thả ít nhất 1 file PDF/Word hoặc bấm chuyển sang "✍️ Chế Độ 1: Viết Bài Từ Từ Khóa"!', 'warn');
+        }
+        if (isKwMode && !nlmSt.files.length) {
+          var engSel0 = document.getElementById('nlmEngineModeSel');
+          if (engSel0) engSel0.value = 'CLOUD_DEEP';
+          var engTop0 = document.getElementById('nlmEngineModeTopSel');
+          if (engTop0) engTop0.value = 'CLOUD_DEEP';
+        }
 
         var taskSnap = {
           tempId: 'TMP_' + Date.now() + '_' + Math.floor(Math.random() * 999),
@@ -11340,6 +11493,30 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         document.getElementById('nlmChunkPagesInp').onchange = nlmRenderSelectedFiles;
         document.getElementById('btnNlmClearFiles').onclick = function () { nlmSt.files = []; nlmRenderSelectedFiles(); };
+        var engTop = document.getElementById('nlmEngineModeTopSel');
+        var engBot = document.getElementById('nlmEngineModeSel');
+        var bModeDoc = document.getElementById('btnNlmModeDocs');
+        var bModeKw = document.getElementById('btnNlmModeKeyword');
+        var applyNlmDualMode = function (mode) {
+          nlmSt.workMode = mode;
+          if (bModeDoc) bModeDoc.classList.toggle('active', mode === 'DOCS_NLM');
+          if (bModeKw) bModeKw.classList.toggle('active', mode === 'KEYWORD_CLOUD');
+          var targetEng = mode === 'KEYWORD_CLOUD' ? 'CLOUD_DEEP' : 'NOTEBOOKLM';
+          if (engBot) engBot.value = targetEng;
+          if (engTop) engTop.value = targetEng;
+        };
+        if (bModeDoc) bModeDoc.onclick = function () {
+          applyNlmDualMode('DOCS_NLM');
+          MOD_01_UTILS.toast('📂 Chế Độ 2: Thả file Word/PDF → tự cắt 15tr/mẻ → OCR → đẩy NotebookLM V9.3.4!', 'ok');
+        };
+        if (bModeKw) bModeKw.onclick = function () {
+          applyNlmDualMode('KEYWORD_CLOUD');
+          MOD_01_UTILS.toast('✍️ Chế Độ 1: Nhập Từ khóa / Chủ đề (không cần file) → Cloud Deep 5-Pass tự viết 12 Khối!', 'ok');
+        };
+        if (engTop && engBot) {
+          engTop.onchange = function () { engBot.value = this.value; };
+          engBot.onchange = function () { engTop.value = this.value; };
+        }
         document.getElementById('btnNlmStartPipeline').onclick = function () { nlmEnqueueMultitaskJob(false); };
         document.getElementById('btnNlmResumeOcr').onclick = function () { nlmEnqueueMultitaskJob(true); };
 
@@ -11464,13 +11641,62 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
       function styleInlineMedicalText(raw, boldLeadColon) {
         var s = MOD_01_UTILS.esc(String(raw || ''));
+        s = s.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>');
+        s = s.replace(/`([^`\n]+?)`/g, '<code style="background:rgba(37,99,235,0.08);padding:1px 4px;border-radius:4px;font-size:0.92em;">$1</code>');
         if (boldLeadColon !== false) {
-          s = s.replace(/^([^:\n]{2,60}:)(\s|$)/, '<strong class="rb-lead-title">$1</strong>$2');
+          s = s.replace(/^([^:\n<]{2,60}:)(\s|$)/, '<strong class="rb-lead-title">$1</strong>$2');
         }
         s = s.replace(/\b(\d+(?:[.,–\-]\d+)?\s*(?:mg\/kg(?:\/(?:ngày|ngay|lần|lan|giờ|gio))?|mL\/kg(?:\/(?:giờ|gio|ngày|ngay))?|mg\/dL|mmol\/L|µmol\/L|micromol\/L|g\/dL|G\/L|lần\/phút|lan\/phut|mmHg|%))/gi, '<strong>$1</strong>');
         s = s.replace(/\(((?:VD|Ví dụ|Vi du|Lưu ý|Luu y|e\.g\.)[^)]{2,140})\)/gi, '<span class="rb-em">($1)</span>');
         s = s.replace(/\b(CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI|CHỐNG CHỈ ĐỊNH|CỜ ĐỎ|NGUY KỊCH|TUYỆT ĐỐI KHÔNG)\b/gi, '<strong style="color:#b91c1c;text-decoration:underline;">$1</strong>');
+        s = s.replace(/\[(Tr\.\s*\d+(?:\s*[-–]\s*\d+)?)\]/gi, '<span class="v93-pg-badge" data-pgref="$1">[$1]</span>');
         return s;
+      }
+
+      function renderMarkdownWithTablesUniversal(txt) {
+        var rawLines = String(txt || '').replace(/\r\n/g, '\n').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+        var isPipeRow = function (ln) {
+          if (!ln || ln.indexOf('|') === -1) return false;
+          var pipes = (ln.match(/\|/g) || []).length;
+          return (ln.charAt(0) === '|' && pipes >= 2) || (pipes >= 2 && /\|\s*:?-{2,}:?\s*\|/.test(ln));
+        };
+        var isSepRow = function (cells) {
+          return cells.length > 0 && cells.every(function (c) { return /^:?-{2,}:?$/.test(c.trim()) || c.trim() === ''; });
+        };
+        var parseCells = function (ln) {
+          var s = ln.trim();
+          if (s.charAt(0) === '|') s = s.slice(1);
+          if (s.charAt(s.length - 1) === '|') s = s.slice(0, -1);
+          return s.split('|').map(function (c) { return c.trim(); });
+        };
+        var outChunks = [], li = 0;
+        while (li < rawLines.length) {
+          var curL = rawLines[li];
+          if (isPipeRow(curL) && (li + 1 < rawLines.length && isPipeRow(rawLines[li + 1]))) {
+            var tblRows = [];
+            while (li < rawLines.length && isPipeRow(rawLines[li])) {
+              var cells = parseCells(rawLines[li]);
+              if (!isSepRow(cells) && cells.some(Boolean)) tblRows.push(cells);
+              li++;
+            }
+            if (tblRows.length >= 1) {
+              var colCnt = Math.max.apply(null, tblRows.map(function (r) { return r.length; }));
+              var padRow = function (r) { var cp = r.slice(); while (cp.length < colCnt) cp.push(''); return cp; };
+              var headRow = padRow(tblRows[0]);
+              var ths = headRow.map(function (c) { return '<th>' + styleInlineMedicalText(c, false) + '</th>'; }).join('');
+              var trs = tblRows.slice(1).map(function (r) {
+                return '<tr>' + padRow(r).map(function (c) { return '<td>' + styleInlineMedicalText(c, true) + '</td>'; }).join('') + '</tr>';
+              }).join('');
+              outChunks.push('<div class="v93-md-tbl-wrap"><table class="v93-md-tbl"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table></div>');
+            }
+            continue;
+          }
+          if (/^---+$/.test(curL)) { li++; continue; }
+          outChunks.push(renderSmartHierarchicalLine(curL));
+          li++;
+        }
+        return outChunks.join('');
       }
 
       function isMajorSectionHeadingLine(rawLine) {
@@ -11531,6 +11757,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         // 1) KHỐI 2: KỊCH BẢN CHI TIẾT SIÊU SÂU (Hỗ trợ CẢ dạng [MM:SS - MM:SS] LẪN dạng Phần 1 / Phần 2!)
         if (blockKey === 'b02') {
+          var hasMdTbl2 = /^\s*\|[^\n]+\|\s*$/m.test(txt) && !/\[\s*\d{1,2}:\d{2}/.test(txt);
+          if (hasMdTbl2) return renderMarkdownWithTablesUniversal(txt);
           var norm2 = dedupeAdjacentTimestampsClient(txt)
             .replace(/([^\n])\s+(-\s*\[\s*\d{1,2}:\d{2})/g, '$1\n$2')
             .replace(/([^\n])\s+(\[\s*\d{1,2}:\d{2}(?::\d{2})?\s*[-–—>])/g, '$1\n$2')
@@ -11651,32 +11879,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>';
         }
 
-        // 6) MỌI KHỐI CÒN LẠI (b01, b03, b04, b05, b06, b07, b12): Hỗ trợ BẢNG MARKDOWN |...| + 3 cấp chuẩn sách in + Badge [Tr.XX]!
-        var rawLines = txt.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-        var outChunks = [];
-        var li = 0;
-        while (li < rawLines.length) {
-          var curL = rawLines[li];
-          if (curL.charAt(0) === '|' && curL.charAt(curL.length - 1) === '|' && (curL.match(/\|/g) || []).length >= 3) {
-            var tblRows = [];
-            while (li < rawLines.length && rawLines[li].charAt(0) === '|' && rawLines[li].charAt(rawLines[li].length - 1) === '|') {
-              var cells = rawLines[li].slice(1, -1).split('|').map(function (c) { return c.trim(); });
-              if (!cells.every(function (c) { return /^:?-{2,}:?$/.test(c) || c === ''; })) tblRows.push(cells);
-              li++;
-            }
-            if (tblRows.length) {
-              var ths = tblRows[0].map(function (c) { return '<th>' + styleInlineMedicalText(c, false) + '</th>'; }).join('');
-              var trs = tblRows.slice(1).map(function (r) {
-                return '<tr>' + r.map(function (c) { return '<td>' + styleInlineMedicalText(c, true) + '</td>'; }).join('') + '</tr>';
-              }).join('');
-              outChunks.push('<div class="v93-md-tbl-wrap"><table class="v93-md-tbl"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table></div>');
-            }
-            continue;
-          }
-          outChunks.push(renderSmartHierarchicalLine(curL));
-          li++;
-        }
-        return outChunks.join('').replace(/\[(Tr\.\s*\d+(?:\s*[-–]\s*\d+)?)\]/gi, '<span class="v93-pg-badge" data-pgref="$1">[$1]</span>');
+        // 6) MỌI KHỐI CÒN LẠI (b01, b02-doc, b03, b04, b05, b06, b07, b12): Bảng Markdown chuẩn + 3 cấp + Badge [Tr.XX]!
+        return renderMarkdownWithTablesUniversal(txt);
       }
 
       function buildRichBlockSectionHtml(blockKey, titleText, rawContent, extraBtnHtml, beforeBodyHtml, afterBodyHtml, boxStyle, titleStyle) {
@@ -14597,7 +14801,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (scopePop !== 'ALL' && getPopulationClient(c) !== scopePop && getPopulationClient(c) !== 'Mọi lứa tuổi') return false;
           return true;
         }).map(function (c) {
-          var isGold = String(c.SourceType || '') === 'NOTEBOOKLM_GROUNDED' || String(c.EvidenceLevel || '') === 'LEVEL_1_GUIDELINE_OFFICIAL';
+          var stRaw = String(c.SourceType || '').toUpperCase();
+          var isDocPriority = stRaw === 'NOTEBOOKLM_GROUNDED' || stRaw === 'PDF_DOC' || stRaw === 'WORD_DOC' || stRaw === 'DOCUMENT' || stRaw === 'MANUAL_TEXT' || String(c.PlatformGroup || '').indexOf('Xưởng Tài Liệu') !== -1 || String(c.EvidenceLevel || '') === 'LEVEL_1_GUIDELINE_OFFICIAL';
+          var isGold = isDocPriority;
           return {
             cardUuid: c.CardUUID, title: c.Title || '', channelName: String(c.PlatformGroup || c.AuthorName || '').trim(), sourceType: c.SourceType || 'VAULT',
             specialty: detectSpecialtyClient(c), icd10: c.Icd10Code || '', isGoldSource: isGold,
@@ -14614,7 +14820,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }).concat(getSuperBrainCustomDocsLocal().map(function (d) {
           return {
             cardUuid: '', title: d.title || 'Tài liệu Super Brain', sourceType: d.sourceType || 'SUPER_BRAIN_DOC',
-            specialty: d.specialty || 'Y Khoa', icd10: '', sourceUrl: d.sourceUrl || '', driveUrl: '',
+            specialty: d.specialty || 'Y Khoa', icd10: '', isGoldSource: true, sourceUrl: d.sourceUrl || '', driveUrl: '',
             sections: [{ lbl: 'Tài liệu Super Brain', txt: String(d.content || '').slice(0, 15000) }]
           };
         }));
@@ -14646,7 +14852,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               });
               // Uu tien khoi Phac do / Chan doan / Co do hon phu de tho khi diem bang nhau
               if (pts > 0 && (sec.lbl === 'Phác đồ & Liều thuốc' || sec.lbl === 'Chẩn đoán & Phân độ' || sec.lbl === 'Cờ đỏ & Chống chỉ định')) pts *= 1.25;
-              if (pts > 0 && doc.isGoldSource) pts *= 1.35;
+              if (pts > 0 && doc.isGoldSource) pts *= 1.65; // V9.4.0: Uu tien tuyet doi tai lieu van ban Word/PDF/Phac do trong Super Brain!
 
               if (pts >= 8 && exactHits >= 1) {
                 var tsInfo = parseFirstTimestampSec(seg);
@@ -15429,6 +15635,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.CHAT_SEC_CFG, JSON.stringify(cfg));
           renderSecKeyStatusPill();
           MOD_01_UTILS.toast(key ? ('💾 Đã lưu Key ' + prov.toUpperCase() + ' (' + mod + ')! Bật "Hội Chẩn 2 AI" để chạy ngay.') : '⚠️ Bạn chưa dán API Key! Hãy lấy Key miễn phí rồi dán vào trước khi lưu.', key ? 'ok' : 'warn');
+        };
+        var bCsH = document.getElementById('btnCsTabHist'), bCsB = document.getElementById('btnCsTabBrain');
+        var pCsH = document.getElementById('csPaneHist'), pCsB = document.getElementById('csPaneBrain');
+        if (bCsH && bCsB && pCsH && pCsB) {
+          bCsH.onclick = function () { bCsH.classList.add('active'); bCsB.classList.remove('active'); pCsH.classList.add('active'); pCsB.classList.remove('active'); };
+          bCsB.onclick = function () { bCsB.classList.add('active'); bCsH.classList.remove('active'); pCsB.classList.add('active'); pCsH.classList.remove('active'); };
+        }
+        var bTogCs = document.getElementById('btnToggleChatSide');
+        if (bTogCs) bTogCs.onclick = function () {
+          var sh = document.querySelector('#tab5 .chat-shell');
+          if (!sh) return;
+          var col = sh.classList.toggle('side-collapsed');
+          this.textContent = col ? '▸ Mở Cột Trái' : '◀ Cột Trái';
         };
         document.getElementById('btnChatNewSession').onclick = function () {
           var ns = { id: 'cs_' + Date.now(), title: 'Hội chẩn lâm sàng mới', updatedAt: Date.now(), messages: [] };
@@ -16262,7 +16481,25 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             renderTab3Vault();
           };
         });
-        document.getElementById('btnResetCabinetFilter').onclick = function () { clearTab3Filters('ALL'); };
+        document.getElementById('btnResetCabinetFilter').onclick = function () {
+          clearTab3Filters('ALL');
+          var trR = document.getElementById('cabinetTreeWrap');
+          var btR = document.getElementById('btnToggleCabTree');
+          if (trR) trR.classList.remove('tree-collapsed');
+          if (btR) btR.textContent = '▾ Nguồn';
+        };
+        var bTogFlt = document.getElementById('btnToggleTab3Filters');
+        if (bTogFlt) bTogFlt.onclick = function () {
+          var dr = document.getElementById('tab3FilterDrawer');
+          if (dr) dr.classList.toggle('open');
+        };
+        var bWideV = document.getElementById('btnToggleVaultWideGrid');
+        if (bWideV) bWideV.onclick = function () {
+          var sp = document.querySelector('#tab3 .split-layout');
+          if (!sp) return;
+          var on = sp.classList.toggle('vault-wide-mode');
+          this.textContent = on ? '◧ Chia 2 Cột' : '⊞ Mở Rộng';
+        };
         document.getElementById('fltSafety').onchange = function () { st.safFilter = this.value; renderTab3Vault(); };
         document.getElementById('fltTab3Sort').onchange = function () { st.tab3Sort = this.value; renderTab3Vault(); };
         document.getElementById('btnLoadDemoMedical').onclick = loadDemoMedicalCase;
