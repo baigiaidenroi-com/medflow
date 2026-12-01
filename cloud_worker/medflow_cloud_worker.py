@@ -45,11 +45,17 @@ GROQ_API_KEY = (os.environ.get("GROQ_API_KEY") or "").strip()
 GROQ_WHISPER_MODEL = (os.environ.get("GROQ_WHISPER_MODEL") or "whisper-large-v3-turbo").strip()
 YT_COOKIES_B64 = (os.environ.get("YT_COOKIES_B64") or "").strip()
 YT_COOKIES_TXT = (os.environ.get("YT_COOKIES_TXT") or "").strip()
-MAX_RUNTIME_SEC = int(os.environ.get("CLOUD_MAX_RUNTIME_SEC") or "2700")  # 45 phut an toan (< 55p timeout)
+IS_GITHUB_ACTIONS = str(os.environ.get("GITHUB_ACTIONS") or "").lower() == "true"
+IS_TERMUX = os.path.exists("/data/data/com.termux")
+WORKER_MODE = (os.environ.get("WORKER_MODE") or ("CLOUD_ONCE" if IS_GITHUB_ACTIONS else "HOME_DAEMON")).strip().upper()
+IS_HOME_WORKER = (WORKER_MODE == "HOME_DAEMON") or IS_TERMUX or (not IS_GITHUB_ACTIONS)
+HOME_POLL_SEC = max(3, int(os.environ.get("HOME_POLL_SEC") or "5"))
+MAX_RUNTIME_SEC = int(os.environ.get("CLOUD_MAX_RUNTIME_SEC") or ("86400" if IS_HOME_WORKER else "2700"))
 POT_SERVER_URL = (os.environ.get("POT_SERVER_URL") or "http://127.0.0.1:4416").strip()
-CLOUD_PACING_SEC = float(os.environ.get("CLOUD_PACING_SEC") or "2.5")
+CLOUD_PACING_SEC = float(os.environ.get("CLOUD_PACING_SEC") or ("1.2" if IS_HOME_WORKER else "2.5"))
 POT_SERVER_ALIVE = False
 HAS_DENO = bool(shutil.which("deno"))
+HOME_WORKER_ONLINE_REMOTE = False
 START_TIME = time.time()
 
 COOKIE_PATH: Optional[str] = None
@@ -63,15 +69,20 @@ STATE_LOCK = threading.Lock()
 LIVE_CMD_LINES: List[str] = []
 HEARTBEAT_STATE: Dict[str, Any] = {
     "isCloudWorker": True,
+    "isHomeWorker": IS_HOME_WORKER,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
-    "workerName": "Cloud Worker V9.3.0 (GitHub Actions + Groq Whisper)",
+    "workerName": (
+        "Android Home Worker V9.3.1 (IP Viet Nam 24/7)" if IS_TERMUX
+        else ("Home Worker V9.3.1 (IP Viet Nam 24/7)" if IS_HOME_WORKER
+              else "Cloud Worker V9.3.1 (GitHub Actions + Groq Whisper)")
+    ),
     "ytdlpVersion": "",
     "hasFfmpeg": True,
     "jsRuntime": "node",
-    "baseDir": "GitHub Actions Cloud Runner (Ubuntu)",
+    "baseDir": ("Android Termux (IP Viet Nam 24/7)" if IS_TERMUX else ("Home PC (IP Viet Nam 24/7)" if IS_HOME_WORKER else "GitHub Actions Cloud Runner (Ubuntu)")),
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.3.0...",
+    "activePhase": "Khoi dong Cloud Worker V9.3.1...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -161,6 +172,7 @@ def send_heartbeat(ack_cancel: bool = False) -> None:
     payload["action"] = "pcWorkerHeartbeat"
     payload["workerRole"] = "MEDFLOW_CLOUD_WORKER"
     payload["isCloudWorker"] = True
+    payload["isHomeWorker"] = IS_HOME_WORKER
     if ack_cancel:
         payload["ackCancel"] = True
     res = call_gas(payload, timeout=30, retries=1)
@@ -265,18 +277,24 @@ def fetch_transcript_via_api(vid: str) -> str:
 
 
 def prepare_cookies() -> None:
-    global COOKIE_PATH, COOKIE_STATE, COOKIE_DETAIL
+    global COOKIE_PATH, COOKIE_STATE, COOKIE_DETAIL, GROQ_API_KEY, HOME_WORKER_ONLINE_REMOTE
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V9.3.0 ZERO-GITHUB): Tu dong keo Cookie moi nhat Admin vua tha vao Web App (luu tren Apps Script Vault)
+    # UU TIEN 1 (V9.3.1 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
     try:
-        res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_WORKER"}, timeout=35, retries=2)
-        if res_ck.get("ok") and res_ck.get("hasCookie") and res_ck.get("cookiesB64"):
-            raw_txt = base64.b64decode(res_ck["cookiesB64"]).decode("utf-8", errors="ignore")
-            ck_source = f"Web App Cookie Vault ({res_ck.get('updatedAt', '')[:16]})"
+        res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=35, retries=2)
+        if res_ck.get("ok"):
+            HOME_WORKER_ONLINE_REMOTE = bool(res_ck.get("homeWorkerOnline"))
+            srv_groq = str(res_ck.get("groqApiKey") or "").strip()
+            if srv_groq and not GROQ_API_KEY:
+                GROQ_API_KEY = srv_groq
+                log_cmd("[HE THONG] Da tu dong dong bo GROQ_API_KEY tu May Chu Apps Script ✓")
+            if res_ck.get("hasCookie") and res_ck.get("cookiesB64"):
+                raw_txt = base64.b64decode(res_ck["cookiesB64"]).decode("utf-8", errors="ignore")
+                ck_source = f"Web App Cookie Vault ({res_ck.get('updatedAt', '')[:16]})"
     except Exception as e:
-        log_cmd(f"[WARNING] Chua keo duoc Cookie tu Apps Script Vault: {e}")
+        log_cmd(f"[WARNING] Chua keo duoc Cookie/Groq tu Apps Script Vault: {e}")
 
     # UU TIEN 2 (DU PHONG): Lay tu GitHub Secrets neu chua nap qua Web App
     if not raw_txt:
@@ -839,7 +857,7 @@ def process_single_video(
                     vurl,
                 ]
             rc, err_msg = run_ytdlp_streaming(cmd_dl, f"Buoc 2/5: Dang tai #{order_idx}/{total_cnt}")
-            # V9.3.0 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
+            # V9.3.1 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -1281,31 +1299,76 @@ def trigger_self_continuation() -> None:
 
 
 def main() -> None:
-    global STOP_HEARTBEAT
+    global STOP_HEARTBEAT, CANCEL_REQUESTED, SYSTEM_PAUSED
     ver = get_ytdlp_version()
     pot_ok = check_pot_server_alive()
     js_rt = "deno" if HAS_DENO else "node"
+    mode_lbl = "ANDROID TERMUX 24/7" if IS_TERMUX else ("HOME DAEMON 24/7" if IS_HOME_WORKER else "GITHUB ACTIONS CLOUD")
     set_hb(
         ytdlpVersion=ver,
         hasFfmpeg=bool(shutil.which("ffmpeg")),
         jsRuntime=f"{js_rt} | POT={'ON' if pot_ok else 'OFF'}",
-        activePhase="Cloud Worker V9.1 san sang nhan viec...",
+        activePhase=f"{mode_lbl} san sang nhan viec...",
     )
     prepare_cookies()
-    log_cmd(f"=== MEDFLOW V9.3.0 CLOUD WORKER ONLINE | yt-dlp {ver} | JS={js_rt} | PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
+
+    # CHE DO LAI THONG MINH (HYBRID): Neu GitHub Actions chay ma Android/Home Worker IP Viet Nam dang ONLINE -> nhuong Home Worker!
+    if IS_GITHUB_ACTIONS and not IS_HOME_WORKER and HOME_WORKER_ONLINE_REMOTE:
+        log_cmd("[HYBRID] Android/Home Worker (IP Viet Nam) dang ONLINE -> GitHub Actions nhuong quyen de tai toc do cao 0 loi bot!")
+        return
+
+    log_cmd(
+        f"=== MEDFLOW V9.3.1 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
+        f"| PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ==="
+    )
 
     hb_thread = threading.Thread(target=heartbeat_loop, daemon=True)
     hb_thread.start()
 
     need_chain = False
     processed_tasks = 0
+    last_refresh_ts = time.time()
+    last_auto_ai_ts = 0.0
+
     try:
-        while remaining_runtime_sec() > 320 and not CANCEL_REQUESTED and not SYSTEM_PAUSED:
+        while True:
+            if not IS_HOME_WORKER and (remaining_runtime_sec() <= 320 or CANCEL_REQUESTED or SYSTEM_PAUSED):
+                break
+
+            if IS_HOME_WORKER:
+                if CANCEL_REQUESTED:
+                    CANCEL_REQUESTED = False
+                    try:
+                        send_heartbeat(ack_cancel=True)
+                    except Exception:
+                        pass
+                if SYSTEM_PAUSED:
+                    set_hb(isBusy=False, activePhase="Tam dung theo lenh Web App (tu chay lai khi bam Resume)...")
+                    time.sleep(10)
+                    SYSTEM_PAUSED = False
+                    continue
+                if time.time() - last_refresh_ts >= 300:
+                    prepare_cookies()
+                    last_refresh_ts = time.time()
+
             # Uu tien nhan Luong 1 (AI + Drive) truoc, sau do den Luong 2 (Luu tru MP4 Drive)
             claimed_task = None
             for st_want in ("STREAM_1_AI", "STREAM_2_ARCHIVE"):
-                res = call_gas({"action": "claimPendingVideoTask", "streamType": st_want, "workerRole": "MEDFLOW_CLOUD_WORKER", "isCloudWorker": True}, timeout=45, retries=2)
+                res = call_gas(
+                    {
+                        "action": "claimPendingVideoTask",
+                        "streamType": st_want,
+                        "workerRole": "MEDFLOW_CLOUD_WORKER",
+                        "isCloudWorker": True,
+                        "isHomeWorker": IS_HOME_WORKER,
+                    },
+                    timeout=45,
+                    retries=2,
+                )
                 if res.get("paused"):
+                    if IS_HOME_WORKER:
+                        SYSTEM_PAUSED = True
+                        break
                     log_cmd("[HE THONG] He thong dang PAUSE tren Web App -> Dung phien Cloud.")
                     return
                 if res.get("claimed") and res.get("task"):
@@ -1313,26 +1376,50 @@ def main() -> None:
                     break
 
             if not claimed_task:
+                if IS_HOME_WORKER:
+                    set_hb(
+                        isBusy=False,
+                        activeQueueUuid="",
+                        activePhase=f"Dang truc 24/7 (IP Viet Nam — quet moi {HOME_POLL_SEC}s, da xong {processed_tasks} list)",
+                        activePercent=100,
+                        activeEta="San sang",
+                    )
+                    # Moi 3 phut khi ranh -> kich 1 luot Auto-AI Server neu con bai cho AI
+                    if time.time() - last_auto_ai_ts >= 180 and not SYSTEM_PAUSED:
+                        last_auto_ai_ts = time.time()
+                        try:
+                            ai_t = call_gas({"action": "runAutoAiBatchNow"}, timeout=120, retries=1)
+                            if ai_t.get("ok") and ai_t.get("processed", 0) > 0:
+                                log_cmd(f"[AUTO-AI] Server vua chay xong +{ai_t.get('processed')} bai (con cho: {ai_t.get('remaining', 0)}).")
+                        except Exception:
+                            pass
+                    time.sleep(HOME_POLL_SEC)
+                    continue
                 log_cmd("[HE THONG] Hang doi Video dang trong (0 PENDING) -> Hoan tat phien Cloud sach se!")
                 break
 
+            # Refresh Cookie & Groq key moi nhat truoc khi tai playlist moi!
+            if IS_HOME_WORKER:
+                prepare_cookies()
             processed_tasks += 1
             hit_limit = process_queue_task(claimed_task)
-            if hit_limit:
+            if hit_limit and not IS_HOME_WORKER:
                 need_chain = True
                 break
 
-        # Neu con ranh thoi gian -> kich them 1 luot Auto-AI tren Server de day nhanh bai READY_FOR_AI
-        if not CANCEL_REQUESTED and not SYSTEM_PAUSED:
+        # GitHub Actions: kich them 1 luot Auto-AI truoc khi ket thuc phien
+        if not IS_HOME_WORKER and not CANCEL_REQUESTED and not SYSTEM_PAUSED:
             log_cmd("[HE THONG] Kiem tra kich hoat 1 luot Auto-AI Server cho cac bai dang cho...")
             ai_tick = call_gas({"action": "runAutoAiBatchNow"}, timeout=180, retries=1)
             if ai_tick.get("ok"):
                 log_cmd(f"[HE THONG] Auto-AI Server xong: +{ai_tick.get('processed', 0)} bai, con cho: {ai_tick.get('remaining', 0)}.")
+    except KeyboardInterrupt:
+        log_cmd("[HE THONG] Da dung Home Worker an toan theo lenh nguoi dung (Ctrl+C).")
     finally:
         set_hb(
             isBusy=False,
             activeQueueUuid="",
-            activePhase=f"Cloud Worker tam nghi (Vua xong {processed_tasks} hang doi — tu chay lai khi co link moi!)",
+            activePhase=f"{mode_lbl} tam nghi (Vua xong {processed_tasks} hang doi)",
             activePercent=100,
             activeEta="San sang",
         )
@@ -1341,7 +1428,7 @@ def main() -> None:
             send_heartbeat(ack_cancel=CANCEL_REQUESTED)
         except Exception:
             pass
-        if need_chain:
+        if need_chain and not IS_HOME_WORKER:
             trigger_self_continuation()
 
 

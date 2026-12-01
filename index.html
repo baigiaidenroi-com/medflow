@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.3.0 PRO — Auto 5-Pass Cloud/NLM, Depth Gate & Smart Reader 12 Khối + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.3.1 PRO — 1-Click Android Home Worker 24/7 & Hybrid Cloud + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -2209,7 +2209,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.3.0 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.3.1 PRO</span></div>
         </div>
       </div>
     </div>
@@ -3518,7 +3518,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.3.0 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.3.1 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -3592,9 +3592,20 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 </div>
               </div>
               <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-                <input id="inpMasterGhRepo" class="input" autocomplete="off" data-lpignore="true" style="max-width:240px;font-size:12.5px;" value="baigiaidenroi-com/medflow" placeholder="owner/repo (baigiaidenroi-com/medflow)">
-                <input id="inpMasterGhToken" type="password" autocomplete="new-password" data-lpignore="true" class="input" style="flex:1;min-width:220px;font-size:12.5px;" placeholder="Dán GitHub Token (chọn quyền Contents + Workflows + Actions: Read &amp; write)...">
+                <input id="inpMasterGhRepo" class="input" autocomplete="off" data-lpignore="true" style="max-width:210px;font-size:12px;" value="baigiaidenroi-com/medflow" placeholder="owner/repo">
+                <input id="inpMasterGhToken" type="password" autocomplete="new-password" data-lpignore="true" class="input" style="flex:1;min-width:190px;font-size:12px;" placeholder="GitHub Token (Contents + Workflows + Actions)...">
+                <input id="inpMasterGroqKey" type="password" autocomplete="new-password" data-lpignore="true" class="input" style="max-width:215px;font-size:12px;" placeholder="Groq Key (gsk_... — lưu 1 lần cho Android/Cloud)">
                 <button type="button" class="btn btn-green" id="btnAdminMasterOneClickNow" style="font-weight:800;padding:8px 14px;">⚡ 1-CLICK: TỰ CÀI CLOUD &amp; SỬA HẾT LỖI NGAY</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 10px;background:#ffffff;border:1.5px dashed #10b981;border-radius:8px;margin-bottom:8px;font-size:12px;">
+                <div style="flex:1;min-width:240px;">
+                  <strong style="color:#065f46;">📱 Cài 1-Click Android Home Worker 24/7 (0đ • IP Việt Nam Không Bị Chặn Bot • Tự Kéo Cookie &amp; Groq Key):</strong>
+                  <div class="muted" style="font-size:11.5px;margin-top:2px;">Mở app <strong>Termux</strong> trên điện thoại Android (tải từ F-Droid, đã tắt tiết kiệm pin) → dán đúng 1 dòng này → nhấn Enter là xong vĩnh viễn!</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm btn-primary" id="btnCopyTermux1ClickCmd">📱 Copy 1 Dòng Cài Android Termux</button>
+                  <a class="btn btn-sm" href="https://f-droid.org/packages/com.termux/" target="_blank" rel="noopener">⬇️ Tải Termux (F-Droid) ↗</a>
+                </div>
               </div>
               <div id="v901MasterFallbackLinks" style="display:none;margin-bottom:6px;padding:8px 10px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;font-size:12px;">
                 <strong style="color:#92400e;">💡 Nếu chưa dán GitHub Token (hoặc Token thiếu quyền Workflows):</strong>
@@ -4221,7 +4232,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.3.0_PHASE3_5PASS_SMART_READER_PRO',
+      BUILD_ID: 'MEDFLOW_V9.3.1_1CLICK_ANDROID_HOME_HYBRID',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -5455,7 +5466,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           banner.classList.add('online');
           title.textContent = '☁️ ' + (st.pcWorker.workerName || 'Cloud/PC Worker') + ': ĐANG CHẠY LIVE — ' + (st.pcWorker.activePhase || 'Sẵn sàng');
           sub.textContent = 'Trống: ' + (st.pcWorker.freeDiskGb || 0) + ' GB | Đã xong — Luồng 1 (AI+Drive): ' + (st.pcWorker.stream1Count || 0) + ' | Luồng 2 (MP4 Drive): ' + (st.pcWorker.stream2Count || 0) + ' | Cập nhật ' + (st.pcWorker.ageSec || 0) + 's trước.';
-          pill.textContent = 'Cloud: ONLINE'; pill.className = 'pill pill-green';
+          pill.textContent = st.pcWorker.isHomeWorker ? '📱 Home IP VN: ONLINE' : '☁️ Cloud: ONLINE'; pill.className = 'pill pill-green';
         }
         var ckPill = document.getElementById('cookieTopPill');
         if (ckPill) {
@@ -12384,6 +12395,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var cw = (st.automation && st.automation.cloudWorker) || {};
         if (repoInp && cw.ghRepo && cw.ghRepo.indexOf('(') === -1) repoInp.value = cw.ghRepo;
         if (tokInp && cw.ghConfigured && !tokInp.value) tokInp.value = '__KEEP__';
+        var gqInp = document.getElementById('inpMasterGroqKey');
+        if (gqInp && st.automation && st.automation.groqConfigured && !gqInp.value) gqInp.value = '__KEEP__';
 
         MOD_03_STORAGE.callGas({ action: 'adminCheckGitHubCloudHealth', ghRepo: repoInp ? repoInp.value.trim() : '' }, 18000).then(function (h) {
           if (!h || !h.ok) return;
@@ -12774,6 +12787,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         };
         var bDashRef = document.getElementById('btnAdmDashRefresh');
         if (bDashRef) bDashRef.onclick = loadAndRenderAdminCommandDashboard;
+        var bCopyTmx = document.getElementById('btnCopyTermux1ClickCmd');
+        if (bCopyTmx) bCopyTmx.onclick = function () {
+          var repo = (document.getElementById('inpMasterGhRepo') && document.getElementById('inpMasterGhRepo').value || 'baigiaidenroi-com/medflow').trim();
+          var cmd = 'curl -fsSL https://raw.githubusercontent.com/' + repo + '/main/cloud_worker/install_termux.sh | bash';
+          MOD_01_UTILS.copyText(cmd, '✅ Đã copy 1 dòng cài tự động Android Termux! Mở Termux dán vào rồi nhấn Enter là xong 100%!');
+        };
         var bCopyWf = document.getElementById('btnCopyWorkflowYaml1Click');
         if (bCopyWf) bCopyWf.onclick = function () {
           if (_v901LatestWorkflowYaml) {
@@ -12793,10 +12812,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var b = this, oldT = b.textContent;
           var repo = (document.getElementById('inpMasterGhRepo') && document.getElementById('inpMasterGhRepo').value || '').trim();
           var tok = (document.getElementById('inpMasterGhToken') && document.getElementById('inpMasterGhToken').value || '').trim();
+          var gKey = (document.getElementById('inpMasterGroqKey') && document.getElementById('inpMasterGroqKey').value || '').trim();
           var resLog = document.getElementById('v901MasterResultLog');
           b.disabled = true; b.textContent = '⏳ Đang tự cài Cloud + dọn lỗi mọi User (5–8s)...';
-          if (resLog) resLog.innerHTML = '<span class="muted">⏳ Đang thực thi 8 bước tự động hóa trên Máy Chủ &amp; GitHub...</span>';
-          MOD_03_STORAGE.callGas({ action: 'adminMasterOneClickAutoFix', ghRepo: repo, ghToken: tok }, 38000).then(function (r) {
+          if (resLog) resLog.innerHTML = '<span class="muted">⏳ Đang thực thi tự động hóa trên Máy Chủ &amp; GitHub...</span>';
+          MOD_03_STORAGE.callGas({ action: 'adminMasterOneClickAutoFix', ghRepo: repo, ghToken: tok, groqApiKey: gKey }, 38000).then(function (r) {
             b.disabled = false; b.textContent = oldT;
             if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi 1-Click Master');
             if (r.workflowYaml) _v901LatestWorkflowYaml = r.workflowYaml;
