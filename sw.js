@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v943-maxspeed-zero-deadlock';
+const CACHE_NAME = 'medflow-full-v944-turbo-aria2-scalable-ui';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

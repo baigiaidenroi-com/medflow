@@ -58,12 +58,14 @@ MAX_RUNTIME_SEC = int(os.environ.get("CLOUD_MAX_RUNTIME_SEC") or ("86400" if IS_
 POT_SERVER_URL = (os.environ.get("POT_SERVER_URL") or "http://127.0.0.1:4416").strip()
 CLOUD_PACING_SEC = min(0.3, float(os.environ.get("CLOUD_PACING_SEC") or "0.2")) if IS_HOME_WORKER else float(os.environ.get("CLOUD_PACING_SEC") or "2.0")
 AI_EXECUTOR = ThreadPoolExecutor(max_workers=3, thread_name_prefix="mf_ai")
+UPLOAD_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="mf_up")
 AI_FUTURES: List[Any] = []
 AI_FUTURES_LOCK = threading.Lock()
 PL_UPDATE_LOCK = threading.Lock()
 POT_SERVER_ALIVE = False
 HAS_DENO = bool(shutil.which("deno"))
 HAS_NODE = bool(shutil.which("node"))
+HAS_ARIA2 = bool(shutil.which("aria2c"))
 WORKER_INSTANCE_ID = f"w_{'tmx' if IS_TERMUX else ('home' if IS_HOME_WORKER else 'gh')}_{uuid.uuid4().hex[:10]}"
 HOME_WORKER_ONLINE_REMOTE = False
 START_TIME = time.time()
@@ -98,9 +100,9 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "isHomeWorker": IS_HOME_WORKER,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
     "workerName": (
-        "Android Home Worker V9.4.3 (IP Viet Nam 24/7)" if IS_TERMUX
-        else ("Home Worker V9.4.3 (IP Viet Nam 24/7)" if IS_HOME_WORKER
-              else "Cloud Worker V9.4.3 (GitHub Actions + Groq Whisper)")
+        "Android Home Worker V9.4.4 (IP Viet Nam 24/7)" if IS_TERMUX
+        else ("Home Worker V9.4.4 (IP Viet Nam 24/7)" if IS_HOME_WORKER
+              else "Cloud Worker V9.4.4 (GitHub Actions + Groq Whisper)")
     ),
     "ytdlpVersion": "",
     "hasFfmpeg": True,
@@ -108,7 +110,7 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "baseDir": ("Android Termux (IP Viet Nam 24/7)" if IS_TERMUX else ("Home PC (IP Viet Nam 24/7)" if IS_HOME_WORKER else "GitHub Actions Cloud Runner (Ubuntu)")),
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.4.3...",
+    "activePhase": "Khoi dong Cloud Worker V9.4.4...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -311,7 +313,7 @@ def prepare_cookies() -> None:
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V9.4.3 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
+    # UU TIEN 1 (V9.4.4 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok"):
@@ -567,7 +569,7 @@ def upload_file_to_drive_resumable(
     if not upload_url:
         return ""
 
-    chunk_size = 8 * 1024 * 1024  # 8 MB moi chunk (boi so cua 256KB chuan Google Drive v3)
+    chunk_size = 16 * 1024 * 1024  # 16 MB moi chunk (tang gap doi toc do up Drive)
     sent = 0
     file_id = ""
 
@@ -638,11 +640,15 @@ def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -
         "--no-warnings",
         "--ignore-errors",
         "--geo-bypass",
-        "--concurrent-fragments", "1" if is_fallback else ("4" if IS_HOME_WORKER else "2"),
+        "--concurrent-fragments", "1" if is_fallback else ("8" if IS_HOME_WORKER else "4"),
+        "--http-chunk-size", "10M",
+        "--buffer-size", "32K",
         "--retries", "3",
         "--fragment-retries", "4",
         "--socket-timeout", "30",
     ]
+    if IS_HOME_WORKER and HAS_ARIA2 and not is_fallback:
+        flags += ["--downloader", "aria2c", "--downloader-args", "aria2c:-x 8 -s 8 -k 1M --summary-interval=2"]
     if is_fallback:
         flags += ["--force-ipv4"]
     if not IS_HOME_WORKER:
@@ -706,7 +712,7 @@ def is_permanent_dead_youtube_error(err_msg: str) -> bool:
 
 
 def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
-    # V9.4.3 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
+    # V9.4.4 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
     cmd = ["yt-dlp", "--no-warnings", "--ignore-errors", "--flat-playlist", "-J", "--socket-timeout", "25"]
     if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
         cmd += ["--cookies", str(COOKIE_PATH)]
@@ -897,7 +903,7 @@ def process_single_video(
         sub_file: Optional[str] = None
         transcript = ""
 
-        # 1A. V9.4.3 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
+        # 1A. V9.4.4 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
         if (not want_archive_only) and vid:
             try:
                 g_res = call_gas(
@@ -922,7 +928,7 @@ def process_single_video(
             except Exception:
                 pass
 
-        # 1B. V9.4.3 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
+        # 1B. V9.4.4 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
         if (not want_archive_only) and (len(transcript.split()) < 35) and vid and ("youtube" in vurl.lower() or "youtu.be" in vurl.lower()):
             api_sub = fetch_transcript_via_api(vid)
             if api_sub and len(api_sub.split()) >= 25:
@@ -989,7 +995,7 @@ def process_single_video(
                 ]
             dl_lbl = "Tải MP4 1080p" if want_mp4 else "Tải Audio M4A"
             rc, err_msg = run_ytdlp_streaming(cmd_dl, dl_lbl, track_vkey=track_vkey)
-            # V9.4.3 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
+            # V9.4.4 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -1093,27 +1099,21 @@ def process_single_video(
                 if not sub_file:
                     sub_file = gen_sub_path
 
-        # 3. Upload MP4 / M4A & Phu de len Google Drive (Resumable Upload, 0 gioi han 50MB)
+        # 3. Upload MP4 / M4A & Phu de len Google Drive
+        # V9.4.4 ASYNC UPLOAD PIPELINE: Luong 1 day file media nang sang luong up ngam -> 3 luong tai KHONG phai ngoi cho!
         drive_media_url = ""
         drive_sub_url = ""
+        deferred_media_job: Optional[Dict[str, str]] = None
         safe_base = f"#{order_idx:02d}_{sanitize_filename(vtitle, 65)}"
 
-        if want_drive_upload and media_file:
-            ext = os.path.splitext(media_file)[1] or (".mp4" if want_mp4 else ".m4a")
-            m_kind = "VIDEO" if ext.lower() in (".mp4", ".mkv", ".webm") else "AUDIO"
-            set_hb(activePhase=f"Buoc 3/5: Upload {m_kind} len Drive (#{order_idx}/{total_cnt})")
-            drive_media_url = upload_file_to_drive_resumable(
-                media_file, f"{safe_base}{ext}", src_type, channel, m_kind, owner_uid=owner_uid, track_vkey=track_vkey
-            )
-
-        if want_drive_upload and sub_file:
-            ext_s = os.path.splitext(sub_file)[1] or ".txt"
-            drive_sub_url = upload_file_to_drive_resumable(
-                sub_file, f"{safe_base}_transcript{ext_s}", src_type, channel, "SUB", owner_uid=owner_uid
-            )
-
-        # Luong 2: Chi Luu Tru MP4 len Google Drive -> Hoan tat tai day!
         if want_archive_only:
+            if media_file:
+                ext = os.path.splitext(media_file)[1] or ".mp4"
+                m_kind = "VIDEO" if ext.lower() in (".mp4", ".mkv", ".webm") else "AUDIO"
+                set_hb(activePhase=f"Buoc 3/5: Upload {m_kind} len Drive (#{order_idx}/{total_cnt})")
+                drive_media_url = upload_file_to_drive_resumable(
+                    media_file, f"{safe_base}{ext}", src_type, channel, m_kind, owner_uid=owner_uid, track_vkey=track_vkey
+                )
             if not drive_media_url:
                 return {"ok": False, "error": "Khong upload duoc MP4 len Google Drive.", "title": vtitle, "id": vid}
             return {
@@ -1124,6 +1124,43 @@ def process_single_video(
                 "driveUrl": drive_media_url,
                 "note": "Da luu MP4 1080p len Google Drive ✓",
             }
+
+        if want_drive_upload and media_file and IS_HOME_WORKER:
+            # Di chuyen sang thu muc tam rieng de luong nen UPLOAD_EXECUTOR up len Drive song song sau khi tao Card!
+            ext = os.path.splitext(media_file)[1] or (".mp4" if want_mp4 else ".m4a")
+            m_kind = "VIDEO" if ext.lower() in (".mp4", ".mkv", ".webm") else "AUDIO"
+            bg_dir = tempfile.mkdtemp(prefix=f"mf_up_{order_idx}_")
+            bg_media_path = os.path.join(bg_dir, os.path.basename(media_file))
+            shutil.move(media_file, bg_media_path)
+            deferred_media_job = {
+                "bg_dir": bg_dir,
+                "media_path": bg_media_path,
+                "media_name": f"{safe_base}{ext}",
+                "m_kind": m_kind,
+                "src_type": src_type,
+                "channel": channel,
+                "owner_uid": owner_uid,
+                "title_short": vtitle[:45],
+            }
+            if sub_file and os.path.isfile(sub_file):
+                ext_s = os.path.splitext(sub_file)[1] or ".txt"
+                bg_sub_path = os.path.join(bg_dir, os.path.basename(sub_file))
+                shutil.copy2(sub_file, bg_sub_path)
+                deferred_media_job["sub_path"] = bg_sub_path
+                deferred_media_job["sub_name"] = f"{safe_base}_transcript{ext_s}"
+        else:
+            if want_drive_upload and media_file:
+                ext = os.path.splitext(media_file)[1] or (".mp4" if want_mp4 else ".m4a")
+                m_kind = "VIDEO" if ext.lower() in (".mp4", ".mkv", ".webm") else "AUDIO"
+                set_hb(activePhase=f"Buoc 3/5: Upload {m_kind} len Drive (#{order_idx}/{total_cnt})")
+                drive_media_url = upload_file_to_drive_resumable(
+                    media_file, f"{safe_base}{ext}", src_type, channel, m_kind, owner_uid=owner_uid, track_vkey=track_vkey
+                )
+            if want_drive_upload and sub_file:
+                ext_s = os.path.splitext(sub_file)[1] or ".txt"
+                drive_sub_url = upload_file_to_drive_resumable(
+                    sub_file, f"{safe_base}_transcript{ext_s}", src_type, channel, "SUB", owner_uid=owner_uid
+                )
 
         # Luong 1: Kiem tra loi thoai toi thieu truoc khi day sang Kho Y Khoa
         if len(transcript.split()) < 20:
@@ -1197,6 +1234,44 @@ def process_single_video(
                     log_cmd(f"[AI-NGAM CHO] '{title_short}' tam xep Auto-AI 5p ({str(ai_r.get('error', ''))[:65]})")
             except Exception as e_ai:
                 log_cmd(f"[AI-NGAM ERR] '{title_short}': {e_ai}")
+
+        if deferred_media_job and card_uuid:
+            def _run_bg_upload(c_uuid: str, job_u: Dict[str, str], up_vkey: str) -> None:
+                try:
+                    m_url = upload_file_to_drive_resumable(
+                        job_u["media_path"], job_u["media_name"], job_u["src_type"],
+                        job_u["channel"], job_u["m_kind"], owner_uid=job_u["owner_uid"], track_vkey=up_vkey
+                    )
+                    s_url = ""
+                    if job_u.get("sub_path") and os.path.isfile(job_u["sub_path"]):
+                        s_url = upload_file_to_drive_resumable(
+                            job_u["sub_path"], job_u["sub_name"], job_u["src_type"],
+                            job_u["channel"], "SUB", owner_uid=job_u["owner_uid"]
+                        )
+                    if m_url or s_url:
+                        call_gas({
+                            "action": "attachCardMediaDriveLinks",
+                            "cardUuid": c_uuid,
+                            "driveMediaUrl": m_url,
+                            "driveSubUrl": s_url,
+                        }, timeout=45, retries=2)
+                        log_cmd(f"[UP-NGAM XONG] Da gan link Drive ({job_u['m_kind']}) cho '{job_u['title_short']}' ✓")
+                except Exception as e_up:
+                    log_cmd(f"[UP-NGAM ERR] '{job_u.get('title_short', '')}': {e_up}")
+                finally:
+                    clear_active_video_progress(up_vkey)
+                    shutil.rmtree(job_u["bg_dir"], ignore_errors=True)
+
+            up_key = f"up_{track_vkey}"
+            set_active_video_progress(
+                up_key,
+                id=vid, queueUuid=queue_uuid, orderIdx=order_idx, totalCnt=total_cnt,
+                title=vtitle[:70], ownerUid=owner_uid,
+                phase=f"Up Drive ({deferred_media_job['m_kind']})", pct=5, downloadedMb=0.0, totalMb=0.0, speed="Google Drive", eta=""
+            )
+            ufut = UPLOAD_EXECUTOR.submit(_run_bg_upload, card_uuid, deferred_media_job, up_key)
+            with AI_FUTURES_LOCK:
+                AI_FUTURES.append(ufut)
 
         fut = AI_EXECUTOR.submit(_run_bg_ai, card_uuid, queue_uuid, (order_idx - 1), vtitle[:45])
         with AI_FUTURES_LOCK:
@@ -1415,7 +1490,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             "status": "PROCESSING",
             "items": pl_items,
             "cardUuid": last_card_uuid,
-            "currentStep": f"Turbo V9.4.3: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
+            "currentStep": f"Turbo V9.4.4: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
             "progressPercent": pct_after,
             "etaText": f"Con {max(0, total - done_count)} vid",
         }, retries=1)
@@ -1494,8 +1569,8 @@ def main() -> None:
         return
 
     log_cmd(
-        f"=== MEDFLOW V9.4.3 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
-        f"| PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ==="
+        f"=== MEDFLOW V9.4.4 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
+        f"| aria2c={'ON-8X' if HAS_ARIA2 else 'OFF'} | PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ==="
     )
 
     hb_thread = threading.Thread(target=heartbeat_loop, daemon=True)
