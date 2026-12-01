@@ -1,0 +1,54 @@
+name: MedFlow V8.6 Cloud Auto Worker (MP4 Drive + Groq Whisper)
+
+on:
+  workflow_dispatch:
+    inputs:
+      trigger_reason:
+        description: 'Ly do kich hoat Cloud Worker'
+        required: false
+        default: 'manual'
+  schedule:
+    # Tu dong quet hang doi moi 15 phut 24/7 (0d, khong can bat may tinh)
+    - cron: '*/15 * * * *'
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: medflow-cloud-worker-singleton
+  cancel-in-progress: false
+
+jobs:
+  run-cloud-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install ffmpeg & latest yt-dlp + requests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --upgrade pip
+          pip install --upgrade yt-dlp requests
+
+      - name: Run MedFlow Cloud Auto Worker
+        env:
+          GAS_EXEC_URL: ${{ secrets.GAS_EXEC_URL }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          APP_SECRET: ${{ secrets.APP_SECRET }}
+          YT_COOKIES_B64: ${{ secrets.YT_COOKIES_B64 }}
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          CLOUD_MAX_RUNTIME_SEC: '2700'
+        run: |
+          python cloud_worker/medflow_cloud_worker.py
