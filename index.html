@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.0.0 PRO — Google Drive Riêng Từng User (Phương Án B) & Cloud Auto + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.0.1 PRO — 1-Click Master Auto Cloud & Fix Mọi User + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -2078,7 +2078,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.0.0 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.0.1 PRO</span></div>
         </div>
       </div>
     </div>
@@ -3365,7 +3365,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.0.0 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.0.1 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -3396,12 +3396,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <button type="button" class="btn btn-red btn-sm" id="btnUserPortalLogout">🚪 Đăng Xuất Tài Khoản Này</button>
         </div>
         <div style="border-top:1px dashed var(--border-strong);padding-top:12px;">
-          <strong style="font-size:13.5px;color:var(--primary);display:block;margin-bottom:5px;">🔐 Chuyển Sang Tài Khoản Admin (Mở Quản Trị)</strong>
-          <div class="muted" style="font-size:12px;margin-bottom:7px;">Nếu bạn là chủ hệ thống, nhập Mã PIN Admin để mở khóa toàn bộ 5 tab kỹ thuật (API Keys, Cookie Vault, Drive/Sheets, Cloud Worker, Sao Lưu):</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;max-width:440px;">
-            <input id="inpUserPortalAdminPin" type="password" class="input" style="flex:1;" placeholder="Nhập Mã PIN Quản Trị Admin...">
-            <button type="button" class="btn btn-green" id="btnUserPortalUnlockAdmin">🔑 Mở Khóa Admin</button>
-          </div>
+          <strong style="font-size:13.5px;color:var(--primary);display:block;margin-bottom:5px;">👑 Bạn Là Chủ Hệ Thống (Admin)?</strong>
+          <div class="muted" style="font-size:12px;margin-bottom:8px;">Hiện tại bạn đang đăng nhập bằng tài khoản User thường. Bấm nút bên dưới để đăng xuất an toàn và chuyển sang màn hình đăng nhập tài khoản <strong>admin</strong>:</div>
+          <button type="button" class="btn btn-primary" id="btnUserPortalSwitchToAdmin">👑 Chuyển Sang Đăng Nhập Tài Khoản Admin</button>
         </div>
       </div>
       <div class="v8-sys-body" id="v8AdminSysBody">
@@ -3428,6 +3425,33 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 <a class="btn btn-sm" id="lnkAdmDashUsersSheet" href="https://docs.google.com/spreadsheets" target="_blank" rel="noopener" style="display:none;">📋 Sheet 8_TaiKhoan ↗</a>
                 <button type="button" class="btn btn-sm btn-primary" id="btnAdmDashRefresh">🔄 Quét Live Toàn Hệ Thống</button>
               </div>
+            </div>
+
+                        <!-- V9.0.1 PRO: TRAM 1-CLICK MASTER AUTO-FIX CHO ADMIN (TU CAI .github/workflows + KHOA PC CU + DON LOI MOI USER + CHAY CLOUD!) -->
+            <div class="card" style="margin-bottom:14px;border:2px solid #059669;background:linear-gradient(135deg,#ecfdf5,#eff6ff);padding:13px 15px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+                <div>
+                  <strong style="font-size:15px;color:#065f46;">⚡ TRẠM 1-CLICK TỰ ĐỘNG HÓA TOÀN HỆ THỐNG (ADMIN — SỬA MỌI LỖI CHO ALL USERS)</strong>
+                  <div class="muted" style="font-size:12px;">Bấm 1 nút duy nhất để tự động: <strong>(1) Cài file <code>.github/workflows/medflow-cloud-worker.yml</code> lên GitHub</strong> • <strong>(2) Khóa chặn PC Worker cũ</strong> • <strong>(3) Bật Auto-AI 5p</strong> • <strong>(4) Dọn link trùng &amp; lỗi mọi User</strong> • <strong>(5) Đánh thức Cloud Worker tải ngay!</strong></div>
+                </div>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;" id="v901GhHealthBadges">
+                  <span class="pill">⏳ Đang kiểm tra GitHub Actions...</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+                <input id="inpMasterGhRepo" class="input" autocomplete="off" data-lpignore="true" style="max-width:240px;font-size:12.5px;" value="baigiaidenroi-com/medflow" placeholder="owner/repo (baigiaidenroi-com/medflow)">
+                <input id="inpMasterGhToken" type="password" autocomplete="new-password" data-lpignore="true" class="input" style="flex:1;min-width:220px;font-size:12.5px;" placeholder="Dán GitHub Token (chọn quyền Contents + Workflows + Actions: Read &amp; write)...">
+                <button type="button" class="btn btn-green" id="btnAdminMasterOneClickNow" style="font-weight:800;padding:8px 14px;">⚡ 1-CLICK: TỰ CÀI CLOUD &amp; SỬA HẾT LỖI NGAY</button>
+              </div>
+              <div id="v901MasterFallbackLinks" style="display:none;margin-bottom:6px;padding:8px 10px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;font-size:12px;">
+                <strong style="color:#92400e;">💡 Nếu chưa dán GitHub Token (hoặc Token thiếu quyền Workflows):</strong>
+                Bấm 2 nút sau để tự tạo file <code>.github/workflows/medflow-cloud-worker.yml</code> trên GitHub trong 10 giây (trình duyệt web thường ẩn thư mục <code>.github</code> khi kéo thả):
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+                  <button type="button" class="btn btn-sm btn-primary" id="btnCopyWorkflowYaml1Click">📋 Bước 1: Copy Nội Dung File Workflow</button>
+                  <a class="btn btn-sm btn-green" id="lnkCreateWorkflowDirectGh" href="https://github.com/baigiaidenroi-com/medflow/new/main?filename=.github/workflows/medflow-cloud-worker.yml" target="_blank" rel="noopener">🚀 Bước 2: Mở Đúng Trang Tạo File Trên GitHub (Ctrl+V → Commit) ↗</a>
+                </div>
+              </div>
+              <div id="v901MasterResultLog" style="font-size:12px;line-height:1.55;"></div>
             </div>
 
             <div id="v89AdminKpiStrip" class="v89-kpi-strip"></div>
@@ -4021,7 +4045,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.0.0_USER_OWN_DRIVE_OAUTH_PRO',
+      BUILD_ID: 'MEDFLOW_V9.0.1_ADMIN_1CLICK_MASTER_CLOUD',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -5687,8 +5711,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (!it) return;
             it.Status = 'PENDING'; it.CurrentStep = 'Bước 1/5: Đã xếp hàng tải lại'; it.ProgressPercent = 8; it.EtaText = '~10 giây'; it.ProgressNote = 'Worker sẽ tự bỏ qua video đã xong & tải bù phần thiếu/lỗi!';
             MOD_03_STORAGE.put('video_queue', it).then(function () {
-              MOD_03_STORAGE.callGas({ action: 'updateVideoTaskProgress', queueUuid: qid, status: 'PENDING', currentStep: it.CurrentStep, progressPercent: 8, etaText: '~10 giây', progressNote: it.ProgressNote }).catch(function () {});
-              MOD_01_UTILS.toast('Đã xếp hàng Tải Lại (tự bỏ qua video đã có trên Drive)!', 'ok');
+              MOD_03_STORAGE.callGas({ action: 'updateVideoTaskProgress', queueUuid: qid, status: 'PENDING', currentStep: it.CurrentStep, progressPercent: 8, etaText: '~30 giây', progressNote: it.ProgressNote }).then(function (ur) {
+                if (ur && ur.cloudDispatch && ur.cloudDispatch.ok) {
+                  MOD_01_UTILS.toast('✅ Đã xếp hàng Tải Lại & đánh thức Cloud Worker chạy ngay!', 'ok');
+                } else {
+                  MOD_01_UTILS.toast('✅ Đã xếp hàng Tải Lại (Cloud Worker sẽ tự chạy theo lịch 15 phút)!', 'ok');
+                }
+              }).catch(function () {
+                MOD_01_UTILS.toast('Đã xếp hàng Tải Lại!', 'ok');
+              });
               reloadAll();
             });
           };
@@ -11617,9 +11648,36 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }
       }
 
+      var _v901LatestWorkflowYaml = '';
+
+      function refreshGitHubCloudHealthUI() {
+        var bWrap = document.getElementById('v901GhHealthBadges');
+        var fbBox = document.getElementById('v901MasterFallbackLinks');
+        var repoInp = document.getElementById('inpMasterGhRepo');
+        var tokInp = document.getElementById('inpMasterGhToken');
+        var cw = (st.automation && st.automation.cloudWorker) || {};
+        if (repoInp && cw.ghRepo && cw.ghRepo.indexOf('(') === -1) repoInp.value = cw.ghRepo;
+        if (tokInp && cw.ghConfigured && !tokInp.value) tokInp.value = '__KEEP__';
+
+        MOD_03_STORAGE.callGas({ action: 'adminCheckGitHubCloudHealth', ghRepo: repoInp ? repoInp.value.trim() : '' }, 18000).then(function (h) {
+          if (!h || !h.ok) return;
+          if (h.workflowYaml) _v901LatestWorkflowYaml = h.workflowYaml;
+          var lnkCr = document.getElementById('lnkCreateWorkflowDirectGh');
+          if (lnkCr && h.createWorkflowUrl) lnkCr.href = h.createWorkflowUrl;
+          if (bWrap) {
+            bWrap.innerHTML =
+              '<span class="pill ' + (h.hasWorkflowFile ? 'pill-green' : 'pill-red') + '">' + (h.hasWorkflowFile ? '✅ .github/workflows: ĐÃ CÓ' : '🚨 THIẾU .github/workflows!') + '</span>' +
+              '<span class="pill ' + (h.hasPythonWorker ? 'pill-green' : 'pill-red') + '">' + (h.hasPythonWorker ? '✅ cloud_worker.py: ĐÃ CÓ' : '🚨 THIẾU cloud_worker.py!') + '</span>' +
+              '<span class="pill ' + (h.hasToken ? 'pill-green' : 'pill-amber') + '">' + (h.hasToken ? '🔑 Token: Đã lưu' : '🔑 Chưa có GitHub Token') + '</span>';
+          }
+          if (fbBox) fbBox.style.display = h.hasWorkflowFile ? 'none' : 'block';
+        }).catch(function () {});
+      }
+
       function loadAndRenderAdminCommandDashboard() {
         var incBox = document.getElementById('v89AdminIncidentsBox');
         if (incBox && !_v89DashCache) incBox.innerHTML = '<div class="muted">⏳ Đang quét toàn bộ tài khoản, lỗi video/AI &amp; hộp thư sự cố...</div>';
+        refreshGitHubCloudHealthUI();
         MOD_03_STORAGE.callGas({ action: 'adminGetCommandDashboard' }, 30000).then(function (r) {
           if (!r || !r.ok) throw new Error((r && r.error) || 'Không tải được bảng chỉ huy Admin.');
           renderAdminCommandDashboardData(r);
@@ -11990,6 +12048,48 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         };
         var bDashRef = document.getElementById('btnAdmDashRefresh');
         if (bDashRef) bDashRef.onclick = loadAndRenderAdminCommandDashboard;
+        var bCopyWf = document.getElementById('btnCopyWorkflowYaml1Click');
+        if (bCopyWf) bCopyWf.onclick = function () {
+          if (_v901LatestWorkflowYaml) {
+            MOD_01_UTILS.copyText(_v901LatestWorkflowYaml, '✅ Đã copy nội dung medflow-cloud-worker.yml! Bấm nút Bước 2 rồi nhấn Ctrl+V → Commit.');
+          } else {
+            MOD_03_STORAGE.callGas({ action: 'adminCheckGitHubCloudHealth' }, 15000).then(function (h) {
+              if (h && h.workflowYaml) {
+                _v901LatestWorkflowYaml = h.workflowYaml;
+                MOD_01_UTILS.copyText(h.workflowYaml, '✅ Đã copy nội dung medflow-cloud-worker.yml! Bấm nút Bước 2 rồi nhấn Ctrl+V → Commit.');
+              }
+            }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); });
+          }
+        };
+
+        var bMaster1 = document.getElementById('btnAdminMasterOneClickNow');
+        if (bMaster1) bMaster1.onclick = function () {
+          var b = this, oldT = b.textContent;
+          var repo = (document.getElementById('inpMasterGhRepo') && document.getElementById('inpMasterGhRepo').value || '').trim();
+          var tok = (document.getElementById('inpMasterGhToken') && document.getElementById('inpMasterGhToken').value || '').trim();
+          var resLog = document.getElementById('v901MasterResultLog');
+          b.disabled = true; b.textContent = '⏳ Đang tự cài Cloud + dọn lỗi mọi User (5–8s)...';
+          if (resLog) resLog.innerHTML = '<span class="muted">⏳ Đang thực thi 8 bước tự động hóa trên Máy Chủ &amp; GitHub...</span>';
+          MOD_03_STORAGE.callGas({ action: 'adminMasterOneClickAutoFix', ghRepo: repo, ghToken: tok }, 38000).then(function (r) {
+            b.disabled = false; b.textContent = oldT;
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi 1-Click Master');
+            if (r.workflowYaml) _v901LatestWorkflowYaml = r.workflowYaml;
+            if (r.automation) renderAutomationHub(r.automation);
+            if (r.pcWorker) renderPcWorkerStatus(r.pcWorker);
+            var linesH = (r.stepsLog || []).map(function (ln) { return '<div>' + MOD_01_UTILS.esc(ln) + '</div>'; }).join('');
+            if (resLog) resLog.innerHTML = '<div style="background:#fff;border:1px solid #a7f3d0;border-radius:8px;padding:8px 10px;margin-top:4px;">' + linesH + '</div>';
+            var fbBox = document.getElementById('v901MasterFallbackLinks');
+            if (fbBox) fbBox.style.display = r.workflowReady ? 'none' : 'block';
+            MOD_01_UTILS.toast(r.cloudDispatched ? '🎉 1-CLICK HOÀN TẤT! Cloud Worker đã chạy cho mọi User!' : '✅ Đã dọn lỗi & cấu hình xong — kiểm tra chi tiết bên dưới!', r.cloudDispatched ? 'ok' : 'warn');
+            refreshGitHubCloudHealthUI();
+            loadAndRenderAdminCommandDashboard();
+            MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {});
+          }).catch(function (e) {
+            b.disabled = false; b.textContent = oldT;
+            if (resLog) resLog.innerHTML = '<div style="color:#dc2626;font-weight:700;">❌ ' + MOD_01_UTILS.esc(e.message) + '</div>';
+            MOD_01_UTILS.toast(e.message, 'err');
+          });
+        };
         var bDashCk = document.getElementById('btnAdmDashCookieQuick');
         if (bDashCk) bDashCk.onclick = openAdminCookieVaultModal;
         var bSyncCrm = document.getElementById('btnAdminSyncCrmSheet');
@@ -12114,20 +12214,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (bUpDrv) bUpDrv.onclick = function () { closeSysCenter(); activateV8Workspace('ws_ingest', 'tab1'); var b = document.getElementById('v90UserOwnDriveBox'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
           var bMem = document.getElementById('btnUserPortalMemberHelp');
           if (bMem) bMem.onclick = function () { closeSysCenter(); openMemberContributionGuideModal(); };
-          var bUnl = document.getElementById('btnUserPortalUnlockAdmin');
-          if (bUnl) bUnl.onclick = function () {
-            var pin = (document.getElementById('inpUserPortalAdminPin') && document.getElementById('inpUserPortalAdminPin').value || '').trim();
-            if (!pin) return MOD_01_UTILS.toast('Hãy nhập Mã PIN Admin!', 'warn');
-            bUnl.disabled = true; bUnl.textContent = '⏳ Đang xác thực...';
-            MOD_03_STORAGE.callGas({ action: 'verifyAdminPin', adminPin: pin }).then(function (r) {
-              bUnl.disabled = false; bUnl.textContent = '🔑 Mở Khóa Admin';
-              if (!r || !r.ok) throw new Error((r && r.error) || 'Sai Mã PIN Admin!');
-              MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.ADMIN_PIN, pin);
-              if (st.automation) st.automation.isAdminVerified = true;
-              MOD_01_UTILS.toast('✅ Đã mở khóa chế độ Quản Trị Viên Admin!', 'ok');
-              openSysCenter(tabKey || 'keys');
-              document.getElementById('btnSyncNow').click();
-            }).catch(function (e) { bUnl.disabled = false; bUnl.textContent = '🔑 Mở Khóa Admin'; MOD_01_UTILS.toast(e.message, 'err'); });
+          var bSwAdm = document.getElementById('btnUserPortalSwitchToAdmin');
+          if (bSwAdm) bSwAdm.onclick = function () {
+            doLogoutCurrentUser();
+            var uInp = document.getElementById('inpLoginUsername');
+            if (uInp) { uInp.value = 'admin'; }
+            var pInp = document.getElementById('inpLoginPassword');
+            if (pInp) setTimeout(function () { pInp.focus(); }, 120);
           };
           return;
         }

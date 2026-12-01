@@ -60,14 +60,14 @@ LIVE_CMD_LINES: List[str] = []
 HEARTBEAT_STATE: Dict[str, Any] = {
     "isCloudWorker": True,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
-    "workerName": "Cloud Worker V9.0.0 (GitHub Actions + Groq Whisper)",
+    "workerName": "Cloud Worker V9.0.1 (GitHub Actions + Groq Whisper)",
     "ytdlpVersion": "",
     "hasFfmpeg": True,
     "jsRuntime": "node",
     "baseDir": "GitHub Actions Cloud Runner (Ubuntu)",
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.0.0...",
+    "activePhase": "Khoi dong Cloud Worker V9.0.1...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -193,7 +193,7 @@ def prepare_cookies() -> None:
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V9.0.0 ZERO-GITHUB): Tu dong keo Cookie moi nhat Admin vua tha vao Web App (luu tren Apps Script Vault)
+    # UU TIEN 1 (V9.0.1 ZERO-GITHUB): Tu dong keo Cookie moi nhat Admin vua tha vao Web App (luu tren Apps Script Vault)
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok") and res_ck.get("hasCookie") and res_ck.get("cookiesB64"):
@@ -748,7 +748,7 @@ def process_single_video(
                     vurl,
                 ]
             rc, err_msg = run_ytdlp_streaming(cmd_dl, f"Buoc 2/5: Dang tai #{order_idx}/{total_cnt}")
-            # V9.0.0 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
+            # V9.0.1 MULTI-CLIENT SMART FALLBACK (Giai quyet loi 'This video is not available' do client TV/Web)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -1174,7 +1174,7 @@ def main() -> None:
     ver = get_ytdlp_version()
     set_hb(ytdlpVersion=ver, hasFfmpeg=bool(shutil.which("ffmpeg")), activePhase="Cloud Worker san sang nhan viec...")
     prepare_cookies()
-    log_cmd(f"=== MEDFLOW V9.0.0 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
+    log_cmd(f"=== MEDFLOW V9.0.1 CLOUD WORKER ONLINE | yt-dlp {ver} | Groq Whisper: {'CO' if GROQ_API_KEY else 'CHUA CAI'} ===")
 
     hb_thread = threading.Thread(target=heartbeat_loop, daemon=True)
     hb_thread.start()
