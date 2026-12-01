@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V8.7.0 PRO — Mission Control, Tìm Chính Xác "..." & Cảnh Báo Cookie/Key Live + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V8.7.1 PRO — Tìm Kiếm Đa Tầng, Kiểm Tra Cookie Live & Phân Quyền Admin/User + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1960,7 +1960,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.7.0 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V8.7.1 PRO</span></div>
         </div>
       </div>
     </div>
@@ -3224,12 +3224,32 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.7.0 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ Trung Tâm Điều Khiển Hệ Thống &amp; Kỹ Thuật (MedFlow V8.7.1 PRO — Chế Độ Admin)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button>
       </div>
-      <div class="v8-sys-body">
+      <!-- PORTAL AN TOAN DANH CHO USER THUONG KHI ADMIN BAT KHOA PIN -->
+      <div id="v8UserSysPortal" style="display:none;padding:18px;overflow-y:auto;flex:1;">
+        <div class="safety-banner SAFE_EVIDENCE" style="margin-bottom:12px;">
+          <strong>👤 Trạng Thái Hệ Thống MedFlow Studio (Chế Độ Người Dùng Chuẩn)</strong><br>
+          <span style="font-size:12.5px;">Toàn bộ API Key AI và cấu hình máy chủ đang được Quản trị viên vận hành tập trung. Bạn có thể đọc phác đồ, tìm kiếm, hỏi AI, luyện thi và gửi link YouTube bình thường.</span>
+        </div>
+        <div id="v8UserPortalHealthBox" style="margin-bottom:12px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button type="button" class="btn btn-amber" id="btnUserPortalReportIssue">🔔 Báo Sự Cố Cookie / AI Cho Admin Ngay</button>
+          <button type="button" class="btn btn-primary" id="btnUserPortalMemberHelp">👑 Tôi Có Tài Khoản Hội Viên YouTube — Cách Gửi Video?</button>
+        </div>
+        <div style="border-top:1px dashed var(--border-strong);padding-top:12px;">
+          <strong style="font-size:13.5px;color:var(--primary);display:block;margin-bottom:5px;">🔐 Khu Vực Quản Trị Viên (Admin Unlock)</strong>
+          <div class="muted" style="font-size:12px;margin-bottom:7px;">Nếu bạn là chủ hệ thống, nhập Mã PIN Admin để mở khóa toàn bộ 5 tab kỹ thuật (API Keys, Cookie Vault, Drive/Sheets, Cloud Worker, Sao Lưu):</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;max-width:440px;">
+            <input id="inpUserPortalAdminPin" type="password" class="input" style="flex:1;" placeholder="Nhập Mã PIN Quản Trị Admin...">
+            <button type="button" class="btn btn-green" id="btnUserPortalUnlockAdmin">🔑 Mở Khóa Admin</button>
+          </div>
+        </div>
+      </div>
+      <div class="v8-sys-body" id="v8AdminSysBody">
         <aside class="v8-sys-tabs" id="v8SysTabs">
           <button type="button" class="v8-sys-tab active" data-systab="keys">🔑 1. API Keys &amp; AI</button>
           <button type="button" class="v8-sys-tab" data-systab="radar">📡 2. Radar &amp; Tác Vụ Live</button>
@@ -3686,7 +3706,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V8.7.0_MISSION_CONTROL_PRO',
+      BUILD_ID: 'MEDFLOW_V8.7.1_PRO_SCALE_AND_COOKIE_LIVE',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -4836,7 +4856,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         autoSyncFb: true, lastAutoSyncMs: 0,
         selectedCardId: null, detailSubtab: 'b1_3',
         srcFilter: 'ALL', safFilter: 'ALL', popFilter: 'ALL', tab3Sort: 'FEED_ORDER', searchQ: '', collapsedSpec: {},
-        cabinetMode: 'SOURCE', selectedFolderKey: 'ALL', collapsedPlat: {}, hideDoneQueues: true, queueStatusFilter: 'ALL', expandedQueues: {}, queueSubFilters: {},
+        cabinetMode: 'SOURCE', selectedFolderKey: 'ALL', collapsedPlat: {}, hideDoneQueues: true, queueStatusFilter: 'ALL', expandedQueues: {}, queueSubFilters: {}, searchDropLimit: 15, searchDropSpec: 'ALL',
         crossChecked: {}, activeReportText: '', lastFbEntries: [],
         livePollTimer: null
       };
@@ -6019,8 +6039,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         var ckSt = String((st.pcWorker && st.pcWorker.cookieState) || 'UNKNOWN').toUpperCase();
         var srvCkMeta = (st.automation && st.automation.cookieVaultMeta) || {};
-        var isCookieDie = (ckSt === 'DEAD') || (cookieErrs >= 3);
-        var isCookieMissing = !isCookieDie && (ckSt === 'MISSING' && !srvCkMeta.hasServerCookie && cookieErrs > 0);
+        var srvLiveSt = String(srvCkMeta.liveStatus || '').toUpperCase();
+        var hasFreshVerifiedCookie = Boolean(srvCkMeta.hasServerCookie && (srvLiveSt === 'LIVE' || srvLiveSt === 'READY' || ckSt === 'LIVE' || ckSt === 'READY'));
+        var isCookieDie = (ckSt === 'DEAD' || srvLiveSt === 'DEAD') || (!hasFreshVerifiedCookie && cookieErrs >= 3);
+        var isCookieMissing = !isCookieDie && !hasFreshVerifiedCookie && (ckSt === 'MISSING' && cookieErrs > 0);
 
         // Kiem tra tinh trang dan API Key (ca Server lan Local)
         var srvKeys = (st.automation && Array.isArray(st.automation.keyStatuses)) ? st.automation.keyStatuses : [];
@@ -6051,9 +6073,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           } else if (isCookieMissing) {
             ckChip.className = 'v87-live-badge warn';
             ckChip.textContent = '⚠️ Cookie: Thiếu';
-          } else if (ckSt === 'LIVE' || ckSt === 'READY' || srvCkMeta.hasServerCookie) {
+          } else if (ckSt === 'LIVE' || srvLiveSt === 'LIVE') {
             ckChip.className = 'v87-live-badge ok';
             ckChip.textContent = '🍪 Cookie: LIVE ✓';
+          } else if (ckSt === 'READY' || srvLiveSt === 'READY' || srvCkMeta.hasServerCookie) {
+            ckChip.className = 'v87-live-badge ok';
+            ckChip.textContent = '🍪 Cookie: Sẵn sàng ✓';
           } else {
             ckChip.className = 'v87-live-badge ok';
             ckChip.textContent = '🍪 Cookie: Chờ kiểm tra';
@@ -6087,8 +6112,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         } else if (deadKeys > 0) {
           alerts.push('<span>🚨 <strong>' + deadKeys + '/' + totKeys + ' API KEY BỊ LỖI/KHÓA!</strong> Cần kiểm tra hoặc thay Key mới.</span>');
         }
+        if (hasFreshVerifiedCookie && cookieErrs > 0 && alerts.length === 0) {
+          alerts.push('<span>✅ <strong>Cookie mới đã LIVE!</strong> Đang còn <strong>' + cookieErrs + ' video lỗi cũ</strong> từ trước lúc thay Cookie — bấm <strong>Resume</strong> để tải bù ngay.</span>');
+        }
         if (memErrs > 0 && alerts.length === 0) {
-          alerts.push('<span>🔒 Có <strong>' + memErrs + ' video Chỉ Dành Cho Hội Viên</strong> cần người có tài khoản Hội viên chạy tiện ích Chrome 1-Click.</span>');
+          alerts.push('<span>🔒 Có <strong>' + memErrs + ' video Chỉ Dành Cho Hội Viên</strong> cần người có tài khoản Hội viên gửi qua Chrome Bridge 1-Click.</span>');
         }
 
         if (alerts.length) {
@@ -6105,17 +6133,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isPinOn = Boolean(st.automation && st.automation.adminPinEnabled);
         var hasPinLocal = Boolean(MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.ADMIN_PIN, '').trim());
         var body =
-          '<div class="safety-banner ' + (meta.hasServerCookie ? 'SAFE_EVIDENCE' : 'CAUTION_NEEDS_VERIFY') + '" style="margin-bottom:10px;">' +
-            '<strong>🍪 Kho Cookie YouTube Bảo Mật Ngay Trên Web App (0 Cần Vào GitHub!)</strong><br>' +
-            (meta.hasServerCookie
-              ? ('Hiện đang lưu Cookie trên Máy Chủ: <strong>' + (meta.lineCount || 0) + ' dòng</strong> • Cập nhật lúc <strong>' + MOD_01_UTILS.esc(String(meta.updatedAt || '').slice(0, 16).replace('T', ' ')) + '</strong>.')
-              : 'Chưa có Cookie trong Máy Chủ. Hãy xuất <code>cookies.txt</code> từ tài khoản YouTube phụ rồi thả vào đây!') +
+          '<div id="ckLiveStatusBanner" class="safety-banner ' + (meta.liveStatus === 'DEAD' ? 'RED_FLAG_DANGEROUS_MYTH' : (meta.hasServerCookie ? 'SAFE_EVIDENCE' : 'CAUTION_NEEDS_VERIFY')) + '" style="margin-bottom:10px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<strong>🍪 Trạng Thái Cookie Máy Chủ: ' + (meta.liveStatus === 'LIVE' ? '🟢 LIVE (ĐANG SỐNG 100%)' : (meta.liveStatus === 'DEAD' ? '🔴 DEAD (ĐÃ HẾT HẠN)' : (meta.hasServerCookie ? '🟡 ĐÃ LƯU (' + (meta.lineCount || 0) + ' dòng)' : '⚪ CHƯA CÓ'))) + '</strong>' +
+              '<button type="button" class="btn btn-sm btn-primary" id="btnTestCookieLiveNow">🔬 Test Cookie Sống/Chết Ngay</button>' +
+            '</div>' +
+            '<div style="font-size:12px;margin-top:4px;">' +
+              (meta.liveDetail ? MOD_01_UTILS.esc(meta.liveDetail) : (meta.hasServerCookie ? ('Cập nhật lúc: ' + MOD_01_UTILS.esc(String(meta.updatedAt || '').slice(0, 16).replace('T', ' '))) : 'Chưa có Cookie trong Máy Chủ.')) +
+            '</div>' +
           '</div>' +
           '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-bottom:10px;font-size:12px;">' +
-            '<strong>📋 Cách xuất Cookie sống dai (30 giây):</strong><br>' +
-            '1) Mở cửa sổ <strong>Ẩn danh Chrome (Ctrl+Shift+N)</strong> → đăng nhập tài khoản YouTube phụ.<br>' +
-            '2) Mở <code>youtube.com/robots.txt</code> → bấm tiện ích <strong>Get cookies.txt LOCALLY</strong> → bấm Export tải file <code>cookies.txt</code>.<br>' +
-            '3) <strong>Đóng thẳng cửa sổ Ẩn danh (KHÔNG bấm Đăng xuất!)</strong> rồi chọn file <code>cookies.txt</code> bên dưới.' +
+            '<strong>📋 Cách xuất Cookie sống dai &amp; dùng được tiện ích trong Ẩn danh:</strong><br>' +
+            '• <em>Mẹo bật tiện ích trong Ẩn danh (chỉ làm 1 lần):</em> Mở tab thường gõ <code>chrome://extensions</code> → bấm <strong>Chi tiết (Details)</strong> ở <strong>Get cookies.txt LOCALLY</strong> → bật công tắc <strong>Cho phép ở chế độ ẩn danh (Allow in Incognito)</strong>.<br>' +
+            '• <em>3 bước lấy file:</em> (1) Mở <strong>Ẩn danh (Ctrl+Shift+N)</strong> đăng nhập tài khoản YouTube phụ → (2) Bấm biểu tượng mảnh ghép 🧩 góc trên phải → <strong>Get cookies.txt LOCALLY</strong> → <strong>Export</strong> → (3) <strong>Đóng thẳng cửa sổ Ẩn danh (KHÔNG bấm Đăng xuất)</strong> rồi chọn file <code>cookies.txt</code> bên dưới.' +
           '</div>' +
           (isPinOn && !hasPinLocal ? '<div class="field"><label style="color:#dc2626;">🔐 Nhập Mã PIN Quản Trị Admin để lưu Cookie:</label><input id="inpCkAdminPin" type="password" class="input" placeholder="Nhập Mã PIN Admin..."></div>' : '') +
           '<div class="field"><label>📂 Chọn trực tiếp file <code>cookies.txt</code> từ máy tính:</label><input type="file" id="inpCookieFilePick" accept=".txt" class="input" style="padding:6px;"></div>' +
@@ -6136,6 +6166,27 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var ta = document.getElementById('inpCookieRawText');
             if (ta) ta.value = txt;
             MOD_01_UTILS.toast('Đã đọc file ' + f.name + ' (' + txt.length + ' ký tự) — bấm Lưu để cập nhật ngay!', 'ok');
+          });
+        };
+        var bTestCk = document.getElementById('btnTestCookieLiveNow');
+        if (bTestCk) bTestCk.onclick = function () {
+          var txt = (document.getElementById('inpCookieRawText') && document.getElementById('inpCookieRawText').value || '').trim();
+          bTestCk.disabled = true; bTestCk.textContent = '⏳ Đang kiểm tra YouTube...';
+          MOD_03_STORAGE.callGas({ action: 'testAdminYoutubeCookieLive', cookiesText: txt }).then(function (r) {
+            bTestCk.disabled = false; bTestCk.textContent = '🔬 Test Cookie Sống/Chết Ngay';
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi kiểm tra Cookie');
+            if (r.cookieVaultMeta && st.automation) st.automation.cookieVaultMeta = r.cookieVaultMeta;
+            if (st.pcWorker) st.pcWorker.cookieState = r.state;
+            renderLiveHealthAlertBanner();
+            var ban = document.getElementById('ckLiveStatusBanner');
+            if (ban) {
+              ban.className = 'safety-banner ' + (r.isLive ? 'SAFE_EVIDENCE' : 'RED_FLAG_DANGEROUS_MYTH');
+              ban.innerHTML = '<strong>🍪 Kết Quả Kiểm Tra Trực Tiếp: ' + (r.isLive ? '🟢 LIVE (SỐNG 100%)' : '🔴 DEAD (HẾT HẠN)') + '</strong><div style="font-size:12px;margin-top:4px;">' + MOD_01_UTILS.esc(r.detail) + '</div>';
+            }
+            MOD_01_UTILS.toast(r.detail, r.isLive ? 'ok' : 'err');
+          }).catch(function (e) {
+            bTestCk.disabled = false; bTestCk.textContent = '🔬 Test Cookie Sống/Chết Ngay';
+            MOD_01_UTILS.toast(e.message, 'err');
           });
         };
         var bSave = document.getElementById('btnSaveCookieVaultNow');
@@ -6363,6 +6414,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="vidErrListBox" style="max-height:56vh;overflow-y:auto;"></div>';
         var footHtml =
+          '<button type="button" class="btn btn-sm btn-purple" id="btnVeMemberGuide">👑 Video Hội Viên (Cách Lấy)</button>' +
           '<button type="button" class="btn btn-sm btn-red" id="btnVeUpdateCookie">🍪 Cập Nhật Cookie 1-Click</button>' +
           '<button type="button" class="btn btn-sm btn-green" id="btnVeResumeAll">▶ Tải Lại Tất Cả Lỗi (Resume All)</button>';
 
@@ -6370,6 +6422,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         renderErrModal('ALL', '');
         var sEl = document.getElementById('inpVidErrSearch');
         if (sEl) sEl.oninput = function () { renderErrModal(activeCat, this.value); };
+        var bMemG = document.getElementById('btnVeMemberGuide');
+        if (bMemG) bMemG.onclick = function () { closeModal(); openMemberContributionGuideModal(); };
         var bCk = document.getElementById('btnVeUpdateCookie');
         if (bCk) bCk.onclick = function () { closeModal(); openAdminCookieVaultModal(); };
         var bRes = document.getElementById('btnVeResumeAll');
@@ -7408,12 +7462,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var q = String(rawQ || '').trim();
         if (!q) { drop.classList.remove('open'); return; }
 
-        var scored = [];
+        var allScored = [];
         (st.cards || []).forEach(function (c) {
           var r = scoreCardSmartQuery(c, q);
-          if (r.score > 0) scored.push({ card: c, score: r.score, snippet: r.snippet });
+          if (r.score > 0) allScored.push({ card: c, score: r.score, snippet: r.snippet, spec: detectSpecialtyClient(c) });
         });
-        scored.sort(function (a, b) { return b.score - a.score; });
+        allScored.sort(function (a, b) { return b.score - a.score; });
+
+        var specCounts = {};
+        allScored.forEach(function (it) {
+          specCounts[it.spec] = (specCounts[it.spec] || 0) + 1;
+        });
+        var activeSpec = (st.searchDropSpec && specCounts[st.searchDropSpec]) ? st.searchDropSpec : 'ALL';
+        var filteredScored = activeSpec === 'ALL' ? allScored : allScored.filter(function (it) { return it.spec === activeSpec; });
 
         var nq = normViSearchStr(q);
         var quickTools = [
@@ -7424,42 +7485,64 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           { icon: '🔎', title: 'Tra Triệu Chứng Ngược & CĐPB', sub: 'Nhập cụm triệu chứng để lập bảng chẩn đoán phân biệt', kw: 'trieu chung nhuc dau dau dau sot ho kho tho non oi dau bung cdpb', run: openSymptomSearchModal }
         ].filter(function (t) { return normViSearchStr(t.title + ' ' + t.sub + ' ' + t.kw).indexOf(nq) !== -1; });
 
-        var topCards = scored.slice(0, 8);
+        var lim = Math.max(15, Number(st.searchDropLimit || 15));
+        var shownCards = filteredScored.slice(0, lim);
+        var remCount = Math.max(0, filteredScored.length - shownCards.length);
+
         var pqHead = parseSearchQueryMode(q);
         var modeBadge = pqHead.isExact
           ? ('<span class="pill pill-blue">🎯 KHỚP CHÍNH XÁC cụm "' + MOD_01_UTILS.esc(pqHead.phrase) + '"</span>')
           : ('<span class="pill pill-green">✨ Tìm thông minh + đồng nghĩa</span>');
         var toggleModeBtn = pqHead.isExact
-          ? '<button type="button" class="btn btn-sm" id="btnSdToggleExact" style="padding:1px 7px;font-size:11px;">✨ Mở rộng đồng nghĩa</button>'
-          : '<button type="button" class="btn btn-sm btn-primary" id="btnSdToggleExact" style="padding:1px 7px;font-size:11px;">🎯 Chỉ khớp chính xác "' + MOD_01_UTILS.esc(pqHead.phrase.slice(0, 18)) + '"</button>';
+          ? '<button type="button" class="btn btn-sm" id="btnSdToggleExact" style="padding:2px 7px;font-size:11px;">✨ Mở rộng đồng nghĩa</button>'
+          : '<button type="button" class="btn btn-sm btn-primary" id="btnSdToggleExact" style="padding:2px 7px;font-size:11px;">🎯 Chỉ khớp chính xác "' + MOD_01_UTILS.esc(pqHead.phrase.slice(0, 18)) + '"</button>';
+
+        var specKeys = Object.keys(specCounts).sort(function (a, b) { return specCounts[b] - specCounts[a]; });
+        var specChipsHtml = specKeys.length > 1
+          ? ('<div style="display:flex;gap:4px;flex-wrap:wrap;padding:5px 4px 7px;margin-bottom:6px;border-bottom:1px dashed var(--border);">' +
+              '<button type="button" class="chip-btn ' + (activeSpec === 'ALL' ? 'active' : '') + '" data-sd-spec="ALL" style="font-size:11px;padding:2px 8px;">Tất cả CK (' + allScored.length + ')</button>' +
+              specKeys.map(function (sp) {
+                return '<button type="button" class="chip-btn ' + (activeSpec === sp ? 'active' : '') + '" data-sd-spec="' + MOD_01_UTILS.esc(sp) + '" style="font-size:11px;padding:2px 8px;">' + MOD_01_UTILS.esc(sp) + ' (' + specCounts[sp] + ')</button>';
+              }).join('') +
+            '</div>')
+          : '';
 
         var htmlOut =
           '<div class="v8-sd-head" style="flex-wrap:wrap;">' +
             '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
               modeBadge +
-              '<span><strong>' + scored.length + '</strong>/' + (st.cards || []).length + ' giáo trình</span>' +
+              '<span>Hiện <strong>' + shownCards.length + '</strong>/' + filteredScored.length + ' bài khớp (tổng ' + (st.cards || []).length + ')</span>' +
             '</div>' +
-            '<div style="display:flex;gap:4px;align-items:center;">' +
+            '<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">' +
+              (allScored.length > 0 ? '<button type="button" class="btn btn-sm btn-green" id="btnSdPushToVault" style="padding:2px 8px;font-size:11px;">📂 Mở Đủ ' + allScored.length + ' Bài Ở Tủ Hồ Sơ</button>' : '') +
               toggleModeBtn +
-              '<button type="button" class="btn btn-sm" id="btnCloseSDrop" style="padding:1px 7px;font-size:11px;">Đóng ✕</button>' +
+              '<button type="button" class="btn btn-sm" id="btnCloseSDrop" style="padding:2px 7px;font-size:11px;">Đóng ✕</button>' +
             '</div>' +
-          '</div>';
+          '</div>' +
+          specChipsHtml;
 
-        if (topCards.length) {
-          htmlOut += topCards.map(function (it) {
+        if (shownCards.length) {
+          htmlOut += shownCards.map(function (it, idx) {
             var c = it.card;
-            var spec = detectSpecialtyClient(c);
             return '<div class="v8-sd-item" role="option" tabindex="0" data-sd-cid="' + MOD_01_UTILS.esc(c.CardUUID) + '">' +
-              '<div class="v8-sd-title">📖 ' + highlightMatchText(c.Title || 'Không tiêu đề', q) + '</div>' +
+              '<div class="v8-sd-title"><span class="pill" style="background:#0f172a;color:#fde68a;font-size:10px;padding:1px 5px;margin-right:4px;">#' + (idx + 1) + '</span>📖 ' + highlightMatchText(c.Title || 'Không tiêu đề', q) + '</div>' +
               (it.snippet ? ('<div class="v8-sd-snip">' + highlightMatchText(it.snippet, q) + '</div>') : '') +
               '<div class="v8-sd-meta">' +
-                '<span>🏥 ' + MOD_01_UTILS.esc(spec) + '</span>' +
+                '<span>🏥 ' + MOD_01_UTILS.esc(it.spec) + '</span>' +
                 (c.Icd10Code ? ('<span style="color:#6d28d9;font-weight:700;">' + MOD_01_UTILS.esc(c.Icd10Code) + '</span>') : '') +
                 (c.PlatformGroup ? ('<span>📺 ' + MOD_01_UTILS.esc(String(c.PlatformGroup).slice(0, 26)) + '</span>') : '') +
                 (c.SourceUrl ? ('<a class="v82-src-link" href="' + MOD_01_UTILS.esc(c.SourceUrl) + '" target="_blank" rel="noopener" data-sd-stop="1">🔗 Link Gốc ↗</a>') : '') +
               '</div>' +
             '</div>';
           }).join('');
+
+          if (remCount > 0) {
+            htmlOut +=
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;">' +
+                '<button type="button" class="btn btn-sm btn-amber" id="btnSdLoadMore" style="flex:1;justify-content:center;">▾ Xem thêm (+' + Math.min(25, remCount) + ' / còn ' + remCount + ' bài nữa)</button>' +
+                '<button type="button" class="btn btn-sm" id="btnSdShowAllNow">Hiện tất cả ' + filteredScored.length + ' bài</button>' +
+              '</div>';
+          }
         } else {
           htmlOut += '<div style="padding:10px 8px;background:var(--amber-soft);border:1px solid #fcd34d;border-radius:8px;font-size:12.5px;color:#92400e;margin-bottom:6px;">' +
             '<strong>Kho hiện có ' + (st.cards || []).length + ' bài nhưng chưa có bài nào khớp trực tiếp "' + MOD_01_UTILS.esc(q) + '".</strong><br>' +
@@ -7494,9 +7577,33 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var nextQ = pqHead.isExact ? pqHead.phrase : ('"' + pqHead.phrase + '"');
           if (gInp) gInp.value = nextQ;
           st.searchQ = nextQ.toLowerCase();
+          st.searchDropLimit = 15;
           renderGlobalSearchDropdown(nextQ);
           renderTab3Vault();
         };
+        var bPushV = document.getElementById('btnSdPushToVault');
+        if (bPushV) bPushV.onclick = function () {
+          closeGlobalSearchDropdown();
+          activateV8Workspace('ws_vault');
+          st.selectedFolderKey = 'ALL';
+          st.safFilter = 'ALL';
+          st.popFilter = 'ALL';
+          st.tab3Limit = Math.max(100, allScored.length);
+          renderTab3Vault();
+          MOD_01_UTILS.toast('Đã mở toàn bộ ' + allScored.length + ' giáo trình khớp "' + q + '" trong Kho Phác Đồ!', 'ok');
+        };
+        var bMore = document.getElementById('btnSdLoadMore');
+        if (bMore) bMore.onclick = function () { st.searchDropLimit = lim + 25; renderGlobalSearchDropdown(q); };
+        var bAllNow = document.getElementById('btnSdShowAllNow');
+        if (bAllNow) bAllNow.onclick = function () { st.searchDropLimit = filteredScored.length + 5; renderGlobalSearchDropdown(q); };
+
+        Array.prototype.forEach.call(drop.querySelectorAll('[data-sd-spec]'), function (sb) {
+          sb.onclick = function () {
+            st.searchDropSpec = this.getAttribute('data-sd-spec') || 'ALL';
+            st.searchDropLimit = 25;
+            renderGlobalSearchDropdown(q);
+          };
+        });
 
         Array.prototype.forEach.call(drop.querySelectorAll('[data-sd-cid]'), function (btn) {
           btn.onclick = function (ev) {
@@ -7512,6 +7619,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             st.selectedFolderKey = 'ALL';
             st.safFilter = 'ALL';
             st.popFilter = 'ALL';
+            st.tab3Limit = Math.max(50, allScored.length);
             st.selectedCardId = cid;
             renderTab3Vault();
             setTimeout(function () {
@@ -7533,161 +7641,21 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bAi) bAi.onclick = function () {
           closeGlobalSearchDropdown();
           activateV8Workspace('ws_chat');
-          setTimeout(function () {
-            sendClinicalChatMessage('Tóm tắt tiếp cận chẩn đoán, phân độ, dấu hiệu cờ đỏ và phác đồ xử trí lâm sàng cho tình huống: ' + q);
-          }, 120);
+          var inp = document.getElementById('inpChatMessage');
+          if (inp) {
+            inp.value = 'Tra cứu lâm sàng & phác đồ xử trí liên quan đến: ' + pqHead.phrase;
+            var snd = document.getElementById('btnChatSend');
+            if (snd) snd.click();
+          }
         };
-
-        var b15 = document.getElementById('btnSdEv15');
-        if (b15) b15.onclick = function () {
+        var bEv = document.getElementById('btnSdEv15');
+        if (bEv) bEv.onclick = function () {
           closeGlobalSearchDropdown();
-          openGlobalEvidence6Modal(q);
+          openGlobalEvidence6Modal(pqHead.phrase);
         };
       }
 
-      function renderTab3Vault() {
-        renderCabinetTreeAndScopeOptions();
-        var listEl = document.getElementById('tab3List'), detEl = document.getElementById('tab3Detail');
-        var noteBar = document.getElementById('tab3ActiveFolderNote'), noteTxt = document.getElementById('tab3ActiveFolderTxt');
-
-        var flt = st.cards.filter(function (c) {
-          if (st.cabinetMode === 'DONE_ONLY' && c.Status !== 'COMPLETED') return false;
-          if (st.cabinetMode === 'PINNED' && !(c.IsPinned === true || String(c.IsPinned || '').toUpperCase() === 'TRUE')) return false;
-          if (st.selectedFolderKey !== 'ALL' && st.cabinetMode !== 'PINNED') {
-            if (st.selectedFolderKey.indexOf('SUBSPEC::') === 0) {
-              var spParts = st.selectedFolderKey.slice(9).split('::');
-              if (detectSpecialtyClient(c) !== spParts[0] || getSubSpecialtyClient(c) !== spParts.slice(1).join('::')) return false;
-            } else if (st.selectedFolderKey.indexOf('SPEC::') === 0) {
-              if (detectSpecialtyClient(c) !== st.selectedFolderKey.slice(6)) return false;
-            } else {
-              var parts = st.selectedFolderKey.split('::');
-              var pk = parts[0], fn = parts.slice(1).join('::');
-              if (getSourceMeta(c.SourceType).key !== pk || String(c.PlatformGroup || c.AuthorName || 'Chung').trim() !== fn) return false;
-            }
-          }
-          if (st.safFilter === 'READY_FOR_AI' && c.Status !== 'READY_FOR_AI' && c.Status !== 'RETRY_AI') return false;
-          if (st.safFilter !== 'ALL' && st.safFilter !== 'READY_FOR_AI' && c.SafetyStatus !== st.safFilter) return false;
-          if (st.popFilter && st.popFilter !== 'ALL' && getPopulationClient(c) !== st.popFilter) return false;
-          if (st.searchQ) {
-            if (!cardMatchesSmartQuery(c, st.searchQ)) return false;
-          }
-          return true;
-        });
-
-        if (noteBar && noteTxt) {
-          if (st.selectedFolderKey !== 'ALL' && st.cabinetMode !== 'PINNED') {
-            noteBar.style.display = 'flex';
-            noteTxt.textContent = 'Đang lọc: ' + st.selectedFolderKey.replace(/^SPEC::/, 'Chuyên khoa ').replace('::', ' • ') + ' (' + flt.length + ' bài)';
-          } else {
-            noteBar.style.display = 'none';
-          }
-        }
-
-        if (st.tab3Sort === 'FEED_ORDER') {
-          flt.sort(function (a, b) {
-            var oa = Number(a.FeedOrder || 999999), ob = Number(b.FeedOrder || 999999);
-            if (oa !== ob) return oa - ob;
-            return String(b.UpdatedAt || '').localeCompare(String(a.UpdatedAt || ''));
-          });
-        }
-        // V8.1: Hien thi ro rang MOI bo loc dang bat de bac si biet ngay vi sao danh sach it/trong!
-        var activeFltChips = [];
-        if (st.searchQ) activeFltChips.push('<button type="button" class="flt-chip" data-clrf="search">🔍 "' + MOD_01_UTILS.esc(st.searchQ) + '" ×</button>');
-        if (st.selectedFolderKey !== 'ALL') activeFltChips.push('<button type="button" class="flt-chip" data-clrf="folder">📁 ' + MOD_01_UTILS.esc(st.selectedFolderKey.replace(/^(?:SPEC|SUBSPEC)::/, '').replace('::', ' • ')) + ' ×</button>');
-        if (st.safFilter !== 'ALL') activeFltChips.push('<button type="button" class="flt-chip" data-clrf="saf">🚨 ' + MOD_01_UTILS.esc(st.safFilter === 'RED_FLAG_DANGEROUS_MYTH' ? 'Cờ Đỏ' : st.safFilter) + ' ×</button>');
-        if (st.popFilter && st.popFilter !== 'ALL') activeFltChips.push('<button type="button" class="flt-chip" data-clrf="pop">👥 ' + MOD_01_UTILS.esc(st.popFilter) + ' ×</button>');
-        if (st.cabinetMode === 'PINNED') activeFltChips.push('<button type="button" class="flt-chip" data-clrf="pin">★ Đã Ghim ×</button>');
-
-        var chipsBarHtml = activeFltChips.length
-          ? ('<div class="flt-chip-bar"><strong style="color:#92400e;">Đang lọc:</strong>' + activeFltChips.join('') +
-             '<button type="button" class="btn btn-sm btn-primary" data-clrf="ALL" style="margin-left:auto;padding:2px 8px;font-size:11px;">🔄 Xóa Hết Lọc (' + st.cards.length + ' bài)</button></div>')
-          : '';
-
-        if (!flt.length) {
-          listEl.innerHTML = chipsBarHtml +
-            '<div class="empty-state"><p>Không có bài khớp <strong>đồng thời tất cả bộ lọc</strong> đang bật phía trên (Kho hiện có tổng <strong>' + st.cards.length + ' bài</strong>).</p>' +
-            '<button type="button" class="btn btn-primary" data-clrf="ALL" style="margin-top:6px;">🔄 Xóa Toàn Bộ Bộ Lọc &amp; Hiện Đủ ' + st.cards.length + ' Bài</button></div>';
-          Array.prototype.forEach.call(listEl.querySelectorAll('[data-clrf]'), function (b) { b.onclick = function () { clearTab3Filters(this.getAttribute('data-clrf')); }; });
-          return;
-        }
-        if (!st.selectedCardId || !flt.some(function (c) { return c.CardUUID === st.selectedCardId; })) st.selectedCardId = flt[0].CardUUID;
-
-        var sliced3 = flt.slice(0, st.tab3Limit);
-        listEl.innerHTML = chipsBarHtml + sliced3.map(function (c) {
-          var sm = getSourceMeta(c.SourceType);
-          var sel = c.CardUUID === st.selectedCardId ? ' selected' : '';
-          var pill = (c.Status === 'READY_FOR_AI' || c.Status === 'RETRY_AI') ? '<span class="pill pill-amber" style="font-size:10px;">⏳ Chờ AI</span>'
-            : (c.SafetyStatus === 'RED_FLAG_DANGEROUS_MYTH' ? '<span class="pill pill-red" style="font-size:10px;">🚨 Cờ Đỏ</span>'
-              : (c.SafetyStatus === 'SAFE_EVIDENCE' ? '<span class="pill pill-green" style="font-size:10px;">✅ Chuẩn</span>' : '<span class="pill pill-amber" style="font-size:10px;">⚠️ Kiểm chứng</span>'));
-          var learnBadge = c.PracticeStatus === 'MASTERED' ? '<span class="pill pill-green" style="font-size:10px;">Thuộc ✓</span>' : '';
-          var pinStar = (c.IsPinned === true || String(c.IsPinned || '').toUpperCase() === 'TRUE') ? '<span style="color:#d97706;margin-right:3px;">★</span>' : '';
-          var chLbl = String(c.PlatformGroup || c.AuthorName || '').slice(0, 22);
-          var cleanTitle = MOD_01_UTILS.cleanFbText(c.Title || 'Không tiêu đề').replace(/post\s*$/i, '').trim() || 'Bài viết Y khoa';
-          var durF = formatYtDurationClient(c.VideoDuration), dateF = formatYtDateClient(c.VideoUploadDate);
-          return '<div class="v82-vitem ' + sm.barCls + sel + '" data-cid="' + MOD_01_UTILS.esc(c.CardUUID) + '">' +
-            '<div class="v82-vt-top">' +
-              '<div style="display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden;">' +
-                '<span class="src-tag-pill" style="background:' + sm.color + ';font-size:10px;padding:1px 6px;">' + MOD_01_UTILS.esc(sm.shortTag + (chLbl ? (' • ' + chLbl) : '')) + '</span>' +
-                (Number(c.FeedOrder || 0) > 0 ? ('<span class="pill" style="background:#0f172a;color:#fde68a;font-size:10px;padding:1px 5px;">#' + (Number(c.FeedOrder) < 10 ? '0' + Number(c.FeedOrder) : Number(c.FeedOrder)) + '</span>') : '') +
-              '</div>' +
-              '<button type="button" class="v82-del-x" data-quickdel-cid="' + MOD_01_UTILS.esc(c.CardUUID) + '" title="Xóa tận gốc bài này">✕</button>' +
-            '</div>' +
-            '<div class="v82-vt-title" title="' + MOD_01_UTILS.esc(cleanTitle) + '">' + pinStar + (st.searchQ ? highlightMatchText(cleanTitle, st.searchQ) : MOD_01_UTILS.esc(cleanTitle)) + '</div>' +
-            '<div class="v82-vt-foot">' +
-              '<div class="v82-vt-meta">' +
-                (durF ? ('<span>⏱ ' + MOD_01_UTILS.esc(durF) + '</span>') : '') +
-                (dateF ? ('<span>📅 ' + MOD_01_UTILS.esc(dateF) + '</span>') : '') +
-                (c.Icd10Code ? ('<span style="font-weight:700;color:#5b21b6;">' + MOD_01_UTILS.esc(c.Icd10Code) + '</span>') : '') +
-                (c.SourceUrl ? ('<a class="v82-src-link" href="' + MOD_01_UTILS.esc(c.SourceUrl) + '" target="_blank" rel="noopener" data-stop-card="1" title="Mở video / bài viết gốc">🔗 Gốc ↗</a>') : '') +
-              '</div>' +
-              '<div style="display:flex;gap:3px;align-items:center;">' + pill + learnBadge + (c.SignalScore ? ('<span class="pill" style="font-size:10px;padding:1px 5px;">' + c.SignalScore + 'đ</span>') : '') + '</div>' +
-            '</div>' +
-          '</div>';
-        }).join('') + (flt.length > st.tab3Limit ? ('<button type="button" class="btn btn-sm" id="btnMoreTab3" style="width:100%;margin-top:4px;">Xem thêm (' + (flt.length - st.tab3Limit) + ' bài còn lại) ▾</button>') : '');
-        Array.prototype.forEach.call(listEl.querySelectorAll('[data-clrf]'), function (b) { b.onclick = function () { clearTab3Filters(this.getAttribute('data-clrf')); }; });
-        var bm3 = document.getElementById('btnMoreTab3');
-        if (bm3) bm3.onclick = function () { st.tab3Limit += 25; renderTab3Vault(); };
-
-        Array.prototype.forEach.call(listEl.querySelectorAll('[data-quickdel-cid]'), function (btn) {
-          btn.onclick = function (ev) {
-            ev.stopPropagation();
-            var c = st.cards.find(function (x) { return x.CardUUID === btn.getAttribute('data-quickdel-cid'); });
-            if (c && confirm('Xóa tận gốc bài "' + c.Title + '"?')) deleteCard(c, true);
-          };
-        });
-        Array.prototype.forEach.call(listEl.querySelectorAll('[data-cid]'), function (el) {
-          el.onclick = function (ev) {
-            if (ev && ev.target && ev.target.closest && ev.target.closest('[data-stop-card]')) return;
-            st.selectedCardId = this.getAttribute('data-cid');
-            renderTab3Vault();
-            if (window.innerWidth <= 860) { var dt = document.getElementById('tab3Detail'); if (dt) setTimeout(function () { dt.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
-          };
-        });
-
-        var card = flt.find(function (c) { return c.CardUUID === st.selectedCardId; });
-        if (card) renderCardDetail(detEl, card);
-      }
-
-      var _lazyLoadedVaultIds = {};
-      function maybeLazyLoadFullCard(card, detEl) {
-        if (!card || !card.CardUUID || _lazyLoadedVaultIds[card.CardUUID]) return;
-        var hasTrunc = String(card.Block01_TomTat || '').indexOf('TRUNCATED_45K') !== -1 ||
-          String(card.Block06_PhacDo || '').indexOf('TRUNCATED_45K') !== -1 ||
-          String(card.Evidence6SourcesJson || '').indexOf('TRUNCATED_45K') !== -1;
-        if (!hasTrunc && !card.DriveJsonId) return;
-        if (!hasTrunc) return;
-        _lazyLoadedVaultIds[card.CardUUID] = true;
-        MOD_03_STORAGE.callGas({ action: 'getCardFullContent', cardUuid: card.CardUUID }).then(function (r) {
-          if (r && r.ok && r.card) {
-            Object.assign(card, r.card);
-            MOD_03_STORAGE.put('knowledge_vault', card).then(function () {
-              if (st.selectedCardId === card.CardUUID) renderCardDetail(detEl, card);
-            });
-          }
-        }).catch(function () {});
-      }
-
-            function findBestMatchingSubtabForCard(card, rawQ) {
+      function findBestMatchingSubtabForCard(card, rawQ) {
         var rx = buildSearchHighlightRegex(rawQ);
         if (!rx || !card) return '';
         var cPlus = MOD_01_UTILS.safeJson(card.ClinicalPlusJson, {});
@@ -10868,7 +10836,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var cls = isRun ? 'run' : (hasWarn ? 'warn' : 'ok');
         if (dot1) dot1.className = 'v8-sys-dot ' + cls;
         if (dot2) dot2.className = 'v8-sys-dot ' + cls;
-        if (txt) txt.textContent = isRun ? ('Đang chạy (' + Math.max(1, activeQCount) + ')') : (waitAiCount > 0 ? ('Chờ AI (' + waitAiCount + ')') : 'Hệ Thống');
+        var isAdmNow = isCurrentUserVerifiedAdmin();
+        if (txt) txt.textContent = !isAdmNow ? 'User • Trạng Thái' : (isRun ? ('Đang chạy (' + Math.max(1, activeQCount) + ')') : (waitAiCount > 0 ? ('Chờ AI (' + waitAiCount + ')') : 'Admin • Hệ Thống'));
         if (sideLbl) sideLbl.textContent = (st.pcWorker && st.pcWorker.online ? 'PC ON' : 'PC Off') + ' • Sheets';
       }
 
@@ -10954,10 +10923,81 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (v8St.activeSysTab === 'radar') renderMissionControlRadar();
       }
 
+      function isCurrentUserVerifiedAdmin() {
+        var isPinOn = Boolean(st.automation && st.automation.adminPinEnabled);
+        if (!isPinOn) return true;
+        if (st.automation && st.automation.isAdminVerified === true) return true;
+        return Boolean(MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.ADMIN_PIN, '').trim());
+      }
+
+      function openMemberContributionGuideModal() {
+        var body =
+          '<div class="safety-banner SAFE_EVIDENCE" style="margin-bottom:10px;">' +
+            '<strong>👑 Quy Trình Chuẩn Cho User Có Tài Khoản Hội Viên YouTube (0 Lộ Cookie Cá Nhân)</strong><br>' +
+            '<span style="font-size:12.5px;">Người có gói Hội viên <strong>KHÔNG cần xuất hay gửi file cookies.txt</strong>. Chỉ cần trích xuất phụ đề ngay trên trình duyệt đang đăng nhập Hội viên, sau đó cả nhóm (kể cả người không mua Hội viên) đều đọc được đủ 11 Khối!</span>' +
+          '</div>' +
+          '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;line-height:1.6;">' +
+            '<strong>Cách 1 — Siêu Nhanh 1-Click Cả Playlist (Dùng Chrome Máy Tính):</strong><br>' +
+            '1) Cài tiện ích <strong>Tampermonkey</strong> trên Chrome và nạp file <code>Tampermonkey_MedFlow_YT_Member_Bridge_V2.user.js</code>.<br>' +
+            '2) Mở trang Playlist Hội viên trên YouTube bằng tài khoản đã tham gia Hội viên → bấm nút tím <strong>👑 Quét Cả Playlist Hội Viên → MedFlow</strong> ở góc dưới bên trái.<br>' +
+            '3) Hệ thống tự lấy toàn bộ phụ đề &amp; chạy AI 11 Khối cho cả nhóm cùng học!<br><br>' +
+            '<strong>Cách 2 — Không Cần Cài Gì (Dùng Trực Tiếp Web App):</strong><br>' +
+            'Mở video Hội viên trên YouTube → bấm <strong>...thêm</strong> dưới mô tả → <strong>Hiện bản chép lời (Show transcript)</strong> → Copy toàn bộ chữ → bấm nút bên dưới để dán và tạo bài ngay!' +
+          '</div>';
+        openModal('👑 Đóng Góp Video Hội Viên YouTube Vào Kho Chung', body,
+          '<button type="button" class="btn btn-green" id="btnOpenDirectPasteFromMember">📝 Mở Khung Dán Phụ Đề Chạy Ngay</button>');
+        var bPaste = document.getElementById('btnOpenDirectPasteFromMember');
+        if (bPaste) bPaste.onclick = function () {
+          closeModal();
+          activateV8Workspace('ws_ingest', 'tab1');
+          var box = document.getElementById('webDirectBox');
+          if (box) { box.style.display = 'block'; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        };
+      }
+
       function openSysCenter(tabKey) {
         var ov = document.getElementById('sysCenterOverlay');
         if (!ov) return;
         ov.classList.add('open');
+        var isAdm = isCurrentUserVerifiedAdmin();
+        var userPortal = document.getElementById('v8UserSysPortal');
+        var adminBody = document.getElementById('v8AdminSysBody');
+        if (userPortal) userPortal.style.display = isAdm ? 'none' : 'block';
+        if (adminBody) adminBody.style.display = isAdm ? 'grid' : 'none';
+
+        if (!isAdm) {
+          var hBox = document.getElementById('v8UserPortalHealthBox');
+          if (hBox) {
+            var kCnt = Number((st.automation && st.automation.savedServerKeyCount) || 0);
+            var ckMeta = (st.automation && st.automation.cookieVaultMeta) || {};
+            hBox.innerHTML =
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<span class="pill ' + (kCnt > 0 ? 'pill-green' : 'pill-red') + '">🔑 AI Server Pool: ' + (kCnt > 0 ? (kCnt + ' Keys đang hoạt động ✓') : 'Chưa nạp Key') + '</span>' +
+                '<span class="pill ' + (ckMeta.hasServerCookie ? 'pill-green' : 'pill-amber') + '">🍪 Cookie YouTube: ' + (ckMeta.liveStatus || (ckMeta.hasServerCookie ? 'Sẵn sàng' : 'Chờ Admin')) + '</span>' +
+                '<span class="pill pill-blue">☁️ Cloud Auto: ' + ((st.automation && st.automation.autoAiEnabled) ? 'ĐANG BẬT 24/7' : 'Chờ kích hoạt') + '</span>' +
+              '</div>';
+          }
+          var bRep = document.getElementById('btnUserPortalReportIssue');
+          if (bRep) bRep.onclick = function () { var x = document.getElementById('btnV87NotifyAdmin'); if (x) x.click(); };
+          var bMem = document.getElementById('btnUserPortalMemberHelp');
+          if (bMem) bMem.onclick = function () { closeSysCenter(); openMemberContributionGuideModal(); };
+          var bUnl = document.getElementById('btnUserPortalUnlockAdmin');
+          if (bUnl) bUnl.onclick = function () {
+            var pin = (document.getElementById('inpUserPortalAdminPin') && document.getElementById('inpUserPortalAdminPin').value || '').trim();
+            if (!pin) return MOD_01_UTILS.toast('Hãy nhập Mã PIN Admin!', 'warn');
+            bUnl.disabled = true; bUnl.textContent = '⏳ Đang xác thực...';
+            MOD_03_STORAGE.callGas({ action: 'verifyAdminPin', adminPin: pin }).then(function (r) {
+              bUnl.disabled = false; bUnl.textContent = '🔑 Mở Khóa Admin';
+              if (!r || !r.ok) throw new Error((r && r.error) || 'Sai Mã PIN Admin!');
+              MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.ADMIN_PIN, pin);
+              if (st.automation) st.automation.isAdminVerified = true;
+              MOD_01_UTILS.toast('✅ Đã mở khóa chế độ Quản Trị Viên Admin!', 'ok');
+              openSysCenter(tabKey || 'keys');
+              document.getElementById('btnSyncNow').click();
+            }).catch(function (e) { bUnl.disabled = false; bUnl.textContent = '🔑 Mở Khóa Admin'; MOD_01_UTILS.toast(e.message, 'err'); });
+          };
+          return;
+        }
         switchSysCenterTab(tabKey || v8St.activeSysTab || 'keys');
       }
 
@@ -13443,6 +13483,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var rawV = sInp.value.trim();
           if (sClr) sClr.style.display = rawV ? 'inline-flex' : 'none';
           st.searchQ = rawV.toLowerCase();
+          st.searchDropLimit = 15;
+          st.searchDropSpec = 'ALL';
           clearTimeout(_sDeb);
           _sDeb = setTimeout(function () {
             renderGlobalSearchDropdown(rawV);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v870-mission-control-pro';
+const CACHE_NAME = 'medflow-full-v871-scale-cookie-live';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
