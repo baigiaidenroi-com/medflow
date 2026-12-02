@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v986-fix-pcon-innertube-cookie-iife';
+const CACHE_NAME = 'medflow-full-v987-fix-queue-pending-links-fast-resume';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
