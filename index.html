@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.8.3 PRO — Tự Đẩy Video Lỗi/Đang Tải Lên Đầu & Thanh Tiến Độ Live Từng Video + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.8.4 PRO — Test Cookie Thật, Tự Chốt Clip Siêu Âm Không Lời & Xả Hàng Đợi AI + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -3755,7 +3755,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.8.3 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.8.4 PRO</span></div>
         </div>
       </div>
     </div>
@@ -5274,7 +5274,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.8.3 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.8.4 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -6044,7 +6044,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.8.3 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.8.4 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -6091,7 +6091,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.8.3_PRIORITY_TOP_LIVE_PROGRESS_FAST_RESUME',
+      BUILD_ID: 'MEDFLOW_V9.8.4_TRUE_COOKIE_TEST_SILENT_CLIP_AUTODRAIN',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -7683,7 +7683,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             a.plItems.forEach(function (it, vIdx) {
               var lc = (it.cardUuid && cardById[it.cardUuid]) || (it.id && cardByUid[it.id]) || null;
               var liveInfo = (it.id && liveByVid[String(it.id)]) || null;
-              var isGhost = !liveInfo && (it.status === 'DONE' || it.status === 'SKIPPED') && !lc && !isS2;
+              var isNoSpeech = /không lời thoại|khong loi thoai|đã hủy bỏ qua/i.test(String(it.note || ''));
+              var isGhost = !liveInfo && !isNoSpeech && (it.status === 'DONE' || it.status === 'SKIPPED') && !lc && !isS2;
               if (isGhost) ghostCnt++;
               var isD = !liveInfo && !isGhost && ((it.status === 'DONE' || it.status === 'SKIPPED') || (lc && lc.Status === 'COMPLETED'));
               var isMem = !isD && !isGhost && (it.status === 'MEMBERS_ONLY' || /hội viên|members[- ]only|join this channel/i.test(String(it.note || '')));
@@ -7718,7 +7719,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               var origVidUrl = (liveCard && liveCard.SourceUrl) || it.url || (it.id && /^[A-Za-z0-9_-]{11}$/.test(String(it.id)) ? ('https://www.youtube.com/watch?v=' + it.id) : '');
               var stPill = '<span class="pill">⏳ Sắp tải</span>', cls = '';
               if (isGhost) { stPill = '<span class="pill pill-amber" style="font-weight:800;">⚠️ Chưa có trong Kho</span>'; cls = 'err-item'; }
-              else if (isDone) { stPill = '<span class="pill pill-green">' + (it.status === 'SKIPPED' ? '✅ Có trong Kho &amp; Drive' : '✅ Xong 11 Khối') + '</span>'; cls = 'done-item'; }
+              else if (isDone) { stPill = '<span class="pill ' + (isNoSpeech ? 'pill-amber' : 'pill-green') + '">' + (isNoSpeech ? '🔇 Clip không lời thoại ✓' : (it.status === 'SKIPPED' ? '✅ Có trong Kho &amp; Drive' : '✅ Xong 11 Khối')) + '</span>'; cls = 'done-item'; }
               else if (lv) {
                 var mbS = Number(lv.totalMb || 0) > 0 ? (Number(lv.downloadedMb || 0).toFixed(1) + '/' + Number(lv.totalMb || 0).toFixed(1) + ' MB • ') : '';
                 stPill = '<span class="pill pill-blue" style="font-weight:800;">🔥 Đang tải ' + (lv.pct || 0) + '% (' + mbS + (lv.speed || 'Live') + ')</span>';
@@ -8953,7 +8954,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var srvLiveSt = String(srvCkMeta.liveStatus || '').toUpperCase();
         var isCloudOnly = Boolean(st.automation && st.automation.cloudOnlyMode);
         var hasFreshVerifiedCookie = Boolean(srvCkMeta.hasServerCookie && (srvLiveSt === 'LIVE' || srvLiveSt === 'READY'));
-        var isCookieDie = (srvLiveSt === 'DEAD') || (!hasFreshVerifiedCookie && (ckSt === 'DEAD' || cookieErrs >= 3)) || (!isCloudOnly && !hasFreshVerifiedCookie && ckSt === 'DEAD');
+        var isCookieDie = (srvLiveSt === 'DEAD') || (ckSt === 'AGE_AUTH_FAIL') || (!hasFreshVerifiedCookie && (ckSt === 'DEAD' || cookieErrs >= 3)) || (!isCloudOnly && !hasFreshVerifiedCookie && ckSt === 'DEAD');
         var isCookieMissing = !isCookieDie && !hasFreshVerifiedCookie && (ckSt === 'MISSING' && cookieErrs > 0);
 
         // Kiem tra tinh trang dan API Key (ca Server lan Local)
@@ -9100,8 +9101,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             renderLiveHealthAlertBanner();
             var ban = document.getElementById('ckLiveStatusBanner');
             if (ban) {
-              ban.className = 'safety-banner ' + (r.isLive ? 'SAFE_EVIDENCE' : 'RED_FLAG_DANGEROUS_MYTH');
-              ban.innerHTML = '<strong>🍪 Kết Quả Kiểm Tra Trực Tiếp: ' + (r.isLive ? '🟢 LIVE (SỐNG 100%)' : '🔴 DEAD (HẾT HẠN)') + '</strong><div style="font-size:12px;margin-top:4px;">' + MOD_01_UTILS.esc(r.detail) + '</div>';
+              var stUp = String(r.state || '').toUpperCase();
+              var isTrueLive = (stUp === 'LIVE');
+              var isUnver = (stUp === 'UNVERIFIED' || stUp === 'READY');
+              ban.className = 'safety-banner ' + (isTrueLive ? 'SAFE_EVIDENCE' : (isUnver ? 'CAUTION_NEEDS_VERIFY' : 'RED_FLAG_DANGEROUS_MYTH'));
+              var lblCk = isTrueLive ? '🟢 LIVE THẬT (SỐNG 100% TRÊN YOUTUBE)' : (isUnver ? '🟡 CHƯA XÁC THỰC ĐƯỢC (CHỈ ĐỦ CẤU TRÚC — CÓ THỂ HẾT HẠN 18+)' : '🔴 DEAD (ĐÃ HẾT HẠN — CẦN NẠP COOKIE MỚI)');
+              ban.innerHTML = '<strong>🍪 Kết Quả Kiểm Tra Trực Tiếp: ' + lblCk + '</strong><div style="font-size:12px;margin-top:4px;">' + MOD_01_UTILS.esc(r.detail) + '</div>';
             }
             MOD_01_UTILS.toast(r.detail, r.isLive ? 'ok' : 'err');
           }).catch(function (e) {
@@ -15108,7 +15113,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V9.8.3 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V9.8.4 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -15237,9 +15242,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V9.8.3 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V9.8.4 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V9.8.3</span> <strong>Tự Đẩy Video Lỗi/Đang Tải/Sắp Tải Lên Đầu &amp; Tiến Độ Live Từng Video:</strong> Tự động xếp video <strong>🔥 Đang tải → 🔴 Lỗi → ⏳ Sắp tải</strong> lên ngay trên cùng danh sách (video đã xong xếp gọn dưới vạch ngăn); gắn <strong>thanh tiến độ trực quan (% / MB / tốc độ / ETA / trạng thái Termux)</strong> ngay trong từng dòng video &amp; khung Monitor trên cùng; <strong>Fast-Resume bỏ qua quét lại 137 video</strong> (chạy ngay các video lỗi trong 0,5s), sửa nhịp tim 5s &amp; tối ưu vượt lỗi 18+ dùng Cookie chuẩn!</li>' +
+                '<li><span class="v963-new-badge">NEW V9.8.4</span> <strong>Xử Lý Triệt Để Cookie 18+ Thật, Clip Siêu Âm Không Lời &amp; Xả Hàng Đợi AI:</strong> Sửa lỗi báo ảo <code>LIVE 100%</code> bằng kiểm tra trực tiếp <code>youtube.com/account</code> (phân biệt rõ <code>🟢 LIVE THẬT</code> / <code>🟡 CHƯA XÁC THỰC</code> / <code>🔴 DEAD</code>); tự động chốt <strong>🔇 Clip không lời thoại ✓</strong> cho các video quay màn hình siêu âm im lặng (dưới 20 từ sau khi Whisper chạy xong — chấm dứt vòng lặp lỗi 4 video); nâng cấp vượt 18+ chuẩn <code>web,tv_simply,web_safari</code> kèm báo động thật <code>AGE_AUTH_FAIL</code>; và tự bơm <strong>Auto-AI mỗi 90 giây giữa các lô video</strong> để xả nhanh hàng đợi chờ AI!</li>' +
+                '<li><span class="v963-new-badge b-green">V9.8.3</span> <strong>Tự Đẩy Video Lỗi/Đang Tải/Sắp Tải Lên Đầu &amp; Tiến Độ Live Từng Video:</strong> Tự động xếp video <strong>🔥 Đang tải → 🔴 Lỗi → ⏳ Sắp tải</strong> lên ngay trên cùng danh sách (video đã xong xếp gọn dưới vạch ngăn); gắn <strong>thanh tiến độ trực quan (% / MB / tốc độ / ETA / trạng thái Termux)</strong> ngay trong từng dòng video &amp; khung Monitor trên cùng; <strong>Fast-Resume bỏ qua quét lại 137 video</strong> (chạy ngay các video lỗi trong 0,5s), sửa nhịp tim 5s &amp; tối ưu vượt lỗi 18+ dùng Cookie chuẩn!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.8.2</span> <strong>GĐ3 Hoàn Thiện Toàn Bộ (Podcast Giọng Việt Chuẩn HD + Kiểm Tra Link YT Thông Minh + Watchlist Chọn Video):</strong> Sửa dứt điểm lỗi giọng nước ngoài đọc tiếng Việt bằng <strong>Proxy MP3 Giọng Tiếng Việt Chuẩn HD (0đ, chạy mọi máy Win 10 / Supermium / Mobile)</strong> kèm trình chọn bài theo Chuyên khoa/Kênh/Bộ sưu tập/Tag &amp; phụ đề chạy trực tiếp; nâng cấp <strong>🔍 Kiểm Tra Link YouTube Gốc</strong> theo 4 chế độ (<strong>Theo Kênh • Theo Playlist • Link/Video ID trực tiếp • Toàn kho</strong>); và nâng cấp <strong>⭐ Kênh Y Khoa Yêu Thích (Watchlist)</strong> (đặt nổi bật ở cả Tab 1 lẫn <code>⚙️ Kho</code>): bấm <strong>🔎 Xem Danh Sách Video</strong> hiện thumbnail + link xem thử + nhãn <code>🆕 Mới</code> để bác sĩ tick chọn xong mới chuyển vào Xưởng Nạp Bài!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.8.1</span> <strong>GĐ2 Đại Tu Doctor Brand Studio Toàn Diện:</strong> Nâng lên <strong>50 Khuôn Bài Gây "Wow" độc đáo (0 trùng lặp)</strong> chia 5 nhóm + ô lọc nhanh; thêm <strong>Preview bài Facebook/LinkedIn trực tiếp</strong> (kèm ảnh); <strong>🧬 Phân tích bài mẫu → Xuất &amp; Lưu Super Style Prompt cố định</strong> vào lựa chọn <strong>Giọng Văn Cá Nhân Của Tôi</strong>; <strong>#️⃣ Hashtag cố định nhập tay</strong> tự gắn mọi bài; <strong>Gợi ý ảnh/Infographic chỉnh sửa được → 1 nút Xuất Super Prompt hoặc Tạo Ảnh 1080px / Infographic 2 Cột / 5 Slides có Preview</strong>; <strong>🛡️ Bộ Chấm Điểm Chống Sến Live</strong> hiện rõ có thanh màu; <strong>🗓️ Lịch Đăng 30 Ngày</strong> duyệt nhiều tháng; và kiến trúc <strong>Sub-Tool Stack</strong> giúp bấm <code>Esc</code>/<code>✕</code> luôn quay về đúng màn hình Brand Studio!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.8.0</span> <strong>GĐ1 Đại Tu Công Cụ Khoa Học &amp; Tủ Hồ Sơ 30/70:</strong> Chia Tủ Hồ Sơ <strong>30% Chuyên Khoa / 70% Danh Sách Bài</strong>; gom toàn bộ nút lẻ trên đầu bài vào 1 nút <strong>🧰 CÔNG CỤ BÀI VIẾT</strong> lớn, nền trắng chữ đậm màu sắc phân loại khoa học (hiện đầy đủ tên <code>⚡ Dò Live Model</code>); gom <strong>OSCE AI, Bảng PICO, HTML Sinh Viên &amp; Khôi Phục 7 Bản Backup Drive</strong> về đúng nút <strong>⚙️ Kho</strong>; làm <strong>Thanh Cân Nặng Khối 6 TO &amp; NỔI BẬT</strong>; bổ sung nút <strong>🔤 Từ điển viết tắt (N)</strong> (chạm trực tiếp hiện nghĩa) &amp; nâng cấp <strong>🔗 Radar Chéo Nguồn</strong> hỗ trợ tick chọn <strong>so sánh nhiều bài cùng lúc + Lưu Sổ Tay HTML</strong>!</li>' +
@@ -23128,7 +23134,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V9.8.3 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V9.8.4 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v983-priority-top-live-progress-fast-resume';
+const CACHE_NAME = 'medflow-full-v984-true-cookie-silent-clip-autodrain';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
