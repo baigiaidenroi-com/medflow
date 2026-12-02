@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v944-turbo-aria2-scalable-ui';
+const CACHE_NAME = 'medflow-full-v953-zero-ghost-autodrive-zerotamper';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

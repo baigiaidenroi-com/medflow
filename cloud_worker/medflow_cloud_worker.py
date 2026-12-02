@@ -100,9 +100,9 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "isHomeWorker": IS_HOME_WORKER,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
     "workerName": (
-        "Android Home Worker V9.4.4 (IP Viet Nam 24/7)" if IS_TERMUX
-        else ("Home Worker V9.4.4 (IP Viet Nam 24/7)" if IS_HOME_WORKER
-              else "Cloud Worker V9.4.4 (GitHub Actions + Groq Whisper)")
+        "Android Home Worker V9.5.3 (IP Viet Nam 24/7)" if IS_TERMUX
+        else ("Home Worker V9.5.3 (IP Viet Nam 24/7)" if IS_HOME_WORKER
+              else "Cloud Worker V9.5.3 (GitHub Actions + Groq Whisper)")
     ),
     "ytdlpVersion": "",
     "hasFfmpeg": True,
@@ -110,7 +110,7 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "baseDir": ("Android Termux (IP Viet Nam 24/7)" if IS_TERMUX else ("Home PC (IP Viet Nam 24/7)" if IS_HOME_WORKER else "GitHub Actions Cloud Runner (Ubuntu)")),
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.4.4...",
+    "activePhase": "Khoi dong Cloud Worker V9.5.3...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -313,7 +313,7 @@ def prepare_cookies() -> None:
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V9.4.4 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
+    # UU TIEN 1 (V9.5.3 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok"):
@@ -712,7 +712,7 @@ def is_permanent_dead_youtube_error(err_msg: str) -> bool:
 
 
 def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
-    # V9.4.4 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
+    # V9.5.3 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
     cmd = ["yt-dlp", "--no-warnings", "--ignore-errors", "--flat-playlist", "-J", "--socket-timeout", "25"]
     if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
         cmd += ["--cookies", str(COOKIE_PATH)]
@@ -903,7 +903,7 @@ def process_single_video(
         sub_file: Optional[str] = None
         transcript = ""
 
-        # 1A. V9.4.4 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
+        # 1A. V9.5.3 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
         if (not want_archive_only) and vid:
             try:
                 g_res = call_gas(
@@ -928,7 +928,7 @@ def process_single_video(
             except Exception:
                 pass
 
-        # 1B. V9.4.4 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
+        # 1B. V9.5.3 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
         if (not want_archive_only) and (len(transcript.split()) < 35) and vid and ("youtube" in vurl.lower() or "youtu.be" in vurl.lower()):
             api_sub = fetch_transcript_via_api(vid)
             if api_sub and len(api_sub.split()) >= 25:
@@ -995,7 +995,7 @@ def process_single_video(
                 ]
             dl_lbl = "Tải MP4 1080p" if want_mp4 else "Tải Audio M4A"
             rc, err_msg = run_ytdlp_streaming(cmd_dl, dl_lbl, track_vkey=track_vkey)
-            # V9.4.4 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
+            # V9.5.3 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -1100,7 +1100,7 @@ def process_single_video(
                     sub_file = gen_sub_path
 
         # 3. Upload MP4 / M4A & Phu de len Google Drive
-        # V9.4.4 ASYNC UPLOAD PIPELINE: Luong 1 day file media nang sang luong up ngam -> 3 luong tai KHONG phai ngoi cho!
+        # V9.5.3 ASYNC UPLOAD PIPELINE: Luong 1 day file media nang sang luong up ngam -> 3 luong tai KHONG phai ngoi cho!
         drive_media_url = ""
         drive_sub_url = ""
         deferred_media_job: Optional[Dict[str, str]] = None
@@ -1353,15 +1353,19 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
                 "id": vid,
                 "url": e["url"],
                 "title": e["title"],
-                "status": "SKIPPED",
+                "status": "DONE",
                 "step": 5,
                 "cardUuid": done_info.get("cardUuid", ""),
                 "driveUrl": done_info.get("driveUrl", ""),
+                "folderUrl": done_info.get("folderUrl", ""),
                 "excelUrl": done_info.get("excelUrl", ""),
-                "note": "Da co tren Drive -> Bo qua ✓",
+                "note": "Đã có đủ 11 Khối & Drive trong kho của bạn ✓",
             })
             dup_hits.append({"sourceUid": vid, "title": e["title"], "url": e["url"], "sourceType": detect_source_type(e["url"])})
-        elif prev_it and prev_it.get("status") in ("DONE", "SKIPPED"):
+        elif prev_it and prev_it.get("status") == "DONE" and done_info and done_info.get("cardUuid"):
+            prev_it["cardUuid"] = done_info.get("cardUuid", prev_it.get("cardUuid", ""))
+            prev_it["driveUrl"] = done_info.get("driveUrl", prev_it.get("driveUrl", ""))
+            prev_it["folderUrl"] = done_info.get("folderUrl", prev_it.get("folderUrl", ""))
             pl_items.append(prev_it)
         else:
             pl_items.append({
@@ -1490,7 +1494,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             "status": "PROCESSING",
             "items": pl_items,
             "cardUuid": last_card_uuid,
-            "currentStep": f"Turbo V9.4.4: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
+            "currentStep": f"Turbo V9.5.3: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
             "progressPercent": pct_after,
             "etaText": f"Con {max(0, total - done_count)} vid",
         }, retries=1)
@@ -1569,7 +1573,7 @@ def main() -> None:
         return
 
     log_cmd(
-        f"=== MEDFLOW V9.4.4 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
+        f"=== MEDFLOW V9.5.3 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
         f"| aria2c={'ON-8X' if HAS_ARIA2 else 'OFF'} | PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ==="
     )
 
@@ -1643,6 +1647,9 @@ def main() -> None:
                             ai_t = call_gas({"action": "runAutoAiBatchNow"}, timeout=120, retries=1)
                             if ai_t.get("ok") and ai_t.get("processed", 0) > 0:
                                 log_cmd(f"[AUTO-AI] Server vua chay xong +{ai_t.get('processed')} bai (con cho: {ai_t.get('remaining', 0)}).")
+                            cd_t = call_gas({"action": "medNlmPumpCloudDeepBg", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=150, retries=1)
+                            if cd_t.get("ok") and cd_t.get("processed", 0) > 0:
+                                log_cmd(f"[CLOUD-DEEP-BG] Da chay not 1 luot cho job {cd_t.get('jobKey', '')} ✓")
                         except Exception:
                             pass
                     time.sleep(HOME_POLL_SEC)
