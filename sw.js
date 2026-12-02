@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v985-fix-vqvals-top-full-errors';
+const CACHE_NAME = 'medflow-full-v986-fix-pcon-innertube-cookie-iife';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
