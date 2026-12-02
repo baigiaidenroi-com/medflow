@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.8.1 PRO (GĐ2) — Brand Studio 50 Khuôn, Giọng Văn Cá Nhân, Super Prompt Ảnh & Preview FB + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.8.2 PRO (GĐ3) — Podcast Tiếng Việt Chuẩn HD, Watchlist Chọn Video & Kiểm Tra Link YT + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -3675,6 +3675,38 @@
     }
     body.theme-dark .v981-subview-bar { background: #1e293b; border-color: #3b82f6; }
 
+  
+    /* === V9.8.2 PRO (GĐ3): VIETNAMESE HD PODCAST STUDIO + WATCHLIST VIDEO PICKER + SMART YT CHECKER === */
+    .v982-pod-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 12px; align-items: start; }
+    @media (max-width: 900px) { .v982-pod-grid { grid-template-columns: 1fr; } }
+    .v982-pod-list {
+      max-height: 46vh; overflow-y: auto; border: 1px solid var(--border);
+      border-radius: 9px; padding: 6px; background: var(--bg-soft);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .v982-pod-item {
+      display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px;
+      border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border);
+      cursor: pointer; font-size: 12.5px; transition: .12s;
+    }
+    .v982-pod-item:hover { border-color: #2563eb; background: var(--primary-soft); }
+    .v982-pod-item.playing { border: 2px solid #16a34a; background: #ecfdf5; }
+    body.theme-dark .v982-pod-item.playing { background: #064e3b; }
+    .v982-pod-caption {
+      min-height: 74px; padding: 10px 12px; border-radius: 9px;
+      background: #f8fafc; border: 1.5px solid #bfdbfe; border-left: 5px solid #2563eb;
+      font-size: 14px; line-height: 1.6; color: #0f172a; margin-bottom: 10px;
+    }
+    body.theme-dark .v982-pod-caption { background: #1e293b; border-color: #3b82f6; color: #f8fafc; }
+    .v982-wl-vid-row {
+      display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+      border: 1px solid var(--border); border-radius: 9px; background: var(--bg-card);
+      margin-bottom: 6px; transition: .12s;
+    }
+    .v982-wl-vid-row:hover { border-color: #2563eb; background: var(--primary-soft); }
+    .v982-wl-thumb { width: 92px; height: 52px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #0f172a; }
+    @media (max-width: 600px) { .v982-wl-thumb { width: 68px; height: 40px; } }
+
   </style>
 </head>
 <body>
@@ -3685,7 +3717,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.8.1 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.8.2 PRO</span></div>
         </div>
       </div>
     </div>
@@ -4014,6 +4046,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                     <button type="button" class="v98-tool-item tc-indigo" onclick="var x=document.getElementById('btnBatchUpgradeFull11Blocks');if(x)x.click();">🚀 Nâng Cấp Full 11 Khối &amp; Ghi Đè Drive</button>
                     <button type="button" class="v98-tool-item tc-green" onclick="var x=document.getElementById('btnAutoBackupSnapshotNow');if(x)x.click();">💾 Sao Lưu Snapshot Toàn Kho Lên Drive</button>
                     <button type="button" class="v98-tool-item tc-amber" id="btnV98KhoRestoreDriveSnaps">♻️ Khôi Phục 1-Click Từ 7 Bản Backup Drive</button>
+                    <button type="button" class="v98-tool-item tc-amber" id="btnV982KhoOpenWatchlist">⭐ Kênh Y Khoa Yêu Thích (Xem &amp; Tick Video Mới)</button>
                     <button type="button" class="v98-tool-item tc-cyan" id="btnV973CheckYtLinks">🔍 Kiểm Tra Link YouTube Gốc Còn Sống</button>
                     <button type="button" class="v98-tool-item tc-slate" onclick="var x=document.getElementById('btnBulkPublishDrive');if(x)x.click();">🔄 Đồng Bộ Lại File Drive (11 Khối)</button>
                     <button type="button" class="v98-tool-item tc-slate" onclick="var x=document.getElementById('btnBackfillYtMeta');if(x)x.click();">⏱ Cập Nhật Thời Lượng &amp; Ngày YT</button>
@@ -4516,7 +4549,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-green btn-sm" id="btnV97OpenStream2Pop" style="font-weight:800;" title="Mở Popup Luồng 2: Chỉ tải lưu trữ video gốc xuyên đêm (0 tốn AI)">🌙 Lưu Trữ MP4 (Luồng 2)</button>
-          <button type="button" class="btn btn-sm" id="btnV973OpenWatchlist" title="Ghim 3–5 kênh Y khoa uy tín để kiểm tra &amp; nạp bài mới nhanh">⭐ Kênh Theo Dõi</button>
+          <button type="button" class="btn btn-amber btn-sm" id="btnV973OpenWatchlist" style="font-weight:800;" title="Mở Kênh Y Khoa Yêu Thích — xem danh sách video mới, tick chọn rồi mới chuyển về Xưởng Nạp Bài">⭐ Kênh Theo Dõi (Watchlist)</button>
           <button type="button" class="btn btn-sm" id="btnV97OpenWebDirect" title="Dán phụ đề văn bản chạy AI 11 Khối ngay lập tức">📝 Dán Phụ Đề</button>
         </div>
       </div>
@@ -5203,7 +5236,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.8.1 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.8.2 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -5973,7 +6006,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.8.1 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.8.2 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -6020,7 +6053,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.8.1_PHASE2_BRAND50_STYLEDNA_IMAGEPRO',
+      BUILD_ID: 'MEDFLOW_V9.8.2_PHASE3_PODCAST_HD_WATCHLIST_YTCHECK',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -12711,52 +12744,302 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }, 40);
       }
 
-      // #31 CONTINUOUS DRIVING PODCAST MODE (AUTO-PLAY KHỐI 1 + KHỐI 7 VIA VIETNAMESE TTS)
+      // #31 V9.8.2 TRUE VIETNAMESE HD PODCAST STUDIO + SMART TRACK SELECTOR
+      var _v982PodAudio = null;
+      var _v982PodSessionId = 0;
+
+      function splitVietnameseSpeechSentencesV982(rawText) {
+        var clean = normalizeMedicalTextV96(String(rawText || ''))
+          .replace(/[*#_`•\[\]()]+/g, ' ')
+          .replace(/\s*→\s*/g, ', dẫn đến ')
+          .replace(/mg\/kg\/ngày/gi, 'miligam trên kilogam mỗi ngày')
+          .replace(/mg\/kg\/lần/gi, 'miligam trên kilogam mỗi lần')
+          .replace(/mg\/kg/gi, 'miligam trên kilogam')
+          .replace(/mmHg/g, 'milimet thủy ngân')
+          .replace(/\s+/g, ' ').trim();
+        if (!clean) return [];
+        var rawParts = clean.split(/(?<=[.!?;:])\s+/);
+        var chunks = [];
+        rawParts.forEach(function (part) {
+          var s = part.trim();
+          if (!s) return;
+          if (s.length <= 175) { chunks.push(s); return; }
+          var words = s.split(/\s+/), cur = '';
+          words.forEach(function (w) {
+            if ((cur + ' ' + w).trim().length > 170) {
+              if (cur) chunks.push(cur.trim());
+              cur = w;
+            } else { cur = (cur + ' ' + w).trim(); }
+          });
+          if (cur) chunks.push(cur.trim());
+        });
+        return chunks.filter(function (c) { return c.length >= 3; });
+      }
+
       function openMedicalPodcastModeV973() {
-        var done = (st.cards || []).filter(function (c) { return c.Status === 'COMPLETED'; });
-        if (!done.length) return MOD_01_UTILS.toast('Chưa có bài hoàn tất 11 Khối để phát Podcast!', 'warn');
-        var startIdx = Math.max(0, done.findIndex(function (c) { return c.CardUUID === st.selectedCardId; }));
+        var allDone = (st.cards || []).filter(function (c) { return c.Status === 'COMPLETED'; });
+        if (!allDone.length) return MOD_01_UTILS.toast('Chưa có bài hoàn tất 11 Khối để phát Podcast!', 'warn');
+
+        var specsMap = {}, chansMap = {};
+        allDone.forEach(function (c) {
+          specsMap[detectSpecialtyClient(c)] = (specsMap[detectSpecialtyClient(c)] || 0) + 1;
+          var ch = normalizeChannelNameClientV961(c.PlatformGroup || c.AuthorName || 'Chung');
+          chansMap[ch] = (chansMap[ch] || 0) + 1;
+        });
+        var colsList = loadCollectionsV971();
+
         var h =
-          '<div style="font-size:13.5px;">' +
-            '<div style="padding:12px;border-radius:10px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;margin-bottom:10px;">' +
-              '<div style="font-size:11.5px;color:#93c5fd;font-weight:700;">🎧 CHẾ ĐỘ NGHE PODCAST Y KHOA RẢNH MẮT (KHI LÁI XE)</div>' +
-              '<div id="v973PodTitle" style="font-size:16px;font-weight:900;margin:5px 0;">Sẵn sàng phát ' + done.length + ' bài...</div>' +
-              '<div id="v973PodSub" style="font-size:12px;color:#cbd5e1;">Tự đọc lần lượt Tóm tắt cốt lõi (Khối 1) + Cờ đỏ &amp; Chống chỉ định (Khối 7)</div>' +
+          '<div class="v982-pod-grid">' +
+            /* LEFT: SMART PLAYLIST PICKER */
+            '<div>' +
+              '<div style="font-weight:900;font-size:13px;color:#1e3a8a;margin-bottom:6px;">📋 1. Chọn Bài Muốn Nghe (<span id="v982PodPickedCnt">0</span> bài đã chọn)</div>' +
+              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px;">' +
+                '<select id="v982PodSpec" class="select" style="font-size:11.5px;padding:4px 6px;"><option value="ALL">🩺 Mọi chuyên khoa</option>' +
+                  Object.keys(specsMap).sort().map(function (s) { return '<option value="' + MOD_01_UTILS.esc(s) + '">' + MOD_01_UTILS.esc(s) + ' (' + specsMap[s] + ')</option>'; }).join('') +
+                '</select>' +
+                '<select id="v982PodChan" class="select" style="font-size:11.5px;padding:4px 6px;"><option value="ALL">📁 Mọi Kênh / Nguồn</option>' +
+                  Object.keys(chansMap).sort().map(function (ch) { return '<option value="' + MOD_01_UTILS.esc(ch) + '">' + MOD_01_UTILS.esc(ch.slice(0, 30)) + ' (' + chansMap[ch] + ')</option>'; }).join('') +
+                '</select>' +
+              '</div>' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">' +
+                '<select id="v982PodCol" class="select" style="width:auto;font-size:11.5px;padding:4px 6px;"><option value="ALL">★ Mọi nhóm</option><option value="PINNED">★ Chỉ bài Đã Ghim</option>' +
+                  colsList.map(function (col) { return '<option value="COL::' + MOD_01_UTILS.esc(col.id) + '">📚 Bộ: ' + MOD_01_UTILS.esc(col.name) + '</option>'; }).join('') +
+                '</select>' +
+                '<input type="search" id="v982PodSearch" class="input" style="flex:1;min-width:120px;padding:4px 7px;font-size:12px;" placeholder="🔍 Tìm tên bài, ICD-10...">' +
+              '</div>' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">' +
+                '<button type="button" class="btn btn-sm btn-primary" id="btnV982PodSelAll" style="padding:2px 8px;font-size:11px;">☑️ Chọn tất cả đang lọc</button>' +
+                '<button type="button" class="btn btn-sm" id="btnV982PodSel5" style="padding:2px 8px;font-size:11px;">⚡ Chọn 5 bài đầu</button>' +
+                '<button type="button" class="btn btn-sm" id="btnV982PodClear" style="padding:2px 8px;font-size:11px;">☐ Bỏ chọn hết</button>' +
+              '</div>' +
+              '<div id="v982PodPickerList" class="v982-pod-list"></div>' +
             '</div>' +
-            '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:10px;">' +
-              '<button type="button" class="btn btn-sm" id="btnV973PodPrev">⏮ Bài Trước</button>' +
-              '<button type="button" class="btn btn-green" id="btnV973PodPlay" style="font-weight:800;padding:8px 18px;">▶ Phát Liên Hoàn</button>' +
-              '<button type="button" class="btn btn-red btn-sm" id="btnV973PodStop">⏹ Dừng</button>' +
-              '<button type="button" class="btn btn-sm" id="btnV973PodNext">⏭ Bài Kế</button>' +
-              '<select id="v973PodRate" class="select" style="width:auto;font-size:12px;"><option value="1">1.0x</option><option value="1.15" selected>1.15x</option><option value="1.3">1.3x</option><option value="1.5">1.5x</option></select>' +
+
+            /* RIGHT: TRUE VIETNAMESE HD PLAYER */
+            '<div>' +
+              '<div style="padding:12px 14px;border-radius:11px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;margin-bottom:9px;">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                  '<span style="font-size:11px;color:#93c5fd;font-weight:800;">🎧 PODCAST Y KHOA — GIỌNG TIẾNG VIỆT CHUẨN HD</span>' +
+                  '<span class="pill" id="v982PodProgressPill" style="background:rgba(255,255,255,0.18);color:#fff;font-size:10.5px;">Sẵn sàng</span>' +
+                '</div>' +
+                '<div id="v982PodNowTitle" style="font-size:15px;font-weight:900;margin:6px 0 2px;line-height:1.35;">Hãy tick chọn các bài muốn nghe ở cột trái → bấm ▶ Phát!</div>' +
+                '<div id="v982PodNowSub" style="font-size:11.5px;color:#cbd5e1;">Đọc chuẩn giọng nữ Tiếng Việt 100% (không bị giọng tiếng Anh đọc lệch!)</div>' +
+              '</div>' +
+
+              '<div id="v982PodCaption" class="v982-pod-caption">💬 Phụ đề câu đang đọc sẽ chạy trực tiếp tại đây...</div>' +
+
+              '<div style="padding:8px 10px;border-radius:9px;background:var(--bg-soft);border:1px solid var(--border);margin-bottom:9px;font-size:12px;">' +
+                '<div style="font-weight:800;margin-bottom:5px;color:#334155;">2. Nội dung sẽ đọc cho mỗi bài:</div>' +
+                '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+                  '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB1" checked> Khối 1 (Tóm tắt)</label>' +
+                  '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB5"> Khối 5 (Chẩn đoán)</label>' +
+                  '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB6"> Khối 6 (Phác đồ)</label>' +
+                  '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB7" checked> Khối 7 (Cờ đỏ &amp; CCĐ)</label>' +
+                '</div>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:7px;padding-top:7px;border-top:1px dashed var(--border);">' +
+                  '<select id="v982PodEngine" class="select" style="flex:1;min-width:190px;font-size:11.5px;padding:4px 7px;font-weight:700;">' +
+                    '<option value="SERVER_VI_HD" selected>🇻🇳 Giọng Tiếng Việt Chuẩn HD (Server — Mọi máy 100% chuẩn)</option>' +
+                    '<option value="BROWSER_TTS">💻 Giọng Thiết Bị (Offline — Chỉ dùng nếu máy có sẵn gói vi-VN)</option>' +
+                  '</select>' +
+                  '<select id="v982PodRate" class="select" style="width:auto;font-size:11.5px;padding:4px 7px;font-weight:800;">' +
+                    '<option value="0.9">0.9x</option><option value="1" selected>1.0x</option><option value="1.15">1.15x</option><option value="1.25">1.25x</option><option value="1.45">1.45x</option>' +
+                  '</select>' +
+                '</div>' +
+              '</div>' +
+
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">' +
+                '<button type="button" class="btn btn-sm" id="btnV982PodPrev">⏮ Bài Trước</button>' +
+                '<button type="button" class="btn btn-green" id="btnV982PodPlay" style="font-weight:900;padding:8px 18px;">▶ Phát Danh Sách Đã Chọn</button>' +
+                '<button type="button" class="btn btn-amber btn-sm" id="btnV982PodPause">⏸ Tạm Dừng</button>' +
+                '<button type="button" class="btn btn-red btn-sm" id="btnV982PodStop">⏹ Dừng</button>' +
+                '<button type="button" class="btn btn-sm" id="btnV982PodNext">⏭ Bài Kế</button>' +
+              '</div>' +
             '</div>' +
-            '<div class="muted" style="font-size:12px;text-align:center;">Phát liên tiếp qua danh sách ' + done.length + ' bài — tự chuyển sang bài tiếp theo khi đọc xong.</div>' +
           '</div>';
-        MOD_01_UTILS.modal.open('🎧 Podcast Y Khoa Liên Hoàn (0đ)', h);
+
+        MOD_01_UTILS.modal.open('🎧 Podcast Y Khoa Tiếng Việt Chuẩn HD — Chọn Bài Nghe Khoa Học', h);
+        var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
+
         setTimeout(function () {
-          var cur = startIdx, playing = false;
-          var playAt = function (idx) {
-            if (!window.speechSynthesis) return MOD_01_UTILS.toast('Trình duyệt không hỗ trợ đọc giọng nói!', 'warn');
-            window.speechSynthesis.cancel();
-            cur = (idx + done.length) % done.length;
-            var c = done[cur];
-            playing = true;
-            var tEl = document.getElementById('v973PodTitle'), sEl = document.getElementById('v973PodSub');
-            if (tEl) tEl.textContent = '#' + (cur + 1) + '/' + done.length + ' — ' + (getCardViSubtitleV972(c) || c.Title || '');
-            if (sEl) sEl.textContent = '🩺 ' + detectSpecialtyClient(c) + (c.Icd10Code ? (' • ' + c.Icd10Code) : '');
-            var speechTxt = 'Bài số ' + (cur + 1) + '. ' + (getCardViSubtitleV972(c) || c.Title || '') + '. Tóm tắt cốt lõi: ' +
-              normalizeMedicalTextV96(String(c.Block01_TomTat || '')).replace(/[*#•\[\]]/g, ' ').slice(0, 700) + '. Lưu ý cờ đỏ và chống chỉ định: ' +
-              normalizeMedicalTextV96(String(c.Block07_CamBayCoDo || '')).replace(/[*#•\[\]]/g, ' ').slice(0, 500);
-            var utt = new SpeechSynthesisUtterance(speechTxt);
-            utt.lang = 'vi-VN';
-            utt.rate = parseFloat((document.getElementById('v973PodRate') && document.getElementById('v973PodRate').value) || '1.15') || 1.15;
-            utt.onend = function () { if (playing) playAt(cur + 1); };
-            window.speechSynthesis.speak(utt);
+          var pickedMap = {};
+          // Tu dong chon san bai dang mo (neu co) + 4 bai cung chuyen khoa cho tien bam nghe ngay!
+          var curCard = allDone.find(function (c) { return c.CardUUID === st.selectedCardId; }) || allDone[0];
+          if (curCard) pickedMap[curCard.CardUUID] = true;
+
+          var getFiltered = function () {
+            var sp = document.getElementById('v982PodSpec').value;
+            var ch = document.getElementById('v982PodChan').value;
+            var col = document.getElementById('v982PodCol').value;
+            var q = (document.getElementById('v982PodSearch').value || '').trim().toLowerCase();
+            var colIds = null;
+            if (col.indexOf('COL::') === 0) {
+              var foundC = colsList.find(function (x) { return x.id === col.slice(5); });
+              colIds = foundC ? (foundC.cardIds || []) : [];
+            }
+            return allDone.filter(function (c) {
+              if (sp !== 'ALL' && detectSpecialtyClient(c) !== sp) return false;
+              if (ch !== 'ALL' && normalizeChannelNameClientV961(c.PlatformGroup || c.AuthorName || 'Chung') !== ch) return false;
+              if (col === 'PINNED' && !(c.IsPinned === true || String(c.IsPinned || '').toUpperCase() === 'TRUE')) return false;
+              if (colIds && colIds.indexOf(c.CardUUID) === -1) return false;
+              if (q && (String(c.Title || '') + ' ' + getCardViSubtitleV972(c) + ' ' + (c.Icd10Code || '')).toLowerCase().indexOf(q) === -1) return false;
+              return true;
+            });
           };
-          document.getElementById('btnV973PodPlay').onclick = function () { playAt(cur); };
-          document.getElementById('btnV973PodStop').onclick = function () { playing = false; if (window.speechSynthesis) window.speechSynthesis.cancel(); };
-          document.getElementById('btnV973PodNext').onclick = function () { playAt(cur + 1); };
-          document.getElementById('btnV973PodPrev').onclick = function () { playAt(cur - 1); };
+
+          var curPlayingCardId = '';
+          var renderPicker = function () {
+            var list = getFiltered();
+            var box = document.getElementById('v982PodPickerList');
+            var cntEl = document.getElementById('v982PodPickedCnt');
+            if (cntEl) cntEl.textContent = String(Object.keys(pickedMap).length);
+            if (!box) return;
+            box.innerHTML = list.length ? list.slice(0, 150).map(function (c) {
+              var isP = Boolean(pickedMap[c.CardUUID]);
+              var isPlay = curPlayingCardId === c.CardUUID ? ' playing' : '';
+              return '<label class="v982-pod-item' + isPlay + '">' +
+                '<input type="checkbox" class="v982-pod-cb" value="' + MOD_01_UTILS.esc(c.CardUUID) + '" ' + (isP ? 'checked' : '') + ' style="margin-top:3px;flex-shrink:0;">' +
+                '<div style="flex:1;min-width:0;">' +
+                  '<div style="font-weight:800;line-height:1.3;">' + (curPlayingCardId === c.CardUUID ? '🔊 ' : '') + MOD_01_UTILS.esc(c.Title || '') + '</div>' +
+                  renderCardViSubtitleHtmlV972(c, false) +
+                  '<div class="muted" style="font-size:10.5px;">🩺 ' + MOD_01_UTILS.esc(detectSpecialtyClient(c)) + ' • ' + (getCardYearV96(c) || '—') + '</div>' +
+                '</div></label>';
+            }).join('') : '<div class="muted" style="padding:12px;text-align:center;">Không có bài nào khớp bộ lọc.</div>';
+            Array.prototype.forEach.call(box.querySelectorAll('.v982-pod-cb'), function (cb) {
+              cb.onchange = function () {
+                if (this.checked) pickedMap[this.value] = true; else delete pickedMap[this.value];
+                if (cntEl) cntEl.textContent = String(Object.keys(pickedMap).length);
+              };
+            });
+          };
+
+          var stopAllAudio = function () {
+            _v982PodSessionId++;
+            if (_v982PodAudio) { try { _v982PodAudio.pause(); _v982PodAudio.src = ''; } catch (e) {} _v982PodAudio = null; }
+            if (window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch (e) {}
+            curPlayingCardId = '';
+          };
+
+          var getPlaylistCards = function () {
+            var vis = getFiltered();
+            var pickedVis = vis.filter(function (c) { return pickedMap[c.CardUUID]; });
+            if (pickedVis.length) return pickedVis;
+            return allDone.filter(function (c) { return pickedMap[c.CardUUID]; });
+          };
+
+          var buildCardSpeechChunks = function (card, trackNo, totalTracks) {
+            var segs = ['Bài số ' + trackNo + ' trên ' + totalTracks + '. ' + (getCardViSubtitleV972(card) || card.Title || '') + '.'];
+            if (document.getElementById('chkV982PodB1').checked && card.Block01_TomTat) segs.push('Tóm tắt cốt lõi. ' + String(card.Block01_TomTat).slice(0, 950));
+            if (document.getElementById('chkV982PodB5').checked && card.Block05_TrieuChung) segs.push('Tiêu chuẩn chẩn đoán. ' + String(card.Block05_TrieuChung).slice(0, 850));
+            if (document.getElementById('chkV982PodB6').checked && card.Block06_PhacDo) segs.push('Phác đồ và liều thuốc. ' + String(card.Block06_PhacDo).slice(0, 950));
+            if (document.getElementById('chkV982PodB7').checked && card.Block07_CamBayCoDo) segs.push('Lưu ý cờ đỏ và chống chỉ định. ' + String(card.Block07_CamBayCoDo).slice(0, 800));
+            return splitVietnameseSpeechSentencesV982(segs.join(' '));
+          };
+
+          var activeQueue = [], activeTrackIdx = 0;
+          var ttsAudioCache = {};
+          var fetchTtsUrl = function (sentence) {
+            if (ttsAudioCache[sentence]) return Promise.resolve(ttsAudioCache[sentence]);
+            return MOD_03_STORAGE.callGas({ action: 'synthesizeVietnameseTtsChunk', text: sentence, lang: 'vi' }, 25000).then(function (r) {
+              if (!r || !r.ok || !r.audioDataUrl) throw new Error((r && r.error) || 'Lỗi giọng đọc');
+              ttsAudioCache[sentence] = r.audioDataUrl;
+              return r.audioDataUrl;
+            });
+          };
+
+          var playTrackAt = function (tIdx) {
+            if (!activeQueue.length) return;
+            if (tIdx < 0) tIdx = 0;
+            if (tIdx >= activeQueue.length) {
+              stopAllAudio();
+              document.getElementById('v982PodProgressPill').textContent = '✅ Đã nghe xong 100%';
+              document.getElementById('v982PodCaption').textContent = '🎉 Đã hoàn tất toàn bộ danh sách phát!';
+              renderPicker();
+              return;
+            }
+            stopAllAudio();
+            var mySess = _v982PodSessionId;
+            activeTrackIdx = tIdx;
+            var card = activeQueue[tIdx];
+            curPlayingCardId = card.CardUUID;
+            renderPicker();
+
+            var chunks = buildCardSpeechChunks(card, tIdx + 1, activeQueue.length);
+            document.getElementById('v982PodNowTitle').textContent = '#' + (tIdx + 1) + '/' + activeQueue.length + ' — ' + (getCardViSubtitleV972(card) || card.Title || '');
+            document.getElementById('v982PodNowSub').textContent = '🩺 ' + detectSpecialtyClient(card) + (card.Icd10Code ? (' • ' + card.Icd10Code) : '');
+            if (!chunks.length) { playTrackAt(tIdx + 1); return; }
+
+            var eng = document.getElementById('v982PodEngine').value;
+            var playSentence = function (sIdx) {
+              if (mySess !== _v982PodSessionId) return;
+              if (sIdx >= chunks.length) { playTrackAt(tIdx + 1); return; }
+              var txt = chunks[sIdx];
+              var pPill = document.getElementById('v982PodProgressPill');
+              var capEl = document.getElementById('v982PodCaption');
+              if (pPill) pPill.textContent = 'Bài ' + (tIdx + 1) + '/' + activeQueue.length + ' • Câu ' + (sIdx + 1) + '/' + chunks.length;
+              if (capEl) capEl.innerHTML = '🔊 <strong>' + MOD_01_UTILS.esc(txt) + '</strong>';
+              var rate = parseFloat(document.getElementById('v982PodRate').value || '1') || 1;
+
+              if (eng === 'BROWSER_TTS' && window.speechSynthesis) {
+                var voices = window.speechSynthesis.getVoices() || [];
+                var viVoice = voices.find(function (v) { return /^vi/i.test(String(v.lang || '')) || /vietnam/i.test(String(v.name || '')); });
+                if (!viVoice) {
+                  MOD_01_UTILS.toast('⚠️ Máy tính chưa cài giọng Tiếng Việt -> Tự chuyển sang 🇻🇳 Giọng Việt Chuẩn HD (Server)!', 'info');
+                  document.getElementById('v982PodEngine').value = 'SERVER_VI_HD';
+                  eng = 'SERVER_VI_HD';
+                } else {
+                  var utt = new SpeechSynthesisUtterance(txt);
+                  utt.voice = viVoice; utt.lang = 'vi-VN'; utt.rate = rate;
+                  utt.onend = function () { if (mySess === _v982PodSessionId) playSentence(sIdx + 1); };
+                  window.speechSynthesis.speak(utt);
+                  return;
+                }
+              }
+
+              // Pre-fetch cau tiep theo song song de nghe lien mach 0 bi ngat quang!
+              if (sIdx + 1 < chunks.length) fetchTtsUrl(chunks[sIdx + 1]).catch(function () {});
+
+              fetchTtsUrl(txt).then(function (dataUrl) {
+                if (mySess !== _v982PodSessionId) return;
+                var au = new Audio(dataUrl);
+                au.playbackRate = parseFloat(document.getElementById('v982PodRate').value || '1') || 1;
+                _v982PodAudio = au;
+                au.onended = function () { if (mySess === _v982PodSessionId) playSentence(sIdx + 1); };
+                au.onerror = function () { if (mySess === _v982PodSessionId) playSentence(sIdx + 1); };
+                au.play().catch(function () { if (mySess === _v982PodSessionId) playSentence(sIdx + 1); });
+              }).catch(function () {
+                if (mySess === _v982PodSessionId) playSentence(sIdx + 1);
+              });
+            };
+            playSentence(0);
+          };
+
+          renderPicker();
+          ['v982PodSpec', 'v982PodChan', 'v982PodCol'].forEach(function (id) { document.getElementById(id).onchange = renderPicker; });
+          document.getElementById('v982PodSearch').oninput = renderPicker;
+          document.getElementById('btnV982PodSelAll').onclick = function () { getFiltered().forEach(function (c) { pickedMap[c.CardUUID] = true; }); renderPicker(); };
+          document.getElementById('btnV982PodSel5').onclick = function () { pickedMap = {}; getFiltered().slice(0, 5).forEach(function (c) { pickedMap[c.CardUUID] = true; }); renderPicker(); };
+          document.getElementById('btnV982PodClear').onclick = function () { pickedMap = {}; renderPicker(); };
+
+          document.getElementById('btnV982PodPlay').onclick = function () {
+            if (_v982PodAudio && _v982PodAudio.paused && _v982PodAudio.src) { _v982PodAudio.play(); return; }
+            activeQueue = getPlaylistCards();
+            if (!activeQueue.length) return MOD_01_UTILS.toast('Hãy tick chọn ít nhất 1 bài ở cột trái để nghe!', 'warn');
+            playTrackAt(0);
+          };
+          document.getElementById('btnV982PodPause').onclick = function () {
+            if (_v982PodAudio && !_v982PodAudio.paused) _v982PodAudio.pause();
+            else if (_v982PodAudio && _v982PodAudio.paused && _v982PodAudio.src) _v982PodAudio.play();
+            else if (window.speechSynthesis) window.speechSynthesis.pause();
+          };
+          document.getElementById('btnV982PodStop').onclick = function () { stopAllAudio(); renderPicker(); document.getElementById('v982PodProgressPill').textContent = '⏹ Đã dừng'; };
+          document.getElementById('btnV982PodNext').onclick = function () { if (activeQueue.length) playTrackAt(activeTrackIdx + 1); };
+          document.getElementById('btnV982PodPrev').onclick = function () { if (activeQueue.length) playTrackAt(activeTrackIdx - 1); };
+          document.getElementById('v982PodRate').onchange = function () {
+            if (_v982PodAudio) _v982PodAudio.playbackRate = parseFloat(this.value || '1') || 1;
+          };
+
+          var clsBtn = document.querySelector('#modalOverlay .btn');
+          if (clsBtn) clsBtn.addEventListener('click', stopAllAudio);
         }, 40);
       }
 
@@ -13018,35 +13301,233 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }).catch(function (e) { box.innerHTML = '<span style="color:#dc2626;">⚠️ ' + MOD_01_UTILS.esc(e.message) + '</span>'; });
       }
 
-      // #44 YOUTUBE ARCHIVE INTEGRITY CHECK
+      // #44 V9.8.2 SMART YOUTUBE LINK CHECKER (BY CHANNEL / PLAYLIST / MANUAL URL-ID / ALL VAULT)
       function openYoutubeLinkIntegrityModalV973() {
-        MOD_01_UTILS.modal.open('🔍 Kiểm Tra Link Video Gốc Còn Sống (Archive Integrity)',
-          '<div id="v973YtIntBox" style="padding:14px;text-align:center;">⏳ Đang kiểm tra trạng thái các link YouTube gốc trong kho...</div>');
-        MOD_03_STORAGE.callGas({ action: 'checkYoutubeLinksIntegrity', limit: 15 }, 60000).then(function (r) {
-          var box = document.getElementById('v973YtIntBox');
-          if (!box) return;
-          if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi kiểm tra');
-          box.style.textAlign = 'left';
-          box.innerHTML =
-            '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
-              '<span class="pill pill-green" style="font-weight:800;">🟢 Còn sống: ' + r.alive + '</span>' +
-              '<span class="pill pill-red" style="font-weight:800;">🔴 Đã bị chủ kênh xóa/ẩn: ' + r.dead + '</span>' +
-              '<span class="pill">Tổng vừa quét: ' + r.checked + '</span>' +
-            '</div>' +
-            (r.results || []).map(function (it) {
-              var stP = it.status === 'LIVE' ? '<span class="pill pill-green">🟢 Sống</span>' : '<span class="pill pill-red">🔴 Đã ẩn/xóa trên YT (Đã bảo toàn trong MedFlow ✓)</span>';
-              return '<div class="v962-tag-art-row"><div>' + stP + ' <strong>' + MOD_01_UTILS.esc(it.title) + '</strong></div>' +
-                (it.driveUrl ? ('<a class="btn btn-sm btn-gov-drive" href="' + MOD_01_UTILS.esc(it.driveUrl) + '" target="_blank" rel="noopener">📂 Drive ↗</a>') : '') + '</div>';
-            }).join('');
-        }).catch(function (e) {
-          var box = document.getElementById('v973YtIntBox');
-          if (box) box.innerHTML = '<span style="color:#dc2626;">⚠️ ' + MOD_01_UTILS.esc(e.message) + '</span>';
+        var chCounts = {};
+        (st.cards || []).forEach(function (c) {
+          if (String(c.SourceType || '').toUpperCase().indexOf('YOUTUBE') === -1) return;
+          var ch = normalizeChannelNameClientV961(c.PlatformGroup || c.AuthorName || 'Chung');
+          chCounts[ch] = (chCounts[ch] || 0) + 1;
         });
+        var plList = (st.videoQueue || []).filter(function (q) { return q && !q.IsDeleted && String(q.Url || '').indexOf('youtu') !== -1; });
+
+        var h =
+          '<div style="font-size:13px;">' +
+            '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:10px;">' +
+              '<button type="button" class="v96-cloud-tab-btn active" data-ytchk-tab="CHANNEL">📁 Theo Kênh</button>' +
+              '<button type="button" class="v96-cloud-tab-btn" data-ytchk-tab="PLAYLIST">📋 Theo Playlist</button>' +
+              '<button type="button" class="v96-cloud-tab-btn" data-ytchk-tab="MANUAL_IDS">🔗 Link / Video ID</button>' +
+              '<button type="button" class="v96-cloud-tab-btn" data-ytchk-tab="ALL">📚 Quét Toàn Kho</button>' +
+            '</div>' +
+
+            '<div id="v982YtMode_CHANNEL" style="margin-bottom:8px;">' +
+              '<label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">Chọn Kênh YouTube trong kho cần kiểm tra link gốc:</label>' +
+              '<select id="v982YtChSel" class="select">' +
+                Object.keys(chCounts).sort().map(function (ch) { return '<option value="' + MOD_01_UTILS.esc(ch) + '">📁 ' + MOD_01_UTILS.esc(ch) + ' (' + chCounts[ch] + ' video)</option>'; }).join('') +
+              '</select>' +
+            '</div>' +
+
+            '<div id="v982YtMode_PLAYLIST" style="display:none;margin-bottom:8px;">' +
+              '<label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">Chọn Danh Sách Phát (Playlist) đã nạp trong Hàng Đợi:</label>' +
+              '<select id="v982YtPlSel" class="select">' +
+                (plList.length ? plList.map(function (q) { return '<option value="' + MOD_01_UTILS.esc(q.QueueUUID) + '">📋 ' + MOD_01_UTILS.esc(q.PlaylistTitle || q.Url) + '</option>'; }).join('') : '<option value="">(Chưa có Playlist YouTube nào trong hàng đợi)</option>') +
+              '</select>' +
+            '</div>' +
+
+            '<div id="v982YtMode_MANUAL_IDS" style="display:none;margin-bottom:8px;">' +
+              '<label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">Dán 1 hoặc nhiều Link YouTube / Video ID 11 ký tự (mỗi dòng 1 mục):</label>' +
+              '<textarea id="v982YtManualInp" class="textarea" rows="4" placeholder="https://www.youtube.com/watch?v=...\nhoặc chỉ dán ID 11 ký tự: dQw4w9WgXcQ"></textarea>' +
+            '</div>' +
+
+            '<div id="v982YtMode_ALL" style="display:none;margin-bottom:8px;">' +
+              '<div class="muted" style="font-size:12px;">Quét các video YouTube trong toàn bộ Kho Phác Đồ của bạn để xem chủ kênh có xóa/ẩn video gốc không.</div>' +
+            '</div>' +
+
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">' +
+              '<select id="v982YtLimit" class="select" style="width:auto;font-size:12px;"><option value="15">Quét 15 video</option><option value="30" selected>Quét 30 video</option><option value="60">Quét 60 video</option></select>' +
+              '<button type="button" class="btn btn-primary" id="btnV982RunYtCheck" style="font-weight:800;">🔍 Bắt Đầu Kiểm Tra Ngay</button>' +
+              '<label style="font-size:12px;cursor:pointer;margin-left:auto;"><input type="checkbox" id="chkV982OnlyDead"> Chỉ hiện video bị xóa/ẩn trên YT</label>' +
+            '</div>' +
+
+            '<div id="v973YtIntBox" class="muted" style="padding:12px;border-radius:9px;background:var(--bg-soft);border:1px solid var(--border);text-align:center;">Chọn chế độ kiểm tra ở trên rồi bấm <strong>🔍 Bắt Đầu Kiểm Tra Ngay</strong>.</div>' +
+          '</div>';
+
+        MOD_01_UTILS.modal.open('🔍 Kiểm Tra Link Video YouTube Gốc (Theo Kênh / Playlist / Link / ID)', h);
+        var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
+
+        setTimeout(function () {
+          var curMode = 'CHANNEL';
+          var lastResults = [];
+          Array.prototype.forEach.call(document.querySelectorAll('[data-ytchk-tab]'), function (tb) {
+            tb.onclick = function () {
+              curMode = this.getAttribute('data-ytchk-tab');
+              Array.prototype.forEach.call(document.querySelectorAll('[data-ytchk-tab]'), function (x) { x.classList.toggle('active', x === tb); });
+              ['CHANNEL', 'PLAYLIST', 'MANUAL_IDS', 'ALL'].forEach(function (m) {
+                var el = document.getElementById('v982YtMode_' + m);
+                if (el) el.style.display = (m === curMode) ? 'block' : 'none';
+              });
+            };
+          });
+
+          var renderRes = function (r) {
+            var box = document.getElementById('v973YtIntBox');
+            if (!box) return;
+            var onlyDead = Boolean(document.getElementById('chkV982OnlyDead') && document.getElementById('chkV982OnlyDead').checked);
+            var list = (r.results || []).filter(function (it) { return !onlyDead || it.status === 'REMOVED_OR_PRIVATE'; });
+            box.style.textAlign = 'left';
+            box.innerHTML =
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px;">' +
+                '<span class="pill pill-green" style="font-weight:800;">🟢 Còn sống: ' + r.alive + '</span>' +
+                '<span class="pill pill-red" style="font-weight:800;">🔴 Đã xóa/ẩn trên YT: ' + r.dead + '</span>' +
+                '<span class="pill">Tổng đã kiểm: ' + r.checked + '</span>' +
+              '</div>' +
+              '<div style="max-height:42vh;overflow-y:auto;">' +
+                (list.length ? list.map(function (it) {
+                  var stP = it.status === 'LIVE'
+                    ? '<span class="pill pill-green">🟢 Còn sống</span>'
+                    : (it.status === 'REMOVED_OR_PRIVATE' ? '<span class="pill pill-red">🔴 Đã ẩn/xóa trên YT</span>' : '<span class="pill pill-amber">⚠️ Không xác định</span>');
+                  var bkP = it.hasDriveBackup ? '<span class="pill pill-blue">☁️ Đã lưu an toàn trên Drive ✓</span>' : (it.inVault ? '<span class="pill pill-purple">📖 Đã có trong Kho</span>' : '<span class="pill">Chưa nạp vào Kho</span>');
+                  return '<div class="v962-tag-art-row">' +
+                    '<div style="flex:1;min-width:200px;"><div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:3px;">' + stP + bkP + '</div>' +
+                      '<strong style="font-size:13px;">' + MOD_01_UTILS.esc(it.title) + '</strong>' +
+                      '<div class="muted" style="font-size:11px;">' + MOD_01_UTILS.esc(it.channel || '') + ' • ' + MOD_01_UTILS.esc(it.videoId || '') + '</div></div>' +
+                    '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+                      '<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(it.url) + '" target="_blank" rel="noopener">🔗 YT ↗</a>' +
+                      (it.cardUuid ? ('<button type="button" class="btn btn-primary btn-sm" data-ytc-open="' + MOD_01_UTILS.esc(it.cardUuid) + '">📖 Đọc 11 Khối</button>') : '') +
+                      (it.driveUrl ? ('<a class="btn btn-sm btn-gov-drive" href="' + MOD_01_UTILS.esc(it.driveUrl) + '" target="_blank" rel="noopener">📂 Drive ↗</a>') : '') +
+                      (!it.inVault && it.status === 'LIVE' ? ('<button type="button" class="btn btn-green btn-sm" data-ytc-enq="' + MOD_01_UTILS.esc(it.url) + '">+ Nạp Bài</button>') : '') +
+                    '</div></div>';
+                }).join('') : '<div class="muted" style="text-align:center;padding:12px;">Không có video nào thuộc bộ lọc này!</div>') +
+              '</div>';
+            Array.prototype.forEach.call(box.querySelectorAll('[data-ytc-open]'), function (b) {
+              b.onclick = function () { MOD_01_UTILS.modal.close(); openExactCardInVaultV962(this.getAttribute('data-ytc-open')); };
+            });
+            Array.prototype.forEach.call(box.querySelectorAll('[data-ytc-enq]'), function (b) {
+              b.onclick = function () {
+                var u = this.getAttribute('data-ytc-enq');
+                MOD_01_UTILS.modal.close();
+                activateV8Workspace('ws_ingest', 'tab1');
+                var inp = document.getElementById('inpStream1Links');
+                if (inp) { inp.value = (inp.value.trim() ? (inp.value.trim() + '\n') : '') + u; inp.focus(); }
+                MOD_01_UTILS.toast('📥 Đã điền link vào Xưởng Nạp Bài — bấm Đưa Vào Hàng Đợi khi sẵn sàng!', 'ok');
+              };
+            });
+          };
+
+          document.getElementById('chkV982OnlyDead').onchange = function () { if (lastResults && lastResults.ok) renderRes(lastResults); };
+          document.getElementById('btnV982RunYtCheck').onclick = function () {
+            var btn = this;
+            var payload = { action: 'checkYoutubeLinksIntegrity', checkMode: curMode, limit: Number(document.getElementById('v982YtLimit').value || 30) };
+            if (curMode === 'CHANNEL') payload.channelName = (document.getElementById('v982YtChSel') && document.getElementById('v982YtChSel').value) || '';
+            else if (curMode === 'PLAYLIST') {
+              payload.queueUuid = (document.getElementById('v982YtPlSel') && document.getElementById('v982YtPlSel').value) || '';
+              if (!payload.queueUuid) return MOD_01_UTILS.toast('Chưa có Playlist nào để chọn!', 'warn');
+            } else if (curMode === 'MANUAL_IDS') {
+              var rawLines = String(document.getElementById('v982YtManualInp').value || '').split(/[\n,;]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+              if (!rawLines.length) return MOD_01_UTILS.toast('Hãy dán ít nhất 1 Link YouTube hoặc Video ID 11 ký tự!', 'warn');
+              payload.manualInputs = rawLines;
+            }
+            btn.disabled = true; btn.classList.add('v944-btn-busy'); btn.textContent = '⏳ Đang kiểm tra trực tiếp...';
+            document.getElementById('v973YtIntBox').innerHTML = '⏳ Đang đối chiếu trực tiếp với YouTube oEmbed &amp; Kho Drive của bạn...';
+            MOD_03_STORAGE.callGas(payload, 90000).then(function (r) {
+              btn.disabled = false; btn.classList.remove('v944-btn-busy'); btn.textContent = '🔍 Bắt Đầu Kiểm Tra Ngay';
+              if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi kiểm tra');
+              lastResults = r;
+              renderRes(r);
+            }).catch(function (e) {
+              btn.disabled = false; btn.classList.remove('v944-btn-busy'); btn.textContent = '🔍 Bắt Đầu Kiểm Tra Ngay';
+              document.getElementById('v973YtIntBox').innerHTML = '<span style="color:#dc2626;">⚠️ ' + MOD_01_UTILS.esc(e.message) + '</span>';
+            });
+          };
+        }, 40);
       }
 
-      // #45 FAVORITE YOUTUBE CHANNEL WATCHLIST (TAB 1)
+      // #45 V9.8.2 FAVORITE YOUTUBE CHANNEL WATCHLIST — SCAN VIDEOS -> PREVIEW & TICK -> SEND TO XƯỞNG NẠP BÀI!
       function openChannelWatchlistModalV973() {
         var loadWl = function () { var a = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get('mf973_yt_watchlist', '[]'), []); return Array.isArray(a) ? a : []; };
+
+        var renderInspectVideos = function (wlItem) {
+          var box = document.getElementById('v982WlVideosPanel');
+          if (!box) return;
+          box.style.display = 'block';
+          box.innerHTML = '<div style="padding:14px;text-align:center;">⏳ Đang lấy danh sách video mới nhất từ <strong>' + MOD_01_UTILS.esc(wlItem.name) + '</strong> (chưa nạp tự động — chờ bạn xem &amp; tick chọn)...</div>';
+          MOD_03_STORAGE.callGas({ action: 'fetchYoutubeWatchlistVideos', url: wlItem.url }, 45000).then(function (r) {
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Không lấy được danh sách video');
+            var vids = r.videos || [];
+            var drawVidList = function (onlyNew) {
+              var vis = onlyNew ? vids.filter(function (v) { return v.status === 'NEW'; }) : vids;
+              var listHost = document.getElementById('v982WlVidRowsHost');
+              if (!listHost) return;
+              listHost.innerHTML = vis.length ? vis.map(function (v) {
+                var stBadge = v.status === 'IN_VAULT'
+                  ? '<span class="pill pill-green">✅ Đã có trong Kho</span>'
+                  : (v.status === 'IN_QUEUE' ? '<span class="pill pill-amber">⏳ Đang chờ tải</span>' : '<span class="pill pill-blue" style="font-weight:800;">🆕 Video mới</span>');
+                return '<div class="v982-wl-vid-row">' +
+                  '<input type="checkbox" class="v982-wl-vcb" value="' + MOD_01_UTILS.esc(v.url) + '" ' + (v.status === 'NEW' ? 'checked' : '') + ' style="width:17px;height:17px;flex-shrink:0;cursor:pointer;">' +
+                  (v.thumbnail ? ('<img class="v982-wl-thumb" src="' + MOD_01_UTILS.esc(v.thumbnail) + '" alt="">') : '') +
+                  '<div style="flex:1;min-width:180px;">' +
+                    '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:3px;">' + stBadge + (v.published ? ('<span class="muted" style="font-size:11px;">📅 ' + MOD_01_UTILS.esc(v.published) + '</span>') : '') + '</div>' +
+                    '<div style="font-weight:800;font-size:13px;line-height:1.35;">' + MOD_01_UTILS.esc(v.title) + '</div>' +
+                  '</div>' +
+                  '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+                    '<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(v.url) + '" target="_blank" rel="noopener" title="Mở xem thử trên YouTube trước khi quyết định tick chọn">🔗 Xem YT ↗</a>' +
+                    (v.cardUuid ? ('<button type="button" class="btn btn-primary btn-sm" data-wl-open-card="' + MOD_01_UTILS.esc(v.cardUuid) + '">📖 Đọc</button>') : '') +
+                  '</div>' +
+                '</div>';
+              }).join('') : '<div class="muted" style="padding:12px;text-align:center;">Tuyệt vời — toàn bộ video mới nhất của kênh này đều đã có trong kho của bạn!</div>';
+              updateSendCnt();
+              Array.prototype.forEach.call(listHost.querySelectorAll('.v982-wl-vcb'), function (cb) { cb.onchange = updateSendCnt; });
+              Array.prototype.forEach.call(listHost.querySelectorAll('[data-wl-open-card]'), function (b) {
+                b.onclick = function () { MOD_01_UTILS.modal.close(); openExactCardInVaultV962(this.getAttribute('data-wl-open-card')); };
+              });
+            };
+            var updateSendCnt = function () {
+              var n = document.querySelectorAll('#v982WlVidRowsHost .v982-wl-vcb:checked').length;
+              var bSend = document.getElementById('btnV982WlSendPicked');
+              if (bSend) bSend.textContent = '📥 Chuyển ' + n + ' Video Đã Tick Vào Xưởng Nạp Bài';
+            };
+            box.innerHTML =
+              '<div style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1.5px solid #93c5fd;margin-top:10px;">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+                  '<div><strong style="font-size:14px;color:#1e3a8a;">📺 ' + MOD_01_UTILS.esc(r.feedTitle || wlItem.name) + '</strong> <span class="pill pill-blue">' + r.totalCount + ' video gần nhất • ' + r.newCount + ' video mới</span></div>' +
+                  '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">' +
+                    '<label style="font-size:12px;cursor:pointer;"><input type="checkbox" id="chkV982WlOnlyNew"> Chỉ hiện video mới</label>' +
+                    '<button type="button" class="btn btn-sm" id="btnV982WlTickAll">☑️ Chọn tất cả</button>' +
+                    '<button type="button" class="btn btn-sm" id="btnV982WlUntickAll">☐ Bỏ chọn</button>' +
+                    '<button type="button" class="btn btn-green btn-sm" id="btnV982WlSendPicked" style="font-weight:800;">📥 Chuyển Video Đã Tick Vào Xưởng Nạp Bài</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div id="v982WlVidRowsHost" style="max-height:42vh;overflow-y:auto;"></div>' +
+              '</div>';
+            drawVidList(false);
+            document.getElementById('chkV982WlOnlyNew').onchange = function () { drawVidList(this.checked); };
+            document.getElementById('btnV982WlTickAll').onclick = function () {
+              Array.prototype.forEach.call(document.querySelectorAll('#v982WlVidRowsHost .v982-wl-vcb'), function (cb) { cb.checked = true; });
+              updateSendCnt();
+            };
+            document.getElementById('btnV982WlUntickAll').onclick = function () {
+              Array.prototype.forEach.call(document.querySelectorAll('#v982WlVidRowsHost .v982-wl-vcb'), function (cb) { cb.checked = false; });
+              updateSendCnt();
+            };
+            document.getElementById('btnV982WlSendPicked').onclick = function () {
+              var pickedUrls = [];
+              Array.prototype.forEach.call(document.querySelectorAll('#v982WlVidRowsHost .v982-wl-vcb:checked'), function (cb) { pickedUrls.push(cb.value); });
+              if (!pickedUrls.length) return MOD_01_UTILS.toast('Hãy tick chọn ít nhất 1 video bạn muốn nạp!', 'warn');
+              MOD_01_UTILS.modal.close();
+              activateV8Workspace('ws_ingest', 'tab1');
+              var inp = document.getElementById('inpStream1Links');
+              if (inp) {
+                inp.value = pickedUrls.join('\n');
+                inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                inp.focus();
+              }
+              MOD_01_UTILS.toast('✅ Đã chuyển ' + pickedUrls.length + ' link video vào ô Luồng 1 — bấm "+ Đưa Vào Hàng Đợi" để bắt đầu tải!', 'ok');
+            };
+          }).catch(function (e) {
+            box.innerHTML = '<div class="safety-banner RED_FLAG_DANGEROUS_MYTH" style="margin-top:8px;">⚠️ ' + MOD_01_UTILS.esc(e.message) + '</div>';
+          });
+        };
+
         var renderWl = function () {
           var list = loadWl();
           var box = document.getElementById('v973WlList');
@@ -13054,19 +13535,16 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           box.innerHTML = list.length ? list.map(function (w, i) {
             return '<div class="v962-tag-art-row">' +
               '<div><strong>⭐ ' + MOD_01_UTILS.esc(w.name) + '</strong><div class="muted" style="font-size:11px;">' + MOD_01_UTILS.esc(w.url) + '</div></div>' +
-              '<div style="display:flex;gap:5px;">' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-primary btn-sm" data-wl-inspect="' + i + '" style="font-weight:800;">🔎 Xem Danh Sách Video</button>' +
                 '<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(w.url) + '" target="_blank" rel="noopener">Mở Kênh ↗</a>' +
-                '<button type="button" class="btn btn-primary btn-sm" data-wl-enq="' + i + '">+ Quét &amp; Nạp Video Mới</button>' +
                 '<button type="button" class="btn btn-red btn-sm" data-wl-del="' + i + '">✕</button>' +
               '</div></div>';
-          }).join('') : '<div class="muted" style="padding:12px;text-align:center;">Chưa ghim kênh Y khoa nào (VD: BV Nhi Đồng 1, ĐH Y Dược, Dr Nguyễn Thanh Duy...).</div>';
-          Array.prototype.forEach.call(box.querySelectorAll('[data-wl-enq]'), function (b) {
+          }).join('') : '<div class="muted" style="padding:12px;text-align:center;">Chưa ghim kênh / playlist Y khoa nào (VD: BV Nhi Đồng 1, ĐH Y Dược, Dr Nguyễn Thanh Duy...).</div>';
+          Array.prototype.forEach.call(box.querySelectorAll('[data-wl-inspect]'), function (b) {
             b.onclick = function () {
-              var w = loadWl()[Number(this.getAttribute('data-wl-enq'))];
-              if (!w) return;
-              var inp = document.getElementById('inpStream1Links'); if (inp) inp.value = w.url;
-              MOD_01_UTILS.modal.close();
-              var bAdd = document.getElementById('btnAddStream1'); if (bAdd) bAdd.click();
+              var w = loadWl()[Number(this.getAttribute('data-wl-inspect'))];
+              if (w) renderInspectVideos(w);
             };
           });
           Array.prototype.forEach.call(box.querySelectorAll('[data-wl-del]'), function (b) {
@@ -13077,21 +13555,25 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             };
           });
         };
-        MOD_01_UTILS.modal.open('⭐ Kênh Y Khoa Yêu Thích (Channel Watchlist)',
+
+        MOD_01_UTILS.modal.open('⭐ Kênh Y Khoa Yêu Thích (Watchlist — Xem & Tick Video Trước Khi Nạp)',
+          '<div class="muted" style="font-size:12px;margin-bottom:8px;">Bấm <strong>🔎 Xem Danh Sách Video</strong> chỉ hiện danh sách video để bác sĩ xem thử &amp; tick chọn — CHỈ khi bấm <strong>📥 Chuyển Vào Xưởng Nạp Bài</strong> mới đưa link sang Luồng 1!</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">' +
             '<input id="v973WlName" class="input" style="flex:1;min-width:150px;" placeholder="Tên kênh (VD: BV Nhi Đồng 1)">' +
-            '<input id="v973WlUrl" class="input" style="flex:1.6;min-width:200px;" placeholder="Link kênh / Playlist YouTube...">' +
+            '<input id="v973WlUrl" class="input" style="flex:1.6;min-width:200px;" placeholder="Link kênh (@handle) hoặc Playlist YouTube...">' +
             '<button type="button" class="btn btn-green btn-sm" id="btnV973WlAdd">+ Ghim Kênh</button>' +
-          '</div><div id="v973WlList"></div>');
+          '</div>' +
+          '<div id="v973WlList"></div>' +
+          '<div id="v982WlVideosPanel" style="display:none;"></div>');
         var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
         setTimeout(function () {
           renderWl();
           document.getElementById('btnV973WlAdd').onclick = function () {
             var nm = (document.getElementById('v973WlName').value || '').trim();
             var u = (document.getElementById('v973WlUrl').value || '').trim();
-            if (!u || u.indexOf('http') !== 0) return MOD_01_UTILS.toast('Hãy dán link kênh YouTube hợp lệ!', 'warn');
+            if (!u || u.indexOf('http') !== 0) return MOD_01_UTILS.toast('Hãy dán link kênh hoặc playlist YouTube hợp lệ!', 'warn');
             var arr = loadWl(); arr.unshift({ name: nm || u.slice(0, 35), url: u });
-            MOD_01_UTILS.ls.set('mf973_yt_watchlist', JSON.stringify(arr.slice(0, 20)));
+            MOD_01_UTILS.ls.set('mf973_yt_watchlist', JSON.stringify(arr.slice(0, 25)));
             document.getElementById('v973WlName').value = ''; document.getElementById('v973WlUrl').value = '';
             renderWl();
           };
@@ -14490,6 +14972,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bOsce) bOsce.onclick = openInteractiveOsceModalV973;
         var bWl = document.getElementById('btnV973OpenWatchlist');
         if (bWl) bWl.onclick = openChannelWatchlistModalV973;
+        var bKhoWl = document.getElementById('btnV982KhoOpenWatchlist');
+        if (bKhoWl) bKhoWl.onclick = openChannelWatchlistModalV973;
         var bSnaps = document.getElementById('btnV973LoadDriveSnaps');
         if (bSnaps) bSnaps.onclick = loadDriveBackupSnapshotsV973;
         var bKhoOsce = document.getElementById('btnV98KhoOpenOsce');
@@ -14515,7 +14999,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V9.8.1 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V9.8.2 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -14644,9 +15128,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V9.8.1 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V9.8.2 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V9.8.1</span> <strong>GĐ2 Đại Tu Doctor Brand Studio Toàn Diện:</strong> Nâng lên <strong>50 Khuôn Bài Gây "Wow" độc đáo (0 trùng lặp)</strong> chia 5 nhóm + ô lọc nhanh; thêm <strong>Preview bài Facebook/LinkedIn trực tiếp</strong> (kèm ảnh); <strong>🧬 Phân tích bài mẫu → Xuất &amp; Lưu Super Style Prompt cố định</strong> vào lựa chọn <strong>Giọng Văn Cá Nhân Của Tôi</strong>; <strong>#️⃣ Hashtag cố định nhập tay</strong> tự gắn mọi bài; <strong>Gợi ý ảnh/Infographic chỉnh sửa được → 1 nút Xuất Super Prompt hoặc Tạo Ảnh 1080px / Infographic 2 Cột / 5 Slides có Preview</strong>; <strong>🛡️ Bộ Chấm Điểm Chống Sến Live</strong> hiện rõ có thanh màu; <strong>🗓️ Lịch Đăng 30 Ngày</strong> duyệt nhiều tháng; và kiến trúc <strong>Sub-Tool Stack</strong> giúp bấm <code>Esc</code>/<code>✕</code> luôn quay về đúng màn hình Brand Studio!</li>' +
+                '<li><span class="v963-new-badge">NEW V9.8.2</span> <strong>GĐ3 Hoàn Thiện Toàn Bộ (Podcast Giọng Việt Chuẩn HD + Kiểm Tra Link YT Thông Minh + Watchlist Chọn Video):</strong> Sửa dứt điểm lỗi giọng nước ngoài đọc tiếng Việt bằng <strong>Proxy MP3 Giọng Tiếng Việt Chuẩn HD (0đ, chạy mọi máy Win 10 / Supermium / Mobile)</strong> kèm trình chọn bài theo Chuyên khoa/Kênh/Bộ sưu tập/Tag &amp; phụ đề chạy trực tiếp; nâng cấp <strong>🔍 Kiểm Tra Link YouTube Gốc</strong> theo 4 chế độ (<strong>Theo Kênh • Theo Playlist • Link/Video ID trực tiếp • Toàn kho</strong>); và nâng cấp <strong>⭐ Kênh Y Khoa Yêu Thích (Watchlist)</strong> (đặt nổi bật ở cả Tab 1 lẫn <code>⚙️ Kho</code>): bấm <strong>🔎 Xem Danh Sách Video</strong> hiện thumbnail + link xem thử + nhãn <code>🆕 Mới</code> để bác sĩ tick chọn xong mới chuyển vào Xưởng Nạp Bài!</li>' +
+                '<li><span class="v963-new-badge b-green">V9.8.1</span> <strong>GĐ2 Đại Tu Doctor Brand Studio Toàn Diện:</strong> Nâng lên <strong>50 Khuôn Bài Gây "Wow" độc đáo (0 trùng lặp)</strong> chia 5 nhóm + ô lọc nhanh; thêm <strong>Preview bài Facebook/LinkedIn trực tiếp</strong> (kèm ảnh); <strong>🧬 Phân tích bài mẫu → Xuất &amp; Lưu Super Style Prompt cố định</strong> vào lựa chọn <strong>Giọng Văn Cá Nhân Của Tôi</strong>; <strong>#️⃣ Hashtag cố định nhập tay</strong> tự gắn mọi bài; <strong>Gợi ý ảnh/Infographic chỉnh sửa được → 1 nút Xuất Super Prompt hoặc Tạo Ảnh 1080px / Infographic 2 Cột / 5 Slides có Preview</strong>; <strong>🛡️ Bộ Chấm Điểm Chống Sến Live</strong> hiện rõ có thanh màu; <strong>🗓️ Lịch Đăng 30 Ngày</strong> duyệt nhiều tháng; và kiến trúc <strong>Sub-Tool Stack</strong> giúp bấm <code>Esc</code>/<code>✕</code> luôn quay về đúng màn hình Brand Studio!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.8.0</span> <strong>GĐ1 Đại Tu Công Cụ Khoa Học &amp; Tủ Hồ Sơ 30/70:</strong> Chia Tủ Hồ Sơ <strong>30% Chuyên Khoa / 70% Danh Sách Bài</strong>; gom toàn bộ nút lẻ trên đầu bài vào 1 nút <strong>🧰 CÔNG CỤ BÀI VIẾT</strong> lớn, nền trắng chữ đậm màu sắc phân loại khoa học (hiện đầy đủ tên <code>⚡ Dò Live Model</code>); gom <strong>OSCE AI, Bảng PICO, HTML Sinh Viên &amp; Khôi Phục 7 Bản Backup Drive</strong> về đúng nút <strong>⚙️ Kho</strong>; làm <strong>Thanh Cân Nặng Khối 6 TO &amp; NỔI BẬT</strong>; bổ sung nút <strong>🔤 Từ điển viết tắt (N)</strong> (chạm trực tiếp hiện nghĩa) &amp; nâng cấp <strong>🔗 Radar Chéo Nguồn</strong> hỗ trợ tick chọn <strong>so sánh nhiều bài cùng lúc + Lưu Sổ Tay HTML</strong>!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.7.3</span> <strong>Phase 4 Hoàn Thiện Toàn Diện:</strong> Chia Tủ Hồ Sơ <strong>40% Chuyên Khoa / 60% Danh Sách Bài</strong> (xóa thanh lọc thừa), bỏ tìm trong bài không cần thiết; mở rộng <strong>🔗 Radar Cùng Chủ Đề Chéo Nguồn</strong> so chiếu cả khác kênh YouTube; thêm <strong>📘 Sổ Tay Bỏ Túi</strong>, <strong>🎓 Xuất HTML Read-Only Sinh Viên</strong> &amp; <strong>📊 Bảng PICO</strong> ngay trong Bulk Select; bổ sung <strong>🎧 Podcast Y Khoa Liên Hoàn</strong>, <strong>🖼️ Tạo Ảnh Quote 1080×1080px PNG</strong>, <strong>🎬 Kịch Bản Reels/Shorts 60s</strong>, <strong>🗓️ Lịch Đăng 30 Ngày</strong>, <strong>🛡️ Điểm Chống Sến</strong>, <strong>🩺 Phòng Thi Vấn Đáp OSCE AI</strong>, <strong>🧠 Mindmap SVG</strong>, <strong>📰 Điểm Báo Tuần</strong>, <strong>💬 Kho FAQ Bệnh Nhân</strong>, <strong>☁️ Khôi Phục 1-Click Từ 7 Bản Backup Drive</strong>, <strong>🔍 Kiểm Tra Link Gốc</strong>, <strong>⭐ Kênh Watchlist</strong> &amp; <strong>Tự chuẩn hóa tên/năm PDF trang 1</strong>!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.7.2</span> <strong>Phase 3 Bộ Công Cụ Lâm Sàng Giường Bệnh (10 Tính Năng) + 5 Nâng Cấp UX:</strong> Tiêu đề tiếng Anh tự hiện <strong>bản dịch Tiếng Việt màu xanh ngọc</strong> bên dưới; Xóa hẳn <code>📑 Nhảy nhanh</code>; Sửa kéo giãn/co cột 2 chiều mượt mà (210–660px, nhấp đúp đặt lại); Tag Cloud phóng to tỷ lệ thuận <code>12px → 28px</code>; Focus Reading ⛶ tràn <strong>100% chiều ngang màn hình</strong>; Thêm <strong>⚖️ Ô Cân Nặng BN tự nhân liều mg/kg ngay Khối 6</strong>, <strong>📄 Phiếu Dặn Dò A5</strong>, <strong>✅ Checklist đi buồng lưu mốc giờ</strong>, <strong>🦠 Ma Trận Kháng Sinh</strong>, <strong>Từ điển viết tắt tự động</strong>, <strong>🌅 Giao Ban 30s</strong>, <strong>📊 Sinh Hiệu &amp; XN Theo Tuổi</strong>, <strong>🛡️ Rx Safety Audit</strong>, <strong>💉 Bơm Tiêm Điện (µg/kg/phút ↔ mL/h) &amp; Đổi Đơn Vị</strong>, và <strong>⏱️ Đồng Hồ CPR / Sốc Phản Vệ</strong>!</li>' +
@@ -22533,7 +23018,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V9.8.1 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V9.8.2 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };

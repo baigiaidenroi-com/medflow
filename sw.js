@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v981-p2-brand50-styledna-imagepro';
+const CACHE_NAME = 'medflow-full-v982-p3-podcast-hd-watchlist-ytcheck';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
