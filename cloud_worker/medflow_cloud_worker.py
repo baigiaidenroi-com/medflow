@@ -100,9 +100,9 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "isHomeWorker": IS_HOME_WORKER,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
     "workerName": (
-        "Android Home Worker V9.6.1 (IP Viet Nam 24/7)" if IS_TERMUX
-        else ("Home Worker V9.6.1 (IP Viet Nam 24/7)" if IS_HOME_WORKER
-              else "Cloud Worker V9.6.1 (GitHub Actions + Groq Whisper)")
+        "Android Home Worker V9.8.3 (IP Viet Nam 24/7)" if IS_TERMUX
+        else ("Home Worker V9.8.3 (IP Viet Nam 24/7)" if IS_HOME_WORKER
+              else "Cloud Worker V9.8.3 (GitHub Actions + Groq Whisper)")
     ),
     "ytdlpVersion": "",
     "hasFfmpeg": True,
@@ -110,7 +110,8 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "baseDir": ("Android Termux (IP Viet Nam 24/7)" if IS_TERMUX else ("Home PC (IP Viet Nam 24/7)" if IS_HOME_WORKER else "GitHub Actions Cloud Runner (Ubuntu)")),
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.6.1...",
+    "activeQueueOwnerUid": "",
+    "activePhase": "Khoi dong Cloud Worker V9.8.3...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -227,7 +228,7 @@ def heartbeat_loop() -> None:
             send_heartbeat()
         except Exception:
             pass
-        for _ in range(8 if IS_HOME_WORKER else 12):
+        for _ in range(5 if IS_HOME_WORKER else 12):
             if STOP_HEARTBEAT:
                 break
             time.sleep(1)
@@ -313,7 +314,7 @@ def prepare_cookies() -> None:
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V9.6.1 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
+    # UU TIEN 1 (V9.8.3 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok"):
@@ -673,6 +674,8 @@ def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -
         flags += ["--extractor-args", "youtube:player_client=android_vr"]
     elif client_profile == "fallback_ios":
         flags += ["--extractor-args", "youtube:player_client=ios,web_safari"]
+    elif client_profile == "fallback_age_cookie":
+        flags += ["--extractor-args", "youtube:player_client=web_creator,tv,web"]
     elif client_profile == "fallback_tv":
         flags += ["--extractor-args", "youtube:player_client=tv,web_embedded"]
     elif client_profile == "fallback_mobile":
@@ -712,7 +715,7 @@ def is_permanent_dead_youtube_error(err_msg: str) -> bool:
 
 
 def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
-    # V9.6.1 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
+    # V9.8.3 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
     cmd = ["yt-dlp", "--no-warnings", "--ignore-errors", "--flat-playlist", "-J", "--socket-timeout", "25"]
     if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
         cmd += ["--cookies", str(COOKIE_PATH)]
@@ -903,7 +906,7 @@ def process_single_video(
         sub_file: Optional[str] = None
         transcript = ""
 
-        # 1A-0. V9.6.1 ZERO-GHOST AUTO-CLONE: Neu video da hoan tat 11 Khoi tren he thong (o tai khoan khac) va khong yeu cau tai MP4 1080p -> TU DONG nhan ban sang Kho Phac Do & Drive rieng cua user nay trong ~1.5s!
+        # 1A-0. V9.8.3 ZERO-GHOST AUTO-CLONE: Neu video da hoan tat 11 Khoi tren he thong (o tai khoan khac) va khong yeu cau tai MP4 1080p -> TU DONG nhan ban sang Kho Phac Do & Drive rieng cua user nay trong ~1.5s!
         if (not want_archive_only) and (not want_mp4) and vid:
             try:
                 cl_res = call_gas(
@@ -933,7 +936,7 @@ def process_single_video(
             except Exception as e_cl:
                 log_cmd(f"[AUTO-CLONE WARN] {str(e_cl)[:85]}")
 
-        # 1A. V9.6.1 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
+        # 1A. V9.8.3 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
         if (not want_archive_only) and vid:
             try:
                 g_res = call_gas(
@@ -958,7 +961,7 @@ def process_single_video(
             except Exception:
                 pass
 
-        # 1B. V9.6.1 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
+        # 1B. V9.8.3 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
         if (not want_archive_only) and (len(transcript.split()) < 35) and vid and ("youtube" in vurl.lower() or "youtu.be" in vurl.lower()):
             api_sub = fetch_transcript_via_api(vid)
             if api_sub and len(api_sub.split()) >= 25:
@@ -1025,19 +1028,20 @@ def process_single_video(
                 ]
             dl_lbl = "Tải MP4 1080p" if want_mp4 else "Tải Audio M4A"
             rc, err_msg = run_ytdlp_streaming(cmd_dl, dl_lbl, track_vkey=track_vkey)
-            # V9.6.1 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
+            # V9.8.3 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
             ]
             if not cands_try1 and rc != 0 and not CANCEL_REQUESTED and not SYSTEM_PAUSED:
                 tail_args = cmd_dl[len(base_ytdlp_flags()):]
-                for fb_prof, fb_ck in [
-                    ("fallback_android_vr", False),
-                    ("fallback_ios", False),
-                    ("fallback_tv", True),
-                    ("fallback_nocookie", False),
-                ]:
+                is_age_err = bool(re.search(r"confirm your age|age-restricted|inappropriate for some users", str(err_msg or ""), re.I))
+                fb_chain = (
+                    [("fallback_age_cookie", True), ("fallback_tv", True), ("fallback_android_vr", False)]
+                    if is_age_err
+                    else [("fallback_android_vr", False), ("fallback_ios", False), ("fallback_tv", True), ("fallback_nocookie", False)]
+                )
+                for fb_prof, fb_ck in fb_chain:
                     log_cmd(f"[ANTI-403 RETRY] Thu lai voi {fb_prof} cho #{order_idx}/{total_cnt}...")
                     set_active_video_progress(track_vkey, phase=f"Thử lại ({fb_prof})", pct=10)
                     cmd_fb = base_ytdlp_flags(fb_prof, use_cookie=fb_ck) + tail_args
@@ -1130,7 +1134,7 @@ def process_single_video(
                     sub_file = gen_sub_path
 
         # 3. Upload MP4 / M4A & Phu de len Google Drive
-        # V9.6.1 ASYNC UPLOAD PIPELINE: Luong 1 day file media nang sang luong up ngam -> 3 luong tai KHONG phai ngoi cho!
+        # V9.8.3 ASYNC UPLOAD PIPELINE: Luong 1 day file media nang sang luong up ngam -> 3 luong tai KHONG phai ngoi cho!
         drive_media_url = ""
         drive_sub_url = ""
         deferred_media_job: Optional[Dict[str, str]] = None
@@ -1336,19 +1340,72 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
         return False
 
     log_cmd(f"=== BAT DAU TASK [{stream_type}]: {url} ===")
+    pl_title_hint = str(task.get("PlaylistTitle") or url).strip()
     set_hb(
         isBusy=True,
         activeQueueUuid=qid,
-        activePhase="Buoc 2/5: Dang quet danh sach Playlist...",
+        activeQueueOwnerUid=owner_uid,
+        activePhase=f"Bước 2/5: Đang chuẩn bị & quét danh sách '{pl_title_hint[:45]}'...",
         activeStepNum=2,
         activePercent=12,
         activeNote=url[:80],
     )
+    probe_vkey = f"probe_{qid}"
+    set_active_video_progress(
+        probe_vkey,
+        id="probe",
+        queueUuid=qid,
+        orderIdx=0,
+        totalCnt=0,
+        title=pl_title_hint[:70],
+        ownerUid=owner_uid,
+        phase="🔍 Đang đồng bộ & kiểm tra danh sách video...",
+        pct=12,
+        downloadedMb=0.0,
+        totalMb=0.0,
+        speed="Termux 24/7",
+        eta="~5s",
+    )
+    try:
+        send_heartbeat()
+    except Exception:
+        pass
 
     comp_res = call_gas({"action": "getCompletedVideoIds", "workerRole": "MEDFLOW_WORKER", "ownerUserId": owner_uid}, timeout=45)
     completed_map = comp_res.get("completedMap") or {}
 
-    pl_title, pl_channel, entries = probe_playlist_entries(url)
+    # V9.8.3 FAST-RESUME: Neu Playlist da tung duoc quet & chi con 1 vai video PENDING/ERROR -> BO QUA buoc --flat-playlist 20 giay, vao tai NGAY trong 0.5s!
+    cached_entries: List[Dict[str, Any]] = []
+    try:
+        prev_raw_arr = json.loads(str(task.get("PlaylistItemsJson") or "[]"))
+        if isinstance(prev_raw_arr, list) and len(prev_raw_arr) >= 2:
+            has_done = any(isinstance(pi, dict) and pi.get("status") in ("DONE", "SKIPPED") for pi in prev_raw_arr)
+            has_pend = any(isinstance(pi, dict) and pi.get("status") not in ("DONE", "SKIPPED") for pi in prev_raw_arr)
+            if has_done and has_pend:
+                for pi in prev_raw_arr:
+                    if not isinstance(pi, dict):
+                        continue
+                    vid_c = str(pi.get("id") or "").strip()
+                    u_c = str(pi.get("url") or (f"https://www.youtube.com/watch?v={vid_c}" if len(vid_c) == 11 else "")).strip()
+                    if u_c:
+                        cached_entries.append({
+                            "id": vid_c,
+                            "url": u_c,
+                            "title": str(pi.get("title") or vid_c or u_c),
+                            "duration": 0,
+                            "channel": pl_title_hint,
+                        })
+    except Exception:
+        cached_entries = []
+
+    if cached_entries:
+        pl_title = pl_title_hint
+        pl_channel = pl_title_hint
+        entries = cached_entries
+        log_cmd(f"[FAST-RESUME] Bo qua quet lai {len(entries)} video — bat dau tai ngay cac video con thieu ✓")
+    else:
+        pl_title, pl_channel, entries = probe_playlist_entries(url)
+    clear_active_video_progress(probe_vkey)
     if not entries:
         call_gas({
             "action": "updateVideoTaskProgress",
@@ -1526,7 +1583,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             "status": "PROCESSING",
             "items": pl_items,
             "cardUuid": last_card_uuid,
-            "currentStep": f"Turbo V9.6.1: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
+            "currentStep": f"Turbo V9.8.3: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
             "progressPercent": pct_after,
             "etaText": f"Con {max(0, total - done_count)} vid",
         }, retries=1)
@@ -1650,14 +1707,14 @@ def main() -> None:
         return
 
     log_cmd(
-        f"=== MEDFLOW V9.6.1 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
+        f"=== MEDFLOW V9.8.3 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
         f"| aria2c={'ON-8X' if HAS_ARIA2 else 'OFF'} | PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ==="
     )
 
     hb_thread = threading.Thread(target=heartbeat_loop, daemon=True)
     hb_thread.start()
 
-    # V9.6.1 AUTO-RECONNECT & AUTO-RESUME: Khi Termux vua bat lai -> tu dong mo khoa & Resume toan bo video/AI dang do!
+    # V9.8.3 AUTO-RECONNECT & AUTO-RESUME: Khi Termux vua bat lai -> tu dong mo khoa & Resume toan bo video/AI dang do!
     if IS_HOME_WORKER:
         try:
             ar_res = call_gas(
@@ -1775,7 +1832,7 @@ def main() -> None:
                 with STATE_LOCK:
                     ACTIVE_VIDEOS.clear()
                     HEARTBEAT_STATE["activeVideos"] = []
-                set_hb(isBusy=False, activeQueueUuid="", activePhase="Vừa xong lô — đang nhận bài tiếp theo...")
+                set_hb(isBusy=False, activeQueueUuid="", activeQueueOwnerUid="", activePhase="Vừa xong lô — đang nhận bài tiếp theo...")
                 try:
                     send_heartbeat()
                 except Exception:

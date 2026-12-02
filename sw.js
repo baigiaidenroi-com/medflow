@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v982-p3-podcast-hd-watchlist-ytcheck';
+const CACHE_NAME = 'medflow-full-v983-priority-top-live-progress-fast-resume';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
