@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v980-p1-cleantools-3070-crossmulti';
+const CACHE_NAME = 'medflow-full-v981-p2-brand50-styledna-imagepro';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
