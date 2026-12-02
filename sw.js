@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v990-p1-clean-drawer-mobile-popup-tags';
+const CACHE_NAME = 'medflow-full-v991-p2-multiselect-aisynth-handbook';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
