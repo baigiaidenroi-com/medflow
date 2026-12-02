@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.6.3 PRO — Fix Khối 2 Sạch 100%, Nâng Cấp Full Kho Ghi Đè Drive & Cẩm Nang Ẩn Trong Kỹ Thuật + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.6.4 PRO — Cẩm Nang End-User Cho Bác Sĩ Lớn Tuổi, Ẩn/Hiện Kỹ Thuật & Fix Resume All + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -3197,6 +3197,51 @@
     }
     body.theme-dark .v963-guide-ex { background: #064e3b; color: #d1fae5; }
 
+  
+    /* === V9.6.4 PRO: SENIOR-DOCTOR-FIRST END-USER GUIDE + UNHIDE TECHNICAL SECTION === */
+    .v964-guide-top-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 800;
+      border: 1.5px solid #10b981; background: #ecfdf5; color: #065f46;
+      cursor: pointer; transition: .14s; white-space: nowrap;
+    }
+    .v964-guide-top-btn:hover { background: #059669; color: #fff; border-color: #047857; }
+    body.theme-dark .v964-guide-top-btn { background: #064e3b; color: #a7f3d0; border-color: #10b981; }
+    @media (max-width: 860px) { .v964-guide-top-btn { padding: 4px 8px !important; font-size: 12px !important; min-height: 32px !important; } }
+    @media (max-width: 520px) { .v964-guide-lbl { display: none !important; } }
+
+    .v964-senior-banner {
+      background: linear-gradient(135deg, #f0fdf4, #eff6ff);
+      border: 2px solid #34d399; border-left: 6px solid #059669;
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+      font-size: 14.5px; line-height: 1.65; color: #0f172a;
+    }
+    body.theme-dark .v964-senior-banner { background: #064e3b !important; border-color: #10b981 !important; color: #ecfdf5 !important; }
+    .v964-senior-tips {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px;
+    }
+    .v964-senior-tip-card {
+      background: #fff; border: 1.5px solid #a7f3d0; border-radius: 9px; padding: 9px 11px;
+      font-size: 13.5px; line-height: 1.5; color: #0f172a;
+    }
+    body.theme-dark .v964-senior-tip-card { background: #0f172a; border-color: #059669; color: #e2e8f0; }
+    .v964-eu-tbl { width: 100%; border-collapse: collapse; margin: 8px 0 10px; font-size: 13.5px; line-height: 1.55; }
+    .v964-eu-tbl th {
+      background: #eff6ff; color: #1e3a8a; text-align: left; padding: 8px 9px;
+      border: 1px solid #bfdbfe; font-weight: 800; font-size: 13px;
+    }
+    .v964-eu-tbl td { padding: 8px 9px; border: 1px solid var(--border); vertical-align: top; }
+    .v964-eu-tbl tr:nth-child(even) td { background: rgba(248,250,252,0.75); }
+    body.theme-dark .v964-eu-tbl th { background: #1e293b; color: #93c5fd; border-color: #3b82f6; }
+    body.theme-dark .v964-eu-tbl tr:nth-child(even) td { background: rgba(30,41,59,0.45); }
+    .v964-tech-toggle-bar {
+      margin-top: 16px; padding: 11px 14px; border-radius: 11px;
+      border: 1.5px dashed #94a3b8; background: var(--bg-soft);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .v964-tech-wrap { display: none; margin-top: 10px; }
+    .v964-tech-wrap.open { display: block; }
+
   </style>
 </head>
 <body>
@@ -3207,7 +3252,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.6.3 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.6.4 PRO</span></div>
         </div>
       </div>
     </div>
@@ -3236,6 +3281,7 @@
           data-tip-what="Tự động phóng to chữ đọc lên 19px, giãn dòng 1.84, nền giấy kem chống lóa võng mạc (#FFFDF7) và nút bấm to dễ bấm.">👓 <span class="tseg-lbl">BS Lớn Tuổi</span></button>
       </div>
 
+      <button type="button" class="v964-guide-top-btn" id="btnOpenUserGuideTopBarV964" title="Mở Cẩm Nang Hướng Dẫn Sử Dụng Chi Tiết Cho Bác Sĩ (Chữ To, Dễ Hiểu, Có Ví Dụ)">📘 <span class="v964-guide-lbl">Hướng Dẫn</span></button>
       <button type="button" class="v962-vmap-top-btn" id="btnOpenVisualMapTopBarV962" title="Mở Bản Đồ Kho Tri Thức Trực Quan (Xem toàn bộ bài theo Nguồn — 1 chạm nhảy thẳng bài 11 Khối)">🗺️ <span class="v962-vmap-lbl">Bản Đồ Kho</span></button>
       <button type="button" class="v951-drive-top-btn" id="btnOpenUnifiedDriveHubTop" title="Mở Cây Thư Mục Google Drive 10 Nhánh Khoa Học &amp; Đồng Bộ 100% Dữ Liệu">📂 <span class="v952-drv-lbl">Drive</span></button>
       <button type="button" class="v8-sys-btn" id="btnShowTopRadar" style="display:none;background:var(--primary-soft);border-color:var(--primary);color:var(--primary);" data-tip-title="📡 Hiện Lại Thanh Radar Tác Vụ Live Cố Định" data-tip-what="Mở lại dải Radar 6 ô tác vụ ở mép trên để theo dõi tải video, Whisper, AI &amp; Drive.">📡 Radar</button>
@@ -4643,7 +4689,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.6.3 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.6.4 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -5358,7 +5404,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.6.3 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.6.4 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -5405,7 +5451,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.6.3_FULL_UPGRADE_AUTOBACKUP_HIDDEN_GUIDE',
+      BUILD_ID: 'MEDFLOW_V9.6.4_SENIOR_DOCTOR_GUIDE_RESUME_FIX',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -7824,8 +7870,16 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               if (ist === 'PENDING' || ist === 'DOWNLOADING' || ist === 'TRANSCRIBING') remVids++;
             });
           } else {
-            unprobedLists++;
-            remVids += Math.max(1, Number(q.TotalVideos || 1));
+            var mRemTxt = String(q.CurrentStep || '').match(/Con\s+(\d+)\s*vid/i) || String(q.EtaText || '').match(/Con\s+(\d+)\s*vid/i);
+            var mDoneTot = String(q.CurrentStep || '').match(/Xong\s+(\d+)\s*\/\s*(\d+)/i);
+            if (mRemTxt) {
+              remVids += Math.max(1, Number(mRemTxt[1]));
+            } else if (mDoneTot) {
+              remVids += Math.max(1, Number(mDoneTot[2]) - Number(mDoneTot[1]));
+            } else {
+              unprobedLists++;
+              remVids += Math.max(1, Number(q.TotalVideos || 1));
+            }
           }
         });
         return {
@@ -11723,105 +11777,150 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
       function buildHiddenUserGuideHtmlV963() {
         return (
-          '<div class="v963-guide-hero">' +
+          /* ===================== PHẦN 1 (TRÊN CÙNG): HƯỚNG DẪN END-USER / BÁC SĨ LỚN TUỔI ===================== */
+          '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
-              '<strong style="font-size:16px;color:#1e1b4b;">📘 CẨM NANG SỬ DỤNG CHI TIẾT MEDFLOW STUDIO V9.6.3 PRO <span class="v963-new-badge">NEW V9.6.3</span></strong>' +
-              '<span class="pill pill-purple" style="font-weight:800;">Tổng quan: Topbar + 6 Ngăn Chính + Trung Tâm Kỹ Thuật</span>' +
+              '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V9.6.4 PRO</span>' +
             '</div>' +
-            '<div style="font-size:12.5px;line-height:1.6;">' +
-              '<strong>🆕 CÓ GÌ MỚI &amp; NỔI BẬT TRONG BẢN V9.6.3 PRO (TỰ ĐỘNG CẬP NHẬT MỖI PHIÊN BẢN):</strong>' +
-              '<ul style="margin:5px 0 0 18px;padding:0;">' +
-                '<li><span class="v963-new-badge">NEW</span> <strong>Nâng Cấp Full 11 Khối + Tự Ghi Đè Drive Hàng Loạt:</strong> Chạy lại toàn bộ 11 Khối (kèm Khối 2 bóc sâu 4–6 gạch đầu dòng/mốc) cho các bài sơ sài cũ và <strong>tự động ghi đè lên đúng tệp cũ trên Google Drive</strong> (giữ nguyên Link, 0 tạo file trùng, tự cập nhật Excel &amp; Super Brain).</li>' +
-                '<li><span class="v963-new-badge">NEW</span> <strong>Sao Lưu Snapshot Toàn Kho Tự Động Hàng Ngày (Auto-Backup):</strong> Tự sao lưu toàn bộ Kho Phác Đồ + Hàng đợi vào <code>00_TONG_HOP_TOAN_KHO / BACKUP_SNAPSHOTS</code> (giữ 7 bản mới nhất) + nút bấm sao lưu tức thì 1-Click.</li>' +
-                '<li><span class="v963-new-badge">NEW</span> <strong>Khối 2 Sạch 100%:</strong> Xóa sạch dấu gạch <code>-</code> thừa và chấm <code>•</code> rỗng; tự nhận cả dạng <code>[00:00 - 03:00]</code> lẫn <code>Phần 1 (00:00 - 12:00):</code> với tiêu đề IN ĐẬM và gạch đầu dòng KHÔNG IN ĐẬM; quét sạch <code>###</code>, <code>**</code>, LaTeX <code>$&gt; 5\\text{ cm}$</code>.</li>' +
-                '<li><span class="v963-new-badge">NEW</span> <strong>Doctor Personal Brand Studio (15 Khuôn Độc Đáo) + Chuỗi 7 Ngày FB:</strong> Tạo bài giáo dục sức khỏe FB/LinkedIn/Threads thông minh, chống sến bán hàng, học phong cách riêng, lưu vào nhánh Drive <code>10_BAI_DANG_MXH_THUONG_HIEU</code>.</li>' +
-                '<li><span class="v963-new-badge">NEW</span> <strong>Tag Cloud Song Ngữ Chuẩn 1:1 (100% Việt Có Dấu ↔ 100% Pure English) + Popup Bài Theo Tag:</strong> Bấm bất kỳ Tag nào là bật ngay Popup liệt kê toàn bộ bài liên quan.</li>' +
-                '<li><span class="v963-new-badge">NEW</span> <strong>Bản Đồ Kho trên Topbar + Nhãn Năm (📅 2025/2026) + Speed Round 10 Giây + Watchdog Termux 20 Phút (Email/Telegram) + Termux Tự Kết Nối &amp; Tự Resume 100%.</strong></li>' +
-              '</ul>' +
+            '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
+            '<div class="v964-senior-tips">' +
+              '<div class="v964-senior-tip-card"><strong>1. Chữ nhỏ khó đọc?</strong><br>Bấm nút <strong>👓 BS Lớn Tuổi</strong> ở góc trên phải → Chữ tự phóng to lên 19px, nền màu giấy kem dịu mắt ngay lập tức.</div>' +
+              '<div class="v964-senior-tip-card"><strong>2. Ngại gõ bàn phím?</strong><br>Bấm biểu tượng Micro <strong>🎙️</strong> ở ô Tìm kiếm hoặc Trợ Lý AI rồi <strong>nói bằng tiếng Việt</strong> (VD: "Sốc phản vệ") → Máy tự tìm bài.</div>' +
+              '<div class="v964-senior-tip-card"><strong>3. Mỏi mắt hoặc đang đi buồng gấp?</strong><br>Bấm <strong>🔊 Nghe 60s</strong> để máy đọc to phác đồ, hoặc bấm <strong>⚡ Speed Round</strong> để chỉ xem đúng Chẩn đoán – Liều – Cờ đỏ.</div>' +
             '</div>' +
           '</div>' +
-          '<div style="margin-bottom:10px;"><input type="search" id="v963GuideSearchInp" class="input" placeholder="🔍 Gõ tên nút, tên tab hoặc chức năng cần tra (VD: Post FB, Tag Cloud, Drive, Resume, Speed Round)..."></div>' +
 
+          '<div style="margin-bottom:10px;"><input type="search" id="v963GuideSearchInp" class="input" style="font-size:14px;padding:9px 12px;" placeholder="🔍 Bác sĩ muốn tìm nút nào? Gõ vào đây (VD: tìm bệnh, lưu Drive, viết bài FB, tính liều, tải video)..."></div>' +
+
+          /* --- MỤC 0: THANH TRÊN CÙNG --- */
           '<details class="v963-guide-sec" open>' +
-            '<summary><span>🧭 PHẦN 0: THANH TOPBAR TRÊN CÙNG, RADAR 6 Ô &amp; THANH TIẾN ĐỘ (HIỆN Ở MỌI TRANG)</span><span class="pill pill-blue">8 nút chính</span></summary>' +
+            '<summary><span>🧭 1. THANH ĐIỀU KHIỂN TRÊN CÙNG (LUÔN HIỆN Ở MỌI TRANG)</span><span class="pill pill-blue">8 nút hay dùng nhất</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<table class="v963-guide-tbl"><thead><tr><th>Nút / Khu vực</th><th>Chức năng &amp; Khi bấm sẽ làm gì?</th></tr></thead><tbody>' +
-                '<tr><td><strong>☰ (Góc trên trái)</strong></td><td>Thu gọn hoặc mở rộng cột menu 6 ngăn bên trái (phím tắt <code>Alt+S</code>). Trên điện thoại có sẵn thanh điều hướng đáy 5 nút.</td></tr>' +
-                '<tr><td><strong>Ô Tìm Kiếm (🔍 + 🎙️ + Ctrl+K)</strong></td><td>Gõ hoặc đọc bằng giọng nói tiếng Việt tên bệnh, thuốc, triệu chứng, mã ICD-10 → mở bài ngay trong &lt;1 giây.</td></tr>' +
-                '<tr><td><strong>☀️ Chuẩn | 🌙 Tối | 👓 BS Lớn Tuổi</strong></td><td>Chuyển 3 chế độ hiển thị: Sáng ban ngày, Tối trực đêm chống chói, hoặc Chữ to 19px nền kem chống lóa.</td></tr>' +
-                '<tr><td><strong>🗺️ Bản Đồ Kho</strong> <span class="v963-new-badge">NEW</span></td><td>Bấm ở bất kỳ đâu (PC &amp; Mobile) để mở Bản Đồ toàn kho phân theo Nguồn/Kênh (đã tự gộp kênh trùng <code>@handle</code>), bấm <code>Đọc 11 Khối</code> nhảy thẳng đúng bài đó.</td></tr>' +
-                '<tr><td><strong>📂 Drive</strong> <span class="v963-new-badge">NEW</span></td><td>Mở Kho Google Drive Thống Nhất 11 Nhánh (<code>00</code> → <code>10</code>), xem % đồng bộ, mở từng thư mục hoặc bấm <code>⚡ Đồng Bộ Ngay Bài Thiếu</code>.</td></tr>' +
-                '<tr><td><strong>📡 Radar &amp; Thanh Tiến Độ Mảnh 28px</strong></td><td>Theo dõi trực tiếp số danh sách &amp; video đang chạy (<code>📋 X DS • 🔥 Y tải • ⏳ Z vid</code>). Bấm từng ô (1. Tải Video, 2. Whisper, 3. Video Lỗi, 4. Chờ AI, 5. Drive, 6. FB Cách Ly) để nhảy thẳng nơi xử lý. Có sẵn <code>▶ Resume</code> &amp; <code>✕ Hủy</code>.</td></tr>' +
-                '<tr><td><strong>👤 Tài khoản &amp; ⚙️ Hệ Thống</strong></td><td>Đổi mật khẩu, đăng xuất, kết nối Google Drive riêng, báo sự cố cho Admin và mở chính trang Hướng Dẫn Chi Tiết này.</td></tr>' +
-              '</tbody></table>' +
-              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Đang ở Tab Trợ Lý AI muốn tra nhanh toàn bộ bài về Siêu âm tim trong kênh Dr Nguyễn Thanh Duy → bấm ngay <strong>🗺️ Bản Đồ Kho</strong> trên Topbar → gõ "Hở van" → bấm <strong>📖 Đọc 11 Khối</strong> là mở thẳng bài không cần tìm lại.</div>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:20%;">Tên Nút</th><th style="width:24%;">Công Dụng</th><th style="width:28%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:28%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>☰ (Góc trên trái)</strong></td><td>Mở hoặc đóng thanh danh mục 6 ngăn bên trái.</td><td>Cột menu bên trái thu gọn lại giúp phần chữ đọc phác đồ rộng rãi hơn; bấm lại sẽ hiện ra.</td><td>Đang đọc bảng liều thuốc dài trên laptop → bấm <strong>☰</strong> để bảng giãn rộng dễ nhìn.</td></tr>' +
+                '<tr><td><strong>Ô Tìm Kiếm (🔍 + 🎙️)</strong></td><td>Tìm cực nhanh mọi bài bệnh học, tên thuốc, triệu chứng hoặc mã bệnh ICD-10.</td><td>Vừa gõ (hoặc bấm 🎙️ nói) là danh sách bài liên quan thả xuống ngay bên dưới; bấm vào 1 dòng là mở thẳng bài đó.</td><td>Gặp bé sốt cao co giật → bấm <strong>🎙️</strong> nói "sốt xuất huyết" hoặc gõ <code>A97</code> → chọn bài đầu tiên để mở trong 1 giây.</td></tr>' +
+                '<tr><td><strong>☀️ Chuẩn / 🌙 Tối / 👓 BS Lớn Tuổi</strong></td><td>Đổi màu nền và cỡ chữ toàn ứng dụng.</td><td><strong>Chuẩn:</strong> nền sáng ban ngày; <strong>Tối:</strong> nền đen trực đêm không chói mắt; <strong>BS Lớn Tuổi:</strong> chữ to 19px, nền kem chống mỏi mắt.</td><td>2 giờ sáng trực cấp cứu → bấm <strong>🌙 Tối</strong>; cần đọc bài dài mà ngại đeo kính → bấm <strong>👓 BS Lớn Tuổi</strong>.</td></tr>' +
+                '<tr><td><strong>📘 Hướng Dẫn</strong> <span class="v963-new-badge">NEW</span></td><td>Mở ngay cuốn cẩm nang hướng dẫn chi tiết này bất kỳ lúc nào.</td><td>Hiện cửa sổ hướng dẫn chữ to có ô tìm kiếm và ví dụ cho từng nút.</td><td>Quên cách gửi bài Facebook hoặc cách tính liều Nhi → bấm <strong>📘 Hướng Dẫn</strong> tra lại trong 5 giây.</td></tr>' +
+                '<tr><td><strong>🗺️ Bản Đồ Kho</strong> <span class="v963-new-badge">NEW</span></td><td>Xem toàn cảnh tất cả bài giảng hiện có, chia gọn theo từng Kênh/Nguồn.</td><td>Hiện bảng tổng hợp có ô tìm kiếm; mỗi bài có nút <strong>Đọc 11 Khối</strong>, <strong>In Word Drive</strong> và <strong>Ôn 5p</strong>.</td><td>Muốn xem kênh "Dr Nguyễn Thanh Duy" đã tải được bao nhiêu bài → bấm <strong>🗺️ Bản Đồ Kho</strong>, bấm <strong>Đọc 11 Khối</strong> ở bài muốn xem.</td></tr>' +
+                '<tr><td><strong>📂 Drive</strong></td><td>Mở trực tiếp kho Google Drive lưu toàn bộ tệp Word, PDF, Audio, Excel của riêng bác sĩ.</td><td>Hiện 11 ngăn thư mục đánh số từ <code>00</code> đến <code>10</code>, báo tỷ lệ đã lưu Drive (%) và nút <strong>Mở Drive ↗</strong> từng ngăn.</td><td>Cần lấy file Word in giấy mang đi giao ban → bấm <strong>📂 Drive</strong> → bấm <strong>Mở Drive ↗</strong> ở ngăn <code>01</code> hoặc <code>05</code>.</td></tr>' +
+                '<tr><td><strong>📡 Radar &amp; Thanh Tiến Độ Mảnh</strong></td><td>Xem máy có đang tải video hay chạy AI không (hiện số danh sách &amp; số video còn lại).</td><td>Hiện 6 ô đèn trạng thái (Tải Video, Bóc Băng, Video Lỗi, Chờ AI, Drive, FB) kèm nút <strong>▶ Resume</strong> (chạy tiếp) và <strong>✕ Hủy</strong>.</td><td>Thấy ô <strong>3. Video Lỗi</strong> báo màu đỏ → bấm thẳng vào ô đó là nhảy ngay tới danh sách video lỗi để bấm tải lại.</td></tr>' +
+                '<tr><td><strong>👤 Tên Tài Khoản &amp; ⚙️ Hệ Thống</strong></td><td>Đổi mật khẩu, đăng xuất, báo lỗi cho Quản trị viên hoặc mở phần cài đặt.</td><td>Bấm tên tài khoản để đổi mật khẩu/đăng xuất; bấm <strong>⚙️</strong> để xem trạng thái hệ thống hoặc gửi tin báo lỗi cho Admin.</td><td>Dùng máy tính bệnh viện xong → bấm <strong>👤 Tên tài khoản → Đăng xuất</strong> để bảo mật kho tài liệu cá nhân.</td></tr>' +
+              '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
+          /* --- MỤC 2: NGĂN 1 — KHO PHÁC ĐỒ --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>📖 NGĂN 1: KHO PHÁC ĐỒ (TỦ HỒ SƠ Y KHOA &amp; TRÌNH ĐỌC 11–12 KHỐI)</span><span class="pill pill-purple">7 Subtabs • 15 Khuôn Post FB</span></summary>' +
+            '<summary><span>📖 2. NGĂN 1: KHO PHÁC ĐỒ (THƯ VIỆN BÀI GIẢNG 11–12 KHỐI &amp; XUẤT BẢN POST FB)</span><span class="pill pill-purple">7 Thẻ đọc • Tag Cloud • 15 Khuôn FB</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<table class="v963-guide-tbl"><thead><tr><th>Khu vực / Nút bấm</th><th>Chức năng &amp; Thao tác thực tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>Cột trái — Tủ Hồ Sơ</strong></td><td>4 chế độ: <code>Theo Nguồn</code>, <code>Chuyên Khoa</code> (18 khoa), <code>📢 Đã Có Post FB</code> <span class="v963-new-badge">NEW</span>, <code>★ Ghim</code>. Bài đang đọc phát sáng viền xanh, bài đã viết Post FB tô nền xanh ngọc, luôn gắn nhãn năm <code>📅 2025/2026</code> <span class="v963-new-badge">NEW</span>.</td></tr>' +
-                '<tr><td><strong>🏷️ Tag Cloud (VN/EN)</strong> <span class="v963-new-badge">NEW</span></td><td>Bấm mở bản đồ Tag song ngữ 2 tab (100% Tiếng Việt có dấu &amp; 100% Pure English). Bấm bất kỳ Tag nào (trong Tag Cloud, thẻ bài hoặc đầu bài) sẽ <strong>bật Popup liệt kê toàn bộ bài thuộc Tag đó</strong> để mở đọc hoặc tạo Post FB.</td></tr>' +
-                '<tr><td><strong>⊞ Toàn MH</strong> <span class="v963-new-badge">NEW</span></td><td>Mở Popup Lưới Toàn Màn Hình duyệt hàng nghìn bài (sắp xếp theo Nguồn #01→#N, Năm mới nhất, Điểm Y khoa, A→Z; lọc theo YouTube/PDF/FB, Đã có Post FB, Chưa duyệt Super Brain). Phím tắt PC: <code>F</code> mở Toàn MH, <code>T</code> mở Tag Cloud, <code>J/K</code> chuyển bài.</td></tr>' +
-                '<tr><td><strong>📢 Xuất Bản Post FB</strong> <span class="v963-new-badge">NEW</span></td><td>Mở <strong>Doctor Brand Studio (15 khuôn giáo dục độc đáo)</strong> tạo bài FB / LinkedIn / Threads hài hước thông minh (cấm sến bán hàng), sinh 3 Hook A/B/C, học phong cách riêng, lưu Drive nhánh <code>10_BAI_DANG_MXH_THUONG_HIEU</code>.</td></tr>' +
-                '<tr><td><strong>🧠 Duyệt Super Brain • 📂 Vị Trí Drive • 🗑️ Xóa Sạch</strong></td><td>Bộ 3 nút quản trị chuẩn trên mọi bài: Phê duyệt đưa vào Não bộ RAG AI; Xem sơ đồ cây vị trí lưu thật trên Drive + mở Word/Audio/Excel; Xóa tận gốc 0 dấu vết khỏi App, Sheets, Drive &amp; Super Brain.</td></tr>' +
-                '<tr><td><strong>⚡ Speed Round</strong> <span class="v963-new-badge">NEW</span></td><td>Bật chế độ đi buồng 10 giây: ẩn lý thuyết dài, chỉ hiện đúng 3 khối <strong>Khối 5 (Chẩn đoán), Khối 6 (Liều thuốc), Khối 7 (Chống chỉ định &amp; Cờ đỏ tô đỏ đậm)</strong>.</td></tr>' +
-                '<tr><td><strong>7 Subtabs (Đúng thứ tự 1→11)</strong></td><td><code>Khối 1–3</code> → <code>Khối 4–7</code> → <code>Khối 8–9</code> → <code>Khối 10–11 (OSCE &amp; Flashcard)</code> → <code>🎓 Feynman</code> → <code>🔬 15 Nguồn</code> → <code>📄 Word / Anki</code>. Từng khối có nút <strong>📋 Copy</strong> 1 chạm <span class="v963-new-badge">NEW</span> và <strong>✨ AI Làm Sâu</strong>.</td></tr>' +
-                '<tr><td><strong>⋯ Bảo Trì Kho (6 công cụ)</strong></td><td>Gồm: <strong>🚀 Nâng Cấp Full 11 Khối &amp; Ghi Đè Drive Hàng Loạt</strong> <span class="v963-new-badge">NEW</span>, <strong>💾 Sao Lưu Snapshot Toàn Kho</strong> <span class="v963-new-badge">NEW</span>, Đồng bộ Drive, Cập nhật ngày/thời lượng YT, Chuẩn hóa 18 Chuyên khoa, Làm mới Mục lục All Links, Dọn rác Chờ AI.</td></tr>' +
-              '</tbody></table>' +
-              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Thấy 20 bài Siêu âm tim cũ có Khối 2 hơi ngắn → bấm <strong>⋯ Bảo Trì Kho → 🚀 Nâng Cấp Full 11 Khối &amp; Ghi Đè Drive</strong> → chọn "Chỉ các bài Khối 2 sơ sài" → bấm chạy: App tự bóc sâu lại toàn bộ và tự ghi đè đè sạch lên file cũ trên Google Drive.</div>' +
+              '<p style="margin:0 0 6px;">Đây là <strong>ngăn chính để đọc, học và tra cứu bệnh học</strong>. Màn hình chia 2 cột: <strong>Cột trái là Tủ Hồ Sơ chọn bài</strong>, <strong>Cột phải là Nội dung chi tiết bài đang mở</strong>.</p>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:20%;">Nút / Tab</th><th style="width:24%;">Công Dụng</th><th style="width:28%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:28%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>Theo Nguồn / Chuyên Khoa / 📢 Đã Có Post FB / ★ Ghim</strong></td><td>Chuyển cách phân nhóm danh sách bài ở cột trái.</td><td>Danh sách cột trái đổi theo Kênh YouTube/Tài liệu, hoặc theo 18 Chuyên khoa, hoặc chỉ hiện bài đã viết Post FB (tô nền xanh ngọc), hoặc bài đã ghim sao.</td><td>Muốn đọc riêng các bài Tim Mạch → bấm <strong>Chuyên Khoa → Nội Tim Mạch</strong>; cây thư mục tự gập gọn để hiện rõ hàng loạt bài bên dưới.</td></tr>' +
+                '<tr><td><strong>🏷️ Tag Cloud (VN/EN)</strong> <span class="v963-new-badge">NEW</span></td><td>Tra cứu chéo mọi bài theo từ khóa chủ đề song ngữ (Tiếng Việt chuẩn &amp; Tiếng Anh Y khoa).</td><td>Mở bảng 2 thẻ (<strong>🇻🇳 Tiếng Việt</strong> và <strong>🇬🇧 English</strong>). Bấm bất kỳ Tag nào → <strong>bật ngay cửa sổ liệt kê toàn bộ bài cùng chủ đề đó</strong> để bấm đọc.</td><td>Đang tìm mọi tài liệu liên quan đến Van Hai Lá → bấm <strong>🏷️ Tag Cloud → #Hở Van Hai Lá</strong> (hoặc <code>#Mitral Regurgitation</code>) → hiện đủ tất cả bài liên quan.</td></tr>' +
+                '<tr><td><strong>⊞ Toàn MH</strong> <span class="v963-new-badge">NEW</span></td><td>Mở lưới toàn màn hình khi kho có hàng trăm/hàng nghìn bài.</td><td>Phóng to toàn bộ bài dạng lưới có sẵn ô tìm, lọc theo Loại nguồn, Năm khuyến cáo mới nhất (<code>📅 2025/2026</code>), Điểm Y khoa; bấm 1 ô mở thẳng bài.</td><td>Kho đã lên 500 bài, muốn tìm nhanh phác đồ năm 2026 → bấm <strong>⊞ Toàn MH → chọn "📅 Mới nhất (2025–2026)"</strong>.</td></tr>' +
+                '<tr><td><strong>🎛️ Lọc • ◀ Ẩn • Mẫu</strong></td><td>Lọc sâu, ẩn cột trái cho rộng, hoặc tạo 1 ca mẫu xem thử.</td><td><strong>🎛️ Lọc:</strong> lọc Cờ đỏ / Đối tượng Nhi–Sơ sinh–Thai phụ / Chưa duyệt Super Brain; <strong>◀ Ẩn:</strong> ẩn hẳn cột trái đọc tràn 100%; <strong>Mẫu:</strong> nạp ca Sốc phản vệ.</td><td>Mới dùng App lần đầu chưa có dữ liệu → bấm nút xanh <strong>Mẫu</strong> để xem ngay 1 bài Sốc phản vệ chuẩn đủ 11 khối.</td></tr>' +
+                '<tr><td><strong>📢 Xuất Bản Post FB</strong> <span class="v963-new-badge">NEW</span></td><td>Dùng AI biến kiến thức bài đang đọc thành bài đăng Facebook / LinkedIn giáo dục sức khỏe chuẩn thương hiệu bác sĩ.</td><td>Mở Studio chọn <strong>1 trong 15 khuôn bài độc đáo</strong> (Kể chuyện, Tình huống, Phá giải hiểu lầm, Cờ đỏ, Đố vui...), 4 giọng văn, ô dán phong cách mẫu, sinh sẵn 3 câu mở đầu (Hook A/B/C), sửa tay rồi bấm <strong>Lưu &amp; Đẩy Drive</strong>.</td><td>Vừa đọc xong bài <em>Hẹp van 2 lá</em> → bấm <strong>📢 Xuất Bản Post FB</strong> → chọn khuôn <em>Phá giải hiểu lầm</em> + giọng <em>Vui tươi thông minh</em> → bấm <strong>Tạo Bài</strong> → copy đăng Facebook trong 1 phút.</td></tr>' +
+                '<tr><td><strong>🧠 Duyệt Super Brain</strong></td><td>Phê duyệt đưa bài chuẩn này vào bộ nhớ Trợ Lý AI.</td><td>Nút đổi sang màu xanh <strong>✅ Đã Duyệt Super Brain</strong>; từ lúc này Trợ Lý AI sẽ lấy bài này làm nguồn trả lời chính.</td><td>Đọc kiểm tra thấy phác đồ <em>Sốt xuất huyết Bộ Y Tế</em> rất chuẩn → bấm <strong>🧠 Duyệt Vào Super Brain</strong> để AI ghi nhớ lâu dài.</td></tr>' +
+                '<tr><td><strong>📂 Vị Trí Drive</strong></td><td>Xem bài đang lưu ở thư mục nào trên Google Drive và mở file gốc.</td><td>Hiện sơ đồ cây đường dẫn thật kèm các nút bấm mở thẳng <strong>Thư mục chứa bài</strong>, <strong>Bản in 11 Khối</strong>, <strong>Audio/Video</strong>, <strong>Excel Kênh</strong>.</td><td>Muốn tải file Excel tổng hợp của cả kênh YouTube về máy tính → bấm <strong>📂 Vị Trí Drive → 📊 Mở Excel Kênh ↗</strong>.</td></tr>' +
+                '<tr><td><strong>🗑️ Xóa Sạch</strong></td><td>Xóa vĩnh viễn bài không cần dùng nữa (không để lại rác).</td><td>Hỏi xác nhận 1 lần rồi xóa sạch khỏi App, Google Sheets, Google Drive, Excel &amp; Super Brain.</td><td>Lỡ tải nhầm 1 video quảng cáo không liên quan y khoa → bấm <strong>🗑️ Xóa Sạch → OK</strong>.</td></tr>' +
+                '<tr><td><strong>⚡ Speed Round</strong> <span class="v963-new-badge">NEW</span></td><td>Chế độ đi buồng 10 giây — chỉ hiện 3 khối quan trọng nhất.</td><td>Ẩn hết phần lý thuyết dài, chỉ hiển thị đúng <strong>Khối 5 (Chẩn đoán)</strong>, <strong>Khối 6 (Phác đồ &amp; Liều)</strong> và <strong>Khối 7 (Chống chỉ định &amp; Cờ đỏ tô chữ đỏ đậm)</strong>.</td><td>Đang đứng cạnh giường bệnh cần kiểm tra nhanh liều thuốc &amp; chống chỉ định → bấm <strong>⚡ Speed Round</strong> xem gọn trong 10 giây.</td></tr>' +
+                '<tr><td><strong>7 Thẻ Nội Dung (1→11) + 📋 Copy + ✨ AI Làm Sâu</strong></td><td>Đọc trọn bộ giáo trình theo mạch logic chuẩn Y khoa.</td><td>Gồm: <strong>Khối 1–3</strong> (Tóm tắt &amp; Kịch bản từng mốc 3 phút), <strong>Khối 4–7</strong> (Cơ sở, Chẩn đoán, Phác đồ, Cờ đỏ), <strong>Khối 8–9</strong> (Checklist, Thuật toán NẾU–THÌ, giải thích người nhà), <strong>Khối 10–11</strong> (Ca OSCE &amp; Flashcard), <strong>🎓 Feynman</strong> (tập giảng AI chấm điểm), <strong>🔬 15 Nguồn</strong> (đối chiếu BYT/WHO/PubMed), <strong>📄 Word/Anki</strong>. Mỗi khối có nút <strong>📋 Copy</strong> riêng.</td><td>Muốn gửi nhanh bảng Checklist giờ đầu cho điều dưỡng qua Zalo → vào <strong>Khối 8–9</strong> bấm nút <strong>📋 Copy</strong> trên đầu Khối 8 rồi dán sang Zalo.</td></tr>' +
+                '<tr><td><strong>⋯ Công Cụ &amp; ⋯ Bảo Trì Kho</strong></td><td>In phiếu A4/A5, chạy lại AI 1 bài hoặc nâng cấp hàng loạt, sao lưu Drive.</td><td><strong>⋯ Công cụ:</strong> In A4/A5, Ôn 5p, Sửa Chuyên khoa/ICD-10, Chia sẻ nhóm. <strong>⋯ Bảo Trì Kho:</strong> <strong>🚀 Nâng Cấp Full 11 Khối &amp; Ghi Đè Drive Hàng Loạt</strong> <span class="v963-new-badge">NEW</span>, <strong>💾 Sao Lưu Snapshot Toàn Kho</strong> <span class="v963-new-badge">NEW</span>, Đồng bộ Drive, Chuẩn hóa 18 khoa.</td><td>Thấy 10 bài cũ Khối 2 còn ngắn → mở <strong>⋯ Bảo Trì Kho → 🚀 Nâng Cấp Full 11 Khối &amp; Ghi Đè Drive</strong> → máy tự bóc sâu lại và tự ghi đè sạch lên Drive.</td></tr>' +
+              '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
+          /* --- MỤC 3: NGĂN 2 — TRỢ LÝ AI SUPER BRAIN --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>🧠 NGĂN 2: TRỢ LÝ AI SUPER BRAIN (HỎI ĐÁP RAG ƯU TIÊN TÀI LIỆU VĂN BẢN)</span><span class="pill pill-purple">2 Tab cột trái • Lưu Drive nhánh 08</span></summary>' +
+            '<summary><span>🧠 3. NGĂN 2: TRỢ LÝ AI SUPER BRAIN (HỎI ĐÁP LÂM SÀNG TỪ CHÍNH KHO CỦA BÁC SĨ)</span><span class="pill pill-purple">Ưu tiên Word/PDF #1 • Lưu Drive</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<table class="v963-guide-tbl"><thead><tr><th>Nút / Khu vực</th><th>Chức năng &amp; Cách dùng</th></tr></thead><tbody>' +
-                '<tr><td><strong>Cột trái (Tab 💬 Hội Chẩn | 🧠 Nguồn &amp; AI)</strong></td><td>Quản lý các ca chat, bấm <code>+ Ca / Chat Mới</code>; đồng bộ <code>07_SUPER_BRAIN</code>, khóa phạm vi 1 Chuyên khoa / Đối tượng, bật <code>🌐 Google Search</code>, bật <code>🤝 Hội Chẩn 2 AI</code>, cài 7 hãng AI miễn phí. Trên điện thoại tự thu gọn (bấm <code>▸ Lịch Sử &amp; Nguồn</code> để mở).</td></tr>' +
-                '<tr><td><strong>Ưu tiên nguồn #1 (1,65×)</strong></td><td>AI luôn ưu tiên trích dẫn tài liệu văn bản <strong>Word / PDF / Phác đồ chuẩn nguồn</strong> trước rồi mới tới Video YouTube; nếu kho chưa có sẽ báo minh bạch trước khi tham khảo Internet.</td></tr>' +
-                '<tr><td><strong>☁️ Lưu Drive</strong> <span class="v963-new-badge b-green">V9.5</span></td><td>Lưu trọn phiên hội chẩn thành tệp gọn đẹp vào Google Drive nhánh <code>08_HOI_CHAN_AI_CHAT / YYYY-MM</code> kèm link mở ngay.</td></tr>' +
-              '</tbody></table>' +
-              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Khóa chuyên khoa "Nhi Khoa" + đối tượng "Nhi", bấm micro 🎙️ hỏi: "Bé 15kg sốt xuất huyết ngày 4 có dấu hiệu cảnh báo, tốc độ truyền dịch theo phác đồ trong kho?" → nhận bảng liều kèm trích dẫn trang rồi bấm <strong>☁️ Lưu Drive</strong>.</div>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Nút / Mục</th><th style="width:24%;">Công Dụng</th><th style="width:27%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:27%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>Khung Chat + Nút Micro 🎙️ + Nút Gợi Ý Nhanh</strong></td><td>Đặt câu hỏi lâm sàng bằng chữ hoặc giọng nói tiếng Việt.</td><td>AI quét kho tài liệu của bác sĩ (ưu tiên tài liệu Word/PDF trước rồi tới Video), trả lời kèm <strong>link mở thẳng bài gốc</strong>; nếu kho chưa có sẽ báo rõ rồi mới tham khảo thêm Y văn.</td><td>Bấm <strong>🎙️</strong> nói: <em>"Trẻ 12kg viêm phổi cộng đồng dị ứng Penicillin thì đổi kháng sinh gì theo phác đồ trong kho?"</em> → AI trích đúng phác đồ kèm số trang.</td></tr>' +
+                '<tr><td><strong>Tab 💬 Hội Chẩn &amp; + Ca / Chat Mới</strong></td><td>Tách riêng lịch sử từng ca bệnh / chủ đề hỏi đáp.</td><td>Cột trái liệt kê các phiên hỏi đáp cũ; bấm <strong>+ Ca / Chat Mới</strong> để mở trang chat trắng cho ca bệnh mới (trên điện thoại bấm <code>▸ Lịch Sử &amp; Nguồn</code> để mở cột này).</td><td>Mỗi khi hội chẩn 1 bệnh nhân khó → tạo 1 phiên chat mới đặt theo chẩn đoán để dễ xem lại.</td></tr>' +
+                '<tr><td><strong>Tab 🧠 Nguồn &amp; AI (Khóa CK / Đối tượng / Hội Chẩn 2 AI)</strong></td><td>Thu hẹp phạm vi tra cứu cho chuẩn xác tuyệt đối và bật chế độ 2 AI phản biện nhau.</td><td>Chọn <code>Nhi Khoa</code> + <code>Sơ sinh</code> để loại 100% nhiễu phác đồ người lớn; tick <strong>🤝 Hội Chẩn 2 AI</strong> để xem 2 câu trả lời đặt cạnh nhau soi sót chống chỉ định.</td><td>Đang hỏi liều thuốc trẻ sơ sinh → khóa đối tượng <strong>👶 Sơ sinh</strong> + tick <strong>🤝 Hội Chẩn 2 AI</strong> để kiểm tra chéo an toàn tối đa.</td></tr>' +
+                '<tr><td><strong>☁️ Lưu Drive • 📋 Copy Phiên Chat</strong></td><td>Lưu lại toàn bộ cuộc hội chẩn vào Google Drive.</td><td>Bấm <strong>☁️ Lưu Drive</strong> → hệ thống lưu file vào <code>08_HOI_CHAN_AI_CHAT / YYYY-MM</code> và hiện ngay nút mở file trên Drive.</td><td>Hỏi AI lập bảng so sánh phác đồ cực hay → bấm <strong>☁️ Lưu Drive</strong> cất làm tài liệu tham khảo lâu dài.</td></tr>' +
+              '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
+          /* --- MỤC 4: NGĂN 3 — CÔNG CỤ TRỰC --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>🩺 NGĂN 3: CÔNG CỤ TRỰC (10 CÔNG CỤ LÂM SÀNG GIƯỜNG BỆNH)</span><span class="pill pill-green">10 công cụ 0đ</span></summary>' +
+            '<summary><span>🩺 4. NGĂN 3: CÔNG CỤ TRỰC (10 CÔNG CỤ LÂM SÀNG TÍNH TOÁN &amp; HỖ TRỢ GIƯỜNG BỆNH)</span><span class="pill pill-green">10 công cụ miễn phí 0đ</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<p style="margin:0 0 6px;">1. <strong>🌙 Trực Đêm Offline (&lt;50ms)</strong> • 2. <strong>🩺 Máy Tính Lâm Sàng (11+ công cụ: Liều Nhi mg/kg, IMCI, PMA/ROP, dịch SXH, GCS, MAP/qSOFA, CURB-65, eGFR, Na chỉnh)</strong> • 3. <strong>💊 Tủ Thuốc 7 Nhóm</strong> • 4. <strong>🧪 Khí Máu ABG Winter &amp; XN</strong> • 5. <strong>🔎 Tra Triệu Chứng Ngược &amp; CĐPB</strong> • 6. <strong>⚠️ Tương Tác Thuốc OpenFDA &amp; Thai Kỳ</strong> • 7. <strong>🩻 Đọc Ảnh Y Khoa Học Tập (Vision)</strong> • 8. <strong>📋 Giao Ban SBAR / SOAP</strong> • 9. <strong>🔬 Đối Chiếu 15 Nguồn Toàn Cầu</strong> • 10. <strong>⚖️ So Sánh Chéo 2 Phác Đồ Song Song</strong>.</p>' +
-              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Vào <strong>🧪 Khí Máu ABG</strong> nhập pH 7.28, pCO₂ 28, HCO₃⁻ 13 → tính ngay toan chuyển hóa còn bù theo công thức Winter trong &lt;10ms.</div>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Tên Công Cụ</th><th style="width:25%;">Công Dụng</th><th style="width:26%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:27%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>1. 🌙 Trực Đêm Offline (&lt;50ms)</strong></td><td>Tra cứu nhanh phác đồ cấp cứu kể cả khi Wi-Fi yếu.</td><td>Mở giao diện nền tối chữ to, gõ tên bệnh hiện ngay Chẩn đoán – Liều – Cờ đỏ tức thì.</td><td>Đang trực đêm ở khoa cấp cứu mạng chập chờn → mở <strong>Trực Đêm</strong> tra ngay phác đồ Sốc phản vệ.</td></tr>' +
+                '<tr><td><strong>2. 🩺 Máy Tính Lâm Sàng (11+ Công Cụ)</strong></td><td>Tính liều Nhi mg/kg, IMCI, dịch Sốt xuất huyết, GCS, MAP/qSOFA, CURB-65, eGFR, Na chỉnh...</td><td>Chọn công thức → nhập cân nặng/chỉ số → hiện ngay liều chính xác từng lần uống/truyền.</td><td>Nhập bé <code>14 kg</code>, chọn Amoxicillin 80 mg/kg/ngày chia 2 → ra ngay <strong>560 mg/lần × 2 lần/ngày</strong>.</td></tr>' +
+                '<tr><td><strong>3. 💊 Tủ Thuốc 7 Nhóm</strong></td><td>Xem toàn bộ thuốc đã có trong kho bài giảng.</td><td>Thẻ thuốc phân 7 nhóm rõ ràng: <strong>Liều dùng màu xanh</strong>, <strong>Chống chỉ định màu đỏ</strong>.</td><td>Cần xem nhanh lại các thuốc tim mạch đã học tuần qua → mở <strong>Tủ Thuốc → nhóm Tim mạch</strong>.</td></tr>' +
+                '<tr><td><strong>4. 🧪 Khí Máu ABG Winter &amp; XN</strong></td><td>Đọc nhanh rối loạn toan kiềm &amp; ngưỡng Bilirubin sơ sinh.</td><td>Nhập pH, pCO₂, HCO₃⁻ → đọc kết luận toan/kiềm, công thức Winter và Anion Gap ngay.</td><td>Nhập pH 7.26, pCO₂ 27, HCO₃⁻ 12 → báo ngay <strong>Toan chuyển hóa còn bù hô hấp</strong>.</td></tr>' +
+                '<tr><td><strong>5. 🔎 Tra Triệu Chứng Ngược &amp; CĐPB</strong></td><td>Từ triệu chứng suy ra danh sách Chẩn đoán phân biệt.</td><td>Nhập tổ hợp triệu chứng → hiện bảng CĐPB ưu tiên từ nguy kịch đến thường gặp.</td><td>Gõ <em>"sốt cao, khó thở, ran ẩm, SpO2 91%"</em> → hiện bảng CĐPB Viêm phổi nặng, Viêm tiểu phế quản, Suy tim...</td></tr>' +
+                '<tr><td><strong>6. ⚠️ Tương Tác Thuốc, Thai Kỳ &amp; eGFR</strong></td><td>Kiểm tra an toàn khi kê phối hợp 2–6 thuốc.</td><td>Cảnh báo cặp thuốc tương tác nguy hiểm, mức an toàn thai kỳ &amp; gợi ý chỉnh liều suy thận.</td><td>Nhập <code>Warfarin + Aspirin + Clarithromycin</code> → báo đỏ nguy cơ xuất huyết tăng mạnh.</td></tr>' +
+                '<tr><td><strong>7. 🩻 Đọc Ảnh Y Khoa (Vision)</strong></td><td>Hỗ trợ tập đọc X-quang (ABCDE), ECG, CT/MRI, Phiếu XN.</td><td>Tải ảnh (đã che tên bệnh nhân) → AI hướng dẫn phân tích từng bước có hệ thống để học tập.</td><td>Chụp 1 tờ điện tim ECG mẫu → tải lên để đối chiếu phân tích nhịp, trục, đoạn ST.</td></tr>' +
+                '<tr><td><strong>8. 📋 Giao Ban SBAR / SOAP</strong></td><td>Soạn nhanh mẫu bàn giao ca trực chuẩn quốc tế.</td><td>Nhập gạch đầu dòng diễn biến → tạo văn bản SBAR/SOAP mạch lạc có nút Copy ngay.</td><td>Hết tua trực 7h sáng → nhập 4 dòng tình trạng bệnh nhân nặng → sinh bản SBAR giao ban trong 15 giây.</td></tr>' +
+                '<tr><td><strong>9. 🔬 Đối Chiếu 15 Nguồn &amp; 10. ⚖️ So Sánh 2 Phác Đồ</strong></td><td>Kiểm chứng quốc tế (BYT/WHO/PubMed/Pháp) &amp; soi khác biệt giữa 2 bài.</td><td>Đặt 2 bài cạnh nhau tô sáng chỗ khác nhau về liều thuốc, ngưỡng chẩn đoán và cập nhật mới.</td><td>So sánh <em>Video bài giảng 2022</em> với <em>Phác đồ Bộ Y Tế 2025</em> để thấy ngay điểm thay đổi mới nhất.</td></tr>' +
+              '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
+          /* --- MỤC 5: NGĂN 4 — LUYỆN THI & ANKI --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>🎓 NGĂN 4: LUYỆN THI &amp; ANKI PRO (NỘI TRÚ / USMLE / EBBINGHAUS)</span><span class="pill pill-amber">4 Tab + Ôn 5p</span></summary>' +
+            '<summary><span>🎓 5. NGĂN 4: LUYỆN THI &amp; ANKI PRO (ÔN NHỚ LÂU KHÔNG QUÊN)</span><span class="pill pill-amber">Ôn 5p • Thi AI • Sổ Bẫy • Anki</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<p style="margin:0 0 6px;">Gồm nút <strong>🧠 Ôn Nhanh 5 Phút</strong> (nhắc bài đến hạn 1–3–7–30 ngày) và 4 tab: <strong>1. Phòng Thi Nội Trú / USMLE AI</strong> (tạo đề trắc nghiệm tình huống + giải thích cả 4 đáp án) • <strong>2. Sổ Tay Bẫy Hay Sai</strong> (tự gom câu sai để luyện lại) • <strong>3. Bản Đồ Nhiệt 18 Chuyên Khoa</strong> • <strong>4. Xưởng Anki Pro</strong> (xuất thẻ điền khuyết <code>.TSV</code> nạp thẳng vào Anki điện thoại).</p>' +
-              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Mỗi sáng bấm <strong>🧠 Ôn Nhanh 5 Phút</strong> hoặc mở <strong>4. Xưởng Anki Pro → ⬇️ Tải Anki Pro (.TSV)</strong> để ôn 50 thẻ liều thuốc ngay khi chờ thang máy.</div>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Tab / Nút</th><th style="width:24%;">Công Dụng</th><th style="width:27%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:27%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>🧠 Ôn Nhanh 5 Phút</strong></td><td>Nhắc ôn đúng những bài sắp quên theo lịch 1–3–7–30 ngày.</td><td>Hiện thẻ lật nhanh câu hỏi cốt lõi của những bài đến hạn hôm nay.</td><td>Mỗi sáng uống cà phê bấm <strong>Ôn Nhanh 5 Phút</strong> lướt 5 bài cũ là nhớ bền cả năm.</td></tr>' +
+                '<tr><td><strong>1. 📝 Phòng Thi Nội Trú / USMLE AI</strong></td><td>Tạo đề trắc nghiệm tình huống lâm sàng bám sát kho của bác sĩ.</td><td>Chọn chuyên khoa &amp; số câu → bấm <strong>Tạo Đề Thi AI</strong> → làm xong bấm <strong>Nộp Bài</strong> xem giải thích chi tiết cả 4 đáp án A/B/C/D.</td><td>Ôn thi CKI Tim mạch → tạo đề 10 câu tình huống Siêu âm tim để tự kiểm tra trình độ.</td></tr>' +
+                '<tr><td><strong>2. 🚨 Sổ Tay Bẫy Hay Sai</strong></td><td>Tự động gom mọi câu bác sĩ từng làm sai vào 1 sổ riêng.</td><td>Hiện danh sách bẫy từng vấp; bấm <strong>⚔️ Luyện Giải Án Ngay</strong> để làm lại cho tới khi thuộc hẳn.</td><td>Từng chọn nhầm chống chỉ định NOACs ở van cơ học → hệ thống lưu lại để tuần sau hỏi lại.</td></tr>' +
+                '<tr><td><strong>3. 📊 Bản Đồ Nhiệt 18 Khoa &amp; 4. 🃏 Xưởng Anki Pro</strong></td><td>Xem chuyên khoa nào còn yếu &amp; xuất thẻ học Anki ra điện thoại.</td><td>Hiện màu xanh/vàng/đỏ theo độ phủ 18 khoa; bấm <strong>⬇️ Tải Anki Pro (.TSV)</strong> để nạp vào app Anki điện thoại.</td><td>Xuất 100 thẻ điền khuyết liều thuốc <code>.TSV</code> nạp vào Anki điện thoại ôn lúc rảnh.</td></tr>' +
+              '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
+          /* --- MỤC 6: NGĂN 5 — XƯỞNG NẠP BÀI (3 TAB LỚN) --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>📥 NGĂN 5: XƯỞNG NẠP BÀI (3 TAB LỚN: VIDEO • FACEBOOK • TÀI LIỆU &amp; NOTEBOOKLM)</span><span class="pill pill-blue">3 Tab lớn • 2 Phân khu</span></summary>' +
+            '<summary><span>📥 6. NGĂN 5: XƯỞNG NẠP BÀI (ĐƯA VIDEO YOUTUBE, FACEBOOK &amp; TÀI LIỆU PDF/WORD VÀO KHO)</span><span class="pill pill-blue">3 Tab lớn • Tự chạy qua đêm</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<table class="v963-guide-tbl"><thead><tr><th>Tab &amp; Nút bấm</th><th>Quy trình chuẩn &amp; Chức năng</th></tr></thead><tbody>' +
-                '<tr><td><strong>Tab 1: 🎬 Video YouTube / TikTok</strong></td><td>Kết nối Drive riêng (kèm ô Gmail sở hữu để mở đúng acc) → Dán link vào <strong>Luồng 1 (Audio+Sub siêu nhanh hoặc MP4 1080p)</strong> hoặc <strong>Luồng 2 (Chỉ lưu MP4)</strong>. Khung <code>⚡ ĐANG TẢI TRỰC TIẾP</code> hiện MB/%/tốc độ 3 luồng <code>aria2c 8×</code>; từng Playlist có <strong>📅 Chuỗi 7 Ngày FB</strong> <span class="v963-new-badge">NEW</span>, <strong>▶ Resume</strong>, <strong>✕ Hủy</strong>, <strong>📂 Nguồn Drive</strong> trên từng video. Tắt laptop đi ngủ vẫn chạy xong 100% nhờ Android Termux 24/7 (tự kết nối, tự Resume &amp; báo Telegram/Email nếu offline 20p <span class="v963-new-badge">NEW</span>).</td></tr>' +
-                '<tr><td><strong>Tab 2: 📘 Facebook &amp; FB Saved</strong></td><td>Đồng bộ từ Tampermonkey hoặc dán thủ công → tự lọc sạch vào 3 ngăn: <code>Bài Y Khoa Hay</code>, <code>Ngăn A: Có Tài Liệu</code> và <code>Ngăn B: Tin Rác</code>.</td></tr>' +
-                '<tr><td><strong>Tab 3: ✨ Tài Liệu &amp; NotebookLM (2 Phân Khu Tách Biệt Màu)</strong> <span class="v963-new-badge">NEW</span></td><td><strong>Phân khu 1 (Tím Indigo — Xử Lý File):</strong> Thả 1 hoặc nhiều file PDF/Word/Ảnh (tự nhận tên bài &amp; chuyên khoa, 0 bắt gõ từ khóa) → chọn 1 trong 12 Loại tài liệu → 1-Click cắt 15tr/mẻ → Smart OCR → Động cơ 1 (NotebookLM Chrome PC) hoặc Động cơ 2 (Cloud Deep cho Di động).<br><strong>Phân khu 2 (Xanh Ngọc Teal — Viết Theo Chủ Đề &amp; Nguồn Data):</strong> Nhập chủ đề + yêu cầu + thả file nguồn bám sát 100% (hoặc bỏ trống file cho Cloud Deep).<br><strong>Hộp cuộn dọc chọn nhanh nguồn đã xử lý</strong> tách riêng từng phân khu để chuyển qua lại chỉnh sửa, lưu Drive &amp; tải Word.</td></tr>' +
-              '</tbody></table>' +
-              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Thả cùng lúc 3 file PDF phác đồ vào Phân khu 1 (màu Tím) → bấm 1-Click chạy → xong dùng <strong>Hộp cuộn dọc Danh sách File đã xử lý</strong> bấm qua lại từng file để kiểm tra, bấm <strong>🧠 Duyệt Super Brain</strong> và <strong>⬇️ Xuất Word</strong>.</div>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Tab &amp; Nút Chính</th><th style="width:24%;">Công Dụng</th><th style="width:27%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:27%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>Tab 1: 🎬 Video YouTube / TikTok</strong></td><td>Tải tự động cả video lẻ hoặc nguyên Playlist 100+ video và biến thành giáo trình 11 Khối.</td><td>Dán link vào <strong>Luồng 1</strong> (nên chọn <em>Chỉ Audio + Phụ đề</em> cho siêu nhanh) → bấm <strong>+ Đưa Vào Hàng Đợi</strong>. Hiện khung <strong>⚡ ĐANG TẢI TRỰC TIẾP</strong> báo rõ MB/% từng video, nút <strong>▶ Resume</strong>, <strong>✕ Hủy</strong>, <strong>📂 Nguồn Drive</strong> và <strong>📅 Chuỗi 7 Ngày FB</strong>. Tắt máy tính đi ngủ sáng dậy tự xong hết (khi điện thoại chạy Termux nền).</td><td>Tối trước khi ngủ dán link Playlist 15 bài <em>"Siêu âm tim thai BV Nhi Đồng 1"</em> → bấm đưa vào hàng đợi rồi tắt laptop đi ngủ → sáng mở Kho Phác Đồ có đủ 15 bài.</td></tr>' +
+                '<tr><td><strong>Tab 2: 📘 Facebook &amp; FB Saved</strong></td><td>Gom bài chia sẻ Y khoa hay trên Facebook và tự lọc bỏ bài rác/quảng cáo.</td><td>Tự đồng bộ hoặc bấm <strong>Dán Thủ Công → Lọc Thông Minh</strong> → tự tách rõ <em>Bài Y Khoa Hay</em>, <em>Ngăn A (Có tài liệu PDF/Drive)</em> và <em>Ngăn B (Tin rác)</em>.</td><td>Thấy 1 bài bình bệnh án cực hay trên Group Bác sĩ → copy dán vào Tab 2 bấm lọc để cất vào Kho Phác Đồ.</td></tr>' +
+                '<tr><td><strong>Tab 3: ✨ Tài Liệu &amp; NotebookLM — Phân Khu 1 (Hộp Tím: Xử Lý File)</strong></td><td>Đưa file PDF / Word / Ảnh sách chụp vào để cắt gọn 15 trang/mẻ → đọc chữ OCR → viết thành 12 Khối chuẩn 100% tài liệu nguồn.</td><td><strong>Chỉ 2 bước:</strong> Thả 1 hoặc nhiều file (máy tự lấy tên bài &amp; chuyên khoa, không cần gõ!) → chọn 1 trong 12 Loại tài liệu → bấm nút xanh chạy 1-Click. Xong chọn từng file trong <strong>Hộp cuộn dọc Danh sách File đã xử lý</strong> để xem, sửa, lưu Drive &amp; tải Word.</td><td>Thả file PDF <em>"Phác đồ Sốt xuất huyết Bộ Y Tế 60 trang"</em> → chọn loại <em>1. Phác đồ / Guideline</em> → bấm 1-Click → máy tự chia 4 mẻ 15 trang và xuất đủ 12 Khối + file Word in sẵn.</td></tr>' +
+                '<tr><td><strong>Tab 3 — Phân Khu 2 (Hộp Xanh Ngọc: Viết Theo Chủ Đề &amp; Nguồn Data)</strong></td><td>Viết 1 bài chuyên đề theo đúng yêu cầu riêng của bác sĩ, bám sát các file nguồn đính kèm (hoặc để Cloud Deep tự viết EBM khi không đính file).</td><td>Nhập Chủ đề + yêu cầu riêng → thả các file nguồn đối chiếu → bấm chạy → bài viết tách riêng vào danh sách Phân khu 2 không lẫn với Phân khu 1.</td><td>Nhập chủ đề <em>"Xử trí sốc sốt xuất huyết có suy gan"</em> + thả 2 bài báo PDF → AI tổng hợp đúng phần suy gan theo 2 bài báo đó.</td></tr>' +
+              '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
+          /* --- MỤC 7: NGĂN 6 — NHÓM & CÀI APP ĐIỆN THOẠI --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>🤝 NGĂN 6: NHÓM &amp; DI ĐỘNG PWA + CÂY GOOGLE DRIVE 11 NHÁNH (00 → 10)</span><span class="pill pill-green">11 nhánh Drive chuẩn</span></summary>' +
+            '<summary><span>🤝 7. NGĂN 6: NHÓM ĐỒNG NGHIỆP &amp; CÀI APP RA MÀN HÌNH ĐIỆN THOẠI</span><span class="pill pill-green">3 Tab tiện ích</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<p style="margin:0 0 6px;">• <strong>Ngăn 6 gồm 3 tab:</strong> <code>1. Bảng Hội Chẩn Nhóm</code> (đăng ca ẩn danh, tự lưu bản sao vào nhánh Drive <code>09_CA_BENH_NHOM</code>) • <code>2. Xuất/Nhập Gói .medflow.json</code> chia sẻ đồng nghiệp • <code>3. Cài App Mobile PWA</code> ra màn hình chính iPhone/Android.</p>' +
-              '<p style="margin:0;">• <strong>Cây Google Drive 11 Nhánh Tự Động:</strong> <code>00_TONG_HOP_TOAN_KHO</code> (+ <code>BACKUP_SNAPSHOTS</code> tự sao lưu mỗi ngày <span class="v963-new-badge">NEW</span>) • <code>01_YOUTUBE</code> • <code>02_TIKTOK</code> • <code>03_FACEBOOK_GROUPS</code> • <code>04_FACEBOOK_SAVED</code> • <code>05_PDF_VA_TAI_LIEU</code> • <code>06_DOI_CHIEU_TONG_ON</code> • <code>07_SUPER_BRAIN</code> • <code>08_HOI_CHAN_AI_CHAT</code> • <code>09_CA_BENH_NHOM</code> • <code>10_BAI_DANG_MXH_THUONG_HIEU</code> <span class="v963-new-badge">NEW</span>.</p>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Tab / Nút</th><th style="width:24%;">Công Dụng</th><th style="width:27%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:27%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>1. 🤝 Bảng Hội Chẩn Nhóm</strong></td><td>Đăng ca bệnh ẩn danh trao đổi chuyên môn với đồng nghiệp cùng hệ thống.</td><td>Hiện bảng các ca bệnh đồng nghiệp chia sẻ; bấm <strong>➕ Đăng Ca Bệnh Ẩn Danh Mới</strong> → lưu lên bảng chung và tự sao lưu vào Drive nhánh <code>09</code>.</td><td>Gặp 1 ca ECG khó muốn hỏi ý kiến anh em trong khoa → đăng ca ẩn danh (đã xóa tên BN) để mọi người cùng bình luận.</td></tr>' +
+                '<tr><td><strong>2. 📦 Chia Sẻ / Nhập Gói .medflow.json</strong></td><td>Tặng hoặc nhận trọn bộ nhiều bài phác đồ qua Zalo chỉ bằng 1 file nhỏ.</td><td>Bấm Xuất để tải 1 file <code>.medflow.json</code>; người nhận bấm Nhập là toàn bộ bài chạy thẳng vào kho của họ.</td><td>Bác sĩ trưởng khoa xuất gói 20 phác đồ Nhi khoa gửi cho bác sĩ nội trú mới về khoa nhập dùng ngay.</td></tr>' +
+                '<tr><td><strong>3. 📱 Cài App Điện Thoại (PWA 0đ)</strong></td><td>Đưa biểu tượng MedFlow ra màn hình chính iPhone / Android để bấm mở như Zalo.</td><td>Android: bấm <code>⋮ → Cài đặt ứng dụng</code>; iPhone Safari: bấm nút <code>Chia sẻ ↑ → Thêm vào MH chính</code>.</td><td>Cài xong ra màn hình chính iPhone → mỗi lần đi buồng chỉ chạm 1 lần biểu tượng MedFlow là vào đọc ngay.</td></tr>' +
+              '</tbody></table></div>' +
             '</div>' +
-          '</details>'
+          '</details>' +
+
+          /* ===================== PHẦN 2 (MẶC ĐỊNH ẨN — UNHIDE ĐỂ XEM): KỸ THUẬT & NHẬT KÝ PHIÊN BẢN ===================== */
+          '<div class="v964-tech-toggle-bar">' +
+            '<div>' +
+              '<strong style="font-size:13.5px;color:#334155;">🛠️ Phần Hướng Dẫn Kỹ Thuật, Kiến Trúc &amp; Nhật Ký Cập Nhật (Dành cho Quản Trị / Tech)</strong>' +
+              '<div class="muted" style="font-size:12px;">Đang được ẩn gọn để bác sĩ tập trung 100% vào phần hướng dẫn sử dụng phía trên.</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-sm btn-purple" id="btnV964ToggleTechGuide" style="font-weight:800;">👁️ Hiện Phần Kỹ Thuật &amp; Tính Năng Mới <span class="v963-new-badge">NEW</span></button>' +
+          '</div>' +
+          '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
+            '<div class="v963-guide-hero" style="margin-top:0;">' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V9.6.4 PRO)</strong>' +
+              '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
+                '<li><span class="v963-new-badge">NEW V9.6.4</span> <strong>Tách Hướng Dẫn 2 Tầng (End-User BS Lớn Tuổi lên đầu + Ẩn/Hiện Phần Kỹ Thuật)</strong> + nút <strong>📘 Hướng Dẫn</strong> ngay trên Topbar + vá lỗi biến <code>vqVals</code> &amp; đếm chính xác số video tồn trong <code>auditAndResumeAll</code>.</li>' +
+                '<li><span class="v963-new-badge b-green">V9.6.3</span> <strong>Nâng Cấp Full 11 Khối + Ghi Đè In-Place Google Drive Hàng Loạt</strong> (giữ nguyên File ID &amp; Link, bảo toàn Tags/Post FB) + <strong>Auto-Backup Snapshot hàng ngày</strong> vào <code>00_TONG_HOP_TOAN_KHO/BACKUP_SNAPSHOTS</code> (giữ 7 bản) + Fix sạch Khối 2 (0 dấu <code>-</code> thừa, 0 chấm <code>•</code> trống).</li>' +
+                '<li><span class="v963-new-badge b-green">V9.6.2</span> <strong>Tag Cloud Song Ngữ Chuẩn 1:1 (100% Việt Có Dấu ↔ 100% Pure English)</strong> + Popup danh sách bài theo Tag + Bản Đồ Kho Topbar + Xóa sạch LaTeX <code>$&gt; 5\\text{ cm}$</code>, <code>###</code>, <code>**</code> + Tách hộp cuộn dọc nguồn Tab 4 theo từng Phân khu.</li>' +
+                '<li><span class="v963-new-badge b-green">V9.6.0–V9.6.1</span> <strong>Doctor Brand Studio (15 khuôn độc đáo chống sến) + Chuỗi 7 Ngày FB từ Playlist</strong> + Nhãn Năm <code>📅 2025/2026</code> + Speed Round 10s + Copy từng khối + Gộp kênh trùng <code>@handle</code> + Watchdog Termux 20p (Email/Telegram) + Termux tự kết nối/tự Resume/tự dọn rác 24h.</li>' +
+                '<li><strong>Cây Google Drive 11 Nhánh Chuẩn:</strong> <code>00_TONG_HOP_TOAN_KHO</code> (+<code>BACKUP_SNAPSHOTS</code>), <code>01_YOUTUBE</code>, <code>02_TIKTOK</code>, <code>03_FACEBOOK_GROUPS</code>, <code>04_FACEBOOK_SAVED</code>, <code>05_PDF_VA_TAI_LIEU</code>, <code>06_DOI_CHIEU_TONG_ON</code>, <code>07_SUPER_BRAIN</code>, <code>08_HOI_CHAN_AI_CHAT</code>, <code>09_CA_BENH_NHOM</code>, <code>10_BAI_DANG_MXH_THUONG_HIEU</code>.</li>' +
+                '<li><strong>Kiến trúc vận hành 24/7 (0đ):</strong> Frontend Vercel PWA ↔ Google Apps Script + Google Sheets + Google Drive (Phương án B OAuth / Thư mục chia sẻ) ↔ Android Termux Worker (3 luồng tải + <code>aria2c 8×</code> + Async Drive Upload + 3 luồng AI + Groq Whisper) ↔ Tampermonkey V9.3.4 (tùy chọn PC cho NotebookLM Chrome).</li>' +
+              '</ul>' +
+            '</div>' +
+          '</div>'
         );
       }
 
@@ -11837,6 +11936,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               sec.style.display = hit ? 'block' : 'none';
               if (q && hit) sec.open = true;
             });
+          };
+        }
+        var bTech = containerEl.querySelector('#btnV964ToggleTechGuide');
+        var wTech = containerEl.querySelector('#v964TechGuideWrap');
+        if (bTech && wTech) {
+          bTech.onclick = function () {
+            var isOpen = wTech.classList.toggle('open');
+            bTech.innerHTML = isOpen
+              ? '🙈 Ẩn Phần Kỹ Thuật'
+              : '👁️ Hiện Phần Kỹ Thuật &amp; Tính Năng Mới <span class="v963-new-badge">NEW</span>';
+            if (isOpen) setTimeout(function () { wTech.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
           };
         }
       }
@@ -19030,6 +19140,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopDrvHub) bTopDrvHub.onclick = function () { openUnifiedDriveHubModalV951(false); };
         var bTopVmap = document.getElementById('btnOpenVisualMapTopBarV962');
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
+        var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
+        if (bTopGuide) bTopGuide.onclick = function () {
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V9.6.4 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
+          setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
+        };
         var bChatSaveDrv = document.getElementById('btnChatSaveDriveV951');
         if (bChatSaveDrv) bChatSaveDrv.onclick = function () {
           var s = getActiveChatSession();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v963-upgrade-autobackup-guide';
+const CACHE_NAME = 'medflow-full-v964-senior-guide-resume-fix';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
