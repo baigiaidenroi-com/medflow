@@ -100,9 +100,9 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "isHomeWorker": IS_HOME_WORKER,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
     "workerName": (
-        "Android Home Worker V9.5.3 (IP Viet Nam 24/7)" if IS_TERMUX
-        else ("Home Worker V9.5.3 (IP Viet Nam 24/7)" if IS_HOME_WORKER
-              else "Cloud Worker V9.5.3 (GitHub Actions + Groq Whisper)")
+        "Android Home Worker V9.5.4 (IP Viet Nam 24/7)" if IS_TERMUX
+        else ("Home Worker V9.5.4 (IP Viet Nam 24/7)" if IS_HOME_WORKER
+              else "Cloud Worker V9.5.4 (GitHub Actions + Groq Whisper)")
     ),
     "ytdlpVersion": "",
     "hasFfmpeg": True,
@@ -110,7 +110,7 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "baseDir": ("Android Termux (IP Viet Nam 24/7)" if IS_TERMUX else ("Home PC (IP Viet Nam 24/7)" if IS_HOME_WORKER else "GitHub Actions Cloud Runner (Ubuntu)")),
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.5.3...",
+    "activePhase": "Khoi dong Cloud Worker V9.5.4...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -313,7 +313,7 @@ def prepare_cookies() -> None:
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V9.5.3 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
+    # UU TIEN 1 (V9.5.4 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok"):
@@ -712,7 +712,7 @@ def is_permanent_dead_youtube_error(err_msg: str) -> bool:
 
 
 def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
-    # V9.5.3 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
+    # V9.5.4 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
     cmd = ["yt-dlp", "--no-warnings", "--ignore-errors", "--flat-playlist", "-J", "--socket-timeout", "25"]
     if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
         cmd += ["--cookies", str(COOKIE_PATH)]
@@ -903,7 +903,37 @@ def process_single_video(
         sub_file: Optional[str] = None
         transcript = ""
 
-        # 1A. V9.5.3 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
+        # 1A-0. V9.5.4 ZERO-GHOST AUTO-CLONE: Neu video da hoan tat 11 Khoi tren he thong (o tai khoan khac) va khong yeu cau tai MP4 1080p -> TU DONG nhan ban sang Kho Phac Do & Drive rieng cua user nay trong ~1.5s!
+        if (not want_archive_only) and (not want_mp4) and vid:
+            try:
+                cl_res = call_gas(
+                    {
+                        "action": "cloneExistingCardForUser",
+                        "workerRole": "MEDFLOW_CLOUD_WORKER",
+                        "videoId": vid,
+                        "ownerUserId": owner_uid,
+                        "feedOrder": order_idx,
+                    },
+                    timeout=60,
+                    retries=1,
+                )
+                if cl_res.get("ok") and cl_res.get("found") and cl_res.get("cardUuid"):
+                    log_cmd(f"[AUTO-CLONE 1.5s] Da dong bo du 11 Khoi & Drive vao kho rieng [{owner_uid}] cho '{vtitle[:45]}' ✓")
+                    return {
+                        "ok": True,
+                        "status": "DONE",
+                        "id": vid,
+                        "title": vtitle,
+                        "cardUuid": str(cl_res.get("cardUuid") or ""),
+                        "driveUrl": str(cl_res.get("driveUrl") or ""),
+                        "folderUrl": str(cl_res.get("folderUrl") or ""),
+                        "excelUrl": str(cl_res.get("excelUrl") or ""),
+                        "note": "Tự động đồng bộ đủ 11 Khối & Drive vào kho riêng ✓",
+                    }
+            except Exception as e_cl:
+                log_cmd(f"[AUTO-CLONE WARN] {str(e_cl)[:85]}")
+
+        # 1A. V9.5.4 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
         if (not want_archive_only) and vid:
             try:
                 g_res = call_gas(
@@ -928,7 +958,7 @@ def process_single_video(
             except Exception:
                 pass
 
-        # 1B. V9.5.3 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
+        # 1B. V9.5.4 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
         if (not want_archive_only) and (len(transcript.split()) < 35) and vid and ("youtube" in vurl.lower() or "youtu.be" in vurl.lower()):
             api_sub = fetch_transcript_via_api(vid)
             if api_sub and len(api_sub.split()) >= 25:
@@ -995,7 +1025,7 @@ def process_single_video(
                 ]
             dl_lbl = "Tải MP4 1080p" if want_mp4 else "Tải Audio M4A"
             rc, err_msg = run_ytdlp_streaming(cmd_dl, dl_lbl, track_vkey=track_vkey)
-            # V9.5.3 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
+            # V9.5.4 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -1100,7 +1130,7 @@ def process_single_video(
                     sub_file = gen_sub_path
 
         # 3. Upload MP4 / M4A & Phu de len Google Drive
-        # V9.5.3 ASYNC UPLOAD PIPELINE: Luong 1 day file media nang sang luong up ngam -> 3 luong tai KHONG phai ngoi cho!
+        # V9.5.4 ASYNC UPLOAD PIPELINE: Luong 1 day file media nang sang luong up ngam -> 3 luong tai KHONG phai ngoi cho!
         drive_media_url = ""
         drive_sub_url = ""
         deferred_media_job: Optional[Dict[str, str]] = None
@@ -1470,6 +1500,8 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
                 item["step"] = 5 if st_r in ("DONE", "SKIPPED") else 4
                 item["cardUuid"] = res.get("cardUuid", item.get("cardUuid", ""))
                 item["driveUrl"] = res.get("driveUrl", item.get("driveUrl", ""))
+                if res.get("folderUrl"):
+                    item["folderUrl"] = res.get("folderUrl", "")
                 item["excelUrl"] = res.get("excelUrl", item.get("excelUrl", ""))
                 item["note"] = res.get("note", "Hoan tat ✓")
                 if item["cardUuid"]:
@@ -1494,7 +1526,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             "status": "PROCESSING",
             "items": pl_items,
             "cardUuid": last_card_uuid,
-            "currentStep": f"Turbo V9.5.3: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
+            "currentStep": f"Turbo V9.5.4: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
             "progressPercent": pct_after,
             "etaText": f"Con {max(0, total - done_count)} vid",
         }, retries=1)
@@ -1573,7 +1605,7 @@ def main() -> None:
         return
 
     log_cmd(
-        f"=== MEDFLOW V9.5.3 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
+        f"=== MEDFLOW V9.5.4 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
         f"| aria2c={'ON-8X' if HAS_ARIA2 else 'OFF'} | PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ==="
     )
 

@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.5.3 PRO — Fix Đồng Bộ Kho & Nguồn Drive Từng Video + Tích Hợp Sẵn 0 Cần Tampermonkey + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.5.4 PRO — Playlist 500+ Video 0 Cắt Cụt, Tự Nhân Bản 0 Mất Bài & Tách Riêng 2 Động Cơ + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -2896,7 +2896,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.5.3 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.5.4 PRO</span></div>
         </div>
       </div>
     </div>
@@ -3972,9 +3972,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         </div>
         <div class="v941-nlm-live-actions">
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            <select id="nlmEngineModeTopSel" class="select" style="width:auto;padding:4px 8px;font-size:11.5px;font-weight:800;border-color:#059669;background:#ecfdf5;color:#065f46;" title="Chọn động cơ viết 12 Khối">
-              <option value="CLOUD_DEEP" selected>⚙️ Động cơ: ☁️ Cloud Deep 5-Pass (Tích hợp sẵn • 0 cần Tampermonkey • Mobile/PC)</option>
-              <option value="NOTEBOOKLM">⚙️ Động cơ: 🤖 NotebookLM Chrome (Tùy chọn PC cài Tampermonkey)</option>
+            <select id="nlmEngineModeTopSel" class="select" style="width:auto;padding:4px 8px;font-size:11.5px;font-weight:800;border-color:#7c3aed;background:#f5f3ff;color:#4c1d95;" title="Tách riêng 2 động cơ: PC dùng NotebookLM Chrome, Di động tùy chọn bấm sang Cloud Deep 5-Pass">
+              <option value="NOTEBOOKLM" selected>⚙️ Động cơ 1: 🤖 NotebookLM Chrome (PC • 0đ)</option>
+              <option value="CLOUD_DEEP">⚙️ Động cơ 2: ☁️ Cloud Deep 5-Pass (Di động / Tùy chọn)</option>
             </select>
             <select id="selNlmSpawnCount" class="select" style="width:auto;padding:4px 8px;font-size:11.5px;" data-tip-title="Chế Độ Bung Sổ NotebookLM" data-tip-what="Mở nhiều sổ trên 1 Gmail hoặc nhiều tài khoản Gmail song song.">
               <option value="same:1">1 Gmail × 1 sổ</option>
@@ -4118,8 +4118,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;">
             <span style="color:#94a3b8;font-weight:700;">⚙️ Động cơ:</span>
             <select id="nlmEngineModeSel" style="padding:4px 8px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#4ade80;font-weight:700;font-size:12px;">
-              <option value="CLOUD_DEEP" selected>☁️ Cloud Deep 5-Pass (Tích hợp sẵn • 0 cần Tampermonkey • Chạy cả ĐT)</option>
-              <option value="NOTEBOOKLM">🤖 NotebookLM Chrome V9.3.4 (Tùy chọn PC có Tampermonkey)</option>
+              <option value="NOTEBOOKLM" selected>🤖 Động cơ 1: NotebookLM Chrome V9.3.4 (PC • Tự bung sổ)</option>
+              <option value="CLOUD_DEEP">☁️ Động cơ 2: Cloud Deep 5-Pass (Tùy chọn / Di động)</option>
             </select>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -4326,7 +4326,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.5.3 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.5.4 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -4993,7 +4993,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.5.3 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.5.4 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -5040,7 +5040,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.5.3_ZERO_GHOST_AUTO_DRIVE_ZERO_TAMPER',
+      BUILD_ID: 'MEDFLOW_V9.5.4_ZERO_TRUNCATION_AUTOCLONE_2ENGINES',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -6736,7 +6736,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                      (a.waitV > 0 ? ('<span class="pill">⏳ Sắp tải: ' + a.waitV + '</span>') : '') +
                      (a.errV > 0 ? ('<span class="pill pill-red">🔴 Lỗi: ' + a.errV + '</span>') : '') +
                      (a.memV > 0 ? ('<span class="pill pill-purple">🔒 Hội viên: ' + a.memV + '</span>') : ''))
-                  : ('<span class="muted">' + MOD_01_UTILS.esc(stepLbl) + '</span>')) +
+                  : ((a.bucket === 'DONE_100' && /\d+\s*video/i.test(stepLbl))
+                      ? ('<span class="pill pill-amber">⚠️ Danh sách cũ bị cắt JSON (>44KB) — bấm <strong>▶ Resume</strong> để khôi phục đủ 100% video &amp; tự đồng bộ vào Kho!</span>')
+                      : ('<span class="muted">' + MOD_01_UTILS.esc(stepLbl) + '</span>'))) +
                 '<span class="muted" style="font-size:11.5px;margin-left:auto;">' + MOD_01_UTILS.esc(stepLbl) + '</span>' +
               '</div>' +
               '<div class="mini-prog-track"><div class="mini-prog-fill ' + fillCls + '" style="width:' + pct + '%;"></div></div>' +
@@ -11660,11 +11662,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var spMain = document.getElementById('nlmSpecSel');
             if (spMain && nlmSt.workMode !== 'KEYWORD_CLOUD') spMain.value = g.specialty;
           }
-          var hasLiveNlm = nlmHasAnyLiveTabV953();
-          var smartEng = hasLiveNlm ? 'NOTEBOOKLM' : 'CLOUD_DEEP';
-          var engB = document.getElementById('nlmEngineModeSel'), engT = document.getElementById('nlmEngineModeTopSel');
-          if (engB && !nlmSt._userPickedEngine) engB.value = smartEng;
-          if (engT && !nlmSt._userPickedEngine) engT.value = smartEng;
+          if (nlmSt.workMode === 'KEYWORD_CLOUD' && !nlmSt._userPickedEngine) {
+            var engB = document.getElementById('nlmEngineModeSel'), engT = document.getElementById('nlmEngineModeTopSel');
+            if (engB) engB.value = 'NOTEBOOKLM';
+            if (engT) engT.value = 'NOTEBOOKLM';
+          }
         }
         nlmRenderSelectedFiles();
         nlmSyncTopicModeBadge();
@@ -12043,12 +12045,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           }
         }
 
-        var chosenEngine = (document.getElementById('nlmEngineModeSel') && document.getElementById('nlmEngineModeSel').value) || 'CLOUD_DEEP';
+        var chosenEngine = (document.getElementById('nlmEngineModeSel') && document.getElementById('nlmEngineModeSel').value) || 'NOTEBOOKLM';
         if (!nlmSt.files.length) chosenEngine = 'CLOUD_DEEP';
-        if (chosenEngine === 'NOTEBOOKLM' && !nlmHasAnyLiveTabV953()) {
-          chosenEngine = 'CLOUD_DEEP';
-          MOD_01_UTILS.toast('☁️ Chưa mở Tab NotebookLM (Tampermonkey) -> Tự động chạy bằng Cloud Deep 5-Pass tích hợp sẵn (bám 100% file nguồn, 0 cần cài đặt)!', 'info');
-        }
 
         var taskSnap = {
           tempId: 'TMP_' + Date.now() + '_' + Math.floor(Math.random() * 999),
@@ -12318,8 +12316,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var sumChip = '<span class="pill ' + (liveCnt ? 'pill-green' : 'pill-red') + '" style="font-weight:800;">⚡ ' + liveCnt + ' Tab Live (' + readyCnt + ' Rảnh)</span>';
           box.innerHTML = sumChip + ' ' + chips.join('');
         } else {
-          box.innerHTML = '<span class="nlm-acc-chip ready" style="background:#ecfdf5;border-color:#6ee7b7;color:#065f46;">✅ Tích Hợp Sẵn Cloud Deep 5-Pass (0 cần cài Tampermonkey • Chạy mượt Mobile &amp; PC)</span>' +
-            '<span class="muted" style="font-size:11px;">(Tùy chọn PC: cài Tampermonkey V9.3.4 rồi bấm "🚀 Bung Sổ" nếu muốn dùng thêm NotebookLM Chrome)</span>';
+          box.innerHTML = '<span class="nlm-acc-chip off">🔴 Chưa thấy Tab NotebookLM trên trình duyệt này — PC cài Tampermonkey V9.3.4 rồi bấm "🚀 Bung Sổ"</span>' +
+            '<span class="muted" style="font-size:11px;">(Trên Di động muốn chạy ngay? Tùy chọn bấm sang <strong>☁️ Động cơ 2: Cloud Deep 5-Pass</strong>)</span>';
         }
       }
 
@@ -12917,7 +12915,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             ? 'Nhập <strong>Chủ đề + Yêu cầu</strong> → Thả các file nguồn data (tự cắt 15tr → OCR → NotebookLM viết chính xác bám nguồn) hoặc bỏ trống file để Cloud Deep viết EBM.'
             : 'Chỉ cần <strong>Bước 1: Thả file</strong> + <strong>Bước 2: Chọn loại tài liệu</strong> → Bấm chạy! Hệ thống tự lấy tên bài &amp; chuyên khoa từ file, không cần nhập tay.';
 
-          var targetEng = (isKw && !nlmSt.files.length) ? 'CLOUD_DEEP' : (nlmHasAnyLiveTabV953() ? 'NOTEBOOKLM' : 'CLOUD_DEEP');
+          var targetEng = (isKw && !nlmSt.files.length) ? 'CLOUD_DEEP' : (nlmSt._userPickedEngine ? ((engBot && engBot.value) || 'NOTEBOOKLM') : 'NOTEBOOKLM');
           if (engBot) engBot.value = targetEng;
           if (engTop) engTop.value = targetEng;
 

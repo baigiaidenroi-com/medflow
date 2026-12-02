@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v953-zero-ghost-autodrive-zerotamper';
+const CACHE_NAME = 'medflow-full-v954-zero-truncation-autoclone-2engines';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
