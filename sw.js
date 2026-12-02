@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v971-p2-scaleup-osce-marginnotes';
+const CACHE_NAME = 'medflow-full-v972-p3-bedside-toolkit-pro';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
