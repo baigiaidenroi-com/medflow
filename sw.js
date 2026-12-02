@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v964-senior-guide-resume-fix';
+const CACHE_NAME = 'medflow-full-v970-p1-clean-focus-spec5050';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
