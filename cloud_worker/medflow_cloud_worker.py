@@ -100,9 +100,9 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "isHomeWorker": IS_HOME_WORKER,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
     "workerName": (
-        "Android Home Worker V9.5.4 (IP Viet Nam 24/7)" if IS_TERMUX
-        else ("Home Worker V9.5.4 (IP Viet Nam 24/7)" if IS_HOME_WORKER
-              else "Cloud Worker V9.5.4 (GitHub Actions + Groq Whisper)")
+        "Android Home Worker V9.6.1 (IP Viet Nam 24/7)" if IS_TERMUX
+        else ("Home Worker V9.6.1 (IP Viet Nam 24/7)" if IS_HOME_WORKER
+              else "Cloud Worker V9.6.1 (GitHub Actions + Groq Whisper)")
     ),
     "ytdlpVersion": "",
     "hasFfmpeg": True,
@@ -110,7 +110,7 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "baseDir": ("Android Termux (IP Viet Nam 24/7)" if IS_TERMUX else ("Home PC (IP Viet Nam 24/7)" if IS_HOME_WORKER else "GitHub Actions Cloud Runner (Ubuntu)")),
     "isBusy": False,
     "activeQueueUuid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.5.4...",
+    "activePhase": "Khoi dong Cloud Worker V9.6.1...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -313,7 +313,7 @@ def prepare_cookies() -> None:
     raw_txt = ""
     ck_source = ""
 
-    # UU TIEN 1 (V9.5.4 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
+    # UU TIEN 1 (V9.6.1 ZERO-CONFIG): Tu dong keo CA Cookie + GROQ_API_KEY tu Apps Script Server Vault!
     try:
         res_ck = call_gas({"action": "fetchWorkerYoutubeCookie", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=35, retries=2)
         if res_ck.get("ok"):
@@ -712,7 +712,7 @@ def is_permanent_dead_youtube_error(err_msg: str) -> bool:
 
 
 def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
-    # V9.5.4 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
+    # V9.6.1 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
     cmd = ["yt-dlp", "--no-warnings", "--ignore-errors", "--flat-playlist", "-J", "--socket-timeout", "25"]
     if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
         cmd += ["--cookies", str(COOKIE_PATH)]
@@ -903,7 +903,7 @@ def process_single_video(
         sub_file: Optional[str] = None
         transcript = ""
 
-        # 1A-0. V9.5.4 ZERO-GHOST AUTO-CLONE: Neu video da hoan tat 11 Khoi tren he thong (o tai khoan khac) va khong yeu cau tai MP4 1080p -> TU DONG nhan ban sang Kho Phac Do & Drive rieng cua user nay trong ~1.5s!
+        # 1A-0. V9.6.1 ZERO-GHOST AUTO-CLONE: Neu video da hoan tat 11 Khoi tren he thong (o tai khoan khac) va khong yeu cau tai MP4 1080p -> TU DONG nhan ban sang Kho Phac Do & Drive rieng cua user nay trong ~1.5s!
         if (not want_archive_only) and (not want_mp4) and vid:
             try:
                 cl_res = call_gas(
@@ -933,7 +933,7 @@ def process_single_video(
             except Exception as e_cl:
                 log_cmd(f"[AUTO-CLONE WARN] {str(e_cl)[:85]}")
 
-        # 1A. V9.5.4 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
+        # 1A. V9.6.1 MAX SPEED — GLOBAL TRANSCRIPT REUSE (0.5s neu video Y khoa da tung boc bang!)
         if (not want_archive_only) and vid:
             try:
                 g_res = call_gas(
@@ -958,7 +958,7 @@ def process_single_video(
             except Exception:
                 pass
 
-        # 1B. V9.5.4 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
+        # 1B. V9.6.1 MAX SPEED — TRANSCRIPT-API CHAY TRUOC (~2s thay vi doi yt-dlp loi 36s!)
         if (not want_archive_only) and (len(transcript.split()) < 35) and vid and ("youtube" in vurl.lower() or "youtu.be" in vurl.lower()):
             api_sub = fetch_transcript_via_api(vid)
             if api_sub and len(api_sub.split()) >= 25:
@@ -1025,7 +1025,7 @@ def process_single_video(
                 ]
             dl_lbl = "Tải MP4 1080p" if want_mp4 else "Tải Audio M4A"
             rc, err_msg = run_ytdlp_streaming(cmd_dl, dl_lbl, track_vkey=track_vkey)
-            # V9.5.4 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
+            # V9.6.1 ANTI-403 4-TIER CLIENT FALLBACK (Khong gui cookie sai cho android_vr/ios + force IPv4 + 1 luong)
             cands_try1 = [
                 p for p in glob.glob(os.path.join(work_dir, "media.*"))
                 if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl"))
@@ -1130,7 +1130,7 @@ def process_single_video(
                     sub_file = gen_sub_path
 
         # 3. Upload MP4 / M4A & Phu de len Google Drive
-        # V9.5.4 ASYNC UPLOAD PIPELINE: Luong 1 day file media nang sang luong up ngam -> 3 luong tai KHONG phai ngoi cho!
+        # V9.6.1 ASYNC UPLOAD PIPELINE: Luong 1 day file media nang sang luong up ngam -> 3 luong tai KHONG phai ngoi cho!
         drive_media_url = ""
         drive_sub_url = ""
         deferred_media_job: Optional[Dict[str, str]] = None
@@ -1526,7 +1526,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             "status": "PROCESSING",
             "items": pl_items,
             "cardUuid": last_card_uuid,
-            "currentStep": f"Turbo V9.5.4: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
+            "currentStep": f"Turbo V9.6.1: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
             "progressPercent": pct_after,
             "etaText": f"Con {max(0, total - done_count)} vid",
         }, retries=1)
@@ -1585,8 +1585,53 @@ def trigger_self_continuation() -> None:
         log_cmd(f"[WARNING] Khong tu chain duoc phien ke tiep (lich 15p se tu chay tiep): {e}")
 
 
+def wait_for_internet(max_wait_sec: int = 180) -> bool:
+    """Doi Wi-Fi/4G san sang khi dien thoai vua khoi dong lai hoac bat lai Termux (0 vang loi DNS)."""
+    deadline = time.time() + max_wait_sec
+    warned = False
+    while time.time() < deadline:
+        try:
+            r = requests.get("https://clients3.google.com/generate_204", timeout=5)
+            if r.status_code in (200, 204):
+                if warned:
+                    log_cmd("[MANG OK] Da ket noi lai Internet thanh cong -> Tu dong chay tiep!")
+                return True
+        except Exception:
+            if not warned:
+                log_cmd("[CHO MANG] Dang cho Wi-Fi / 4G on dinh tren dien thoai...")
+                warned = True
+        time.sleep(4)
+    return False
+
+
+def cleanup_stale_temp_dirs(max_age_hours: float = 6.0) -> int:
+    """Tu dong don sach thu muc tam mf_vid_* / mf_up_* cu (>6h) moi 24h de bo nho dien thoai khong bao gio day."""
+    cleaned = 0
+    tmp_root = tempfile.gettempdir()
+    cutoff = time.time() - (max_age_hours * 3600.0)
+    try:
+        for name in os.listdir(tmp_root):
+            if not (name.startswith("mf_vid_") or name.startswith("mf_up_")):
+                continue
+            full = os.path.join(tmp_root, name)
+            try:
+                if os.path.isdir(full) and os.path.getmtime(full) < cutoff:
+                    shutil.rmtree(full, ignore_errors=True)
+                    cleaned += 1
+            except Exception:
+                pass
+    except Exception:
+        pass
+    if cleaned > 0:
+        log_cmd(f"[DON RAC] Da tu dong xoa {cleaned} thu muc tam cu -> Giai phong bo nho dien thoai ✓")
+    return cleaned
+
+
 def main() -> None:
     global STOP_HEARTBEAT, CANCEL_REQUESTED, SYSTEM_PAUSED
+    if IS_HOME_WORKER:
+        wait_for_internet(180)
+        cleanup_stale_temp_dirs(6.0)
     ver = get_ytdlp_version()
     pot_ok = check_pot_server_alive()
     js_rt = "deno" if HAS_DENO else "node"
@@ -1605,16 +1650,30 @@ def main() -> None:
         return
 
     log_cmd(
-        f"=== MEDFLOW V9.5.4 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
+        f"=== MEDFLOW V9.6.1 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
         f"| aria2c={'ON-8X' if HAS_ARIA2 else 'OFF'} | PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ==="
     )
 
     hb_thread = threading.Thread(target=heartbeat_loop, daemon=True)
     hb_thread.start()
 
+    # V9.6.1 AUTO-RECONNECT & AUTO-RESUME: Khi Termux vua bat lai -> tu dong mo khoa & Resume toan bo video/AI dang do!
+    if IS_HOME_WORKER:
+        try:
+            ar_res = call_gas(
+                {"action": "auditAndResumeAll", "workerRole": "MEDFLOW_CLOUD_WORKER", "forceResume": True},
+                timeout=45,
+                retries=2,
+            )
+            if ar_res.get("ok"):
+                log_cmd("[AUTO-RESUME] Da tu ket noi & kich hoat lai toan bo hang doi video + AI ✓")
+        except Exception as e_ar:
+            log_cmd(f"[AUTO-RESUME WARN] {str(e_ar)[:85]}")
+
     need_chain = False
     processed_tasks = 0
     last_refresh_ts = time.time()
+    last_cleanup_ts = time.time()
     last_auto_ai_ts = 0.0
 
     try:
@@ -1637,6 +1696,9 @@ def main() -> None:
                 if time.time() - last_refresh_ts >= 300:
                     prepare_cookies()
                     last_refresh_ts = time.time()
+                if time.time() - last_cleanup_ts >= 86400:
+                    cleanup_stale_temp_dirs(6.0)
+                    last_cleanup_ts = time.time()
 
             # Uu tien nhan Luong 1 (AI + Drive) truoc, sau do den Luong 2 (Luu tru MP4 Drive)
             claimed_task = None

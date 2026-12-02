@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -e
 echo "========================================================================="
-echo "  MEDFLOW STUDIO V9.4.4 TURBO ARIA2 — CAI DAT TU DONG 1-CLICK ANDROID WORKER 24/7"
+echo "  MEDFLOW STUDIO V9.6.1 AUTO-RECONNECT TURBO — CAI DAT TU DONG 1-CLICK ANDROID WORKER 24/7"
 echo "  (0 VND • IP Viet Nam Khong Chan Bot • Khong Can Sua Key • Tu Chay 24/7)"
 echo "========================================================================="
 
@@ -17,7 +17,7 @@ pkg install -y python ffmpeg nodejs aria2 curl git || true
 pip install --upgrade pip || true
 pip install --upgrade yt-dlp requests youtube-transcript-api
 
-# 4. Tao thu muc MedFlow & tai file worker V9.4.4 TURBO ARIA2 moi nhat
+# 4. Tao thu muc MedFlow & tai file worker V9.6.1 AUTO-RECONNECT TURBO moi nhat
 mkdir -p "$HOME/medflow" "$HOME/.termux/boot"
 RAW_BASE="https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/cloud_worker"
 curl -fsSL "$RAW_BASE/medflow_cloud_worker.py" -o "$HOME/medflow/worker.py"
