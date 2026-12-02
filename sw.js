@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v987-fix-queue-pending-links-fast-resume';
+const CACHE_NAME = 'medflow-full-v990-p1-clean-drawer-mobile-popup-tags';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
