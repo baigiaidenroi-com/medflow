@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v973-p4-complete-final-pro';
+const CACHE_NAME = 'medflow-full-v980-p1-cleantools-3070-crossmulti';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
