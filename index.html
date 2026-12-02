@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.6.2 PRO — Tag Song Ngữ Chuẩn, Popup Bài Theo Tag, Bản Đồ Kho Topbar & Sạch 100% + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
+  <title>MedFlow Studio V9.6.3 PRO — Fix Khối 2 Sạch 100%, Nâng Cấp Full Kho Ghi Đè Drive & Cẩm Nang Ẩn Trong Kỹ Thuật + Phân Cấp Sách In Toàn App, Fix Giãn Chữ 1 Dòng &amp; Lưu Đè Tất Cả Nơi Cũ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -3155,6 +3155,48 @@
     }
     body.theme-dark .v962-fs-group-hdr { color: #93c5fd; }
 
+  
+    /* === V9.6.3 PRO: VIBRANT NEW BADGES + HIDDEN USER GUIDE INSIDE SYSTEM CENTER === */
+    @keyframes v963NewGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.45); }
+      50% { box-shadow: 0 0 0 5px rgba(239,68,68,0); }
+    }
+    .v963-new-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 900;
+      letter-spacing: 0.4px; text-transform: uppercase;
+      background: linear-gradient(135deg, #ef4444, #f97316); color: #fff;
+      vertical-align: middle; margin-left: 4px;
+      animation: v963NewGlow 2.2s infinite;
+    }
+    .v963-new-badge.b-green { background: linear-gradient(135deg, #10b981, #059669); animation: none; }
+    .v963-guide-hero {
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff); border: 1.5px solid #a5b4fc;
+      border-left: 5px solid #4f46e5; border-radius: 11px; padding: 12px 14px; margin-bottom: 12px;
+    }
+    body.theme-dark .v963-guide-hero { background: #1e1b4b !important; border-color: #6366f1 !important; color: #e2e8f0 !important; }
+    .v963-guide-sec {
+      border: 1.5px solid var(--border); border-radius: 10px; background: var(--bg-card);
+      margin-bottom: 9px; overflow: hidden;
+    }
+    .v963-guide-sec > summary {
+      padding: 10px 13px; cursor: pointer; font-weight: 800; font-size: 13.5px;
+      background: var(--bg-soft); color: var(--text-main); list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .v963-guide-sec > summary::-webkit-details-marker { display: none; }
+    .v963-guide-sec[open] > summary { border-bottom: 1px solid var(--border); background: var(--primary-soft); color: #1e3a8a; }
+    .v963-guide-body { padding: 10px 13px; font-size: 13px; line-height: 1.6; }
+    .v963-guide-tbl { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 12.5px; }
+    .v963-guide-tbl th { background: #f1f5f9; color: #0f172a; text-align: left; padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 800; }
+    .v963-guide-tbl td { padding: 6px 8px; border: 1px solid var(--border); vertical-align: top; }
+    body.theme-dark .v963-guide-tbl th { background: #1e293b; color: #f8fafc; border-color: #475569; }
+    .v963-guide-ex {
+      background: #f0fdf4; border-left: 4px solid #16a34a; border-radius: 6px;
+      padding: 7px 10px; margin-top: 6px; font-size: 12.5px; color: #14532d;
+    }
+    body.theme-dark .v963-guide-ex { background: #064e3b; color: #d1fae5; }
+
   </style>
 </head>
 <body>
@@ -3165,7 +3207,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.6.2 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.6.3 PRO</span></div>
         </div>
       </div>
     </div>
@@ -3377,6 +3419,8 @@
           <details class="v8-drop-menu">
             <summary class="btn btn-sm">⋯ Bảo Trì Kho</summary>
             <div class="v8-drop-panel">
+              <button type="button" class="btn btn-sm btn-primary" id="btnBatchUpgradeFull11Blocks" style="font-weight:800;">🚀 Nâng Cấp Full 11 Khối &amp; Ghi Đè Drive Hàng Loạt</button>
+              <button type="button" class="btn btn-sm btn-green" id="btnAutoBackupSnapshotNow" style="font-weight:800;">💾 Sao Lưu Snapshot Toàn Kho Lên Drive</button>
               <button type="button" class="btn btn-sm" id="btnBulkPublishDrive">🔄 Đồng Bộ Lại File Drive (11 Khối)</button>
               <button type="button" class="btn btn-sm" id="btnBackfillYtMeta">⏱ Cập Nhật Thời Lượng &amp; Ngày YT</button>
               <button type="button" class="btn btn-sm" id="btnReclassifyAllSpec">🏥 AI Chuẩn Hóa 18 Chuyên Khoa</button>
@@ -4599,7 +4643,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.6.2 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.6.3 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -4615,6 +4659,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <button type="button" class="btn btn-amber" id="btnUserPortalReportIssue">🔔 Báo Sự Cố Cookie / AI Cho Admin Ngay</button>
           <button type="button" class="btn btn-green" id="btnUserPortalConnectDrive">☁️ Kết Nối Google Drive Riêng (0 Tốn Drive Admin)</button>
           <button type="button" class="btn btn-primary" id="btnUserPortalMemberHelp">👑 Tôi Có Tài Khoản Hội Viên YouTube — Cách Gửi Video?</button>
+          <button type="button" class="btn btn-purple" id="btnUserPortalOpenGuide" style="font-weight:800;">📘 Hướng Dẫn Sử Dụng Chi Tiết &amp; Tính Năng Mới <span class="v963-new-badge">NEW</span></button>
         </div>
         <div style="margin-bottom:14px;">
           <strong style="font-size:13px;color:var(--primary);display:block;margin-bottom:6px;">📬 Lịch Sử Báo Lỗi &amp; Phản Hồi Từ Admin</strong>
@@ -4644,6 +4689,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <button type="button" class="v8-sys-tab" data-systab="drive">☁️ 5. Drive, Cookie, Cloud &amp; Auto-AI</button>
           <button type="button" class="v8-sys-tab" data-systab="logs">🧾 6. Nhật Ký &amp; Trùng Lặp</button>
           <button type="button" class="v8-sys-tab" data-systab="backup">💾 7. Sao Lưu &amp; Khôi Phục</button>
+          <button type="button" class="v8-sys-tab" data-systab="guide" style="border-top:1px dashed var(--border);margin-top:4px;padding-top:10px;">📘 8. Hướng Dẫn &amp; Tính Năng Mới <span class="v963-new-badge">NEW</span></button>
         </aside>
         <div class="v8-sys-content">
           <!-- SYS TAB 1 (NEW): EXECUTIVE OVERVIEW + USER INCIDENT INBOX + PER-USER ERROR RADAR -->
@@ -5207,6 +5253,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             </div>
             <div id="adminUsersListBox"><div class="muted">Đang tải danh sách tài khoản...</div></div>
           </div>
+                  <!-- SYS TAB 8: HIDDEN COMPLETE USER GUIDE & HIGHLIGHTED NEW CHANGELOG (V9.6.3 PRO) -->
+          <div class="v8-sys-pane" id="sysPane_guide">
+            <div id="v963SysGuideHost"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -5308,7 +5358,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.6.2 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.6.3 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -5355,7 +5405,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.6.2_STRICT_BILINGUAL_CLEAN_MAX_SPACE',
+      BUILD_ID: 'MEDFLOW_V9.6.3_FULL_UPGRADE_AUTOBACKUP_HIDDEN_GUIDE',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -11671,6 +11721,265 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
+      function buildHiddenUserGuideHtmlV963() {
+        return (
+          '<div class="v963-guide-hero">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+              '<strong style="font-size:16px;color:#1e1b4b;">📘 CẨM NANG SỬ DỤNG CHI TIẾT MEDFLOW STUDIO V9.6.3 PRO <span class="v963-new-badge">NEW V9.6.3</span></strong>' +
+              '<span class="pill pill-purple" style="font-weight:800;">Tổng quan: Topbar + 6 Ngăn Chính + Trung Tâm Kỹ Thuật</span>' +
+            '</div>' +
+            '<div style="font-size:12.5px;line-height:1.6;">' +
+              '<strong>🆕 CÓ GÌ MỚI &amp; NỔI BẬT TRONG BẢN V9.6.3 PRO (TỰ ĐỘNG CẬP NHẬT MỖI PHIÊN BẢN):</strong>' +
+              '<ul style="margin:5px 0 0 18px;padding:0;">' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>Nâng Cấp Full 11 Khối + Tự Ghi Đè Drive Hàng Loạt:</strong> Chạy lại toàn bộ 11 Khối (kèm Khối 2 bóc sâu 4–6 gạch đầu dòng/mốc) cho các bài sơ sài cũ và <strong>tự động ghi đè lên đúng tệp cũ trên Google Drive</strong> (giữ nguyên Link, 0 tạo file trùng, tự cập nhật Excel &amp; Super Brain).</li>' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>Sao Lưu Snapshot Toàn Kho Tự Động Hàng Ngày (Auto-Backup):</strong> Tự sao lưu toàn bộ Kho Phác Đồ + Hàng đợi vào <code>00_TONG_HOP_TOAN_KHO / BACKUP_SNAPSHOTS</code> (giữ 7 bản mới nhất) + nút bấm sao lưu tức thì 1-Click.</li>' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>Khối 2 Sạch 100%:</strong> Xóa sạch dấu gạch <code>-</code> thừa và chấm <code>•</code> rỗng; tự nhận cả dạng <code>[00:00 - 03:00]</code> lẫn <code>Phần 1 (00:00 - 12:00):</code> với tiêu đề IN ĐẬM và gạch đầu dòng KHÔNG IN ĐẬM; quét sạch <code>###</code>, <code>**</code>, LaTeX <code>$&gt; 5\\text{ cm}$</code>.</li>' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>Doctor Personal Brand Studio (15 Khuôn Độc Đáo) + Chuỗi 7 Ngày FB:</strong> Tạo bài giáo dục sức khỏe FB/LinkedIn/Threads thông minh, chống sến bán hàng, học phong cách riêng, lưu vào nhánh Drive <code>10_BAI_DANG_MXH_THUONG_HIEU</code>.</li>' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>Tag Cloud Song Ngữ Chuẩn 1:1 (100% Việt Có Dấu ↔ 100% Pure English) + Popup Bài Theo Tag:</strong> Bấm bất kỳ Tag nào là bật ngay Popup liệt kê toàn bộ bài liên quan.</li>' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>Bản Đồ Kho trên Topbar + Nhãn Năm (📅 2025/2026) + Speed Round 10 Giây + Watchdog Termux 20 Phút (Email/Telegram) + Termux Tự Kết Nối &amp; Tự Resume 100%.</strong></li>' +
+              '</ul>' +
+            '</div>' +
+          '</div>' +
+          '<div style="margin-bottom:10px;"><input type="search" id="v963GuideSearchInp" class="input" placeholder="🔍 Gõ tên nút, tên tab hoặc chức năng cần tra (VD: Post FB, Tag Cloud, Drive, Resume, Speed Round)..."></div>' +
+
+          '<details class="v963-guide-sec" open>' +
+            '<summary><span>🧭 PHẦN 0: THANH TOPBAR TRÊN CÙNG, RADAR 6 Ô &amp; THANH TIẾN ĐỘ (HIỆN Ở MỌI TRANG)</span><span class="pill pill-blue">8 nút chính</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<table class="v963-guide-tbl"><thead><tr><th>Nút / Khu vực</th><th>Chức năng &amp; Khi bấm sẽ làm gì?</th></tr></thead><tbody>' +
+                '<tr><td><strong>☰ (Góc trên trái)</strong></td><td>Thu gọn hoặc mở rộng cột menu 6 ngăn bên trái (phím tắt <code>Alt+S</code>). Trên điện thoại có sẵn thanh điều hướng đáy 5 nút.</td></tr>' +
+                '<tr><td><strong>Ô Tìm Kiếm (🔍 + 🎙️ + Ctrl+K)</strong></td><td>Gõ hoặc đọc bằng giọng nói tiếng Việt tên bệnh, thuốc, triệu chứng, mã ICD-10 → mở bài ngay trong &lt;1 giây.</td></tr>' +
+                '<tr><td><strong>☀️ Chuẩn | 🌙 Tối | 👓 BS Lớn Tuổi</strong></td><td>Chuyển 3 chế độ hiển thị: Sáng ban ngày, Tối trực đêm chống chói, hoặc Chữ to 19px nền kem chống lóa.</td></tr>' +
+                '<tr><td><strong>🗺️ Bản Đồ Kho</strong> <span class="v963-new-badge">NEW</span></td><td>Bấm ở bất kỳ đâu (PC &amp; Mobile) để mở Bản Đồ toàn kho phân theo Nguồn/Kênh (đã tự gộp kênh trùng <code>@handle</code>), bấm <code>Đọc 11 Khối</code> nhảy thẳng đúng bài đó.</td></tr>' +
+                '<tr><td><strong>📂 Drive</strong> <span class="v963-new-badge">NEW</span></td><td>Mở Kho Google Drive Thống Nhất 11 Nhánh (<code>00</code> → <code>10</code>), xem % đồng bộ, mở từng thư mục hoặc bấm <code>⚡ Đồng Bộ Ngay Bài Thiếu</code>.</td></tr>' +
+                '<tr><td><strong>📡 Radar &amp; Thanh Tiến Độ Mảnh 28px</strong></td><td>Theo dõi trực tiếp số danh sách &amp; video đang chạy (<code>📋 X DS • 🔥 Y tải • ⏳ Z vid</code>). Bấm từng ô (1. Tải Video, 2. Whisper, 3. Video Lỗi, 4. Chờ AI, 5. Drive, 6. FB Cách Ly) để nhảy thẳng nơi xử lý. Có sẵn <code>▶ Resume</code> &amp; <code>✕ Hủy</code>.</td></tr>' +
+                '<tr><td><strong>👤 Tài khoản &amp; ⚙️ Hệ Thống</strong></td><td>Đổi mật khẩu, đăng xuất, kết nối Google Drive riêng, báo sự cố cho Admin và mở chính trang Hướng Dẫn Chi Tiết này.</td></tr>' +
+              '</tbody></table>' +
+              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Đang ở Tab Trợ Lý AI muốn tra nhanh toàn bộ bài về Siêu âm tim trong kênh Dr Nguyễn Thanh Duy → bấm ngay <strong>🗺️ Bản Đồ Kho</strong> trên Topbar → gõ "Hở van" → bấm <strong>📖 Đọc 11 Khối</strong> là mở thẳng bài không cần tìm lại.</div>' +
+            '</div>' +
+          '</details>' +
+
+          '<details class="v963-guide-sec">' +
+            '<summary><span>📖 NGĂN 1: KHO PHÁC ĐỒ (TỦ HỒ SƠ Y KHOA &amp; TRÌNH ĐỌC 11–12 KHỐI)</span><span class="pill pill-purple">7 Subtabs • 15 Khuôn Post FB</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<table class="v963-guide-tbl"><thead><tr><th>Khu vực / Nút bấm</th><th>Chức năng &amp; Thao tác thực tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>Cột trái — Tủ Hồ Sơ</strong></td><td>4 chế độ: <code>Theo Nguồn</code>, <code>Chuyên Khoa</code> (18 khoa), <code>📢 Đã Có Post FB</code> <span class="v963-new-badge">NEW</span>, <code>★ Ghim</code>. Bài đang đọc phát sáng viền xanh, bài đã viết Post FB tô nền xanh ngọc, luôn gắn nhãn năm <code>📅 2025/2026</code> <span class="v963-new-badge">NEW</span>.</td></tr>' +
+                '<tr><td><strong>🏷️ Tag Cloud (VN/EN)</strong> <span class="v963-new-badge">NEW</span></td><td>Bấm mở bản đồ Tag song ngữ 2 tab (100% Tiếng Việt có dấu &amp; 100% Pure English). Bấm bất kỳ Tag nào (trong Tag Cloud, thẻ bài hoặc đầu bài) sẽ <strong>bật Popup liệt kê toàn bộ bài thuộc Tag đó</strong> để mở đọc hoặc tạo Post FB.</td></tr>' +
+                '<tr><td><strong>⊞ Toàn MH</strong> <span class="v963-new-badge">NEW</span></td><td>Mở Popup Lưới Toàn Màn Hình duyệt hàng nghìn bài (sắp xếp theo Nguồn #01→#N, Năm mới nhất, Điểm Y khoa, A→Z; lọc theo YouTube/PDF/FB, Đã có Post FB, Chưa duyệt Super Brain). Phím tắt PC: <code>F</code> mở Toàn MH, <code>T</code> mở Tag Cloud, <code>J/K</code> chuyển bài.</td></tr>' +
+                '<tr><td><strong>📢 Xuất Bản Post FB</strong> <span class="v963-new-badge">NEW</span></td><td>Mở <strong>Doctor Brand Studio (15 khuôn giáo dục độc đáo)</strong> tạo bài FB / LinkedIn / Threads hài hước thông minh (cấm sến bán hàng), sinh 3 Hook A/B/C, học phong cách riêng, lưu Drive nhánh <code>10_BAI_DANG_MXH_THUONG_HIEU</code>.</td></tr>' +
+                '<tr><td><strong>🧠 Duyệt Super Brain • 📂 Vị Trí Drive • 🗑️ Xóa Sạch</strong></td><td>Bộ 3 nút quản trị chuẩn trên mọi bài: Phê duyệt đưa vào Não bộ RAG AI; Xem sơ đồ cây vị trí lưu thật trên Drive + mở Word/Audio/Excel; Xóa tận gốc 0 dấu vết khỏi App, Sheets, Drive &amp; Super Brain.</td></tr>' +
+                '<tr><td><strong>⚡ Speed Round</strong> <span class="v963-new-badge">NEW</span></td><td>Bật chế độ đi buồng 10 giây: ẩn lý thuyết dài, chỉ hiện đúng 3 khối <strong>Khối 5 (Chẩn đoán), Khối 6 (Liều thuốc), Khối 7 (Chống chỉ định &amp; Cờ đỏ tô đỏ đậm)</strong>.</td></tr>' +
+                '<tr><td><strong>7 Subtabs (Đúng thứ tự 1→11)</strong></td><td><code>Khối 1–3</code> → <code>Khối 4–7</code> → <code>Khối 8–9</code> → <code>Khối 10–11 (OSCE &amp; Flashcard)</code> → <code>🎓 Feynman</code> → <code>🔬 15 Nguồn</code> → <code>📄 Word / Anki</code>. Từng khối có nút <strong>📋 Copy</strong> 1 chạm <span class="v963-new-badge">NEW</span> và <strong>✨ AI Làm Sâu</strong>.</td></tr>' +
+                '<tr><td><strong>⋯ Bảo Trì Kho (6 công cụ)</strong></td><td>Gồm: <strong>🚀 Nâng Cấp Full 11 Khối &amp; Ghi Đè Drive Hàng Loạt</strong> <span class="v963-new-badge">NEW</span>, <strong>💾 Sao Lưu Snapshot Toàn Kho</strong> <span class="v963-new-badge">NEW</span>, Đồng bộ Drive, Cập nhật ngày/thời lượng YT, Chuẩn hóa 18 Chuyên khoa, Làm mới Mục lục All Links, Dọn rác Chờ AI.</td></tr>' +
+              '</tbody></table>' +
+              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Thấy 20 bài Siêu âm tim cũ có Khối 2 hơi ngắn → bấm <strong>⋯ Bảo Trì Kho → 🚀 Nâng Cấp Full 11 Khối &amp; Ghi Đè Drive</strong> → chọn "Chỉ các bài Khối 2 sơ sài" → bấm chạy: App tự bóc sâu lại toàn bộ và tự ghi đè đè sạch lên file cũ trên Google Drive.</div>' +
+            '</div>' +
+          '</details>' +
+
+          '<details class="v963-guide-sec">' +
+            '<summary><span>🧠 NGĂN 2: TRỢ LÝ AI SUPER BRAIN (HỎI ĐÁP RAG ƯU TIÊN TÀI LIỆU VĂN BẢN)</span><span class="pill pill-purple">2 Tab cột trái • Lưu Drive nhánh 08</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<table class="v963-guide-tbl"><thead><tr><th>Nút / Khu vực</th><th>Chức năng &amp; Cách dùng</th></tr></thead><tbody>' +
+                '<tr><td><strong>Cột trái (Tab 💬 Hội Chẩn | 🧠 Nguồn &amp; AI)</strong></td><td>Quản lý các ca chat, bấm <code>+ Ca / Chat Mới</code>; đồng bộ <code>07_SUPER_BRAIN</code>, khóa phạm vi 1 Chuyên khoa / Đối tượng, bật <code>🌐 Google Search</code>, bật <code>🤝 Hội Chẩn 2 AI</code>, cài 7 hãng AI miễn phí. Trên điện thoại tự thu gọn (bấm <code>▸ Lịch Sử &amp; Nguồn</code> để mở).</td></tr>' +
+                '<tr><td><strong>Ưu tiên nguồn #1 (1,65×)</strong></td><td>AI luôn ưu tiên trích dẫn tài liệu văn bản <strong>Word / PDF / Phác đồ chuẩn nguồn</strong> trước rồi mới tới Video YouTube; nếu kho chưa có sẽ báo minh bạch trước khi tham khảo Internet.</td></tr>' +
+                '<tr><td><strong>☁️ Lưu Drive</strong> <span class="v963-new-badge b-green">V9.5</span></td><td>Lưu trọn phiên hội chẩn thành tệp gọn đẹp vào Google Drive nhánh <code>08_HOI_CHAN_AI_CHAT / YYYY-MM</code> kèm link mở ngay.</td></tr>' +
+              '</tbody></table>' +
+              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Khóa chuyên khoa "Nhi Khoa" + đối tượng "Nhi", bấm micro 🎙️ hỏi: "Bé 15kg sốt xuất huyết ngày 4 có dấu hiệu cảnh báo, tốc độ truyền dịch theo phác đồ trong kho?" → nhận bảng liều kèm trích dẫn trang rồi bấm <strong>☁️ Lưu Drive</strong>.</div>' +
+            '</div>' +
+          '</details>' +
+
+          '<details class="v963-guide-sec">' +
+            '<summary><span>🩺 NGĂN 3: CÔNG CỤ TRỰC (10 CÔNG CỤ LÂM SÀNG GIƯỜNG BỆNH)</span><span class="pill pill-green">10 công cụ 0đ</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<p style="margin:0 0 6px;">1. <strong>🌙 Trực Đêm Offline (&lt;50ms)</strong> • 2. <strong>🩺 Máy Tính Lâm Sàng (11+ công cụ: Liều Nhi mg/kg, IMCI, PMA/ROP, dịch SXH, GCS, MAP/qSOFA, CURB-65, eGFR, Na chỉnh)</strong> • 3. <strong>💊 Tủ Thuốc 7 Nhóm</strong> • 4. <strong>🧪 Khí Máu ABG Winter &amp; XN</strong> • 5. <strong>🔎 Tra Triệu Chứng Ngược &amp; CĐPB</strong> • 6. <strong>⚠️ Tương Tác Thuốc OpenFDA &amp; Thai Kỳ</strong> • 7. <strong>🩻 Đọc Ảnh Y Khoa Học Tập (Vision)</strong> • 8. <strong>📋 Giao Ban SBAR / SOAP</strong> • 9. <strong>🔬 Đối Chiếu 15 Nguồn Toàn Cầu</strong> • 10. <strong>⚖️ So Sánh Chéo 2 Phác Đồ Song Song</strong>.</p>' +
+              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Vào <strong>🧪 Khí Máu ABG</strong> nhập pH 7.28, pCO₂ 28, HCO₃⁻ 13 → tính ngay toan chuyển hóa còn bù theo công thức Winter trong &lt;10ms.</div>' +
+            '</div>' +
+          '</details>' +
+
+          '<details class="v963-guide-sec">' +
+            '<summary><span>🎓 NGĂN 4: LUYỆN THI &amp; ANKI PRO (NỘI TRÚ / USMLE / EBBINGHAUS)</span><span class="pill pill-amber">4 Tab + Ôn 5p</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<p style="margin:0 0 6px;">Gồm nút <strong>🧠 Ôn Nhanh 5 Phút</strong> (nhắc bài đến hạn 1–3–7–30 ngày) và 4 tab: <strong>1. Phòng Thi Nội Trú / USMLE AI</strong> (tạo đề trắc nghiệm tình huống + giải thích cả 4 đáp án) • <strong>2. Sổ Tay Bẫy Hay Sai</strong> (tự gom câu sai để luyện lại) • <strong>3. Bản Đồ Nhiệt 18 Chuyên Khoa</strong> • <strong>4. Xưởng Anki Pro</strong> (xuất thẻ điền khuyết <code>.TSV</code> nạp thẳng vào Anki điện thoại).</p>' +
+              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Mỗi sáng bấm <strong>🧠 Ôn Nhanh 5 Phút</strong> hoặc mở <strong>4. Xưởng Anki Pro → ⬇️ Tải Anki Pro (.TSV)</strong> để ôn 50 thẻ liều thuốc ngay khi chờ thang máy.</div>' +
+            '</div>' +
+          '</details>' +
+
+          '<details class="v963-guide-sec">' +
+            '<summary><span>📥 NGĂN 5: XƯỞNG NẠP BÀI (3 TAB LỚN: VIDEO • FACEBOOK • TÀI LIỆU &amp; NOTEBOOKLM)</span><span class="pill pill-blue">3 Tab lớn • 2 Phân khu</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<table class="v963-guide-tbl"><thead><tr><th>Tab &amp; Nút bấm</th><th>Quy trình chuẩn &amp; Chức năng</th></tr></thead><tbody>' +
+                '<tr><td><strong>Tab 1: 🎬 Video YouTube / TikTok</strong></td><td>Kết nối Drive riêng (kèm ô Gmail sở hữu để mở đúng acc) → Dán link vào <strong>Luồng 1 (Audio+Sub siêu nhanh hoặc MP4 1080p)</strong> hoặc <strong>Luồng 2 (Chỉ lưu MP4)</strong>. Khung <code>⚡ ĐANG TẢI TRỰC TIẾP</code> hiện MB/%/tốc độ 3 luồng <code>aria2c 8×</code>; từng Playlist có <strong>📅 Chuỗi 7 Ngày FB</strong> <span class="v963-new-badge">NEW</span>, <strong>▶ Resume</strong>, <strong>✕ Hủy</strong>, <strong>📂 Nguồn Drive</strong> trên từng video. Tắt laptop đi ngủ vẫn chạy xong 100% nhờ Android Termux 24/7 (tự kết nối, tự Resume &amp; báo Telegram/Email nếu offline 20p <span class="v963-new-badge">NEW</span>).</td></tr>' +
+                '<tr><td><strong>Tab 2: 📘 Facebook &amp; FB Saved</strong></td><td>Đồng bộ từ Tampermonkey hoặc dán thủ công → tự lọc sạch vào 3 ngăn: <code>Bài Y Khoa Hay</code>, <code>Ngăn A: Có Tài Liệu</code> và <code>Ngăn B: Tin Rác</code>.</td></tr>' +
+                '<tr><td><strong>Tab 3: ✨ Tài Liệu &amp; NotebookLM (2 Phân Khu Tách Biệt Màu)</strong> <span class="v963-new-badge">NEW</span></td><td><strong>Phân khu 1 (Tím Indigo — Xử Lý File):</strong> Thả 1 hoặc nhiều file PDF/Word/Ảnh (tự nhận tên bài &amp; chuyên khoa, 0 bắt gõ từ khóa) → chọn 1 trong 12 Loại tài liệu → 1-Click cắt 15tr/mẻ → Smart OCR → Động cơ 1 (NotebookLM Chrome PC) hoặc Động cơ 2 (Cloud Deep cho Di động).<br><strong>Phân khu 2 (Xanh Ngọc Teal — Viết Theo Chủ Đề &amp; Nguồn Data):</strong> Nhập chủ đề + yêu cầu + thả file nguồn bám sát 100% (hoặc bỏ trống file cho Cloud Deep).<br><strong>Hộp cuộn dọc chọn nhanh nguồn đã xử lý</strong> tách riêng từng phân khu để chuyển qua lại chỉnh sửa, lưu Drive &amp; tải Word.</td></tr>' +
+              '</tbody></table>' +
+              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Thả cùng lúc 3 file PDF phác đồ vào Phân khu 1 (màu Tím) → bấm 1-Click chạy → xong dùng <strong>Hộp cuộn dọc Danh sách File đã xử lý</strong> bấm qua lại từng file để kiểm tra, bấm <strong>🧠 Duyệt Super Brain</strong> và <strong>⬇️ Xuất Word</strong>.</div>' +
+            '</div>' +
+          '</details>' +
+
+          '<details class="v963-guide-sec">' +
+            '<summary><span>🤝 NGĂN 6: NHÓM &amp; DI ĐỘNG PWA + CÂY GOOGLE DRIVE 11 NHÁNH (00 → 10)</span><span class="pill pill-green">11 nhánh Drive chuẩn</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<p style="margin:0 0 6px;">• <strong>Ngăn 6 gồm 3 tab:</strong> <code>1. Bảng Hội Chẩn Nhóm</code> (đăng ca ẩn danh, tự lưu bản sao vào nhánh Drive <code>09_CA_BENH_NHOM</code>) • <code>2. Xuất/Nhập Gói .medflow.json</code> chia sẻ đồng nghiệp • <code>3. Cài App Mobile PWA</code> ra màn hình chính iPhone/Android.</p>' +
+              '<p style="margin:0;">• <strong>Cây Google Drive 11 Nhánh Tự Động:</strong> <code>00_TONG_HOP_TOAN_KHO</code> (+ <code>BACKUP_SNAPSHOTS</code> tự sao lưu mỗi ngày <span class="v963-new-badge">NEW</span>) • <code>01_YOUTUBE</code> • <code>02_TIKTOK</code> • <code>03_FACEBOOK_GROUPS</code> • <code>04_FACEBOOK_SAVED</code> • <code>05_PDF_VA_TAI_LIEU</code> • <code>06_DOI_CHIEU_TONG_ON</code> • <code>07_SUPER_BRAIN</code> • <code>08_HOI_CHAN_AI_CHAT</code> • <code>09_CA_BENH_NHOM</code> • <code>10_BAI_DANG_MXH_THUONG_HIEU</code> <span class="v963-new-badge">NEW</span>.</p>' +
+            '</div>' +
+          '</details>'
+        );
+      }
+
+      function renderHiddenUserGuideIntoV963(containerEl) {
+        if (!containerEl) return;
+        containerEl.innerHTML = buildHiddenUserGuideHtmlV963();
+        var sInp = containerEl.querySelector('#v963GuideSearchInp');
+        if (sInp) {
+          sInp.oninput = function () {
+            var q = this.value.trim().toLowerCase();
+            Array.prototype.forEach.call(containerEl.querySelectorAll('.v963-guide-sec'), function (sec) {
+              var hit = !q || sec.textContent.toLowerCase().indexOf(q) !== -1;
+              sec.style.display = hit ? 'block' : 'none';
+              if (q && hit) sec.open = true;
+            });
+          };
+        }
+      }
+
+      function runAutoBackupSnapshotNowV963(btnEl) {
+        var oldT = btnEl ? btnEl.textContent : '';
+        if (btnEl) { btnEl.disabled = true; btnEl.classList.add('v944-btn-busy'); btnEl.textContent = '⏳ Đang sao lưu toàn kho lên Drive...'; }
+        MOD_03_STORAGE.callGas({ action: 'autoBackupSnapshotToDrive' }, 90000).then(function (r) {
+          if (btnEl) { btnEl.disabled = false; btnEl.classList.remove('v944-btn-busy'); btnEl.textContent = oldT; }
+          if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi sao lưu Drive');
+          MOD_01_UTILS.toast('✅ Đã sao lưu toàn kho (' + r.cardsCount + ' bài, ' + r.sizeKb + ' KB) lên Drive!', 'ok');
+          MOD_01_UTILS.modal.open('💾 Sao Lưu Snapshot Toàn Kho Thành Công',
+            '<div style="font-size:13px;line-height:1.6;">' +
+              '<div style="margin-bottom:6px;"><strong>📄 Tệp sao lưu:</strong> <code>' + MOD_01_UTILS.esc(r.fileName || '') + '</code> (' + (r.sizeKb || 0) + ' KB)</div>' +
+              '<div style="margin-bottom:6px;"><strong>📊 Nội dung đã sao lưu:</strong> <strong>' + (r.cardsCount || 0) + '</strong> bài Phác Đồ (kèm Tags &amp; Post FB) + <strong>' + (r.queuesCount || 0) + '</strong> hàng đợi Video.</div>' +
+              '<div style="margin-bottom:10px;"><strong>🗂️ Vị trí Drive:</strong> <code>' + MOD_01_UTILS.esc(r.folderPath || '') + '</code> (hệ thống cũng tự động sao lưu mỗi ngày và giữ 7 bản gần nhất!).</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                (r.fileUrl ? ('<a class="btn btn-green btn-sm" href="' + MOD_01_UTILS.esc(r.fileUrl) + '" target="_blank" rel="noopener">📄 Mở Tệp Backup ↗</a>') : '') +
+                (r.folderUrl ? ('<a class="btn btn-primary btn-sm" href="' + MOD_01_UTILS.esc(r.folderUrl) + '" target="_blank" rel="noopener">📂 Mở Thư Mục BACKUP_SNAPSHOTS ↗</a>') : '') +
+              '</div>' +
+            '</div>');
+        }).catch(function (e) {
+          if (btnEl) { btnEl.disabled = false; btnEl.classList.remove('v944-btn-busy'); btnEl.textContent = oldT; }
+          MOD_01_UTILS.toast('Lỗi sao lưu: ' + e.message, 'err');
+        });
+      }
+
+      function isCardShallowBlock02V963(c) {
+        if (!c || c.Status !== 'COMPLETED') return false;
+        var b2 = String(c.Block02_KichBan || '').trim();
+        if (b2.length < 700) return true;
+        var bulletCnt = (b2.match(/(?:^|\n)\s*[-•*]\s+\S/g) || []).length;
+        return bulletCnt < 6;
+      }
+
+      function openBatchUpgradeAllCardsModalV963() {
+        var allDone = (st.cards || []).filter(function (c) { return c.Status === 'COMPLETED' && String(c.RawTranscript || '').length >= 80; });
+        var shallow = allDone.filter(isCardShallowBlock02V963);
+        var specs = {};
+        allDone.forEach(function (c) { var ch = normalizeChannelNameClientV961(c.PlatformGroup || c.AuthorName || 'Chung'); specs[ch] = (specs[ch] || 0) + 1; });
+
+        var bodyHtml =
+          '<div style="font-size:13px;line-height:1.55;">' +
+            '<div style="padding:9px 11px;border-radius:9px;background:#eff6ff;border:1.5px solid #93c5fd;margin-bottom:10px;">' +
+              '<strong>🚀 Nâng Cấp Full 11 Khối + Bóc Sâu Khối 2 (Gạch Đầu Dòng Chi Tiết) &amp; Tự Động Ghi Đè Đè Sạch Lên Drive</strong><br>' +
+              '<span class="muted" style="font-size:12px;">• Tự động giữ nguyên Tags, Post FB, trạng thái Ghim &amp; Đã thuộc.<br>• Tự động <strong>ghi đè trực tiếp lên file cũ trên Google Drive</strong> (giữ nguyên Link, 0 tạo file trùng), cập nhật Excel Kênh &amp; Super Brain!</span>' +
+            '</div>' +
+            '<div class="v942-grid-2" style="margin-bottom:10px;">' +
+              '<div class="field" style="margin:0;"><label style="font-size:12px;font-weight:800;">1. Chọn phạm vi nâng cấp:</label>' +
+                '<select id="v963BatchScope" class="select">' +
+                  '<option value="SHALLOW">🎯 Chỉ bài có Khối 2 sơ sài / ngắn (' + shallow.length + ' bài — Khuyên dùng)</option>' +
+                  '<option value="ALL">📚 Toàn bộ bài có phụ đề gốc trong kho (' + allDone.length + ' bài)</option>' +
+                  Object.keys(specs).sort().map(function (ch) {
+                    return '<option value="CH::' + MOD_01_UTILS.esc(ch) + '">📁 Riêng nguồn: ' + MOD_01_UTILS.esc(ch) + ' (' + specs[ch] + ' bài)</option>';
+                  }).join('') +
+                '</select></div>' +
+              '<div class="field" style="margin:0;"><label style="font-size:12px;font-weight:800;">2. Số bài chạy mỗi lượt (chống quá tải Key):</label>' +
+                '<select id="v963BatchCap" class="select">' +
+                  '<option value="5">5 bài / lượt (Nhanh ~2 phút)</option>' +
+                  '<option value="15" selected>15 bài / lượt (Chuẩn)</option>' +
+                  '<option value="30">30 bài / lượt</option>' +
+                  '<option value="999">Tất cả không giới hạn</option>' +
+                '</select></div>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+              '<button type="button" class="btn btn-primary" id="btnV963StartBatchUpgrade" style="font-weight:800;">🚀 Bắt Đầu Nâng Cấp &amp; Ghi Đè Drive</button>' +
+              '<button type="button" class="btn btn-red btn-sm" id="btnV963StopBatchUpgrade" style="display:none;">⏹ Dừng An Toàn</button>' +
+            '</div>' +
+            '<div id="v963BatchProgBox" style="display:none;padding:10px 12px;border-radius:9px;background:var(--bg-soft);border:1px solid var(--border);">' +
+              '<div id="v963BatchStatusTxt" style="font-weight:800;font-size:12.5px;margin-bottom:5px;">Đang chuẩn bị...</div>' +
+              '<div class="v941-dl-bar-track"><div class="v941-dl-bar-fill" id="v963BatchFill" style="width:0%;"></div></div>' +
+              '<div id="v963BatchLog" class="muted" style="max-height:170px;overflow-y:auto;font-size:11.5px;margin-top:7px;line-height:1.5;"></div>' +
+            '</div>' +
+          '</div>';
+
+        MOD_01_UTILS.modal.open('🚀 Nâng Cấp Full 11 Khối & Ghi Đè Drive Hàng Loạt', bodyHtml);
+        var mBox = document.querySelector('.modal-box');
+        if (mBox) mBox.classList.add('wide-modal');
+
+        setTimeout(function () {
+          var stopFlag = false;
+          var bStart = document.getElementById('btnV963StartBatchUpgrade');
+          var bStop = document.getElementById('btnV963StopBatchUpgrade');
+          var pBox = document.getElementById('v963BatchProgBox');
+          var stTxt = document.getElementById('v963BatchStatusTxt');
+          var fill = document.getElementById('v963BatchFill');
+          var logEl = document.getElementById('v963BatchLog');
+          if (bStop) bStop.onclick = function () { stopFlag = true; bStop.disabled = true; bStop.textContent = '⏳ Đang dừng sau bài hiện tại...'; };
+          if (bStart) bStart.onclick = function () {
+            var sc = document.getElementById('v963BatchScope').value;
+            var cap = Number(document.getElementById('v963BatchCap').value || 15);
+            var targets = allDone.filter(function (c) {
+              if (sc === 'SHALLOW') return isCardShallowBlock02V963(c);
+              if (sc.indexOf('CH::') === 0) return normalizeChannelNameClientV961(c.PlatformGroup || c.AuthorName || 'Chung') === sc.slice(4);
+              return true;
+            }).slice(0, cap);
+            if (!targets.length) return MOD_01_UTILS.toast('✅ Không có bài nào cần nâng cấp trong phạm vi này!', 'ok');
+
+            stopFlag = false;
+            bStart.disabled = true; bStart.classList.add('v944-btn-busy');
+            if (bStop) { bStop.style.display = 'inline-flex'; bStop.disabled = false; bStop.textContent = '⏹ Dừng An Toàn'; }
+            if (pBox) pBox.style.display = 'block';
+            if (logEl) logEl.innerHTML = '';
+
+            var doneOk = 0, doneErr = 0;
+            var runNext = function (idx) {
+              if (stopFlag || idx >= targets.length) {
+                bStart.disabled = false; bStart.classList.remove('v944-btn-busy');
+                if (bStop) bStop.style.display = 'none';
+                if (stTxt) stTxt.textContent = (stopFlag ? '⏹ Đã dừng an toàn: ' : '✅ HOÀN TẤT: ') + doneOk + '/' + targets.length + ' bài đã nâng cấp Full 11 Khối & ghi đè Drive!' + (doneErr ? (' (' + doneErr + ' lỗi)') : '');
+                if (fill) fill.style.width = '100%';
+                MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {});
+                return;
+              }
+              var c = targets[idx];
+              var pct = Math.round((idx / targets.length) * 100);
+              if (fill) fill.style.width = Math.max(5, pct) + '%';
+              if (stTxt) stTxt.textContent = '⚡ Đang nâng cấp & ghi đè Drive (' + (idx + 1) + '/' + targets.length + '): ' + String(c.Title || '').slice(0, 62) + '...';
+              MOD_03_STORAGE.callGas({
+                action: 'runAutoAiForSingleCard',
+                cardUuid: c.CardUUID,
+                forceRerun: true,
+                preferredKeyIndex: idx
+              }, 180000).then(function (r) {
+                if (r && r.ok) {
+                  doneOk++;
+                  if (logEl) logEl.innerHTML = '<div>✅ #' + (idx + 1) + ' <strong>' + MOD_01_UTILS.esc(String(c.Title || '').slice(0, 65)) + '</strong> → Đã ghi đè 11 Khối + Drive + Excel ✓</div>' + logEl.innerHTML;
+                } else {
+                  doneErr++;
+                  if (logEl) logEl.innerHTML = '<div style="color:#dc2626;">⚠️ #' + (idx + 1) + ' ' + MOD_01_UTILS.esc(String(c.Title || '').slice(0, 55)) + ': ' + MOD_01_UTILS.esc((r && r.error) || 'AI bận') + '</div>' + logEl.innerHTML;
+                }
+                setTimeout(function () { runNext(idx + 1); }, 800);
+              }).catch(function (e) {
+                doneErr++;
+                if (logEl) logEl.innerHTML = '<div style="color:#dc2626;">⚠️ #' + (idx + 1) + ' Lỗi mạng: ' + MOD_01_UTILS.esc(e.message) + '</div>' + logEl.innerHTML;
+                setTimeout(function () { runNext(idx + 1); }, 1000);
+              });
+            };
+            runNext(0);
+          };
+        }, 60);
+      }
+
       function normalizeChannelNameClientV961(raw) {
         var s = String(raw || 'Chung').trim();
         s = s.replace(/[_\-\s]+@[A-Za-z0-9._-]+$/i, '').replace(/\s+/g, ' ').trim();
@@ -14701,27 +15010,44 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (blockKey === 'b02') {
           var hasMdTbl2 = /^\s*\|[^\n]+\|\s*$/m.test(txt) && !/\[\s*\d{1,2}:\d{2}/.test(txt);
           if (hasMdTbl2) return renderMarkdownWithTablesUniversal(txt);
-          var norm2 = dedupeAdjacentTimestampsClient(txt)
-            .replace(/([^\n])\s+(-\s*\[\s*\d{1,2}:\d{2})/g, '$1\n$2')
-            .replace(/([^\n])\s+(\[\s*\d{1,2}:\d{2}(?::\d{2})?\s*[-–—>])/g, '$1\n$2')
-            .replace(/([^\n])\s+((?:[-•*]\s*)?Phần\s+\d+\s*:)/gi, '$1\n$2');
-          var lines2 = norm2.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+          var norm2 = normalizeMedicalTextV96(dedupeAdjacentTimestampsClient(txt))
+            // Chi tach xuong dong khi KHONG phai gach dau dong o ngay truoc [MM:SS] (fix triet de loi rot dau `-` & cham `•` rong!)
+            .replace(/([^\n\-•*])\s+([-•*]\s*\[\s*\d{1,2}:\d{2})/g, '$1\n$2')
+            .replace(/([^\n\-•*])\s+(\[\s*\d{1,2}:\d{2}(?::\d{2})?\s*[-–—>])/g, '$1\n$2')
+            .replace(/([^\n])\s+((?:[-•*]\s*)?(?:Phần|Phan|Mốc|Moc)\s+\d+\s*(?:\([^)]{3,30}\))?\s*:)/gi, '$1\n$2');
+          var lines2 = norm2.split('\n').map(function (x) { return x.trim(); }).filter(function (x) {
+            // Loai sach moi dong rong hoac chi co dau `-`, `•`, `*`, `—`!
+            return x && !/^[-•*–—_.,:;\s]+$/.test(x);
+          });
           var tsCards = [], curCard = null;
-          var tsHeadRx = /^(?:[-•*]\s*)?(\[\s*\d{1,2}:\d{2}(?::\d{2})?(?:\s*[-–—>]+\s*\d{1,2}:\d{2}(?::\d{2})?)?\s*\])\s*(.*)$/;
+          var tsBracketRx = /^(?:[-•*]\s*)?(\[\s*\d{1,2}:\d{2}(?::\d{2})?(?:\s*[-–—>]+\s*(?:\d{1,2}:\d{2}(?::\d{2})?|Hết|Kết thúc))?\s*\])\s*[:\-–]?\s*(.*)$/i;
+          var tsPartRx = /^(?:[-•*]\s*)?(?:Phần|Phan|Mốc|Moc)\s+(\d+)\s*\(\s*(\d{1,2}:\d{2}(?::\d{2})?\s*[-–—>]\s*(?:\d{1,2}:\d{2}(?::\d{2})?|Kết thúc|Hết))\s*\)\s*[:\-–]?\s*(.*)$/i;
+
           lines2.forEach(function (ln) {
+            var mBr = ln.match(tsBracketRx);
+            var mPt = !mBr ? ln.match(tsPartRx) : null;
+            if (mBr) {
+              if (curCard) tsCards.push(curCard);
+              var rest = (mBr[2] || '').trim();
+              var splitArrow = rest.split(/\s*(?:->|→)\s*/).map(function (x) { return x.trim(); }).filter(Boolean);
+              curCard = { ts: mBr[1], head: splitArrow[0] || '', items: splitArrow.slice(1) };
+              return;
+            }
+            if (mPt) {
+              if (curCard) tsCards.push(curCard);
+              var restP = (mPt[3] || '').trim();
+              curCard = { ts: '[' + mPt[2].trim() + ']', head: 'Phần ' + mPt[1] + ': ' + restP, items: [] };
+              return;
+            }
             if (isMajorSectionHeadingLine(ln)) {
               if (curCard) { tsCards.push(curCard); curCard = null; }
               tsCards.push({ isHeading: true, raw: ln });
               return;
             }
-            var mTs = ln.match(tsHeadRx);
-            if (mTs) {
-              if (curCard) tsCards.push(curCard);
-              var rest = mTs[2] || '';
-              var splitArrow = rest.split(/\s*(?:->|→)\s*/);
-              curCard = { ts: mTs[1], head: splitArrow[0] || '', items: splitArrow.slice(1).filter(Boolean) };
-            } else if (curCard) {
-              curCard.items.push(ln.replace(/^[-•*]\s*/, ''));
+            var cleanItem = ln.replace(/^[-•*]\s*/, '').trim();
+            if (!cleanItem || /^[-•*–—_.,:;\s]+$/.test(cleanItem)) return;
+            if (curCard) {
+              curCard.items.push(cleanItem);
             } else {
               tsCards.push({ isPlainLine: true, raw: ln });
             }
@@ -14732,11 +15058,23 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             return tsCards.map(function (c) {
               if (c.isHeading) return renderMajorHeadingHtml(c.raw);
               if (c.isPlainLine) return renderSmartHierarchicalLine(c.raw);
-              var headTxt = String(c.head || '').trim();
-              var bullets = (c.items || []).slice();
-              if (!bullets.length && headTxt.length > 65) {
+              var headTxt = String(c.head || '').replace(/^\*\*(.+)\*\*$/, '$1').trim();
+              var bullets = (c.items || []).map(function (x) { return String(x || '').trim(); }).filter(function (x) {
+                return x && !/^[-•*–—_.,:;\s]+$/.test(x);
+              });
+              // Neu bai cu gom tat ca vao 1 doan dai (nhu Phan 1 (00:00 - 12:00): Tieu de. Cau 1. Cau 2.) -> tach Tieu de IN DAM + cac gach dau dong KHONG IN DAM!
+              if (!bullets.length && headTxt.length > 55) {
                 var colonIdx = headTxt.indexOf(':');
-                if (colonIdx > 4 && colonIdx < 95) {
+                // Bo qua dau hai cham sau "Phần 1:" de lay tieu de thuc su
+                if (/^Phần\s+\d+:/i.test(headTxt)) {
+                  var firstDot = headTxt.indexOf('. ');
+                  if (firstDot > 10 && firstDot < 110) {
+                    var bodyP = headTxt.slice(firstDot + 2).trim();
+                    headTxt = headTxt.slice(0, firstDot).trim();
+                    var sP = bodyP.split(/(?<=[.!?])\s+(?=[A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠ-Ỹ0-9])/).map(function (x) { return x.trim(); }).filter(Boolean);
+                    bullets = sP.length ? sP : [bodyP];
+                  }
+                } else if (colonIdx > 4 && colonIdx < 95) {
                   var bodyAfter = headTxt.slice(colonIdx + 1).trim();
                   headTxt = headTxt.slice(0, colonIdx).trim();
                   var sents = bodyAfter.split(/(?<=[.!?])\s+(?=[A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠ-Ỹ0-9])/).map(function (x) { return x.trim(); }).filter(Boolean);
@@ -14746,6 +15084,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                   if (sents2.length >= 2) { headTxt = sents2[0]; bullets = sents2.slice(1); }
                 }
               }
+              bullets = bullets.filter(function (x) { return x && !/^[-•*–—_.,:;\s]+$/.test(x); });
               var bulletsHtml = bullets.length
                 ? ('<ul class="rb-ts-bullets">' + bullets.map(function (it) {
                     return '<li>' + styleInlineMedicalText(it, false) + '</li>';
@@ -19080,6 +19419,18 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             MOD_01_UTILS.toast(r.removedCount > 0 ? ('Đã gộp file an toàn & dọn sạch ' + r.removedCount + ' thư mục trùng x2 trên Drive!') : 'Thư mục Google Drive của bạn đã sạch gọn (0 trùng x2)!', 'ok');
           }).catch(function (e) { b.disabled = false; b.textContent = '🧹 Dọn Thư Mục x2'; MOD_01_UTILS.toast(e.message, 'err'); });
         };
+        var bUpBatch = document.getElementById('btnBatchUpgradeFull11Blocks');
+        if (bUpBatch) bUpBatch.onclick = function () { openBatchUpgradeAllCardsModalV963(); };
+        var bAutoBk = document.getElementById('btnAutoBackupSnapshotNow');
+        if (bAutoBk) bAutoBk.onclick = function () { runAutoBackupSnapshotNowV963(this); };
+        var bUpGuide = document.getElementById('btnUserPortalOpenGuide');
+        if (bUpGuide) bUpGuide.onclick = function () {
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V9.6.3 PRO (Đầy Đủ & Tính Năng Mới)', '<div id="v963ModalGuideHost"></div>');
+          var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
+          setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v963ModalGuideHost')); }, 40);
+        };
+        var gSysHost = document.getElementById('v963SysGuideHost');
+        if (gSysHost) renderHiddenUserGuideIntoV963(gSysHost);
         document.getElementById('btnBulkPublishDrive').onclick = function () {
           var b = this; b.disabled = true; b.textContent = 'Đang ghi đè Drive...';
           MOD_01_UTILS.toast('Đang đồng bộ và ghi đè đủ 11 khối tiếng Việt có dấu lên Google Drive...', 'info');

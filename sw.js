@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v962-strict-bilingual-clean-maxspace';
+const CACHE_NAME = 'medflow-full-v963-upgrade-autobackup-guide';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
