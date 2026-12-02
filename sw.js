@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v961-p2-full-7day-watchdog-speedround';
+const CACHE_NAME = 'medflow-full-v962-strict-bilingual-clean-maxspace';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
