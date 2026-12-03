@@ -1,6 +1,6 @@
 {
-  "gasUrl": "",
-  "buildId": "MEDFLOW_V12.8_PRO_SMARTGASSYNC_VISUALSWITCHER",
-  "updatedAt": 0,
-  "_note": "Admin bam 'Luu & Dong Bo Toan Bo Users' tren PC (hoac dan link /exec moi cua ban vao gasUrl roi commit) de 100% Mobile Admin & Users tu dong bo!"
+  "gasUrl": "https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec",
+  "buildId": "MEDFLOW_V13.3_PRO_VERCEL_OAUTH_INSTANT_SYNC",
+  "updatedAt": 1796311500000,
+  "updatedIso": "2026-12-03T15:25:00.000Z"
 }

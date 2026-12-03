@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V13.2 PRO — Sửa Lỗi OAuth Callback &amp; Tự Dựng 10 Thư Mục Trên Drive Chính Chủ</title>
+  <title>MedFlow Studio V13.3 PRO — OAuth Qua Vercel (0 Lỗi Đa Tài Khoản) • Đồng Bộ Máy Chủ Tức Thì 1 Giây</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -7089,7 +7089,7 @@
   <!-- ================= V10.0 PRO: MOBILE 3-TIER SHELL (HIDDEN ON PC >860PX) ================= -->
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về Tầng 1 Bảng Tác Chiến">
-      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V13.2</span>
+      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V13.3</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Xem tài khoản đang đăng nhập &amp; Đổi tài khoản nhanh">👤 ...</button>
@@ -7288,7 +7288,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V13.2 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V13.3 PRO</span></div>
         </div>
       </div>
     </div>
@@ -8703,7 +8703,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V13.2 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V13.3 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -9554,7 +9554,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V13.2 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V13.3 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -9601,7 +9601,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V13.2_PRO_OAUTH_CALLBACK_FIX_CLEAN_OWNDRIVE',
+      BUILD_ID: 'MEDFLOW_V13.3_PRO_VERCEL_OAUTH_INSTANT_SYNC',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -10156,7 +10156,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               .medflowApiCall(JSON.stringify(body));
           });
         }
-        var url = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbz71s6EwKxEJWI2sQCaW9UdEz0bnnNEsbqLDP09jNn0AnTweOT_sQ9iUCzyjmAHbuZlzA/exec').trim();
+        var url = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec').trim();
         if (!url) return Promise.reject(new Error('Chưa nhập Link Web App GAS (/exec) trong Phòng Máy.'));
         var msLim = Number(optTimeoutMs || 65000);
         var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -19564,7 +19564,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V13.2 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V13.3 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -19693,9 +19693,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V13.2 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V13.3 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V13.2</span> <strong>Vá Lỗi OAuth Callback (<code>ReferenceError: payload</code>) + Tự Tạo Sạch <code>MedFlow_Cua_Toi</code> &amp; 10 Thư Mục Con Cho Drive Chính Chủ:</strong> Khi User bấm <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong> (kể cả khi trước đó đã dán link thư mục chia sẻ cũ), hệ thống tự bỏ qua link cũ, tự tạo thư mục <code>MedFlow_Cua_Toi</code> + 10 nhánh chuẩn với <strong>Chủ sở hữu = Chính User (0 tốn Drive Admin)</strong>, gắn đúng <code>?authuser=</code> mở trúng Gmail và bổ sung nút <strong><code>🔌 Ngắt Drive</code></strong> + test ghi thật qua Drive v3 API!</li>' +
+                '<li><span class="v963-new-badge">NEW V13.3</span> <strong>Chuyển OAuth Callback Sang Vercel (<code>https://medflow-studio.vercel.app/</code>) — Diệt 100% Lỗi <em>"Rất tiếc, không thể mở tệp"</em> Khi Có Nhiều Gmail Trên Điện Thoại + Đồng Bộ Máy Chủ Siêu Tốc <code>fastPing</code> (&lt;1 Giây):</strong> (1) Khi User bấm <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong>, Google trả thẳng về <code>https://medflow-studio.vercel.app/</code> thay vì <code>script.google.com/accounts/...</code> nên không bao giờ bị Google chặn đa tài khoản trên Brave/Chrome/iOS, đồng thời sau này đổi link Apps Script cũng không phải sửa lại Google Cloud; (2) Thay toàn bộ 4 link mặc định <code>9.3.3</code> cũ bằng link chuẩn <code>...XBfvQ/exec</code>, thêm dự phòng GitHub Raw cho <code>gas_config.json</code>, bật <code>fastPing</code> trả lời dưới 1 giây (hết hẳn lỗi quá thời gian 22s khi Termux đang bận) và nhận diện chuẩn bản <code>V13.x</code>!</li>' +
+                '<li><span class="v963-new-badge b-green">V13.2</span> <strong>Vá Lỗi OAuth Callback (<code>ReferenceError: payload</code>) + Tự Tạo Sạch <code>MedFlow_Cua_Toi</code> &amp; 10 Thư Mục Con Cho Drive Chính Chủ:</strong> Khi User bấm <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong> (kể cả khi trước đó đã dán link thư mục chia sẻ cũ), hệ thống tự bỏ qua link cũ, tự tạo thư mục <code>MedFlow_Cua_Toi</code> + 10 nhánh chuẩn với <strong>Chủ sở hữu = Chính User (0 tốn Drive Admin)</strong>, gắn đúng <code>?authuser=</code> mở trúng Gmail và bổ sung nút <strong><code>🔌 Ngắt Drive</code></strong> + test ghi thật qua Drive v3 API!</li>' +
                 '<li><span class="v963-new-badge b-green">V13.1</span> <strong>Nâng Ngưỡng Lưu File PDF Gốc Lên 250MB (Blob Gốc 0 Nhân Đôi RAM) + 1-Click Nạp JSON Google Drive OAuth &amp; Drive Chính Chủ Cho Toàn Bộ Mẻ OCR:</strong> (1) Chấm dứt hoàn toàn lỗi <em>"File gốc quá lớn nên chưa lưu trên máy"</em> với sách 600+ trang (40–250MB) bằng cách lưu thẳng đối tượng <code>File/Blob</code> xuống đĩa IndexedDB; trường hợp đổi sang máy mới chưa có file gốc, bấm <code>▶ Làm tiếp</code> sẽ <strong>bật ngay cửa sổ chọn lại file PDF 1 chạm</strong> để nối tiếp đúng mẻ đang dở; (2) Nâng cấp toàn bộ 6 lệnh lưu/quét mẻ OCR trên <code>Code.gs</code> hỗ trợ <strong>Google Drive Chính Chủ (OAuth v3)</strong> để 100% file &amp; thư mục đứng tên <strong>Chủ sở hữu = Chính User (0 tốn dung lượng Admin)</strong>; (3) Thêm nút <strong><code>📂 Nạp 1-Click File client_secret.json</code></strong> cho Admin (0 cần copy tay Client ID/Secret) và đưa nút <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong> lên ngay đầu Cổng Người Dùng!</li>' +
                 '<li><span class="v963-new-badge b-green">V13.0</span> <strong>Động Cơ Siêu Sách 600–1.000+ Trang + Tự Quay Lại OCR Bù Mẻ Thiếu (Self-Healing) + Nút <code>☑️ Chọn Hết</code> 1 Chạm Khi Tìm Kiếm:</strong> (1) Gỡ bỏ hoàn toàn model <code>gemini-2.0-flash</code> đã khai tử (hết lỗi <code>HTTP 403</code> giả), ưu tiên thang <strong>Flash Ngữ Cảnh 1M Token</strong> cho sách dày, tự gom Map-Reduce tối ưu còn tối đa <strong>8 chặng (135k ký tự/chặng)</strong> có nhịp nghỉ chống nghẽn RPM + nén phân bổ đều từ trang đầu tới trang 600 + tự tách <strong>2 lượt Khối 1–5 &amp; Khối 6–11</strong> nếu sách quá lớn; (2) Bổ sung chốt <strong>Tự Quay Lại OCR Bù Mẻ Thiếu</strong> — tự rà soát lại mọi mẻ chưa xong (tối đa 2 lượt bù tự động) và cấm tuyệt đối nhảy sang Bước 4 khi còn bất kỳ mẻ nào chưa OCR xong (sửa luôn nút <em>OCR lại riêng mẻ này</em>); (3) Nâng cấp nút <strong><code>☑️ Chọn</code></strong> trong tìm kiếm Toàn Màn Hình thành <strong>Chọn Tất Cả / Bỏ Chọn Tất Cả</strong> toàn bộ bài khớp từ khóa chỉ với 1 chạm (trong khi vẫn bấm tick tay từng bài bình thường)!</li>' +
                 '<li><span class="v963-new-badge b-green">V12.9</span> <strong>Khóa Cứng Thư Mục Google Drive Riêng Từng User (Test Quyền Ghi Thật + Tự Dựng 10 Nhánh Thư Mục + Bảng Kiểm Tra Cho Admin):</strong> Đưa thẻ <strong>📂 Khóa Cứng Google Drive Riêng Của Tôi</strong> lên ngay đầu Cổng Người Dùng (<code>⚙️ Cài Đặt &amp; Drive</code>) — User chỉ cần dán link thư mục đã bật <em>"Bất kỳ ai có đường liên kết → Người chỉnh sửa"</em> 1 lần duy nhất rồi bấm <strong><code>🔒 Lưu &amp; Khóa Cứng Drive</code></strong> → máy chủ <strong>test ghi file thật</strong> (chặn ngay link chỉ xem), tự dựng đủ 10 thư mục chuẩn và khóa vĩnh viễn cho mọi dữ liệu phát sinh về sau; hiển thị trạng thái Drive riêng ngay trên thanh <code>Hi, [Tên]</code> &amp; trong bảng <strong>Quản Lý Tài Khoản của Admin</strong> kèm 2 nút 1 chạm <strong><code>🧪 Test Drive</code></strong> và <strong><code>🔗 Gắn Hộ Drive</code></strong>!</li>' +
@@ -25034,7 +25035,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var rawVal = String(document.getElementById('selNlmSpawnCount').value || 'same:2');
           var parts = rawVal.split(':');
           var mode = parts[0];
-          var gasUrl = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbz71s6EwKxEJWI2sQCaW9UdEz0bnnNEsbqLDP09jNn0AnTweOT_sQ9iUCzyjmAHbuZlzA/exec').trim();
+          var gasUrl = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec').trim();
           var appSec = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.SECRET, '').trim();
           var hashCfg = '#mf_gas=' + encodeURIComponent(gasUrl) + (appSec ? ('&mf_sec=' + encodeURIComponent(appSec)) : '');
 
@@ -26577,7 +26578,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function getShortGasSuffixV128() {
-        var u = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || '').trim();
+        var u = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec').trim();
         var m = u.match(/\/s\/([A-Za-z0-9_-]+)\/exec/i);
         return m ? ('...' + m[1].slice(-6) + '/exec') : '(mặc định)';
       }
@@ -26626,15 +26627,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ Đang đồng bộ...'; }
         return hydrateCentralGasUrlV125(true).then(function (hRes) {
           var activeSuffix = getShortGasSuffixV128();
-          return MOD_03_STORAGE.callGas({ action: 'ping' }, 22000).then(function (pr) {
+          var doFastPing = function (tryNo) {
+            return MOD_03_STORAGE.callGas({ action: 'ping', fastPing: true }, 42000).catch(function (errP) {
+              if (tryNo < 1) return doFastPing(tryNo + 1);
+              throw errP;
+            });
+          };
+          return doFastPing(0).then(function (pr) {
             if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldT; }
             var bId = String((pr && pr.buildId) || 'UNKNOWN');
-            var mVer = bId.match(/V\d+(?:\.\d+)?/i);
-            st._lastServerBuildShort = mVer ? mVer[0].toUpperCase() : bId.slice(0, 14);
+            var mVer = bId.match(/V(\d+)(?:\.(\d+))?/i);
+            var majorV = mVer ? parseInt(mVer[1], 10) : 0;
+            st._lastServerBuildShort = mVer ? ('V' + mVer[1] + (mVer[2] ? ('.' + mVer[2]) : '')) : bId.slice(0, 14);
             updateTopAccountChipUI();
-            var isOldServer = bId.indexOf('V12.') === -1 && bId.indexOf('V11.') === -1;
+            var isOldServer = majorV > 0 && majorV < 12;
             if (isOldServer) {
-              MOD_01_UTILS.toast('⚠️ Máy chủ đang nối (' + activeSuffix + ') vẫn là bản cũ: ' + bId + '! Trên PC Admin hãy bấm "📡 Lưu & Đồng Bộ Toàn Bộ Users" rồi xem khung báo GitHub.', 'warn');
+              MOD_01_UTILS.toast('⚠️ Máy chủ đang nối (' + activeSuffix + ') vẫn là bản cũ: ' + bId + '! Trên PC Admin hãy bấm "📡 Lưu & Đồng Bộ Toàn Bộ Users".', 'warn');
             } else {
               MOD_01_UTILS.toast('✅ Đã đồng bộ chuẩn mới nhất: ' + bId + ' (' + activeSuffix + ')!', 'ok');
               if (hRes && hRes.updated) {
@@ -27011,14 +27019,26 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }
       }
 
+      function getPreferredOAuthRedirectUriV133() {
+        if (!MOD_03_STORAGE.isInsideGas() && window.location && /^https?:\/\//i.test(window.location.origin)) {
+          return window.location.origin + '/';
+        }
+        return (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec').trim();
+      }
+
       function startUserOwnDriveOAuthFlow(btnEl) {
         var oldT = btnEl ? btnEl.textContent : '';
         if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ Đang mở Google...'; }
-        var rUri = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec').trim();
-        // V13.2: Khong truyen link thu muc chia se cu (aa) vao OAuth drive.file -> Google se luon tao sach MedFlow_Cua_Toi voi Chu so huu = Chinh User!
-        MOD_03_STORAGE.callGas({ action: 'userDriveStartOAuth', redirectUri: rUri, driveFolderUrl: '' }, 20000).then(function (r) {
+        // V13.3 FIX: Chuyen huong OAuth ve thang Vercel (https://medflow-studio.vercel.app/) -> diet 100% loi "Rat tiec, khong the mo tep" cua script.google.com khi co nhieu Gmail!
+        var rUri = getPreferredOAuthRedirectUriV133();
+        MOD_03_STORAGE.callGas({ action: 'userDriveStartOAuth', redirectUri: rUri, driveFolderUrl: '' }, 25000).then(function (r) {
           if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldT; }
           if (!r || !r.ok || !r.authUrl) throw new Error((r && r.error) || 'Chưa cấu hình Google OAuth');
+          var isMob = window.innerWidth <= 860 || /Android|iPhone|iPad/i.test(navigator.userAgent || '');
+          if (isMob) {
+            window.location.href = r.authUrl;
+            return;
+          }
           var pop = window.open(r.authUrl, 'medflow_user_drive_oauth', 'width=540,height=660');
           if (!pop) window.location.href = r.authUrl;
           MOD_01_UTILS.toast('Hãy chọn tài khoản Google của bạn và bấm Cho phép (Allow) trong cửa sổ vừa mở!', 'info');
@@ -27060,7 +27080,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               var eR = document.getElementById('inpOAuthRedirectUri');
               if (eId) eId.value = cid;
               if (eSec) eSec.value = csec;
-              if (eR && !eR.value.trim()) eR.value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '').trim();
+              if (eR) eR.value = getPreferredOAuthRedirectUriV133();
               MOD_01_UTILS.toast('✅ Đã đọc xong file JSON — đang tự động lưu & bật Phương án B...', 'ok');
               var bSvO = document.getElementById('btnSaveGoogleOAuthCfg');
               if (bSvO) bSvO.click();
@@ -29971,7 +29991,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V13.2 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V13.3 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };
@@ -31502,8 +31522,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           oPill.textContent = auto.googleOAuthConfigured ? '✅ ĐÃ BẬT (Phương Án B)' : 'Chưa cài';
           oPill.className = auto.googleOAuthConfigured ? 'pill pill-green' : 'pill pill-amber';
         }
-        var defaultExec = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbz71s6EwKxEJWI2sQCaW9UdEz0bnnNEsbqLDP09jNn0AnTweOT_sQ9iUCzyjmAHbuZlzA/exec').trim();
-        if (oRuri) oRuri.value = auto.googleOAuthRedirectUri || defaultExec;
+        var prefOAuthUri = (typeof getPreferredOAuthRedirectUriV133 === 'function') ? getPreferredOAuthRedirectUriV133() : (window.location.origin + '/');
+        if (oRuri) oRuri.value = prefOAuthUri;
         if (oCid && auto.googleOAuthClientId && !oCid.value) oCid.value = auto.googleOAuthClientId;
         if (oCsec && auto.googleOAuthConfigured && !oCsec.value) oCsec.value = '__KEEP__';
 
@@ -36888,25 +36908,27 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         if (MOD_03_STORAGE.isInsideGas()) return Promise.resolve({ updated: false });
 
-        var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-        var tmr = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 2600) : null;
-        return fetch('./gas_config.json?t=' + Date.now(), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
-          .then(function (r) {
-            if (tmr) clearTimeout(tmr);
-            if (!r || !r.ok) return { updated: false };
-            return r.json();
-          })
-          .then(function (cfg) {
-            if (cfg && isValidGasExecUrlV125(cfg.gasUrl)) {
-              var applied = window.__mfApplySyncedGasUrlV125(cfg.gasUrl, Number(cfg.updatedAt || 0), 'gas_config', Boolean(forceResetUser));
-              return { updated: applied, source: 'gas_config', gasUrl: cfg.gasUrl };
-            }
-            return { updated: false };
-          })
-          .catch(function () {
-            if (tmr) clearTimeout(tmr);
-            return { updated: false };
-          });
+        var fetchCfgUrl = function (uCfg, timeoutMs) {
+          var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          var tmr = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs) : null;
+          return fetch(uCfg + (uCfg.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+            .then(function (r) {
+              if (tmr) clearTimeout(tmr);
+              if (!r || !r.ok) return null;
+              return r.json();
+            })
+            .catch(function () { if (tmr) clearTimeout(tmr); return null; });
+        };
+        return fetchCfgUrl('./gas_config.json', 8000).then(function (cfg) {
+          if (cfg && isValidGasExecUrlV125(cfg.gasUrl)) return cfg;
+          return fetchCfgUrl('https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json', 8000);
+        }).then(function (cfg) {
+          if (cfg && isValidGasExecUrlV125(cfg.gasUrl)) {
+            var applied = window.__mfApplySyncedGasUrlV125(cfg.gasUrl, Number(cfg.updatedAt || 0), 'gas_config', Boolean(forceResetUser));
+            return { updated: applied, source: 'gas_config', gasUrl: cfg.gasUrl };
+          }
+          return { updated: false };
+        }).catch(function () { return { updated: false }; });
       }
 
       /* ============================================================================
@@ -37121,7 +37143,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         MOD_01_UTILS.initTooltipSystem();
         document.getElementById('inpGeminiKeys').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.KEYS, '');
         document.getElementById('inpModelName').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.MODEL, 'gemini-3-flash-preview');
-        document.getElementById('inpGasUrl').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || (!MOD_03_STORAGE.isInsideGas() ? 'https://script.google.com/macros/s/AKfycbz71s6EwKxEJWI2sQCaW9UdEz0bnnNEsbqLDP09jNn0AnTweOT_sQ9iUCzyjmAHbuZlzA/exec' : '');
+        document.getElementById('inpGasUrl').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || (!MOD_03_STORAGE.isInsideGas() ? 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec' : '');
         document.getElementById('inpAppSecret').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.SECRET, '');
         st.autoSyncFb = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTO_SYNC_FB, 'true') !== 'false';
         MOD_04_AI.loadPool();
@@ -37146,7 +37168,63 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           MOD_03_STORAGE.setActiveUserId(bootU0.userId);
         }
 
+        var handleVercelOAuthReturnV133 = function () {
+          try {
+            var qsO = new URLSearchParams(window.location.search || '');
+            var oCode = String(qsO.get('code') || '').trim();
+            var oState = String(qsO.get('state') || '').trim();
+            var oErr = String(qsO.get('error') || '').trim();
+            if (!oState || oState.indexOf('MF90U_') !== 0) return Promise.resolve(false);
+            // Xoa ngay ?code=...&state=... khoi thanh dia chi
+            try {
+              qsO.delete('code'); qsO.delete('state'); qsO.delete('scope'); qsO.delete('authuser'); qsO.delete('prompt'); qsO.delete('error');
+              var cleanU = window.location.pathname + (qsO.toString() ? ('?' + qsO.toString()) : '') + (window.location.hash || '');
+              window.history.replaceState({}, document.title, cleanU);
+            } catch (eClU) {}
+            if (oErr) {
+              MOD_01_UTILS.toast('❌ Bạn đã hủy cấp quyền Google Drive (' + oErr + ').', 'warn');
+              return Promise.resolve(false);
+            }
+            if (!oCode) return Promise.resolve(false);
+            MOD_01_UTILS.modal.open(
+              '☁️ Đang Kết Nối Google Drive Chính Chủ...',
+              '<div style="text-align:center;padding:18px 8px;"><div style="font-size:34px;margin-bottom:8px;">⏳</div><strong>Đang xác thực với Google &amp; tự dựng 10 thư mục chuẩn trong <code>MedFlow_Cua_Toi</code>...</strong><div class="muted" style="font-size:12px;margin-top:6px;">Vui lòng chờ 5–10 giây, không đóng trang!</div></div>'
+            );
+            return MOD_03_STORAGE.callGas({
+              action: 'userDriveFinishOAuth',
+              code: oCode,
+              state: oState,
+              redirectUri: getPreferredOAuthRedirectUriV133()
+            }, 55000).then(function (r) {
+              if (!r || !r.ok) throw new Error((r && r.error) || 'Không hoàn tất được kết nối Drive');
+              if (r.status) renderUserOwnDriveBoxUI(r.status);
+              if (window.opener && !window.opener.closed) {
+                try { window.opener.postMessage({ type: 'MF_USER_DRIVE_LINKED', ok: true, email: r.email || '', folderUrl: r.folderUrl || '' }, '*'); } catch (ePm) {}
+                MOD_01_UTILS.modal.open(
+                  '✅ Kết Nối Google Drive Chính Chủ Thành Công!',
+                  '<div style="text-align:center;padding:12px 6px;"><div style="font-size:36px;margin-bottom:8px;">✅</div><div style="font-size:14px;font-weight:800;color:#065f46;margin-bottom:6px;">' + MOD_01_UTILS.esc(r.message || 'Đã kết nối thành công!') + '</div><div class="muted" style="font-size:12px;">Cửa sổ này sẽ tự đóng sau 2 giây...</div></div>',
+                  [{ label: 'Đóng cửa sổ ngay', cls: 'btn btn-green', onClick: function () { window.close(); } }]
+                );
+                setTimeout(function () { try { window.close(); } catch (eW) {} }, 1800);
+                return true;
+              }
+              MOD_01_UTILS.modal.open(
+                '✅ Kết Nối Google Drive Chính Chủ Thành Công!',
+                '<div style="text-align:center;padding:12px 6px;"><div style="font-size:36px;margin-bottom:8px;">🎉</div><div style="font-size:14px;font-weight:800;color:#065f46;margin-bottom:8px;">' + MOD_01_UTILS.esc(r.message || 'Đã kết nối thành công!') + '</div><div class="muted" style="font-size:12.5px;">Từ nay mọi file &amp; thư mục đều mang tên <strong>Chủ sở hữu = Chính Bạn</strong> trong <code>Drive của tôi / MedFlow_Cua_Toi</code> (0 tốn Drive Admin)!</div>' + (r.folderUrl ? ('<div style="margin-top:10px;"><a class="btn btn-primary" href="' + MOD_01_UTILS.esc(r.folderUrl) + '" target="_blank" rel="noopener">📂 Mở Thư Mục MedFlow_Cua_Toi ↗</a></div>') : '') + '</div>'
+              );
+              MOD_01_UTILS.toast(r.message || '✅ Đã kết nối Google Drive Chính Chủ!', 'ok');
+              return false;
+            }).catch(function (e) {
+              MOD_01_UTILS.modal.open('❌ Lỗi Hoàn Tất Kết Nối Drive', '<div style="color:#b91c1c;font-weight:700;line-height:1.55;">' + MOD_01_UTILS.esc(e.message) + '</div><div class="muted" style="font-size:12px;margin-top:8px;">Kiểm tra Admin đã thêm đúng <code>' + MOD_01_UTILS.esc(getPreferredOAuthRedirectUriV133()) + '</code> vào <strong>Authorized redirect URIs</strong> trên Google Cloud Console chưa.</div>');
+              return false;
+            });
+          } catch (eOAuthBoot) { return Promise.resolve(false); }
+        };
+
         hydrateCentralGasUrlV125(false).then(function () {
+          return handleVercelOAuthReturnV133();
+        }).then(function (isPopupDone) {
+          if (isPopupDone) return;
           var savedU = getCurrentLoggedUser();
           var savedTok = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim();
           if (savedU && savedTok) {

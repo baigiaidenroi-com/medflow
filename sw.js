@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v13-2-pro-oauth-callback-fix-clean-owndrive';
+const CACHE_NAME = 'medflow-full-v13-3-pro-vercel-oauth-instant-sync';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
