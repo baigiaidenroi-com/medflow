@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V13.1 PRO — 1-Click Drive Chính Chủ (Chủ Sở Hữu = User) • Lưu Sách PDF Tới 250MB Chống Mất Khi F5</title>
+  <title>MedFlow Studio V13.2 PRO — Sửa Lỗi OAuth Callback &amp; Tự Dựng 10 Thư Mục Trên Drive Chính Chủ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -7089,7 +7089,7 @@
   <!-- ================= V10.0 PRO: MOBILE 3-TIER SHELL (HIDDEN ON PC >860PX) ================= -->
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về Tầng 1 Bảng Tác Chiến">
-      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V13.1</span>
+      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V13.2</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Xem tài khoản đang đăng nhập &amp; Đổi tài khoản nhanh">👤 ...</button>
@@ -7288,7 +7288,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V13.1 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V13.2 PRO</span></div>
         </div>
       </div>
     </div>
@@ -8703,7 +8703,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V13.1 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V13.2 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -8739,6 +8739,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <a class="btn btn-sm btn-primary" id="lnkV129PortalOpenDrive" href="https://drive.google.com" target="_blank" rel="noopener" style="display:none;font-weight:800;">📂 Mở Drive Của Tôi ↗</a>
             <button type="button" class="btn btn-sm" id="btnV129PortalTestDrive" style="font-weight:800;">🧪 Kiểm Tra Quyền Ghi</button>
+            <button type="button" class="btn btn-sm btn-red" id="btnV132PortalDisconnectDrive" style="display:none;font-weight:800;">🔌 Ngắt Drive</button>
             <span id="v129PortalDriveResultTxt" style="font-size:11.5px;font-weight:800;color:#047857;"></span>
           </div>
         </div>
@@ -9553,7 +9554,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V13.1 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V13.2 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -9600,7 +9601,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V13.1_PRO_1CLICK_OAUTH_250MB_BLOBRESUME',
+      BUILD_ID: 'MEDFLOW_V13.2_PRO_OAUTH_CALLBACK_FIX_CLEAN_OWNDRIVE',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -19563,7 +19564,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V13.1 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V13.2 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -19692,9 +19693,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V13.1 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V13.2 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V13.1</span> <strong>Nâng Ngưỡng Lưu File PDF Gốc Lên 250MB (Blob Gốc 0 Nhân Đôi RAM) + 1-Click Nạp JSON Google Drive OAuth &amp; Drive Chính Chủ Cho Toàn Bộ Mẻ OCR:</strong> (1) Chấm dứt hoàn toàn lỗi <em>"File gốc quá lớn nên chưa lưu trên máy"</em> với sách 600+ trang (40–250MB) bằng cách lưu thẳng đối tượng <code>File/Blob</code> xuống đĩa IndexedDB; trường hợp đổi sang máy mới chưa có file gốc, bấm <code>▶ Làm tiếp</code> sẽ <strong>bật ngay cửa sổ chọn lại file PDF 1 chạm</strong> để nối tiếp đúng mẻ đang dở; (2) Nâng cấp toàn bộ 6 lệnh lưu/quét mẻ OCR trên <code>Code.gs</code> hỗ trợ <strong>Google Drive Chính Chủ (OAuth v3)</strong> để 100% file &amp; thư mục đứng tên <strong>Chủ sở hữu = Chính User (0 tốn dung lượng Admin)</strong>; (3) Thêm nút <strong><code>📂 Nạp 1-Click File client_secret.json</code></strong> cho Admin (0 cần copy tay Client ID/Secret) và đưa nút <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong> lên ngay đầu Cổng Người Dùng!</li>' +
+                '<li><span class="v963-new-badge">NEW V13.2</span> <strong>Vá Lỗi OAuth Callback (<code>ReferenceError: payload</code>) + Tự Tạo Sạch <code>MedFlow_Cua_Toi</code> &amp; 10 Thư Mục Con Cho Drive Chính Chủ:</strong> Khi User bấm <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong> (kể cả khi trước đó đã dán link thư mục chia sẻ cũ), hệ thống tự bỏ qua link cũ, tự tạo thư mục <code>MedFlow_Cua_Toi</code> + 10 nhánh chuẩn với <strong>Chủ sở hữu = Chính User (0 tốn Drive Admin)</strong>, gắn đúng <code>?authuser=</code> mở trúng Gmail và bổ sung nút <strong><code>🔌 Ngắt Drive</code></strong> + test ghi thật qua Drive v3 API!</li>' +
+                '<li><span class="v963-new-badge b-green">V13.1</span> <strong>Nâng Ngưỡng Lưu File PDF Gốc Lên 250MB (Blob Gốc 0 Nhân Đôi RAM) + 1-Click Nạp JSON Google Drive OAuth &amp; Drive Chính Chủ Cho Toàn Bộ Mẻ OCR:</strong> (1) Chấm dứt hoàn toàn lỗi <em>"File gốc quá lớn nên chưa lưu trên máy"</em> với sách 600+ trang (40–250MB) bằng cách lưu thẳng đối tượng <code>File/Blob</code> xuống đĩa IndexedDB; trường hợp đổi sang máy mới chưa có file gốc, bấm <code>▶ Làm tiếp</code> sẽ <strong>bật ngay cửa sổ chọn lại file PDF 1 chạm</strong> để nối tiếp đúng mẻ đang dở; (2) Nâng cấp toàn bộ 6 lệnh lưu/quét mẻ OCR trên <code>Code.gs</code> hỗ trợ <strong>Google Drive Chính Chủ (OAuth v3)</strong> để 100% file &amp; thư mục đứng tên <strong>Chủ sở hữu = Chính User (0 tốn dung lượng Admin)</strong>; (3) Thêm nút <strong><code>📂 Nạp 1-Click File client_secret.json</code></strong> cho Admin (0 cần copy tay Client ID/Secret) và đưa nút <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong> lên ngay đầu Cổng Người Dùng!</li>' +
                 '<li><span class="v963-new-badge b-green">V13.0</span> <strong>Động Cơ Siêu Sách 600–1.000+ Trang + Tự Quay Lại OCR Bù Mẻ Thiếu (Self-Healing) + Nút <code>☑️ Chọn Hết</code> 1 Chạm Khi Tìm Kiếm:</strong> (1) Gỡ bỏ hoàn toàn model <code>gemini-2.0-flash</code> đã khai tử (hết lỗi <code>HTTP 403</code> giả), ưu tiên thang <strong>Flash Ngữ Cảnh 1M Token</strong> cho sách dày, tự gom Map-Reduce tối ưu còn tối đa <strong>8 chặng (135k ký tự/chặng)</strong> có nhịp nghỉ chống nghẽn RPM + nén phân bổ đều từ trang đầu tới trang 600 + tự tách <strong>2 lượt Khối 1–5 &amp; Khối 6–11</strong> nếu sách quá lớn; (2) Bổ sung chốt <strong>Tự Quay Lại OCR Bù Mẻ Thiếu</strong> — tự rà soát lại mọi mẻ chưa xong (tối đa 2 lượt bù tự động) và cấm tuyệt đối nhảy sang Bước 4 khi còn bất kỳ mẻ nào chưa OCR xong (sửa luôn nút <em>OCR lại riêng mẻ này</em>); (3) Nâng cấp nút <strong><code>☑️ Chọn</code></strong> trong tìm kiếm Toàn Màn Hình thành <strong>Chọn Tất Cả / Bỏ Chọn Tất Cả</strong> toàn bộ bài khớp từ khóa chỉ với 1 chạm (trong khi vẫn bấm tick tay từng bài bình thường)!</li>' +
                 '<li><span class="v963-new-badge b-green">V12.9</span> <strong>Khóa Cứng Thư Mục Google Drive Riêng Từng User (Test Quyền Ghi Thật + Tự Dựng 10 Nhánh Thư Mục + Bảng Kiểm Tra Cho Admin):</strong> Đưa thẻ <strong>📂 Khóa Cứng Google Drive Riêng Của Tôi</strong> lên ngay đầu Cổng Người Dùng (<code>⚙️ Cài Đặt &amp; Drive</code>) — User chỉ cần dán link thư mục đã bật <em>"Bất kỳ ai có đường liên kết → Người chỉnh sửa"</em> 1 lần duy nhất rồi bấm <strong><code>🔒 Lưu &amp; Khóa Cứng Drive</code></strong> → máy chủ <strong>test ghi file thật</strong> (chặn ngay link chỉ xem), tự dựng đủ 10 thư mục chuẩn và khóa vĩnh viễn cho mọi dữ liệu phát sinh về sau; hiển thị trạng thái Drive riêng ngay trên thanh <code>Hi, [Tên]</code> &amp; trong bảng <strong>Quản Lý Tài Khoản của Admin</strong> kèm 2 nút 1 chạm <strong><code>🧪 Test Drive</code></strong> và <strong><code>🔗 Gắn Hộ Drive</code></strong>!</li>' +
                 '<li><span class="v963-new-badge b-green">V12.8</span> <strong>Thanh Chào Tài Khoản Trực Quan Ngay Home (<code>👑 Hi, Admin</code> / <code>👤 Hi, [Tên]</code>) + Bộ Chuyển Đổi Tài Khoản 1 Chạm + Sửa Dứt Điểm Đồng Bộ Apps Script Cho Mobile Admin &amp; Users:</strong> Gắn ngay thanh nhận diện tài khoản trực quan ở đỉnh <strong>Home Mobile</strong> và <strong>Thanh Đỉnh Mọi Tab</strong> giúp luôn biết rõ đang dùng <code>Admin</code> hay <code>User</code> nào, kèm nút <strong><code>🔄 Đổi Acc</code></strong> mở danh sách tài khoản đã đăng nhập trên máy (chạm 1 phát đổi acc sạch RAM, điền sẵn username) và nút <strong><code>☁️ Đồng bộ</code></strong> (áp dụng cho cả <strong>Mobile Admin</strong> lẫn <strong>Users</strong>); sửa lỗi hộp báo cáo GitHub bị <code>checkConnection()</code> ghi đè mất dấu, tự dò đúng nhánh <code>main/master</code> &amp; thư mục chứa <code>index.html</code> khi tự đẩy <code>gas_config.json</code> lên GitHub, đồng thời thêm nút <strong><code>⬇️ Tải gas_config.json Chuẩn</code></strong> và không còn ghi đè ngược link <code>9.3.3</code> cũ khi upload bản mới!</li>' +
@@ -26984,6 +26986,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (ds.driveWorkspaceUrl && ds.linked) { pOpen.href = ds.driveWorkspaceUrl; pOpen.style.display = 'inline-flex'; }
           else { pOpen.style.display = 'none'; }
         }
+        var pDisc = document.getElementById('btnV132PortalDisconnectDrive');
+        if (pDisc) pDisc.style.display = ds.linked ? 'inline-flex' : 'none';
         if (typeof updateTopAccountChipUI === 'function') updateTopAccountChipUI();
 
         var uInp = document.getElementById('inpUserOwnDriveUrl');
@@ -27011,8 +27015,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var oldT = btnEl ? btnEl.textContent : '';
         if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ Đang mở Google...'; }
         var rUri = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec').trim();
-        var fUrl = (document.getElementById('inpUserOwnDriveUrl') && document.getElementById('inpUserOwnDriveUrl').value || '').trim();
-        MOD_03_STORAGE.callGas({ action: 'userDriveStartOAuth', redirectUri: rUri, driveFolderUrl: fUrl }, 20000).then(function (r) {
+        // V13.2: Khong truyen link thu muc chia se cu (aa) vao OAuth drive.file -> Google se luon tao sach MedFlow_Cua_Toi voi Chu so huu = Chinh User!
+        MOD_03_STORAGE.callGas({ action: 'userDriveStartOAuth', redirectUri: rUri, driveFolderUrl: '' }, 20000).then(function (r) {
           if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldT; }
           if (!r || !r.ok || !r.authUrl) throw new Error((r && r.error) || 'Chưa cấu hình Google OAuth');
           var pop = window.open(r.authUrl, 'medflow_user_drive_oauth', 'width=540,height=660');
@@ -27110,6 +27114,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (r.status) renderUserOwnDriveBoxUI(r.status);
             MOD_01_UTILS.toast(r.message, 'ok');
           }).catch(function (e) { bSaveUDrv.disabled = false; bSaveUDrv.textContent = '💾 Lưu Link Thư Mục Drive'; MOD_01_UTILS.toast(e.message, 'err'); });
+        };
+
+        var bPortalDisc = document.getElementById('btnV132PortalDisconnectDrive');
+        if (bPortalDisc) bPortalDisc.onclick = function () {
+          if (!confirm('Ngắt kết nối Google Drive hiện tại của tài khoản này?')) return;
+          bPortalDisc.disabled = true;
+          MOD_03_STORAGE.callGas({ action: 'userDriveDisconnect' }, 15000).then(function (r) {
+            bPortalDisc.disabled = false;
+            var pInpC = document.getElementById('inpV129PortalDriveUrl');
+            if (pInpC) pInpC.value = '';
+            if (r && r.ok && r.status) renderUserOwnDriveBoxUI(r.status);
+            MOD_01_UTILS.toast((r && r.message) || 'Đã ngắt kết nối Drive.', 'info');
+          }).catch(function (e) { bPortalDisc.disabled = false; MOD_01_UTILS.toast(e.message, 'err'); });
         };
 
         var bDisc = document.getElementById('btnUserDisconnectDrive');
@@ -29954,7 +29971,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V13.1 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V13.2 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };
