@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V10.1 PRO — Best-First Model Router (3-Retry • 1 Tài Liệu 1 Key) + Đối Chiếu [Tr.XX] Tô Vàng + Camera Scan &amp; Flashcard 1 Tay</title>
+  <title>MedFlow Studio V10.2 PRO — Xưởng Nạp Bài Tinh Gọn 3 Chạm (Nhẹ Mắt • Chuẩn BS Lớn Tuổi • Full Tính Năng)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -5387,6 +5387,311 @@
       cursor: pointer;
       border: none;
     }
+
+    /* ============================================================================
+     * V10.2 PRO: ULTRA-CLEAN 3-TAP XƯỞNG NẠP BÀI (ZERO CLUTTER • SENIOR-FRIENDLY)
+     * ============================================================================ */
+    #ws_ingest .v102-seg-bar {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 6px !important;
+      padding: 5px !important;
+      background: var(--bg-soft, #f1f5f9) !important;
+      border: 1px solid var(--border, #e2e8f0) !important;
+      border-radius: 13px !important;
+      margin-bottom: 10px !important;
+    }
+    #ws_ingest .v102-seg-bar .v8-istab {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 5px !important;
+      padding: 9px 6px !important;
+      border-radius: 10px !important;
+      border: 1px solid transparent !important;
+      background: transparent !important;
+      color: var(--text-muted, #475569) !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      white-space: nowrap !important;
+      min-height: 40px !important;
+      box-shadow: none !important;
+    }
+    #ws_ingest .v102-seg-bar .v8-istab.active {
+      background: var(--bg-card, #ffffff) !important;
+      color: #1d4ed8 !important;
+      border-color: #bfdbfe !important;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12) !important;
+    }
+    body.theme-dark #ws_ingest .v102-seg-bar .v8-istab.active {
+      background: #1e3a8a !important;
+      color: #ffffff !important;
+      border-color: #3b82f6 !important;
+    }
+    #ws_ingest .v102-seg-bar .pill {
+      font-size: 10.5px !important;
+      padding: 1px 6px !important;
+      margin: 0 !important;
+    }
+
+    .v102-mode-pills {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 6px !important;
+      margin-bottom: 10px !important;
+    }
+    .v102-mode-btn {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      padding: 10px 8px !important;
+      border-radius: 12px !important;
+      border: 1.5px solid var(--border-strong, #cbd5e1) !important;
+      background: var(--bg-card, #ffffff) !important;
+      color: var(--text-main, #334155) !important;
+      font-size: 13.5px !important;
+      font-weight: 800 !important;
+      cursor: pointer;
+      white-space: nowrap !important;
+    }
+    .v102-mode-btn.active {
+      background: #eff6ff !important;
+      border-color: #2563eb !important;
+      color: #1d4ed8 !important;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
+    }
+    body.theme-dark .v102-mode-btn.active {
+      background: #172554 !important;
+      color: #93c5fd !important;
+      border-color: #3b82f6 !important;
+    }
+
+    .v102-studio-card {
+      background: var(--bg-card, #ffffff) !important;
+      border: 1px solid var(--border, #e2e8f0) !important;
+      border-radius: 15px !important;
+      padding: 12px !important;
+      margin-bottom: 10px !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+    }
+    .v102-big-pick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .v102-big-pick {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 5px !important;
+      min-height: 82px !important;
+      padding: 12px 8px !important;
+      border-radius: 14px !important;
+      border: 2px dashed #93c5fd !important;
+      background: #f8fbff !important;
+      color: #1e3a8a !important;
+      font-size: 14px !important;
+      font-weight: 900 !important;
+      cursor: pointer;
+      text-align: center;
+      transition: .12s;
+    }
+    .v102-big-pick.is-cam {
+      border-color: #86efac !important;
+      background: #f0fdf4 !important;
+      color: #065f46 !important;
+    }
+    .v102-big-pick:active, .v102-big-pick.drag-over {
+      transform: scale(0.98);
+      border-style: solid !important;
+      background: #dbeafe !important;
+    }
+    body.theme-dark .v102-big-pick {
+      background: #0f172a !important;
+      border-color: #3b82f6 !important;
+      color: #93c5fd !important;
+    }
+    body.theme-dark .v102-big-pick.is-cam {
+      background: #052e16 !important;
+      border-color: #10b981 !important;
+      color: #6ee7b7 !important;
+    }
+    .v102-big-pick-ic { font-size: 24px; line-height: 1; }
+
+    .v102-go-btn {
+      width: 100% !important;
+      min-height: 48px !important;
+      border-radius: 13px !important;
+      font-size: 15.5px !important;
+      font-weight: 900 !important;
+      letter-spacing: 0.2px;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25) !important;
+    }
+
+    .v102-opt-box {
+      margin-top: 9px;
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 11px;
+      background: var(--bg-soft, #f8fafc);
+      overflow: hidden;
+    }
+    .v102-opt-box > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted, #475569);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+    .v102-opt-box > summary::-webkit-details-marker { display: none; }
+    .v102-opt-body {
+      padding: 9px 11px 11px;
+      border-top: 1px solid var(--border, #e2e8f0);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-card, #ffffff);
+    }
+
+    .v102-job-card {
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 13px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .v102-job-card.is-hung { border-color: #f87171; background: #fef2f2; }
+    .v102-job-card.is-done { border-color: #86efac; background: #f0fdf4; }
+    body.theme-dark .v102-job-card { background: #0b1120; border-color: #1e293b; }
+    body.theme-dark .v102-job-card.is-hung { background: #2b0f13; border-color: #ef4444; }
+    body.theme-dark .v102-job-card.is-done { background: #052e16; border-color: #10b981; }
+    .v102-jc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .v102-jc-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main, #0f172a);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .v102-jc-pct { font-size: 12.5px; font-weight: 900; color: #2563eb; flex-shrink: 0; }
+    .v102-jc-bar { height: 5px; border-radius: 99px; background: #e2e8f0; overflow: hidden; margin-bottom: 6px; }
+    .v102-jc-fill { height: 100%; border-radius: 99px; background: #2563eb; transition: width 0.25s ease; }
+    .v102-jc-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
+    .v102-jc-meta { font-size: 11.5px; color: var(--text-muted, #64748b); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+    .v102-jc-acts { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .v102-jc-more { position: relative; }
+    .v102-jc-more > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong, #cbd5e1);
+      background: var(--bg-soft, #f8fafc);
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .v102-jc-more > summary::-webkit-details-marker { display: none; }
+    .v102-jc-pop {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 60;
+      min-width: 220px;
+      background: var(--bg-card, #ffffff);
+      border: 1.5px solid var(--border-strong, #cbd5e1);
+      border-radius: 11px;
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .v102-jc-pop .btn { width: 100%; justify-content: flex-start; text-align: left; font-size: 12px !important; padding: 6px 8px !important; }
+
+    .v102-slim-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 8px;
+    }
+    .v102-slim-row::-webkit-scrollbar { display: none; }
+    .v102-slim-row > * { white-space: nowrap !important; flex-shrink: 0 !important; }
+
+    #btnV102CloseNlmReader { display: none !important; }
+    @media (max-width: 860px) {
+      body:not(.v102-nlm-reader-open) #nlmReaderCard { display: none !important; }
+      body.v102-nlm-reader-open { overflow: hidden !important; }
+      body.v102-nlm-reader-open #v10MobTopBar,
+      body.v102-nlm-reader-open #v10MobTier2Bar,
+      body.v102-nlm-reader-open #v8MobileBottomNav { display: none !important; }
+      body.v102-nlm-reader-open #nlmReaderCard {
+        display: flex !important;
+        flex-direction: column !important;
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 9600 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: var(--bg-card, #ffffff) !important;
+        overflow: hidden !important;
+      }
+      body.v102-nlm-reader-open .v993-reader-toprow {
+        flex-direction: row !important;
+        align-items: center !important;
+        padding: 8px 10px !important;
+        margin: 0 !important;
+        border-bottom: 1px solid var(--border, #e2e8f0) !important;
+        background: var(--bg-card, #ffffff) !important;
+        gap: 6px !important;
+        flex-shrink: 0 !important;
+      }
+      body.v102-nlm-reader-open #nlmReaderMeta { display: none !important; }
+      body.v102-nlm-reader-open #nlmReaderTitle {
+        font-size: 13.5px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+      }
+      body.v102-nlm-reader-open #btnNlmAddToSuperBrain,
+      body.v102-nlm-reader-open #btnNlmSaveDrive,
+      body.v102-nlm-reader-open #btnNlmExportDocx,
+      body.v102-nlm-reader-open #nlmWordLinksBar,
+      body.v102-nlm-reader-open #nlmReaderRerunBar { display: none !important; }
+      body.v102-nlm-reader-open #btnV102CloseNlmReader { display: inline-flex !important; }
+      body.v102-nlm-reader-open #nlmBookEditorWrap { flex: 1 !important; display: flex !important; flex-direction: column !important; overflow: hidden !important; }
+      body.v102-nlm-reader-open #nlmBookEditable.book-editor { flex: 1 !important; max-height: none !important; overflow-y: auto !important; padding: 10px 11px 32px !important; }
+      #nlmBookEditorWrap:not(.v102-editing) .book-toolbar > *:not(#btnV10MobToggleEdit) { display: none !important; }
+      #nlmBookEditorWrap:not(.v102-editing) .book-toolbar { justify-content: flex-end !important; padding: 3px 10px !important; }
+    }
   </style>
 </head>
 <body>
@@ -5394,7 +5699,7 @@
   <!-- ================= V10.0 PRO: MOBILE 3-TIER SHELL (HIDDEN ON PC >860PX) ================= -->
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về Tầng 1 Bệ Phóng Di Động">
-      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V10.1</span>
+      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V10.2</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v10-mt-iconbtn" id="btnV10MobThemeToggle" title="Bật/Tắt Chế Độ Tối OLED Trực Đêm">🌙</button>
@@ -5544,7 +5849,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V10.1 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V10.2 PRO</span></div>
         </div>
       </div>
     </div>
@@ -6345,624 +6650,415 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
       <!-- NGĂN 5: XƯỞNG NẠP & SOẠN BÀI HỢP NHẤT (GỒM 3 SUB-TAB: VIDEO • FACEBOOK • NOTEBOOKLM) -->
       <section id="ws_ingest" class="tab-panel">
-        <div class="v8-ingest-head">
-          <div>
-            <h2 style="margin:0;font-size:17px;color:var(--text-main);">📥 Xưởng Nạp Nguồn &amp; Soạn Giáo Trình Y Khoa</h2>
-            <span class="muted" style="font-size:12px;">Tất cả đầu vào tri thức quy tụ gọn gàng vào 3 ngăn chuyên biệt — dễ mở rộng thêm nguồn mới về sau.</span>
-          </div>
-          <div class="v8-ingest-subtabs" id="v8IngestSubtabs">
-            <button type="button" class="v8-istab active" data-ingest="tab1">
-              <span class="v944-tab-ic">🎬</span>
-              <span class="v944-tab-txt">
-                <span class="v944-tab-title">1. Video YouTube / TikTok</span>
-                <span class="v944-tab-sub">Tải 3 luồng Turbo • Bóc băng Whisper • AI 11 Khối</span>
-              </span>
-              <span class="pill" id="tab1Badge">0</span>
-            </button>
-            <button type="button" class="v8-istab" data-ingest="tab2">
-              <span class="v944-tab-ic">📘</span>
-              <span class="v944-tab-txt">
-                <span class="v944-tab-title">2. Facebook &amp; FB Saved</span>
-                <span class="v944-tab-sub">Quét bài viết Y khoa • Lọc rác 2 ngăn • Chống trùng</span>
-              </span>
-              <span class="pill" id="tab2Badge">0</span>
-            </button>
-            <button type="button" class="v8-istab" data-ingest="tab4">
-              <span class="v944-tab-ic">✨</span>
-              <span class="v944-tab-txt">
-                <span class="v944-tab-title">3. Tài Liệu &amp; NotebookLM</span>
-                <span class="v944-tab-sub">PDF/Word 15tr → OCR → NotebookLM • Viết chủ đề</span>
-              </span>
-              <span class="pill" id="tab4Badge">0</span>
-            </button>
-          </div>
-        </div>
-        <div class="v8-ingest-body">
-          <section id="tab1" class="tab-panel">
-      <!-- V9.7.0 PRO: THANH TRẠNG THÁI 1 DÒNG SIÊU GỌN (ĐÈN SỨC KHỎE + DRIVE NỔI BẬT + POPUP LUỒNG 2) -->
-      <div class="v97-t1-slimbar" id="v97Tab1SlimStrip">
-        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-          <button type="button" class="v97-t1-health-pill" id="btnV97WorkerHealthPop" title="Bấm để xem chi tiết Worker, Bật Cloud hoặc Kiểm tra kết nối">
-            <span id="v97WorkerHealthDot">🟢</span>
-            <span id="v97WorkerHealthTxt">Đang kiểm tra Worker 24/7...</span>
+        <!-- THANH 3 TAB 1 HÀNG SIÊU GỌN (0 VỠ CHỮ, 0 VĂN BẢN THỪA) -->
+        <div class="v102-seg-bar" id="v8IngestSubtabs">
+          <button type="button" class="v8-istab active" data-ingest="tab4">
+            <span>📄 Tài Liệu</span>
+            <span class="pill" id="tab4Badge">0</span>
           </button>
-          <a class="v97-t1-drive-btn" id="lnkV97SlimDriveOpen" href="https://drive.google.com" target="_blank" rel="noopener" title="Mở ngay thư mục Google Drive riêng đang lưu dữ liệu của bạn">📂 Mở Drive Lưu Dữ Liệu ↗</a>
-          <button type="button" class="btn btn-sm" id="btnV97DriveConfigPop" title="Cài đặt / đổi link thư mục Google Drive riêng (Phương án B)">⚙️ Cài Drive</button>
+          <button type="button" class="v8-istab" data-ingest="tab1">
+            <span>🎬 Video</span>
+            <span class="pill" id="tab1Badge">0</span>
+          </button>
+          <button type="button" class="v8-istab" data-ingest="tab2">
+            <span>📘 Facebook</span>
+            <span class="pill" id="tab2Badge">0</span>
+          </button>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-green btn-sm" id="btnV97OpenStream2Pop" style="font-weight:800;" title="Mở Popup Luồng 2: Chỉ tải lưu trữ video gốc xuyên đêm (0 tốn AI)">🌙 Lưu Trữ MP4 (Luồng 2)</button>
-          <button type="button" class="btn btn-amber btn-sm" id="btnV973OpenWatchlist" style="font-weight:800;" title="Mở Kênh Y Khoa Yêu Thích — xem danh sách video mới, tick chọn rồi mới chuyển về Xưởng Nạp Bài">⭐ Kênh Theo Dõi (Watchlist)</button>
-          <button type="button" class="btn btn-sm" id="btnV97OpenWebDirect" title="Dán phụ đề văn bản chạy AI 11 Khối ngay lập tức">📝 Dán Phụ Đề</button>
-        </div>
-      </div>
 
-      <div id="pcWorkerBanner" class="pc-banner">
-        <div style="flex:1;min-width:220px;">
-          <strong id="pcBannerTitle">☁️ Cloud Worker 2 Luồng (GitHub Actions + Groq Whisper): Đang kiểm tra...</strong>
-          <div id="pcBannerSub" class="muted">Không cần cài gì lên PC hay điện thoại! Dán link là Cloud tự tải phụ đề / bóc băng Groq Whisper / up MP4 lên Google Drive (tự chạy mỗi 15 phút hoặc bấm nút <strong>☁️ Bật Cloud Chạy Ngay</strong>).</div>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnWakeCloudWorker"
-            data-tip-title="☁️ Đánh Thức Cloud Worker Chạy Ngay (0đ — Không Cần PC)"
-            data-tip-what="Gửi lệnh kích hoạt ngay lập tức máy ảo GitHub Actions để tải Video/MP4 lên Drive và bóc băng Groq Whisper."
-            data-tip-outcome="Sau 25–40 giây trạng thái chuyển xanh ONLINE và bắt đầu tải hàng đợi ngay.">☁️ Bật Cloud Chạy Ngay</button>
-          <button type="button" class="btn btn-sm" id="btnCheckPcStatus"
-            data-tip-title="Kiểm Tra Tín Hiệu Cloud / PC Worker"
-            data-tip-what="Hỏi Google Sheets xem Cloud Worker (hoặc PC Worker) có đang gửi nhịp tim LIVE hay không.">Kiểm Tra Cloud</button>
-        </div>
-      </div>
-
-            <!-- V9.0.0 PRO: PHUONG AN B — KHO GOOGLE DRIVE RIENG CUA TUNG USER (0 TON DUNG LUONG DI DONG & 0 TON DRIVE ADMIN!) -->
-      <div id="v90UserOwnDriveBox" class="card" style="margin-bottom:12px;border-left:5px solid #059669;background:linear-gradient(135deg,#f0fdf4,#eff6ff);padding:11px 14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;">
-          <div>
-            <strong style="font-size:13.5px;color:#065f46;">☁️ Kho Google Drive Riêng Của Tôi (Phương Án B — 0 Tốn Dung Lượng Điện Thoại &amp; 0 Tốn Drive Admin)</strong>
-            <div class="muted" id="v90UserDriveStatusTxt" style="font-size:11.5px;">Kết nối 1 lần bằng chính tài khoản Google của bạn — máy ảo Cloud tự tải MP4/Audio từ YouTube rồi đẩy thẳng vào 15GB Drive của bạn (không cần mở sẵn Drive trên máy).</div>
-          </div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-            <span class="pill pill-amber" id="v90UserDrivePill">⚪ Chưa gắn Drive riêng</span>
-            <button type="button" class="btn btn-green btn-sm" id="btnUserConnectOwnDriveOAuth">🔗 Kết Nối Google Drive Chính Chủ</button>
-            <a class="btn btn-sm" id="lnkUserOpenOwnDrive" href="https://drive.google.com" target="_blank" rel="noopener" style="display:none;">📂 Mở Drive Của Tôi ↗</a>
-            <button type="button" class="btn btn-sm btn-red" id="btnUserDisconnectDrive" style="display:none;">🔌 Ngắt</button>
-          </div>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <input id="inpUserOwnDriveUrl" class="input" autocomplete="off" data-lpignore="true" style="flex:1.6;min-width:200px;font-size:12.5px;padding:6px 9px;" placeholder="Dán link thư mục Google Drive riêng của bạn (https://drive.google.com/drive/folders/...)">
-          <input id="inpUserOwnDriveGmail" class="input" autocomplete="off" data-lpignore="true" style="flex:1;min-width:170px;font-size:12.5px;padding:6px 9px;" placeholder="Gmail sở hữu Drive (để bấm mở đúng acc)">
-          <button type="button" class="btn btn-primary btn-sm" id="btnUserSaveOwnDriveUrl">💾 Lưu Link Thư Mục Drive</button>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:14px;">
-        <!-- LUỒNG 1 -->
-        <div class="card stream-card-1">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title"
-                data-tip-title="Luồng 1: Tải Video & Biến Thành Giáo Trình Y Khoa AI"
-                data-tip-what="Tương đương Cửa sổ 1 (4_Nao_Bo_AI.py) nhưng điều khiển trực quan 100% trên Web."
-                data-tip-task="Tải video + phụ đề tiếng Việt/Anh -> bóc băng Whisper nếu thiếu sub -> gọi AI tạo đủ 11 khối Y khoa -> lưu Sheets & Excel."
-                data-tip-outcome="Có ngay giáo trình Y khoa đầy đủ trong Tab 3 và file Excel cục bộ.">LUỒNG 1: Tải &amp; Tạo Giáo Trình Y Khoa AI</h2>
-              <span class="muted">YouTube / TikTok / Facebook Video -> Phụ đề / Whisper -> 11 Khối Y Khoa + Excel</span>
+        <div class="v8-ingest-body">
+          <!-- ==================== TAB 1: VIDEO YOUTUBE / TIKTOK (SIÊU GỌN) ==================== -->
+          <section id="tab1" class="tab-panel">
+            <div class="v102-slim-row" id="v97Tab1SlimStrip">
+              <button type="button" class="v97-t1-health-pill" id="btnV97WorkerHealthPop">
+                <span id="v97WorkerHealthDot">🟢</span>
+                <span id="v97WorkerHealthTxt">Worker</span>
+              </button>
+              <button type="button" class="btn btn-amber btn-sm" id="btnV973OpenWatchlist" style="font-weight:800;">⭐ Kênh</button>
+              <button type="button" class="btn btn-sm" id="btnV97OpenWebDirect">📝 Phụ Đề</button>
+              <a class="v97-t1-drive-btn" id="lnkV97SlimDriveOpen" href="https://drive.google.com" target="_blank" rel="noopener">📂 Drive ↗</a>
+              <button type="button" class="btn btn-sm" id="btnV97DriveConfigPop">⚙️ Drive</button>
+              <button type="button" class="btn btn-green btn-sm" id="btnV97OpenStream2Pop">🌙 MP4</button>
             </div>
-            <span class="pill pill-blue">AI + EXCEL</span>
-          </div>
-          <div class="field">
-            <label>Dán 1 hoặc nhiều link Video / Playlist bài giảng Y khoa (mỗi dòng 1 link):</label>
-            <textarea id="inpStream1Links" class="textarea" rows="3" placeholder="https://youtube.com/playlist?list=...&#10;https://www.youtube.com/watch?v=..."></textarea>
-          </div>
-          <div class="dl-mode-box">
-            <div style="font-size:11.5px;font-weight:800;color:var(--primary);margin-bottom:4px;">⚙️ Chọn Chế Độ Tải &amp; Lưu Trữ (PC Windows gánh 100%, 0 tải vào điện thoại):</div>
-            <label class="dl-mode-opt">
-              <input type="radio" name="s1DlMode" id="radS1AudioSub" value="AUDIO_SUB" checked style="margin-top:2px;">
-              <div><strong>1. ⚡ Chỉ Audio (.M4A) + Phụ Đề (.VTT/.TXT)</strong> <span class="pill pill-green" style="font-size:10px;">Nhẹ &amp; Nhanh</span>
-                <div class="muted" style="font-size:11px;">Không tải hình video 1080p • Vẫn tạo đủ 11 Khối Y Khoa &amp; tự nạp Super Brain! <em>(Lưu ý: bài giảng dài 1.5–2 tiếng file âm thanh M4A vẫn khoảng 60–90MB)</em></div>
-              </div>
-            </label>
-            <label class="dl-mode-opt">
-              <input type="radio" name="s1DlMode" id="radS1Video1080" value="VIDEO_1080" style="margin-top:2px;">
-              <div><strong>2. 🎬 Video Full HD 1080p (.MP4) + Phụ Đề (.VTT/.TXT)</strong>
-                <div class="muted" style="font-size:11px;">Lưu trữ video 1080p chất lượng cao để xem lại siêu âm / hình ảnh X-quang + tạo đủ 11 Khối Y Khoa.</div>
-              </div>
-            </label>
-            <label style="display:flex;align-items:center;gap:6px;margin-top:5px;padding-top:5px;border-top:1px dashed var(--border);font-size:12px;font-weight:700;color:#065f46;cursor:pointer;"
-              data-tip-title="☁️ Tự Động Upload Media &amp; Phụ Đề Lên Google Drive (Không Giới Hạn 50MB)"
-              data-tip-what="Tự động tạo cây thư mục khoa học trên Drive: 01_YOUTUBE / [Tên_Kênh] / [YYYY-MM] / 01_VIDEO_1080P | 02_AUDIO_M4A | 03_PHU_DE_VTT_TXT và gắn link mở trực tiếp vào từng bài Tab 3.">
-              <input type="checkbox" id="chkS1AutoUploadDrive" checked> ☁️ Tự động Up Audio/Video &amp; Phụ Đề lên Google Drive (Cây thư mục chuẩn YYYY-MM)
-            </label>
-          </div>
-          <button type="button" class="btn btn-primary" id="btnAddStream1" style="width:100%;padding:8px;"
-            data-tip-title="1-Click Đẩy Vào Luồng 1 (Giáo Trình AI)"
-            data-tip-what="Gửi ngay toàn bộ link vừa dán vào hàng đợi Luồng 1 trên Google Sheets và bật thanh tiến độ trực quan."
-            data-tip-task="PC Worker sẽ tự động tải về, bóc băng và báo % từng bước lên thanh tiến độ trên đầu App."
-            data-tip-outcome="Video tự động biến thành giáo trình Y khoa 11 khối mà bạn không cần canh chừng.">+ Đưa Vào Hàng Đợi Chờ FIFO (Luồng 1 — Tự Tải &amp; Tạo Giáo Trình)</button>
-        </div>
 
-        <!-- LUỒNG 2 -->
-        <div class="card stream-card-2">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title"
-                data-tip-title="Luồng 2: Chỉ Tải Lưu Trữ Xuyên Đêm (Không Tốn Quota AI)"
-                data-tip-what="Tương đương Cửa sổ 2 (RADAR TAI LUU TRU trong file .bat) nhưng quản lý ngay trên Web."
-                data-tip-task="Tải toàn bộ kênh/playlist về KHO_LUU_TRU trên ổ cứng PC, có Archive chống tải trùng."
-                data-tip-outcome="Lưu trữ sạch sẽ video gốc đề phòng kênh xóa bài, không tốn 1 đồng API Key.">LUỒNG 2: Chỉ Tải Lưu Trữ Xuyên Đêm</h2>
-              <span class="muted">Lưu video gốc về KHO_LUU_TRU trên ổ cứng PC (0 tốn API Key, chống tải trùng)</span>
+            <div class="v102-studio-card stream-card-1">
+              <textarea id="inpStream1Links" class="textarea" rows="3" style="font-size:14px;margin-bottom:8px;" placeholder="Dán link YouTube / TikTok / Playlist (mỗi dòng 1 link)..."></textarea>
+              <button type="button" class="btn btn-primary v102-go-btn" id="btnAddStream1">🚀 TẢI &amp; TẠO BÀI NGAY</button>
+
+              <details class="v102-opt-box">
+                <summary><span>⚙️ Tùy chọn Video, Drive &amp; Lưu trữ</span><span>▾</span></summary>
+                <div class="v102-opt-body">
+                  <div class="dl-mode-box" style="margin:0;">
+                    <label class="dl-mode-opt">
+                      <input type="radio" name="s1DlMode" id="radS1AudioSub" value="AUDIO_SUB" checked>
+                      <div><strong>⚡ Chỉ Audio + Phụ đề (Nhanh &amp; Nhẹ)</strong></div>
+                    </label>
+                    <label class="dl-mode-opt">
+                      <input type="radio" name="s1DlMode" id="radS1Video1080" value="VIDEO_1080">
+                      <div><strong>🎬 Video Full HD 1080p + Phụ đề</strong></div>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12px;font-weight:700;cursor:pointer;">
+                      <input type="checkbox" id="chkS1AutoUploadDrive" checked> ☁️ Tự động lưu Google Drive
+                    </label>
+                  </div>
+
+                  <div id="pcWorkerBanner" class="pc-banner" style="margin:0;">
+                    <div style="flex:1;min-width:160px;">
+                      <strong id="pcBannerTitle" style="font-size:12.5px;">☁️ Cloud Worker</strong>
+                      <div id="pcBannerSub" class="muted" style="font-size:11.5px;">Đang kiểm tra...</div>
+                    </div>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-primary btn-sm" id="btnWakeCloudWorker">☁️ Bật Cloud</button>
+                      <button type="button" class="btn btn-sm" id="btnCheckPcStatus">🔄 Kiểm Tra</button>
+                    </div>
+                  </div>
+
+                  <div id="v90UserOwnDriveBox" style="padding:8px;border:1px solid #bbf7d0;border-radius:9px;background:#f0fdf4;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+                      <strong style="font-size:12.5px;color:#065f46;">☁️ Drive Riêng</strong>
+                      <span class="pill pill-amber" id="v90UserDrivePill">⚪ Chưa gắn</span>
+                    </div>
+                    <div class="muted" id="v90UserDriveStatusTxt" style="font-size:11px;margin-bottom:6px;"></div>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+                      <button type="button" class="btn btn-green btn-sm" id="btnUserConnectOwnDriveOAuth">🔗 Kết Nối Drive</button>
+                      <a class="btn btn-sm" id="lnkUserOpenOwnDrive" href="https://drive.google.com" target="_blank" rel="noopener" style="display:none;">📂 Mở Drive ↗</a>
+                      <button type="button" class="btn btn-sm btn-red" id="btnUserDisconnectDrive" style="display:none;">🔌 Ngắt</button>
+                    </div>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                      <input id="inpUserOwnDriveUrl" class="input" autocomplete="off" data-lpignore="true" style="flex:1.4;min-width:150px;font-size:12px;" placeholder="Link thư mục Drive riêng...">
+                      <input id="inpUserOwnDriveGmail" class="input" autocomplete="off" data-lpignore="true" style="flex:1;min-width:130px;font-size:12px;" placeholder="Gmail chủ Drive">
+                      <button type="button" class="btn btn-primary btn-sm" id="btnUserSaveOwnDriveUrl">💾 Lưu</button>
+                    </div>
+                  </div>
+
+                  <div class="stream-card-2" style="padding:8px;border:1px solid var(--border);border-radius:9px;">
+                    <strong style="font-size:12.5px;display:block;margin-bottom:5px;">🌙 Chỉ Tải Lưu Trữ Video (0 Tốn AI)</strong>
+                    <textarea id="inpStream2Links" class="textarea" rows="2" placeholder="Dán link kênh/playlist cần lưu trữ..."></textarea>
+                    <div style="display:flex;gap:6px;margin-top:6px;">
+                      <button type="button" class="btn btn-green btn-sm" id="btnAddStream2" style="flex:1;">+ Lưu Trữ (Luồng 2)</button>
+                      <button type="button" class="btn btn-sm" id="btnToggleWebDirect">📝 Dán Phụ Đề</button>
+                    </div>
+                  </div>
+
+                  <div class="cmd-panel" id="v90LiveCmdPanel" style="margin:0;">
+                    <div class="cmd-head">
+                      <div class="cmd-title"><span id="liveCmdDot" class="cmd-dot"></span><span>Nhật Ký Máy Chủ (Live CMD)</span></div>
+                      <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-red btn-sm" id="btnCancelStuckTask">Dừng Treo</button>
+                        <span id="liveCmdPulse" class="pill" style="background:#0f172a;color:#94a3b8;border-color:#334155;">Chờ...</span>
+                        <button type="button" class="btn btn-amber btn-sm" id="btnCopyAllInOneDiag">Copy Log</button>
+                        <button type="button" class="btn btn-sm" id="btnCopyLiveCmd" style="background:#334155;color:#f8fafc;border-color:#475569;">Copy CMD</button>
+                      </div>
+                    </div>
+                    <div id="liveCmdBody" class="cmd-body"><div class="cmd-ln-sys">[MEDFLOW] Sẵn sàng</div></div>
+                  </div>
+                </div>
+              </details>
             </div>
-            <span class="pill pill-green">CHỈ LƯU TRỮ</span>
-          </div>
-          <div class="field">
-            <label>Dán link Kênh / Playlist cần lưu trữ (VD: https://www.tiktok.com/@...):</label>
-            <textarea id="inpStream2Links" class="textarea" rows="3" placeholder="https://www.tiktok.com/@...&#10;https://www.youtube.com/@..."></textarea>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-green" id="btnAddStream2" style="flex:1;padding:8px;"
-              data-tip-title="1-Click Đẩy Vào Luồng 2 (Chỉ Lưu Trữ)"
-              data-tip-what="Gửi danh sách link vào hàng đợi Chỉ Tải Lưu Trữ trên Google Sheets."
-              data-tip-task="PC Worker tự chạy ngầm tải sạch video về KHO_LUU_TRU mà không gọi AI."
-              data-tip-outcome="Báo tiến độ % trực tiếp ngay trên bảng bên dưới.">+ Đưa Vào Hàng Đợi Lưu Trữ (Luồng 2)</button>
 
-            <button type="button" class="btn" id="btnToggleWebDirect"
-              data-tip-title="Phân Tích Nhanh Phụ Đề / Văn Bản Trên Web"
-              data-tip-what="Mở khung thả file phụ đề (.vtt/.srt/.txt) hoặc dán bài giảng Y khoa chạy AI ngay trên trình duyệt."
-              data-tip-task="Dùng ngay cả khi không bật máy tính Windows (PC Worker Offline)."
-              data-tip-outcome="Tạo ngay 1 giáo trình Y khoa 11 khối trong 20 giây.">Dán Phụ Đề Chạy Ngay v</button>
-          </div>
-        </div>
-      </div>
+            <div id="webDirectBox" class="v102-studio-card" style="display:none;border-color:#93c5fd;">
+              <strong style="font-size:13.5px;display:block;margin-bottom:7px;">📝 Dán Phụ Đề / Văn Bản Tạo Bài Ngay</strong>
+              <div class="grid-2">
+                <div>
+                  <input id="inpDirectTitle" class="input" style="margin-bottom:6px;" placeholder="Tiêu đề bài...">
+                  <input id="inpDirectUrl" class="input" style="margin-bottom:6px;" placeholder="Link gốc (tùy chọn)...">
+                  <input type="file" id="fileDirectSub" accept=".vtt,.srt,.txt,.md" class="input">
+                </div>
+                <div>
+                  <textarea id="inpDirectText" class="textarea" rows="4" placeholder="Dán văn bản vào đây..."></textarea>
+                  <button type="button" class="btn btn-primary" id="btnRunDirectAi" style="width:100%;margin-top:6px;">🚀 Tạo Bài Ngay</button>
+                </div>
+              </div>
+            </div>
 
-      <!-- KHUNG PHÂN TÍCH TRỰC TIẾP TRÊN WEB (ĐÓNG GỌN MẶC ĐỊNH) -->
-      <div id="webDirectBox" class="card" style="display:none;margin-bottom:14px;border-color:#93c5fd;">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">Phân Tích Ngay Trên Trình Duyệt (Không Cần Bật PC Worker)</h3>
-            <span class="muted">Chọn file phụ đề (.vtt/.srt/.txt) hoặc dán lời thoại bài giảng Y khoa để AI phân tích đủ 11 khối ngay lập tức</span>
-          </div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <div class="field"><label>Tiêu đề bài giảng Y khoa:</label><input id="inpDirectTitle" class="input" placeholder="VD: Phác đồ cấp cứu Sốc phản vệ Bộ Y tế"></div>
-            <div class="field"><label>Link video gốc (tùy chọn):</label><input id="inpDirectUrl" class="input" placeholder="https://youtube.com/..."></div>
-            <div class="field"><label>Hoặc chọn file phụ đề / bản bóc băng (.vtt, .srt, .txt):</label><input type="file" id="fileDirectSub" accept=".vtt,.srt,.txt,.md" class="input"></div>
-          </div>
-          <div>
-            <div class="field"><label>Nội dung lời thoại / bài viết Y khoa:</label><textarea id="inpDirectText" class="textarea" rows="5" placeholder="Dán lời thoại video hoặc bài viết Y khoa vào đây..."></textarea></div>
-            <button type="button" class="btn btn-primary" id="btnRunDirectAi" style="width:100%;padding:8px;"
-              data-tip-title="1-Click Tạo Giáo Trình Y Khoa 11 Khối Ngay"
-              data-tip-what="Gửi thẳng văn bản vừa dán lên Gemini AI (qua Proxy miễn nhiễm CORS) ngay trên trình duyệt."
-              data-tip-task="Hiển thị thanh tiến độ 0% -> 100% và tự lưu kết quả vào Tab 3 & Google Sheets."
-              data-tip-outcome="Sau 15-30 giây mở thẳng giáo trình Y khoa 11 khối hoàn chỉnh.">1-Click Tạo Giáo Trình Y Khoa 11 Khối Ngay</button>
-          </div>
-        </div>
-      </div>
+            <div class="v102-studio-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                <strong style="font-size:13.5px;">📋 Hàng Đợi Video</strong>
+                <div style="display:flex;gap:5px;align-items:center;">
+                  <button type="button" class="btn btn-sm" id="btnToggleHideDoneQueues">👁️ 0 xong</button>
+                  <select id="fltQueueStream" class="select" style="width:auto;font-size:11.5px;padding:3px 6px;">
+                    <option value="ALL">Tất cả</option>
+                    <option value="STREAM_1_AI">Luồng 1</option>
+                    <option value="STREAM_2_ARCHIVE">Luồng 2</option>
+                  </select>
+                  <button type="button" class="btn btn-sm" id="btnRefreshQueue">🔄</button>
+                </div>
+              </div>
+              <div id="v941LiveTransferBox" class="v941-live-dl-box" style="display:none;"></div>
+              <div id="v985TopErrorsPanel" class="v985-top-err-panel"></div>
+              <div id="videoQueueTableWrap" style="overflow-x:auto;"></div>
+            </div>
+          </section>
 
-      <!-- KHUNG HIỂN THỊ ĐEN LIVE CMD TRỰC QUAN NGAY TRÊN WEB APP -->
-      <div class="cmd-panel" id="v90LiveCmdPanel">
-        <div class="cmd-head">
-          <div class="cmd-title"
-            data-tip-title="Màn Hình Live CMD (Theo Dõi Trực Tiếp Tải & Bóc Băng)"
-            data-tip-what="Khung dòng lệnh màu đen tích hợp thẳng lên Web App, truyền trực tiếp từng dòng từ yt-dlp, ffmpeg và Whisper trên PC Windows."
-            data-tip-task="Cho bạn thấy chính xác đang tải video thứ mấy, tốc độ mạng bao nhiêu MB/s, được bao nhiêu % và lỗi gì (nếu có) mà không bao giờ bật cửa sổ CMD đen trên Windows."
-            data-tip-outcome="Nhìn trực quan như CMD thật nhưng sạch sẽ ngay trên trình duyệt.">
-            <span id="liveCmdDot" class="cmd-dot"></span>
-            <span>MEDFLOW STUDIO V5.3 TURBO — TẢI 3 VIDEO SONG SONG + ĐA KEY AI + COOKIES 18+ (yt-dlp / ffmpeg / Whisper)</span>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-red btn-sm" id="btnCancelStuckTask"
-              data-tip-title="1-Click Dừng & Gỡ Treo Ngay Lập Tức"
-              data-tip-what="Gửi lệnh ngắt khẩn cấp xuống PC Worker để diệt ngay tiến trình yt-dlp đang bị đứng hoặc quá lâu."
-              data-tip-task="Giải cứu App khỏi trạng thái treo ở 15% hoặc link kênh quá lớn mà không cần mở Task Manager."
-              data-tip-outcome="Tiến trình dừng ngay sau 3 giây, bạn có thể bấm Tải Lại hoặc dán link mới.">Dừng &amp; Gỡ Treo Ngay</button>
-            <span id="liveCmdPulse" class="pill" style="background:#0f172a;color:#94a3b8;border-color:#334155;">Chờ tín hiệu...</span>
-            <button type="button" class="btn btn-amber btn-sm" id="btnCopyAllInOneDiag"
-              data-tip-title="1-Click Copy Full Báo Cáo Chẩn Đoán (All-in-One)"
-              data-tip-what="Gom toàn bộ thông tin: Trạng thái PC, phiên bản yt-dlp/ffmpeg, Bảng hàng đợi Video, Toàn bộ log Live CMD và Hộp Đen LOG Web App vào 1 văn bản gọn sạch."
-              data-tip-task="Giúp bạn chỉ cần bấm 1 nút rồi dán Ctrl+V gửi đi để chẩn đoán chính xác 100% đang sai ở đâu mà sửa ngay."
-              data-tip-outcome="Đã tự động che kín 100% API Key — sẵn sàng dán vào khung chat!">1-Click Copy Full Log Chẩn Đoán</button>
-            <button type="button" class="btn btn-sm" id="btnCopyLiveCmd" style="background:#334155;color:#f8fafc;border-color:#475569;">Copy CMD</button>
-          </div>
-        </div>
-        <div id="liveCmdBody" class="cmd-body">
-<div class="cmd-ln-sys">[MEDFLOW LIVE CMD] Đang chờ tín hiệu từ PC Worker V4.3...</div>
-<div class="cmd-ln-norm">Mẹo: Chạy file CAI_DAT_1_CLICK_TU_CHAY_WINDOWS.bat đúng 1 lần duy nhất để máy tự chạy ngầm mãi mãi mỗi khi bật Windows!</div>
-        </div>
-      </div>
-
-      <!-- BẢNG TIẾN ĐỘ TRỰC QUAN TỪNG TASK -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">Hàng Đợi Playlist Tuần Tự (FIFO) — Hiện Tên Playlist, Link &amp; Tiến Độ Live</h3>
-            <span class="muted">Chạy lần lượt #1 -> #2 -> #3 (không đè nhau) | Đa nhiệm 100%: vừa tải Playlist YouTube vừa quét Facebook Saved bằng Tampermonkey song song!</span>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-sm" id="btnToggleHideDoneQueues" data-tip-title="Ẩn / Hiện Các Playlist Đã Tải Xong 100%" data-tip-what="Mặc định ẩn gọn toàn bộ Playlist đã tải xong 100% (0 lỗi) để màn hình chỉ hiện những danh sách đang tải hoặc còn tồn đọng/lỗi." data-tip-task="Giữ Tab 1 luôn gọn gàng kể cả khi bạn đã xử lý hàng trăm Playlist." data-tip-outcome="Bấm 1 lần để xem lại lịch sử các Playlist đã hoàn tất bất cứ lúc nào.">👁️ Hiện 0 list đã xong</button>
-            <select id="fltQueueStream" class="select" style="width:165px;font-size:12px;">
-              <option value="ALL">Hiện cả 2 Luồng</option>
-              <option value="STREAM_1_AI">Chỉ Luồng 1 (AI)</option>
-              <option value="STREAM_2_ARCHIVE">Chỉ Luồng 2 (Lưu Trữ)</option>
-            </select>
-            <button type="button" class="btn btn-sm" id="btnRefreshQueue">Làm Mới</button>
-          </div>
-        </div>
-        <div id="v941LiveTransferBox" class="v941-live-dl-box" style="display:none;"></div>
-        <div id="v985TopErrorsPanel" class="v985-top-err-panel"></div>
-        <div id="videoQueueTableWrap" style="overflow-x:auto;"></div>
-      </div>
-    </section>
+          <!-- ==================== TAB 2: FACEBOOK & FB SAVED (SIÊU GỌN) ==================== -->
           <section id="tab2" class="tab-panel">
-      <div class="hero-strip">
-        <div>
-          <div style="font-weight:800;font-size:14px;">Trạm Cào Bài Y Khoa Từ Facebook &amp; FB Saved (Chuẩn VAM v3.7 (Đánh Dấu Post + Đúng Thứ Tự #01->#N): Mẻ 10 + Bung Full 100% Chữ + Lọc Bình Luận Hay)</div>
-          <div class="muted">Cài <strong>Tampermonkey_MedFlow_FB_Saved_V37.user.js</strong> -> Mở FB Saved (?list_id=...) hoặc Group Y khoa -> Bấm Quét là bài tự chảy về đây đúng thứ tự #01-&gt;#15!</div>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-green btn-sm" id="btnAutoSyncFbToggle"
-            data-tip-title="Tự Động Nhận Bài Facebook (Auto-Sync Live)"
-            data-tip-what="Tự động kéo bài mới từ Google Sheets ngay khi bạn quét xong trên tab Facebook và quay lại Web App."
-            data-tip-task="Giúp rảnh tay hoàn toàn, không cần bấm Đồng Bộ thủ công nhiều lần."
-            data-tip-outcome="Bài mới tự xuất hiện ngay khi bạn chuyển tab.">Tự Nhận Bài FB: BẬT</button>
-          <button type="button" class="btn btn-primary btn-sm" id="btnTab2Pull">Đồng Bộ Ngay</button>
-          <button type="button" class="btn btn-sm" id="btnTab2ToggleManual"
-            data-tip-title="Dán Thủ Công Hoặc Nhập File JSON"
-            data-tip-what="Mở khung dán trực tiếp JSON từ Tampermonkey hoặc dán nhiều bài viết Y khoa cách nhau bằng dấu ---."
-            data-tip-task="Dự phòng khi bạn muốn nạp nhanh bài viết thủ công."
-            data-tip-outcome="Bài viết tự qua bộ lọc Y khoa và chống trùng 2 lớp.">Dán Thủ Công v</button>
-        </div>
-      </div>
-
-      <div id="tab2ManualBox" class="card" style="display:none;margin-bottom:12px;border-color:#93c5fd;">
-        <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Dán JSON từ Tampermonkey v3.6 hoặc dán nhiều bài viết Y khoa (ngăn cách nhau bằng dòng ---):</label>
-        <textarea id="inpManualFbText" class="textarea" rows="3" placeholder="Dán JSON hoặc bài viết Y khoa từ Facebook vào đây..."></textarea>
-        <div style="display:flex;gap:6px;margin-top:6px;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnIngestManualFb">Lọc Thông Minh &amp; Lưu Kho</button>
-          <button type="button" class="btn btn-sm" id="btnFillSampleFb">Điền 3 Bài Y Khoa Mẫu Thử</button>
-        </div>
-      </div>
-
-      <div class="split-layout">
-        <aside class="card">
-          <div class="card-head">
-            <div>
-              <h3 class="card-title">1. Danh Sách Nguồn FB &amp; FB Saved</h3>
-              <span class="muted">Bấm tên nguồn để mở Facebook quét ↗ | Bấm khung lọc bài</span>
+            <div class="v102-slim-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btnTab2Pull">🔄 Đồng Bộ</button>
+              <button type="button" class="btn btn-sm" id="btnTab2ToggleManual">📝 Dán Bài</button>
+              <button type="button" class="btn btn-sm btn-purple" id="btnFbAiDigest">📰 Tin 30s</button>
+              <button type="button" class="btn btn-green btn-sm" id="btnAutoSyncFbToggle">Tự Nhận: BẬT</button>
+              <button type="button" class="btn btn-red btn-sm" id="btnClearCurrentBin">🗑️ Dọn Ngăn</button>
             </div>
-            <span class="pill pill-blue" id="wlCountPill">0 nguồn</span>
-          </div>
 
-          <div style="display:flex;gap:5px;margin-bottom:8px;">
-            <input id="inpWlSingle" class="input" style="font-size:12px;" placeholder="Dán link Group Y khoa / FB Saved (?list_id=...)...">
-            <button type="button" class="btn btn-primary btn-sm" id="btnAddWlSingle"
-              data-tip-title="Lưu Nguồn Facebook / FB Saved"
-              data-tip-what="Tự động nhận diện đúng loại nguồn (FB Saved giữ nguyên ?list_id=..., Group, Fanpage, Threads) và lưu vào sổ theo dõi."
-              data-tip-task="Gom gọn mọi bộ sưu tập bài lưu Y khoa về một chỗ để bấm mở quét hàng ngày."
-              data-tip-outcome="Nguồn xuất hiện ngay ở cột trái kèm điểm uy tín tự động.">+ Lưu</button>
-          </div>
-
-          <div class="chip-row" id="wlPlatChips">
-            <button type="button" class="chip-btn active" data-wplat="ALL">Tất cả</button>
-            <button type="button" class="chip-btn" data-wplat="FACEBOOK_SAVED">FB Saved</button>
-            <button type="button" class="chip-btn" data-wplat="FACEBOOK_GROUP">Group</button>
-            <button type="button" class="chip-btn" data-wplat="FACEBOOK_PAGE">Page</button>
-            <button type="button" class="chip-btn" data-wplat="THREADS">Threads</button>
-          </div>
-          <div id="tab2Watchlist"></div>
-        </aside>
-
-        <article class="card">
-          <div class="card-head">
-            <div>
-              <h3 class="card-title">2. Bài Viết Đã Thu &amp; Khu Cách Ly 2 Ngăn</h3>
-              <span class="muted">Phím tắt duyệt nhanh Khu Cách Ly: <strong>A</strong> = Duyệt cứu vào Kho Y Khoa | <strong>D</strong> = Xóa rác</span>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" id="btnFbAiDigest"
-                data-tip-title="AI Tóm Tắt Bản Tin Y Khoa 30 Giây"
-                data-tip-what="AI đọc lướt tối đa 15 bài Facebook đang hiển thị để gom thành 1 bản tin siêu ngắn gọn."
-                data-tip-task="Rút ra 3 điểm lâm sàng nổi bật, danh sách tài liệu/link y khoa và 1 điều áp dụng ngay."
-                data-tip-outcome="Nắm trọn nội dung 15 bài dài chỉ trong 30 giây đọc.">Bản Tin AI 30s</button>
-              <button type="button" class="btn btn-red btn-sm" id="btnClearCurrentBin"
-                data-tip-title="Xóa Sạch Ngăn Rác Đang Chọn"
-                data-tip-what="Dọn toàn bộ bài trong Ngăn A hoặc Ngăn B đang mở chỉ với 1 cú bấm."
-                data-tip-task="Không ảnh hưởng đến các bài Hay đã lưu sang Kho Y Khoa."
-                data-tip-outcome="Ngăn rác sạch bóng ngay lập tức.">Xóa Hết Ngăn Này</button>
-            </div>
-          </div>
-
-          <div id="fbDigestPanel" class="digest-panel">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong style="color:#93c5fd;">BẢN TIN Y KHOA TÓM TẮT 30 GIÂY</strong>
-              <button type="button" class="btn btn-sm" id="btnCloseDigest">Đóng</button>
-            </div>
-            <div id="fbDigestContent"></div>
-          </div>
-
-          <div id="fbActiveSourceBanner" class="muted" style="margin-bottom:8px;padding:6px 10px;background:var(--primary-soft);border-radius:6px;display:flex;justify-content:space-between;align-items:center;">
-            <span id="fbActiveSourceText">Đang xem: <strong>Tất cả nguồn Facebook &amp; FB Saved</strong></span>
-            <button type="button" class="btn btn-sm" id="btnShowAllFbSources" style="display:none;">Xem Tất Cả</button>
-          </div>
-
-          <div class="chip-row">
-            <button type="button" class="chip-btn active" data-fbin="ALL">Tất Cả (<span id="cntFbAll">0</span>)</button>
-            <button type="button" class="chip-btn" data-fbin="APPROVED">Bài Y Khoa Hay (<span id="cntFbAppr">0</span>)</button>
-            <button type="button" class="chip-btn" data-fbin="LEAD_MAGNET">Ngăn A: Có Tài Liệu (<span id="cntBinA">0</span>)</button>
-            <button type="button" class="chip-btn" data-fbin="PURE_SPAM">Ngăn B: Tin Rác (<span id="cntBinB">0</span>)</button>
-          </div>
-          <div id="tab2FeedList"></div>
-        </article>
-      </div>
-    </section>
-          <section id="tab4" class="tab-panel">
-      <!-- BỘ CHUYỂN 2 PHÂN KHU RÕ RÀNG — ĐÚNG QUY TRÌNH LÂM SÀNG -->
-      <div class="v941-doc-tabs" id="nlmDualModeSwitch">
-        <button type="button" class="v941-doc-tab-btn t-doc active" id="btnNlmModeDocs" data-nlm-mode="DOCS_NLM">
-          <div style="font-size:24px;line-height:1;">📂</div>
-          <div style="min-width:0;">
-            <strong style="display:block;font-size:13.5px;color:#5b21b6;">1. Xử Lý File Tài Liệu (Thả File → Chọn Loại → 1-Click)</strong>
-            <span class="muted" style="font-size:11.5px;">Không cần gõ từ khóa/chuyên khoa — thả PDF/Word/Ảnh, chọn loại là tự cắt 15tr → OCR → NotebookLM → trả 12 Khối về App!</span>
-          </div>
-        </button>
-        <button type="button" class="v941-doc-tab-btn t-kw" id="btnNlmModeKeyword" data-nlm-mode="KEYWORD_CLOUD">
-          <div style="font-size:24px;line-height:1;">✍️</div>
-          <div style="min-width:0;">
-            <strong style="display:block;font-size:13.5px;color:#1d4ed8;">2. Viết Bài Theo Chủ Đề &amp; Nguồn Data (Chuẩn 100% Nguồn)</strong>
-            <span class="muted" style="font-size:11.5px;">Nhập chủ đề + yêu cầu riêng + thả nhiều file nguồn (cắt 15tr → OCR → NotebookLM viết sát 100% nguồn, hoặc bỏ trống file cho Cloud Deep)!</span>
-          </div>
-        </button>
-      </div>
-
-      <!-- THANH TRẠNG THÁI TAB NOTEBOOKLM (DÙNG CHUNG CẢ 2 PHÂN KHU — GỌN 2 DÒNG CÂN ĐỐI) -->
-      <div id="v941NlmLiveSection" class="v941-nlm-live-card">
-        <div class="v941-nlm-live-top">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;min-width:200px;">
-            <strong style="color:#5b21b6;font-size:13px;white-space:nowrap;">🤖 Tab NotebookLM:</strong>
-            <div id="nlmAccsChips">
-              <span class="muted" style="font-size:12px;">Đang dò tab NotebookLM trên Chrome...</span>
-            </div>
-          </div>
-          <button type="button" class="btn btn-sm" id="btnNlmToggleHistory" style="white-space:nowrap;">📋 Lịch Sử (<span id="tab4HistCnt">0</span>)</button>
-        </div>
-        <div class="v941-nlm-live-actions">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-            <select id="nlmEngineModeTopSel" class="select" style="width:auto;padding:4px 8px;font-size:11.5px;font-weight:800;border-color:#7c3aed;background:#f5f3ff;color:#4c1d95;" title="Tách riêng 2 động cơ: PC dùng NotebookLM Chrome, Di động tùy chọn bấm sang Cloud Deep 5-Pass">
-              <option value="NOTEBOOKLM" selected>⚙️ Động cơ 1: 🤖 NotebookLM Chrome (PC • 0đ)</option>
-              <option value="CLOUD_DEEP">✨ Động cơ 2: Gemini API (gemini-3-flash-preview)</option>
-            </select>
-            <select id="selNlmSpawnCount" class="select" style="width:auto;padding:4px 8px;font-size:11.5px;" data-tip-title="Chế Độ Bung Sổ NotebookLM" data-tip-what="Mở nhiều sổ trên 1 Gmail hoặc nhiều tài khoản Gmail song song.">
-              <option value="same:1">1 Gmail × 1 sổ</option>
-              <option value="same:2" selected>1 Gmail × 2 sổ song song</option>
-              <option value="same:3">1 Gmail × 3 sổ song song</option>
-              <option value="multi:2">👥 2 Acc × 1 sổ (2 luồng)</option>
-              <option value="multi:3">👥 3 Acc × 1 sổ (3 luồng)</option>
-              <option value="matrix:2:2">🚀 2 Acc × 2 sổ (4 luồng)</option>
-              <option value="matrix:3:2">🔥 3 Acc × 2 sổ (6 luồng)</option>
-              <option value="matrix:4:2">⚡ 4 Acc × 2 sổ (8 luồng)</option>
-            </select>
-            <button type="button" class="btn btn-purple btn-sm" id="btnNlmOpenTab">🚀 Bung Sổ</button>
-            <button type="button" class="btn btn-primary btn-sm" id="btnNlmPingAccs">🔬 Live</button>
-          </div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-            <button type="button" class="btn btn-amber btn-sm" id="btnNlmPauseAll" title="Tạm dừng toàn bộ hàng đợi">⏸ Tạm Dừng</button>
-            <button type="button" class="btn btn-green btn-sm" id="btnNlmResumeAll" title="Chạy tiếp hàng đợi">▶ Resume</button>
-            <button type="button" class="btn btn-red btn-sm" id="btnNlmCancelAllPending" title="Hủy hàng đợi chưa xong">✕ Hủy Chờ</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- XƯỞNG CHÍNH (TỰ ĐỔI QUY TRÌNH CHUẨN 2 BƯỚC HOẶC 3 BƯỚC THEO PHÂN KHU!) -->
-      <div class="card mode-docs-box" id="v941DocStudioCard" style="margin-bottom:10px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;">
-          <div style="min-width:0;flex:1;">
-            <h2 id="v941StudioHeading" style="margin:0;font-size:15.5px;color:#0f172a;">📂 Phân Khu 1: Nạp File Tài Liệu → Tự Cắt 15tr &amp; OCR → NotebookLM (1-Click)</h2>
-            <span id="v941StudioSub" class="muted" style="font-size:12px;">Chỉ cần <strong>Bước 1: Thả file</strong> + <strong>Bước 2: Chọn loại tài liệu</strong> → Bấm chạy! Hệ thống tự lấy tên bài &amp; chuyên khoa từ file, không cần nhập tay.</span>
-          </div>
-          <span class="pill pill-purple" id="nlmFileCountPill">0 file nguồn</span>
-        </div>
-
-        <!-- [CHỈ HIỆN Ở PHÂN KHU 2] BƯỚC 1: NHẬP CHỦ ĐỀ / TỪ KHÓA & YÊU CẦU CHI TIẾT -->
-        <div id="v942TopicInputBox" class="v942-step-box" style="display:none;border-color:#93c5fd;background:#eff6ff;">
-          <div class="v942-step-hdr">
-            <span><span class="v942-step-num n-blue">1</span> Nhập Chủ Đề / Từ Khóa Cần Viết (*) &amp; Trọng Tâm Khai Thác</span>
-            <span class="pill pill-blue" id="v942TopicModeBadge" style="font-size:10.5px;">☁️ Chưa có file → Cloud Deep tự viết EBM</span>
-          </div>
-          <div class="v942-grid-2" style="margin-bottom:7px;">
-            <div class="field" style="margin:0;">
-              <label>Chủ đề / Từ khóa Y khoa (*):</label>
-              <input id="nlmKeywordInp" class="input" style="background:#fff;" placeholder="VD: Xử trí Sốc sốt xuất huyết Dengue trẻ em có suy gan">
-            </div>
-            <div class="field" style="margin:0;">
-              <label>Chuyên khoa (chọn trong 18 khoa hoặc gõ tay tự do):</label>
-              <input id="nlmSpecSel" list="nlmSpecDatalist" class="input" style="background:#fff;" placeholder="Chọn hoặc gõ tay (VD: Thần kinh nhi, Y học bào thai...)" autocomplete="off">
-              <datalist id="nlmSpecDatalist"></datalist>
-            </div>
-          </div>
-          <div class="field" style="margin:0;">
-            <label>Yêu cầu chi tiết muốn AI bám sát khi viết (tùy chọn):</label>
-            <textarea id="nlmReqInp" class="textarea" rows="2" style="background:#fff;" placeholder="VD: Chỉ bám sát 100% số liệu, liều mg/kg và phác đồ trong các file nguồn nạp bên dưới; làm nổi bật bảng phân độ, chống chỉ định và cờ đỏ chuyển tuyến..."></textarea>
-          </div>
-        </div>
-
-        <!-- KHU VỰC NẠP FILE NGUỒN (DÙNG CHO CẢ 2 PHÂN KHU — BƯỚC 1 CỦA PHÂN KHU 1 / BƯỚC 2 CỦA PHÂN KHU 2!) -->
-        <div id="v941DocsUploadSection" class="v942-step-box s-upload">
-          <div class="v942-step-hdr">
-            <span id="v942UploadStepTitle"><span class="v942-step-num">1</span> Thả File Tài Liệu Nguồn (.PDF, .DOCX, .TXT, Ảnh)</span>
-            <button type="button" class="btn btn-sm btn-purple" id="btnNlmAutoClassify" style="padding:2px 8px;font-size:11px;" title="AI đọc 3 trang đầu file để gợi ý chính xác Loại tài liệu, Chuyên khoa &amp; Tên bài">✨ AI Đọc 3 Trang Đầu</button>
-          </div>
-          <div id="nlmDropZone" class="nlm-drop" style="padding:12px;">
-            📂 KÉO THẢ HÀNG LOẠT FILE NGUỒN VÀO ĐÂY (hoặc bấm chọn nhiều file: .PDF, .DOCX, .TXT, .PNG, .JPG)
-          </div>
-          <input type="file" id="nlmFileInput" multiple accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.webp" style="display:none;">
-          <input type="file" id="nlmCameraScanInput" accept="image/*" capture="environment" multiple style="display:none;">
-          <div class="v101-cam-row">
-            <button type="button" class="btn btn-sm btn-primary" id="btnV101CameraScan" style="font-weight:800;">📷 Chụp Trang Sách / Slide (Liên Hoàn)</button>
-            <span class="muted" style="font-size:11px;">Chụp nhiều trang liên tiếp — tự nén JPEG nhẹ &amp; ghép 1 Job chạy Vision OCR!</span>
-          </div>
-          <div id="nlmSelectedFilesBox" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;"></div>
-          <!-- DÒNG TỰ ĐỘNG NHẬN DIỆN TÊN BÀI & CHUYÊN KHOA (HIỆN NGAY KHI THẢ FILE Ở PHÂN KHU 1!) -->
-          <div id="v942AutoDetectedStrip" class="v942-auto-strip" style="display:none;">
-            <span id="v942AutoDetectedTxt"></span>
-            <span class="muted" style="font-size:11px;">(Tự động nhận diện — bấm chạy luôn không cần gõ!)</span>
-          </div>
-        </div>
-
-        <!-- BƯỚC 2: CHỌN LOẠI TÀI LIỆU 3 TẦNG (MẶC ĐỊNH AUTO + 12 NHÓM Y KHOA + Ô GÕ TAY TỰ DO!) -->
-        <div class="v942-step-box">
-          <div class="v942-step-hdr">
-            <span id="v942TypeStepTitle"><span class="v942-step-num">2</span> Loại Tài Liệu <span class="muted" style="font-weight:500;">(Không chạm = AI Tự Chọn • Hoặc tự gõ hình thức bạn muốn)</span></span>
-          </div>
-          <div class="v942-grid-2" style="margin-bottom:6px;">
-            <div class="field" style="margin:0;">
-              <select id="nlmPresetSel" class="select" style="background:#fff;font-weight:700;">
-                <option value="AUTO" selected>🤖 Tự động nhận diện phù hợp nhất (Để trống = AI tự chọn)</option>
-                <option value="GUIDELINE">1. 📋 Phác đồ / Guideline (BYT, WHO, ESC, AAP)</option>
-                <option value="THEORY_TEXTBOOK">2. 📚 Lý thuyết &amp; Giáo trình (Y3–Y6, CKI/CKII)</option>
-                <option value="CLINICAL_CASE">3. 🏥 Ca lâm sàng / Bệnh án / Bình bệnh án</option>
-                <option value="RESEARCH_RCT">4. 🔬 Nghiên cứu Khoa học / RCT / Meta-analysis</option>
-                <option value="PHARMACOLOGY">5. 💊 Dược thư / Dược lâm sàng &amp; Thuốc</option>
-                <option value="DIAGNOSTICS_IMAGING">6. 🩻 Cận lâm sàng &amp; CĐHA (Siêu âm, XQ, CT, ECG)</option>
-                <option value="PROCEDURE_SOP">7. 🛠️ Quy trình kỹ thuật / Thủ thuật / SOP</option>
-                <option value="EXAM_REVIEW">8. 🎯 Đề cương Ôn thi Nội trú / CKI / USMLE</option>
-                <option value="NURSING_CARE">9. 🩺 Điều dưỡng &amp; Chăm sóc người bệnh (NANDA)</option>
-                <option value="EPIDEMIOLOGY_IPC">10. 🛡️ Dịch tễ / Tiêm chủng / KSNK</option>
-                <option value="NUTRITION_REHAB_PSYCH">11. 🥗 Dinh dưỡng / PHCN / Tâm lý trị liệu</option>
-                <option value="HOSPITAL_LEGAL_QA">12. ⚖️ Quản lý BV / Pháp lý Y tế / GDSK</option>
-              </select>
-            </div>
-            <div class="field" style="margin:0;">
-              <select id="nlmWriteModeSel" class="select" style="background:#fff;">
-                <option value="DEEP_5_PASS" selected>🔥 Xé lẻ 5 Lượt (2–3 Khối/lần — Sâu &amp; Dài nhất)</option>
-                <option value="MULTI_3">📚 Xé lẻ 3 Lượt (Chuyên sâu vừa)</option>
-                <option value="SINGLE">⚡ 1 Lượt nhanh (Tài liệu ngắn)</option>
-              </select>
-            </div>
-          </div>
-          <div class="v996-custom-type-wrap">
-            <input id="nlmCustomDocTypeInp" class="input" style="background:#fff;font-size:12.5px;" placeholder="✍️ Hoặc tự tay gõ loại hình thức tài liệu (Ưu tiên 100% — VD: Toán XSTK giữ công thức &amp; ví dụ giải; Slide Siêu âm tập trung mặt cắt &amp; chỉ số đo...)">
-            <div id="nlmCustomDocTypeHistory" class="v996-hist-chips" style="display:none;"></div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;">
-              <span style="font-size:11px;font-weight:800;color:#b45309;white-space:nowrap;">🏷️ Gắn sẵn Tag Tự Thêm:</span>
-              <input id="nlmPreTagsInp" class="input" style="width:170px;padding:2px 7px;font-size:11.5px;background:#fff;" placeholder="VD: TOAN, EEG...">
-              <div id="nlmPreTagsQuickChips" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;"></div>
-            </div>
-          </div>
-          <div id="nlmDocProfilePreviewBox" class="v92-prof-preview" style="margin-bottom:0;"></div>
-        </div>
-
-        <!-- TÙY CHỈNH NÂNG CAO THU GỌN (KHÔNG LÀM RỐI MÀN HÌNH CHÍNH!) -->
-        <details class="v942-adv-details" id="v942AdvDetails">
-          <summary>
-            <span>⚙️ Tùy chỉnh nâng cao <span class="muted" style="font-weight:500;">(Mặc định tối ưu: Cắt 15tr/mẻ • Gối đầu 1tr • Smart OCR • Tự đặt tên bài &amp; chuyên khoa)</span></span>
-            <span style="color:var(--primary);font-size:11px;">▾ Bấm mở nếu cần đổi</span>
-          </summary>
-          <div class="v942-adv-body">
-            <div id="v942DocsOverrideRow" class="v942-grid-2" style="margin-bottom:8px;">
-              <div class="field" style="margin:0;">
-                <label style="font-size:11.5px;">Đổi tên bài hiển thị (để trống = tự lấy theo tên file):</label>
-                <input id="nlmDocCustomTitleInp" class="input" placeholder="Để trống hệ thống tự đặt tên sạch từ file...">
-              </div>
-              <div class="field" style="margin:0;">
-                <label style="font-size:11.5px;">Đổi chuyên khoa (để trống = tự nhận diện):</label>
-                <select id="nlmDocSpecOverrideSel" class="select"></select>
+            <div id="tab2ManualBox" class="v102-studio-card" style="display:none;border-color:#93c5fd;">
+              <textarea id="inpManualFbText" class="textarea" rows="3" placeholder="Dán nội dung bài viết Facebook hoặc JSON vào đây..."></textarea>
+              <div style="display:flex;gap:6px;margin-top:7px;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnIngestManualFb" style="flex:1;">🚀 Lọc &amp; Lưu Kho</button>
+                <button type="button" class="btn btn-sm" id="btnFillSampleFb">Mẫu thử</button>
               </div>
             </div>
-            <div id="v942DocsExtraNoteRow" class="field" style="margin:0 0 8px 0;">
-              <label style="font-size:11.5px;">Ghi chú thêm cho AI (tùy chọn):</label>
-              <input id="nlmDocExtraReqInp" class="input" placeholder="VD: Nhấn mạnh bảng liều thuốc và chống chỉ định ở trẻ sơ sinh...">
+
+            <div id="fbDigestPanel" class="digest-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <strong style="color:#93c5fd;">📰 BẢN TIN Y KHOA 30 GIÂY</strong>
+                <button type="button" class="btn btn-sm" id="btnCloseDigest">✕</button>
+              </div>
+              <div id="fbDigestContent"></div>
             </div>
-            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;">
-              <span>✂️ Cắt mẻ: <input type="number" id="nlmChunkPagesInp" value="15" min="5" max="30" style="width:48px;padding:2px 5px;border-radius:5px;border:1px solid var(--border-strong);"> trang/mẻ</span>
-              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin:0;font-weight:600;">
-                <input type="checkbox" id="nlmOverlapPageChk" checked> 🔗 Gối đầu 1 trang
-              </label>
-              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin:0;font-weight:600;">
-                <input type="checkbox" id="nlmForceOcrChk" checked> 🧠 Smart Auto-OCR (Chỉ OCR ảnh &amp; PDF scan)
-              </label>
+
+            <div class="split-layout">
+              <aside class="v102-studio-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+                  <strong style="font-size:13.5px;">📘 Nguồn FB &amp; Saved</strong>
+                  <span class="pill pill-blue" id="wlCountPill">0 nguồn</span>
+                </div>
+                <div style="display:flex;gap:5px;margin-bottom:7px;">
+                  <input id="inpWlSingle" class="input" style="font-size:12.5px;" placeholder="Dán link Group / FB Saved...">
+                  <button type="button" class="btn btn-primary btn-sm" id="btnAddWlSingle">+ Lưu</button>
+                </div>
+                <div class="chip-row" id="wlPlatChips">
+                  <button type="button" class="chip-btn active" data-wplat="ALL">Tất cả</button>
+                  <button type="button" class="chip-btn" data-wplat="FACEBOOK_SAVED">Saved</button>
+                  <button type="button" class="chip-btn" data-wplat="FACEBOOK_GROUP">Group</button>
+                  <button type="button" class="chip-btn" data-wplat="FACEBOOK_PAGE">Page</button>
+                  <button type="button" class="chip-btn" data-wplat="THREADS">Threads</button>
+                </div>
+                <div id="tab2Watchlist"></div>
+              </aside>
+
+              <article class="v102-studio-card">
+                <div id="fbActiveSourceBanner" class="muted" style="margin-bottom:7px;padding:5px 8px;background:var(--primary-soft);border-radius:7px;display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                  <span id="fbActiveSourceText"><strong>Tất cả nguồn Facebook</strong></span>
+                  <button type="button" class="btn btn-sm" id="btnShowAllFbSources" style="display:none;">Tất Cả</button>
+                </div>
+                <div class="chip-row">
+                  <button type="button" class="chip-btn active" data-fbin="ALL">Tất cả (<span id="cntFbAll">0</span>)</button>
+                  <button type="button" class="chip-btn" data-fbin="APPROVED">Hay (<span id="cntFbAppr">0</span>)</button>
+                  <button type="button" class="chip-btn" data-fbin="LEAD_MAGNET">Tài liệu (<span id="cntBinA">0</span>)</button>
+                  <button type="button" class="chip-btn" data-fbin="PURE_SPAM">Rác (<span id="cntBinB">0</span>)</button>
+                </div>
+                <div id="tab2FeedList"></div>
+              </article>
             </div>
-          </div>
-        </details>
+          </section>
 
-        <!-- THANH CHẠY 1-CLICK GỌN ĐẸP -->
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:#0f172a;color:#f8fafc;border-radius:9px;">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;">
-            <span style="color:#94a3b8;font-weight:700;">⚙️ Động cơ:</span>
-            <select id="nlmEngineModeSel" style="padding:4px 8px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#4ade80;font-weight:700;font-size:12px;">
-              <option value="NOTEBOOKLM" selected>🤖 Động cơ 1: NotebookLM Chrome V9.3.4 (PC • Tự bung sổ)</option>
-              <option value="CLOUD_DEEP">✨ Động cơ 2: Gemini API (gemini-3-flash-preview)</option>
-            </select>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" id="btnNlmClearFiles" style="background:#334155;color:#fff;border-color:#475569;">🧹 Xóa File</button>
-            <button type="button" class="btn btn-amber btn-sm" id="btnNlmResumeOcr">♻️ Resume</button>
-            <button type="button" class="btn btn-green" id="btnNlmStartPipeline" style="padding:8px 18px;font-size:13.5px;font-weight:800;">🚀 1-CLICK: CẮT MẺ 15TR → OCR → TẠO 12 KHỐI CHUẨN NGUỒN</button>
-          </div>
-        </div>
+          <!-- ==================== TAB 3: TÀI LIỆU / ẢNH / CHỦ ĐỀ (SIÊU TINH GỌN 3 CHẠM) ==================== -->
+          <section id="tab4" class="tab-panel active">
+            <div class="v102-mode-pills" id="nlmDualModeSwitch">
+              <button type="button" class="v102-mode-btn active" id="btnNlmModeDocs" data-nlm-mode="DOCS_NLM">📂 Nạp File / Ảnh</button>
+              <button type="button" class="v102-mode-btn" id="btnNlmModeKeyword" data-nlm-mode="KEYWORD_CLOUD">✍️ Viết Chủ Đề</button>
+            </div>
 
-        <div id="nlmMultiActiveBox" style="display:none;margin-top:9px;"></div>
-      </div>
+            <div class="v102-studio-card mode-docs-box" id="v941DocStudioCard">
+              <div style="display:none;">
+                <span id="v941StudioHeading"></span>
+                <span id="v941StudioSub"></span>
+                <span id="nlmFileCountPill">0</span>
+                <span id="v942UploadStepTitle"></span>
+                <span id="v942TypeStepTitle"></span>
+                <span id="v942TopicModeBadge"></span>
+              </div>
 
-      <!-- NGĂN LỊCH SỬ JOB -->
-      <div class="card" id="nlmHistoryCard" style="display:none;margin-bottom:10px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h3 style="margin:0;font-size:14.5px;">📋 Danh Sách Toàn Bộ Bài Đã Chạy Qua Xưởng Tài Liệu</h3>
-          <span class="muted" id="nlmPollClock" style="font-size:11.5px;">Đang đồng bộ</span>
-        </div>
-        <div style="overflow-x:auto;">
-          <table class="ev6-tbl" style="margin-top:0;">
-            <thead>
-              <tr><th>Chủ Đề &amp; Thư Mục Drive</th><th>Nguồn &amp; Chế Độ</th><th>Trạng Thái Live</th><th>Thao Tác</th></tr>
-            </thead>
-            <tbody id="nlmJobsTableBody">
-              <tr><td colspan="4" class="muted" style="text-align:center;">Chưa có Job nào.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+              <div id="v942TopicInputBox" style="display:none;margin-bottom:9px;">
+                <input id="nlmKeywordInp" class="input" style="font-size:15px;font-weight:700;padding:10px 12px;margin-bottom:7px;" placeholder="✍️ Nhập chủ đề cần viết (VD: Xử trí Sốc sốt xuất huyết trẻ em)...">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <input id="nlmSpecSel" list="nlmSpecDatalist" class="input" style="font-size:13px;" placeholder="Chuyên khoa (để trống = tự nhận)" autocomplete="off">
+                  <datalist id="nlmSpecDatalist"></datalist>
+                  <input id="nlmReqInp" class="input" style="font-size:13px;" placeholder="Yêu cầu thêm (tùy chọn)...">
+                </div>
+              </div>
 
-      <!-- TRÌNH ĐỌC & SỬA TRỰC TIẾP GỌN SẠCH (3 NÚT CHÍNH + 1 MENU "⋯ THÊM THAO TÁC") -->
-      <div class="card" id="nlmReaderCard">
-        <div id="v96MultiFileSwitcher" class="v96-file-switcher" style="display:none;"></div>
-        <div class="v993-reader-toprow">
-          <div style="min-width:160px;flex:1;">
-            <h2 style="margin:0;font-size:14.5px;line-height:1.3;" id="nlmReaderTitle">📖 Xem Trước Thành Phẩm (Đọc Phẳng &amp; Sửa Trực Tiếp)</h2>
-            <div class="muted" id="nlmReaderMeta" style="font-size:11px;margin-top:1px;">Bài hoàn tất tự động lưu vào <strong>Kho Phác Đồ (Tab 3)</strong>, <strong>Super Brain</strong> và <strong>Google Drive</strong>.</div>
-          </div>
-          <div class="v993-reader-actions">
-            <button type="button" class="btn btn-sm btn-gov-sb" id="btnNlmAddToSuperBrain">🧠 Duyệt Super Brain</button>
-            <button type="button" class="btn btn-sm btn-gov-drive" id="btnNlmSaveDrive">📂 Lưu / Xem Drive</button>
-            <button type="button" class="btn btn-sm btn-green" id="btnNlmSaveToTab3">📥 Lưu / Mở Kho (Tab 3)</button>
-            <button type="button" class="btn btn-sm btn-purple" id="btnNlmExportDocx">⬇️ Xuất Word</button>
-            <details class="v941-more-menu" id="v941ReaderMoreMenu">
-              <summary class="btn btn-sm" style="font-weight:800;">⋯ Thêm</summary>
-              <div class="v941-more-pop">
-                <button type="button" class="btn btn-sm btn-amber" id="btnNlmSaveEdit">💾 Lưu Sửa Tay</button>
-                <button type="button" class="btn btn-sm" id="btnNlmToggleRawMd">📝 Sửa Mã Markdown Thô</button>
-                <button type="button" class="btn btn-sm" id="btnNlmCopyArticle">📋 Copy Toàn Bộ Bài</button>
+              <div id="v941DocsUploadSection">
+                <div class="v102-big-pick-grid">
+                  <div id="nlmDropZone" class="v102-big-pick" role="button" tabindex="0">
+                    <span class="v102-big-pick-ic">📂</span>
+                    <span>Chọn File</span>
+                    <span style="font-size:11px;font-weight:600;opacity:0.75;">PDF • Word • Ảnh</span>
+                  </div>
+                  <button type="button" class="v102-big-pick is-cam" id="btnV101CameraScan">
+                    <span class="v102-big-pick-ic">📷</span>
+                    <span>Chụp Sách</span>
+                    <span style="font-size:11px;font-weight:600;opacity:0.75;">Chụp nhiều trang</span>
+                  </button>
+                </div>
+                <input type="file" id="nlmFileInput" multiple accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.webp" style="display:none;">
+                <input type="file" id="nlmCameraScanInput" accept="image/*" capture="environment" multiple style="display:none;">
+                <div id="nlmSelectedFilesBox" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px;"></div>
+                <div id="v942AutoDetectedStrip" class="v942-auto-strip" style="display:none;margin-bottom:8px;">
+                  <span id="v942AutoDetectedTxt"></span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-green v102-go-btn" id="btnNlmStartPipeline">🚀 TẠO BÀI NGAY</button>
+
+              <details class="v102-opt-box" id="v942AdvDetails">
+                <summary>
+                  <span>⚙️ Tùy chọn <span class="muted" style="font-weight:500;">(Loại bài • Tag • Model AI)</span></span>
+                  <span>▾</span>
+                </summary>
+                <div class="v102-opt-body">
+                  <select id="nlmPresetSel" class="select" style="font-weight:700;font-size:13px;">
+                    <option value="AUTO" selected>🤖 Loại tài liệu: Tự động nhận diện (Mặc định)</option>
+                    <option value="GUIDELINE">1. 📋 Phác đồ / Guideline</option>
+                    <option value="THEORY_TEXTBOOK">2. 📚 Lý thuyết &amp; Giáo trình</option>
+                    <option value="CLINICAL_CASE">3. 🏥 Ca lâm sàng / Bệnh án</option>
+                    <option value="RESEARCH_RCT">4. 🔬 Nghiên cứu / RCT</option>
+                    <option value="PHARMACOLOGY">5. 💊 Dược thư / Thuốc</option>
+                    <option value="DIAGNOSTICS_IMAGING">6. 🩻 Cận lâm sàng &amp; CĐHA</option>
+                    <option value="PROCEDURE_SOP">7. 🛠️ Quy trình / Thủ thuật</option>
+                    <option value="EXAM_REVIEW">8. 🎯 Ôn thi Nội trú / USMLE</option>
+                    <option value="NURSING_CARE">9. 🩺 Điều dưỡng</option>
+                    <option value="EPIDEMIOLOGY_IPC">10. 🛡️ Dịch tễ / KSNK</option>
+                    <option value="NUTRITION_REHAB_PSYCH">11. 🥗 Dinh dưỡng / PHCN</option>
+                    <option value="HOSPITAL_LEGAL_QA">12. ⚖️ Quản lý BV / Pháp lý</option>
+                  </select>
+                  <input id="nlmCustomDocTypeInp" class="input" style="font-size:13px;" placeholder="✍️ Hoặc tự gõ loại hình thức tài liệu (VD: Toán XSTK, Slide Siêu âm...)">
+                  <div id="nlmCustomDocTypeHistory" class="v996-hist-chips" style="display:none;"></div>
+
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span style="font-size:11.5px;font-weight:800;color:#b45309;">🏷️ Tag sẵn:</span>
+                    <input id="nlmPreTagsInp" class="input" style="flex:1;min-width:130px;padding:4px 8px;font-size:12.5px;" placeholder="VD: TOAN, EEG...">
+                  </div>
+                  <div id="nlmPreTagsQuickChips" style="display:flex;gap:4px;flex-wrap:wrap;"></div>
+
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                    <select id="nlmEngineModeSel" class="select" style="font-size:12px;font-weight:700;">
+                      <option value="CLOUD_DEEP" selected>✨ Động cơ 2: Gemini API (gemini-3-flash-preview)</option>
+                      <option value="NOTEBOOKLM">📓 Động cơ 1: NotebookLM Chrome (PC)</option>
+                    </select>
+                    <select id="nlmWriteModeSel" class="select" style="font-size:12px;">
+                      <option value="DEEP_5_PASS" selected>🔥 Sâu nhất (5 lượt)</option>
+                      <option value="MULTI_3">📚 Vừa (3 lượt)</option>
+                      <option value="SINGLE">⚡ Nhanh (1 lượt)</option>
+                    </select>
+                  </div>
+
+                  <div id="v942DocsOverrideRow" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                    <input id="nlmDocCustomTitleInp" class="input" style="font-size:12px;" placeholder="Đổi tên bài (tùy chọn)">
+                    <select id="nlmDocSpecOverrideSel" class="select" style="font-size:12px;"></select>
+                  </div>
+                  <div id="v942DocsExtraNoteRow">
+                    <input id="nlmDocExtraReqInp" class="input" style="font-size:12px;" placeholder="Ghi chú thêm cho AI (tùy chọn)...">
+                  </div>
+
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;">
+                    <span>✂️ <input type="number" id="nlmChunkPagesInp" value="15" min="5" max="30" style="width:44px;padding:2px 4px;border-radius:5px;border:1px solid var(--border-strong);"> tr/mẻ</span>
+                    <label style="display:inline-flex;align-items:center;gap:4px;margin:0;"><input type="checkbox" id="nlmOverlapPageChk" checked> Gối 1tr</label>
+                    <label style="display:inline-flex;align-items:center;gap:4px;margin:0;"><input type="checkbox" id="nlmForceOcrChk" checked> Smart OCR</label>
+                  </div>
+
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-purple" id="btnNlmAutoClassify">✨ AI Đọc 3 Trang</button>
+                    <button type="button" class="btn btn-sm" id="btnNlmClearFiles">🧹 Xóa File</button>
+                    <button type="button" class="btn btn-sm btn-amber" id="btnNlmResumeOcr">♻️ Resume</button>
+                  </div>
+                  <div id="nlmDocProfilePreviewBox" class="v92-prof-preview" style="display:none;margin:0;"></div>
+                </div>
+              </details>
+            </div>
+
+            <div id="nlmMultiActiveBox" style="display:none;margin-bottom:10px;"></div>
+
+            <div id="v96MultiFileSwitcher" class="v96-file-switcher" style="display:none;margin-bottom:10px;"></div>
+
+            <div class="card" id="nlmReaderCard">
+              <div class="v993-reader-toprow">
+                <div style="min-width:120px;flex:1;">
+                  <h2 style="margin:0;font-size:14.5px;line-height:1.3;" id="nlmReaderTitle">📖 Xem Bài Đã Tạo</h2>
+                  <div class="muted" id="nlmReaderMeta" style="font-size:11px;margin-top:1px;"></div>
+                </div>
+                <div class="v993-reader-actions">
+                  <button type="button" class="btn btn-sm btn-green" id="btnNlmSaveToTab3">📥 Lưu Kho</button>
+                  <button type="button" class="btn btn-sm btn-gov-sb" id="btnNlmAddToSuperBrain">🧠 Super Brain</button>
+                  <button type="button" class="btn btn-sm btn-gov-drive" id="btnNlmSaveDrive">📂 Drive</button>
+                  <button type="button" class="btn btn-sm btn-purple" id="btnNlmExportDocx">⬇️ Word</button>
+                  <details class="v941-more-menu" id="v941ReaderMoreMenu">
+                    <summary class="btn btn-sm" style="font-weight:800;">⋯</summary>
+                    <div class="v941-more-pop">
+                      <button type="button" class="btn btn-sm btn-amber" id="btnNlmSaveEdit">💾 Lưu Sửa Tay</button>
+                      <button type="button" class="btn btn-sm" id="btnNlmToggleRawMd">📝 Mã Markdown</button>
+                      <button type="button" class="btn btn-sm" id="btnNlmCopyArticle">📋 Copy Bài</button>
+                    </div>
+                  </details>
+                  <button type="button" class="v992-x-btn" id="btnV102CloseNlmReader" aria-label="Đóng">✕</button>
+                </div>
+              </div>
+              <div id="nlmWordLinksBar" style="display:none;margin-bottom:8px;padding:7px 10px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:8px;font-size:12px;"></div>
+              <div id="nlmReaderRerunBar"></div>
+
+              <div id="nlmBookEditorWrap">
+                <div class="book-toolbar">
+                  <button type="button" class="btn btn-sm" id="btnV10MobToggleEdit">✏️ Sửa</button>
+                  <button type="button" class="btn btn-sm" data-bcmd="bold" style="font-weight:900;">B</button>
+                  <button type="button" class="btn btn-sm" data-bcmd="italic" style="font-style:italic;">I</button>
+                  <button type="button" class="btn btn-sm" data-bcmd="underline" style="text-decoration:underline;">U</button>
+                  <button type="button" class="btn btn-sm" id="btnBookHighlight" style="background:#fef08a;color:#854d0e;border-color:#eab308;">🖍️</button>
+                  <button type="button" class="btn btn-sm" data-bcmd="insertUnorderedList">• List</button>
+                </div>
+                <div id="nlmBookEditable" class="book-editor" contenteditable="true" spellcheck="false">
+                  <p class="muted">Chọn 1 bài phía trên để đọc...</p>
+                </div>
+              </div>
+
+              <textarea id="nlmArticleEditor" class="textarea" rows="16" style="display:none;font-family:var(--font-mono);font-size:12.5px;line-height:1.55;" placeholder="Mã Markdown thô..."></textarea>
+            </div>
+
+            <details class="v102-opt-box" id="v102NlmPcDrawer" style="margin-top:10px;">
+              <summary>
+                <span>🤖 NotebookLM PC &amp; Lịch Sử (<span id="tab4HistCnt">0</span>)</span>
+                <span>▾</span>
+              </summary>
+              <div class="v102-opt-body">
+                <div id="v941NlmLiveSection" class="v941-nlm-live-card" style="margin:0;box-shadow:none;border:none;padding:0;">
+                  <div id="nlmAccsChips" style="margin-bottom:7px;"><span class="muted" style="font-size:12px;">Đang dò tab NotebookLM...</span></div>
+                  <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:7px;">
+                    <select id="nlmEngineModeTopSel" class="select" style="width:auto;font-size:11.5px;font-weight:800;">
+                      <option value="CLOUD_DEEP" selected>✨ Động cơ 2: Gemini API (gemini-3-flash-preview)</option>
+                      <option value="NOTEBOOKLM">📓 Động cơ 1: NotebookLM Chrome (PC)</option>
+                    </select>
+                    <select id="selNlmSpawnCount" class="select" style="width:auto;font-size:11.5px;">
+                      <option value="same:1">1 Gmail × 1 sổ</option>
+                      <option value="same:2" selected>1 Gmail × 2 sổ</option>
+                      <option value="same:3">1 Gmail × 3 sổ</option>
+                      <option value="multi:2">2 Acc × 1 sổ</option>
+                      <option value="multi:3">3 Acc × 1 sổ</option>
+                      <option value="matrix:2:2">2 Acc × 2 sổ</option>
+                      <option value="matrix:3:2">3 Acc × 2 sổ</option>
+                      <option value="matrix:4:2">4 Acc × 2 sổ</option>
+                    </select>
+                    <button type="button" class="btn btn-purple btn-sm" id="btnNlmOpenTab">🚀 Bung Sổ</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btnNlmPingAccs">🔬 Live</button>
+                    <button type="button" class="btn btn-amber btn-sm" id="btnNlmPauseAll">⏸ Dừng</button>
+                    <button type="button" class="btn btn-green btn-sm" id="btnNlmResumeAll">▶ Tiếp</button>
+                    <button type="button" class="btn btn-red btn-sm" id="btnNlmCancelAllPending">✕ Hủy Chờ</button>
+                    <button type="button" class="btn btn-sm" id="btnNlmToggleHistory">📋 Bảng Lịch Sử</button>
+                  </div>
+                </div>
+                <div class="card" id="nlmHistoryCard" style="display:none;margin:0;padding:8px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-size:13px;">📋 Bảng Lịch Sử</strong>
+                    <span class="muted" id="nlmPollClock" style="font-size:11px;"></span>
+                  </div>
+                  <div style="overflow-x:auto;">
+                    <table class="ev6-tbl" style="margin-top:0;">
+                      <thead><tr><th>Chủ Đề</th><th>Nguồn</th><th>Trạng Thái</th><th>Lệnh</th></tr></thead>
+                      <tbody id="nlmJobsTableBody"><tr><td colspan="4" class="muted" style="text-align:center;">Trống</td></tr></tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
             </details>
-          </div>
-        </div>
-        <div id="nlmWordLinksBar" style="display:none;margin-bottom:8px;padding:7px 10px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:8px;font-size:12px;"></div>
-        <div id="nlmReaderRerunBar"></div>
-
-        <div id="nlmBookEditorWrap">
-          <div class="book-toolbar">
-            <button type="button" class="btn btn-sm" id="btnV10MobToggleEdit" title="Mở/Khóa bàn phím sửa trên điện thoại">✏️ Bật Sửa</button>
-            <span class="muted" style="font-size:11.5px;font-weight:700;margin-right:4px;">Sửa nhanh:</span>
-            <button type="button" class="btn btn-sm" data-bcmd="bold" style="font-weight:900;">B</button>
-            <button type="button" class="btn btn-sm" data-bcmd="italic" style="font-style:italic;">I</button>
-            <button type="button" class="btn btn-sm" data-bcmd="underline" style="text-decoration:underline;">U</button>
-            <button type="button" class="btn btn-sm" id="btnBookHighlight" style="background:#fef08a;color:#854d0e;border-color:#eab308;">🖍️ Highlight</button>
-            <button type="button" class="btn btn-sm" data-bcmd="insertUnorderedList">• Danh sách</button>
-            <span class="muted" style="font-size:11px;margin-left:auto;">Bôi đen sửa trực tiếp rồi bấm <strong>💾 Lưu Sửa</strong></span>
-          </div>
-          <div id="nlmBookEditable" class="book-editor" contenteditable="true" spellcheck="false">
-            <p class="muted">Bài viết 12 Khối sau khi hoàn tất sẽ hiện tại đây để bạn đọc nhanh hoặc chỉnh sửa trực tiếp...</p>
-          </div>
-        </div>
-
-        <textarea id="nlmArticleEditor" class="textarea" rows="16" style="display:none;font-family:var(--font-mono);font-size:12.5px;line-height:1.55;" placeholder="Mã Markdown thô..."></textarea>
-      </div>
-    </section>
+          </section>
         </div>
       </section>
 
@@ -7098,7 +7194,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V10.1 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V10.2 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -7882,7 +7978,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V10.1 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V10.2 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -7929,7 +8025,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V10.1_PRO_BESTMODEL_3RETRY_1DOC1KEY_PHASE3',
+      BUILD_ID: 'MEDFLOW_V10.2_PRO_CLEAN_INGEST_STUDIO_3TAPS',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -11152,12 +11248,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (waitingSrvKeys) {
             mobPill.className = 'v10-mt-syspill';
             mobTxt.textContent = '...';
-          } else if (totKeys === 0 || deadKeys > 0) {
+          } else if (totKeys === 0) {
+            mobPill.className = 'v10-mt-syspill st-err';
+            mobTxt.textContent = '0 Key';
+          } else if (deadKeys > 0 && okKeys === 0) {
             mobPill.className = 'v10-mt-syspill st-err';
             mobTxt.textContent = okKeys + '/' + totKeys + ' !';
-          } else if (busyKeys >= totKeys || isCookieDie) {
+          } else if (deadKeys > 0 || busyKeys >= totKeys || isCookieDie) {
             mobPill.className = 'v10-mt-syspill st-warn';
-            mobTxt.textContent = okKeys + '/' + totKeys;
+            mobTxt.textContent = Math.max(okKeys, totKeys - deadKeys) + '/' + totKeys;
           } else {
             mobPill.className = 'v10-mt-syspill';
             mobTxt.textContent = okKeys + '/' + totKeys + ' ✓';
@@ -17427,7 +17526,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V10.1 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V10.2 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -17556,9 +17655,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V10.1 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V10.2 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V10.1</span> <strong>Giai Đoạn 3 Hoàn Thiện — Best-First Model Router (Try 3 Lần Mới Hạ Bậc • 1 Tài Liệu 1 Key) + Đối Chiếu <code>[Tr.XX]</code> Bất Tử (Tô Vàng + Phóng To Ảnh) + Mobile Clinical Superpowers:</strong> Đại tu lõi AI luôn ưu tiên <strong>Model XỊN NHẤT đang sống trên dàn Key</strong> (<code>gemini-3.1-pro-preview</code> → <code>gemini-3-pro-preview</code> → <code>gemini-2.5-pro</code> → <code>gemini-3-flash-preview</code> → <code>gemini-2.5-flash</code> → <code>Lite</code>), <strong>cố định 1 tài liệu = 1 Key riêng</strong> (nhiều tài liệu tự chạy song song trên nhiều Key), <strong>thử 3 lần trên model xịn nhất rồi mới hạ bậc</strong>, lọc sạch thinking trace của dòng Pro &amp; hiển thị rõ <code>✨ Model (Key #X)</code>; <strong>bấm <code>[Tr.XX]</code> chạy được 100% cả khi Apps Script chưa kịp bấm Triển khai bản mới</strong> (tự fallback đọc <code>FULL_TEXT_OCR</code> từ Drive, <strong>tự tô vàng đoạn khớp</strong> &amp; chạm phóng to ảnh trang scan); bổ sung <strong>📷 Chụp Liên Hoàn Nhiều Trang Sách</strong>, <strong>⚡ Flashcard 1 Tay (3 Phút)</strong>, <strong>🎧 Podcast Media Session</strong> điều khiển màn hình khóa khi tắt màn hình, <strong>Sync Outbox chống mất Tag khi rớt 4G</strong> và <strong>PWA Web Share Target</strong> chia sẻ thẳng link YouTube/FB từ Android vào MedFlow!</li>' +
+                '<li><span class="v963-new-badge">NEW V10.2</span> <strong>Đại Tu Giao Diện Xưởng Nạp Bài Siêu Tinh Gọn (3 Chạm Là Xong — 0 Chữ Giải Thích Thừa — Chuẩn BS Lớn Tuổi):</strong> Thay 3 hộp tab dày cộp vỡ chữ thành <strong>1 thanh 3 ngăn gọn sắc nét</strong> (<code>📄 Tài Liệu</code> • <code>🎬 Video</code> • <code>📘 Facebook</code>); cắt bỏ 100% đoạn văn giải thích rườm rà; <strong>Tài Liệu</strong> chỉ còn <strong>2 nút lớn (📂 Chọn File / 📷 Chụp Sách) + 1 nút xanh lớn 🚀 TẠO BÀI NGAY</strong> (toàn bộ Loại tài liệu, Tag, Model, NotebookLM PC gom gọn vào ngăn <code>⚙️ Tùy chọn</code> đóng sẵn); <strong>Thẻ tiến độ nén còn 3 dòng sạch thoáng</strong> kèm menu <code>⋯</code> (ẩn nút kỹ thuật &amp; chạy lại L1–L5 gọn vào trong); <strong>chạm bất kỳ bài đã tạo trên Di động bung Popup Đọc Phẳng tràn 100% màn hình có nút ✕ / Back Android</strong>; đồng thời tinh gọn triệt để <strong>Tab Video &amp; Facebook</strong> chỉ còn ô dán link + 1 nút chạy lớn!</li>' +
+                '<li><span class="v963-new-badge b-green">V10.1</span> <strong>Giai Đoạn 3 Hoàn Thiện — Best-First Model Router (Try 3 Lần Mới Hạ Bậc • 1 Tài Liệu 1 Key) + Đối Chiếu <code>[Tr.XX]</code> Bất Tử (Tô Vàng + Phóng To Ảnh) + Mobile Clinical Superpowers:</strong> Đại tu lõi AI luôn ưu tiên <strong>Model XỊN NHẤT đang sống trên dàn Key</strong> (<code>gemini-3.1-pro-preview</code> → <code>gemini-3-pro-preview</code> → <code>gemini-2.5-pro</code> → <code>gemini-3-flash-preview</code> → <code>gemini-2.5-flash</code> → <code>Lite</code>), <strong>cố định 1 tài liệu = 1 Key riêng</strong> (nhiều tài liệu tự chạy song song trên nhiều Key), <strong>thử 3 lần trên model xịn nhất rồi mới hạ bậc</strong>, lọc sạch thinking trace của dòng Pro &amp; hiển thị rõ <code>✨ Model (Key #X)</code>; <strong>bấm <code>[Tr.XX]</code> chạy được 100% cả khi Apps Script chưa kịp bấm Triển khai bản mới</strong> (tự fallback đọc <code>FULL_TEXT_OCR</code> từ Drive, <strong>tự tô vàng đoạn khớp</strong> &amp; chạm phóng to ảnh trang scan); bổ sung <strong>📷 Chụp Liên Hoàn Nhiều Trang Sách</strong>, <strong>⚡ Flashcard 1 Tay (3 Phút)</strong>, <strong>🎧 Podcast Media Session</strong> điều khiển màn hình khóa khi tắt màn hình, <strong>Sync Outbox chống mất Tag khi rớt 4G</strong> và <strong>PWA Web Share Target</strong> chia sẻ thẳng link YouTube/FB từ Android vào MedFlow!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.0</span> <strong>Giai Đoạn 2 — Đại Tu Giao Diện Di Động 3 Tầng (Giữ Nguyên 100% Giao Diện PC):</strong> Xây dựng <strong>Tầng 1 Bệ Phóng Di Động</strong> siêu sạch với Topbar 1 hàng 42px (ẩn hoàn toàn Radar 6 ô, Cookie, API Key, nút kỹ thuật vào duy nhất <strong>1 chấm đèn <code>🟢 6/6</code> góc phải</strong> + nút <code>🌙</code> bật <strong>True OLED Dark Mode</strong> trực đêm), thanh tìm kiếm + Mic 🎙️, <strong>Tag Cloud xuất hiện ngay Tầng 1</strong> (ghim dải <strong><code>★ Tag Tự Thêm</code> màu vàng hổ phách</strong> + nút Mở Full Cloud), lối tắt <strong>🕒 Vừa đọc</strong> và <strong>6 Nút Bấm Lớn có mô tả</strong> (Kho Phác Đồ • Xưởng Nạp Bài • Công Cụ Trực • Trợ Lý AI • Luyện Thi • Mở Rộng &amp; Nhóm); <strong>Tầng 2 Đi Sâu Chức Năng</strong> có thanh <code>← Home</code> + <strong>Smart Auto-Hide Header</strong> khi cuộn đọc + <strong>Lưới 3×3 Công Cụ Trực</strong> kèm thanh <strong>⚖️ Cân nặng ca khám</strong> dùng chung + <strong>khóa bàn phím ảo mặc định (<code>✏️ Sửa / 🔒 Khóa Đọc</code>)</strong> trong Xưởng Nạp Bài; <strong>Tầng 3 Popup Full Màn Hình</strong> tích hợp <strong>Bottom Sheet <code>🧰</code></strong> trượt từ đáy chứa đủ công cụ bài đọc và <strong>Back Stack đồng nhất (<code>✕</code> / <code>Esc</code> / nút Back Android)</strong> lùi chính xác từng tầng về Tầng 1!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.9.6</span> <strong>Giai Đoạn 1: Hiện Đúng Tên Model Gemini Thật + Loại Tài Liệu 3 Tầng (Auto &amp; Gõ Tay Tự Do) + Diệt Lời Chào "Chào các em..." + Chạy Lại Riêng Từng Lượt:</strong> Bỏ nhãn mơ hồ "Cloud Deep 5-Pass", hiển thị rõ <strong>tên chính xác Model Gemini đang xử lý &amp; tạo bài</strong> (VD: <code>✨ gemini-3-flash-preview</code>) ngay trên động cơ, thanh tiến độ, đầu bài đọc &amp; thẻ Kho Phác Đồ; nâng cấp <strong>Mục 2 Chọn Loại Tài Liệu</strong> với mặc định <strong><code>🤖 Tự động nhận diện (Auto)</code></strong> (không chạm = AI tự phân loại) + <strong>ô gõ tay tự do hình thức tài liệu</strong> (ưu tiên 100%, tự sinh cấu trúc khối đúng bản chất kể cả Toán XSTK / Slide / Atlas) + chip lịch sử gõ tay + gắn sẵn <strong>Tag Tự Thêm <code>★</code></strong> ngay lúc nạp; cấm tuyệt đối &amp; tự cắt lời chào "Chào các em..." của AI; đồng thời bổ sung dải nút <strong><code>🔄 L1</code> → <code>🔄 L5</code></strong> để chạy đè lại riêng bất kỳ lượt nào bị rỗng/chưa ưng mà không phải chạy lại cả bài!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.9.5</span> <strong>Bấm Trực Tiếp Thẻ <code>[Tr.XX]</code> Mở Popup Nguồn Gốc (Có <code>Esc</code> Quay Lại) + Phân Biệt Rõ Đang Chạy vs Treo + Nút Đổi Động Cơ 1-Click:</strong> Chạm vào bất kỳ thẻ trích dẫn <code>[Tr.11]</code>, <code>[Tr.12-14]</code>, <code>[Tr.23, 24]</code> nào trong Xưởng Nạp Bài hoặc Kho Phác Đồ sẽ <strong>bung ngay Popup Đối Chiếu Nguồn Gốc</strong> hiện đúng văn bản OCR trang đó + ảnh trang scan JPEG (nếu có) + nút lật <code>◀ Trang trước / Trang sau ▶</code> + phím <strong><code>Esc</code> / <code>✕</code></strong> đóng quay về đúng dòng đang đọc; <strong>sửa dứt điểm nhầm nhãn "nhịp NotebookLM" khi Cloud Deep chạy</strong>, chống xung đột khóa ghi 5 phút, hiển thị rõ <strong>đèn trạng thái Live</strong> (<code>🟢 ĐANG CHẠY THẬT • ⏱ Xs</code> / <code>🟡 ĐANG CHỜ</code> / <code>🔴 CÓ THỂ ĐÃ TREO &gt;3 phút</code>) kèm nút <strong><code>📓 Chuyển NotebookLM</code></strong> và <strong><code>☁️ Chạy Tiếp 5-Pass</code></strong> ngay trên thanh tiến độ!</li>' +
@@ -18377,6 +18477,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (fsv && fsv.classList.contains('open')) { fsv.classList.remove('open'); return; }
         var sysOv = document.getElementById('sysCenterOverlay');
         if (sysOv && sysOv.classList.contains('open')) { sysOv.classList.remove('open'); return; }
+        if (document.body.classList.contains('v102-nlm-reader-open')) { document.body.classList.remove('v102-nlm-reader-open'); return; }
         if (document.body.classList.contains('v99-mob-reader-open')) { closeMobileBedsideReaderV990(); return; }
         if (window.innerWidth <= 860 && !document.body.classList.contains('v10-mob-home')) {
           if (typeof goV10MobHome === 'function') { goV10MobHome(); return; }
@@ -20546,9 +20647,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               ? ('🎯 Bám 100% nguồn (' + nlmSt.files.length + ' file → Cắt 15tr → OCR)')
               : ('✨ Chưa có file → ' + mNowLbl + ' tự viết EBM');
           }
-          if (bStart) bStart.textContent = hasF
-            ? '🚀 VIẾT CHỦ ĐỀ BÁM 100% NGUỒN DATA'
-            : ('🚀 VIẾT BÀI 12 KHỐI TỪ CHỦ ĐỀ (' + mNowLbl + ')');
+          if (bStart) bStart.textContent = hasF ? '🚀 VIẾT CHỦ ĐỀ TỪ FILE' : '🚀 VIẾT CHỦ ĐỀ NGAY';
           if (!hasF && engBot && engBot.value === 'NOTEBOOKLM') {
             engBot.value = 'CLOUD_DEEP';
             if (engTop) engTop.value = 'CLOUD_DEEP';
@@ -20569,7 +20668,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           } else if (strip) {
             strip.style.display = 'none';
           }
-          if (bStart) bStart.textContent = '🚀 1-CLICK: CẮT MẺ 15TR → OCR → TẠO 12 KHỐI CHUẨN NGUỒN';
+          if (bStart) bStart.textContent = hasF ? ('🚀 TẠO BÀI NGAY (' + nlmSt.files.length + ' file)') : '🚀 TẠO BÀI NGAY';
         }
       }
 
@@ -20835,6 +20934,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (!box || !sel) return;
         var customTxt = (cInp && cInp.value || '').trim();
         if (customTxt) {
+          box.style.display = 'block';
           box.innerHTML =
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">' +
               '<strong style="color:#b45309;">✍️ ĐANG ƯU TIÊN 100% HÌNH THỨC TỰ GÕ:</strong>' +
@@ -20844,14 +20944,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           return;
         }
         if (sel.value === 'AUTO') {
-          box.innerHTML =
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">' +
-              '<strong style="color:#0369a1;">🤖 Chế Độ Tự Động Nhận Diện Thông Minh (AUTO — Mặc Định):</strong>' +
-              '<span class="pill pill-blue">Không cần chọn tay</span>' +
-            '</div>' +
-            '<div style="font-size:12px;">Sau khi OCR xong, AI sẽ tự đọc 4.500 ký tự đầu để chọn đúng nhất 1 trong 12 nhóm y khoa <em>(hoặc tự tạo khung khối riêng nếu là tài liệu Toán XSTK / Slide / Nghiên cứu đặc thù)</em>.</div>';
+          box.style.display = 'none';
+          box.innerHTML = '';
           return;
         }
+        box.style.display = 'block';
         var p = MF_CLIENT_DOC_PROFILES_12[sel.value] || MF_CLIENT_DOC_PROFILES_12.GUIDELINE;
         box.innerHTML =
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
@@ -21015,68 +21112,64 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var isDone = r.phase === 'PHASE_DONE_READY';
           var isPaused = r.phase === 'PHASE_PAUSED';
           var isHung = r.liveState === 'hung';
-          var barColor = isHung ? 'background:#dc2626;' : (isPaused ? 'background:#d97706;' : (r.liveState === 'run' ? 'background:#059669;' : ''));
-          var rowStyle = isHung ? 'border:1.5px solid #ef4444;background:#fef2f2;' : (isPaused ? 'border-color:#f59e0b;background:#fffbeb;' : '');
-          var engBadgeHtml = (r.kind === 'CLOUD')
-            ? ('<span class="v995-live-pill ' + (r.isCloudEng ? 'eng-cloud' : 'eng-nlm') + '">' + (r.isCloudEng ? ('✨ ' + MOD_01_UTILS.esc(r.modelLabel || getActiveGeminiModelLabelV996())) : '📓 NotebookLM Chrome') + '</span> ' +
-               '<span class="v995-live-pill st-' + (r.liveState || 'wait') + '"><span class="v995-live-dot"></span>' + MOD_01_UTILS.esc(r.liveText || '') + '</span> ')
-            : '<span class="v995-live-pill st-run"><span class="v995-live-dot"></span>ĐANG KHÁM &amp; VISION OCR</span> ';
+          var cardCls = 'v102-job-card' + (isHung ? ' is-hung' : (isDone ? ' is-done' : ''));
+          var fillColor = isHung ? '#dc2626' : (isDone ? '#059669' : (isPaused ? '#d97706' : '#2563eb'));
+          var dotIc = isDone ? '✅' : (isHung ? '🔴' : (isPaused ? '⏸️' : (r.liveState === 'run' ? '🟢' : '🟡')));
+          var modelShort = r.kind === 'LOCAL' ? 'Vision OCR' : (r.isCloudEng ? (r.modelLabel || getActiveGeminiModelLabelV996()) : 'NotebookLM');
+          var stepsObj = (r.jobObj && Array.isArray(r.jobObj.steps)) ? r.jobObj.steps : [];
+          var doneCnt = stepsObj.filter(function (s) { return r.jobObj && r.jobObj.completedSections && r.jobObj.completedSections[s.key] && r.jobObj.completedSections[s.key].done; }).length;
+          var shortLine = r.kind === 'LOCAL'
+            ? (r.status || 'Đang đọc tài liệu...')
+            : (isDone ? ('✨ ' + modelShort + ' • Hoàn tất') : ('✨ ' + modelShort + ' • ' + doneCnt + '/' + Math.max(1, stepsObj.length) + ' lượt' + (r.liveText ? (' • ' + r.liveText) : '')));
 
-          var ctrlHtml = '';
+          var primaryBtn = '';
           if (r.kind === 'LOCAL') {
-            ctrlHtml = '<button type="button" class="btn btn-sm btn-red" style="padding:1px 7px;font-size:11px;" data-nlmlocalcancel="' + MOD_01_UTILS.esc(r.id) + '">❌ Hủy OCR</button>';
+            primaryBtn = '<button type="button" class="btn btn-sm btn-red" data-nlmlocalcancel="' + MOD_01_UTILS.esc(r.id) + '">✕ Hủy</button>';
           } else if (isDone) {
-            ctrlHtml = '<button type="button" class="btn btn-sm btn-primary" style="padding:1px 7px;font-size:11px;" data-nlmopenbar="' + MOD_01_UTILS.esc(r.id) + '">📖 Mở Bài Này</button> ' +
-                       '<button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:11px;" data-nlmhidebar="' + MOD_01_UTILS.esc(r.id) + '">✖</button>';
-          } else if (isPaused) {
-            ctrlHtml = '<button type="button" class="btn btn-sm btn-purple" style="padding:1px 7px;font-size:11px;" data-nlmbaract="switchToNlm" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '" title="Giao sang Tab NotebookLM Chrome tự nhận và RAG trọn sách">📓 Giao NotebookLM</button> ' +
-                       '<button type="button" class="btn btn-sm btn-green" style="padding:1px 7px;font-size:11px;" data-nlmcloud5p="' + MOD_01_UTILS.esc(r.id) + '">☁️ Chạy Tiếp 5-Pass</button> ' +
-                       '<button type="button" class="btn btn-sm btn-red" style="padding:1px 7px;font-size:11px;" data-nlmbaract="cancelJob" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">❌ Hủy</button>';
+            primaryBtn = '<button type="button" class="btn btn-sm btn-primary" data-nlmopenbar="' + MOD_01_UTILS.esc(r.id) + '">📖 Đọc</button>' +
+              '<button type="button" class="btn btn-sm" data-nlmhidebar="' + MOD_01_UTILS.esc(r.id) + '">✕</button>';
           } else {
-            ctrlHtml = (r.isCloudEng
-                ? ('<button type="button" class="btn btn-sm btn-purple" style="padding:1px 7px;font-size:11px;" data-nlmbaract="switchToNlm" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '" title="Đưa Job này về Động cơ 1 để Tab NotebookLM Chrome rảnh tự nhận và RAG trọn cuốn sách">📓 Chuyển NotebookLM</button> ')
-                : ('<button type="button" class="btn btn-sm" style="padding:1px 7px;font-size:11px;" data-nlmbaract="releaseLease" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '" title="Mở khóa giao Tab NotebookLM khác">♻️ Mở khóa NLM</button> ')) +
-              '<button type="button" class="btn btn-sm btn-amber" style="padding:1px 7px;font-size:11px;" data-nlmbaract="pauseJob" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">⏸ Tạm Dừng</button> ' +
-              '<button type="button" class="btn btn-sm btn-red" style="padding:1px 7px;font-size:11px;" data-nlmbaract="cancelJob" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">❌ Hủy</button>';
+            primaryBtn = (r.phase !== 'PHASE_OCR_ERROR' ? '<button type="button" class="btn btn-sm btn-primary" data-nlmpreview="' + MOD_01_UTILS.esc(r.id) + '">👁️ Xem</button>' : '') +
+              ((isHung || isPaused || r.liveState === 'wait') && r.phase !== 'PHASE_OCR_ERROR'
+                ? '<button type="button" class="btn btn-sm btn-green" data-nlmcloud5p="' + MOD_01_UTILS.esc(r.id) + '">▶ Chạy</button>'
+                : '');
           }
-          var curPh = r.kind === 'LOCAL' ? (r.pct < 12 ? 1 : (r.pct < 46 ? 2 : 3)) : (isDone ? 5 : (r.phase === 'PHASE_OCR_ERROR' ? 2 : ((r.phase === 'PHASE_WAITING_NLM' || r.phase === 'PHASE_WAITING_CLOUD') ? 3 : 4)));
-          var phLabels = ['1. Nạp & Phân Loại', '2. Cắt 15tr & OCR', '3. Xuất Mẻ .TXT', '4. Xé Lẻ 5 Lượt', '5. Xong & Lưu Kho'];
-          var stepperHtml = '<div class="v92-stepper">' + phLabels.map(function (lb, pi) {
-            var pNo = pi + 1;
-            var cls = (isDone || pNo < curPh) ? 'done' : (pNo === curPh ? 'active' : '');
-            return '<div class="v92-step ' + cls + '">' + (cls === 'done' ? '✓ ' : (cls === 'active' ? '▶ ' : '')) + lb + '</div>';
-          }).join('') + '</div>';
-          var txtBtnHtml = (r.kind === 'CLOUD')
-            ? ('<button type="button" class="btn btn-sm" style="padding:1px 7px;font-size:11px;" data-nlmviewtxt="' + MOD_01_UTILS.esc(r.id) + '">📂 Mẻ .TXT &amp; Drive</button> ' +
-               (!isDone && r.phase !== 'PHASE_OCR_ERROR' ? ('<button type="button" class="btn btn-sm btn-green" style="padding:1px 7px;font-size:11px;" data-nlmcloud5p="' + MOD_01_UTILS.esc(r.id) + '" title="Chạy ngay / Chạy tiếp 5 Lượt Xé Lẻ bằng 6 API Key Gemini của App">' + (isHung ? ('▶ Chạy Lại (' + MOD_01_UTILS.esc(r.modelLabel || 'Gemini') + ')') : ('✨ Chạy ' + MOD_01_UTILS.esc(r.modelLabel || 'Gemini'))) + '</button> ' +
-               '<button type="button" class="btn btn-sm btn-primary" style="padding:1px 7px;font-size:11px;" data-nlmpreview="' + MOD_01_UTILS.esc(r.id) + '" title="Xem trước các lượt đã chạy xong">👁️ Nháp Live</button> ') : ''))
+
+          var rerunHtml = (r.kind === 'CLOUD' && stepsObj.length > 1 && r.phase !== 'PHASE_OCR_ERROR')
+            ? ('<div style="display:flex;gap:4px;flex-wrap:wrap;padding-top:4px;border-top:1px dashed var(--border);">' +
+                stepsObj.map(function (stIt, sIdx) {
+                  var sec = r.jobObj.completedSections && r.jobObj.completedSections[stIt.key];
+                  var ch = sec ? Number(sec.chars || 0) : 0;
+                  var pCls = sec && sec.done ? (ch < 600 ? ' is-weak' : ' is-done') : '';
+                  return '<button type="button" class="v996-pass-btn' + pCls + '" data-nlm-rerun-jk="' + MOD_01_UTILS.esc(r.id) + '" data-nlm-rerun-step="' + MOD_01_UTILS.esc(stIt.key) + '" data-nlm-rerun-idx="' + (sIdx + 1) + '">🔄 L' + (sIdx + 1) + '</button>';
+                }).join('') +
+              '</div>')
             : '';
-          return '<div class="nlm-multi-job-row" style="' + rowStyle + '">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;font-weight:700;flex-wrap:wrap;margin-bottom:4px;">' +
-              '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">' +
-                engBadgeHtml +
-                '<span style="color:#4c1d95;">📌 ' + MOD_01_UTILS.esc(r.title) + '</span>' +
-              '</div>' +
-              '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">' +
-                '<span style="color:' + (isDone ? '#059669' : (isHung ? '#dc2626' : (isPaused ? '#d97706' : '#7c3aed'))) + ';margin-right:2px;">' + Math.round(r.pct) + '%</span>' +
-                txtBtnHtml + ctrlHtml +
-              '</div>' +
+
+          var moreMenu = (r.kind === 'CLOUD')
+            ? ('<details class="v102-jc-more"><summary>⋯</summary><div class="v102-jc-pop">' +
+                '<button type="button" class="btn btn-sm" data-nlmviewtxt="' + MOD_01_UTILS.esc(r.id) + '">📂 Xem file OCR &amp; Drive</button>' +
+                (!isDone && r.phase !== 'PHASE_OCR_ERROR' ? '<button type="button" class="btn btn-sm btn-green" data-nlmcloud5p="' + MOD_01_UTILS.esc(r.id) + '">✨ Chạy tiếp bằng Gemini</button>' : '') +
+                (!isDone ? (r.isCloudEng
+                  ? '<button type="button" class="btn btn-sm btn-purple" data-nlmbaract="switchToNlm" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">📓 Chuyển NotebookLM PC</button>'
+                  : '<button type="button" class="btn btn-sm" data-nlmbaract="releaseLease" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">♻️ Mở khóa NotebookLM</button>') : '') +
+                (!isDone && !isPaused ? '<button type="button" class="btn btn-sm btn-amber" data-nlmbaract="pauseJob" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">⏸ Tạm dừng</button>' : '') +
+                (!isDone ? '<button type="button" class="btn btn-sm btn-red" data-nlmbaract="cancelJob" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">❌ Hủy bài này</button>' : '') +
+                rerunHtml +
+              '</div></details>')
+            : '';
+
+          return '<div class="' + cardCls + '">' +
+            '<div class="v102-jc-top">' +
+              '<span style="font-size:13px;flex-shrink:0;">' + dotIc + '</span>' +
+              '<div class="v102-jc-title">' + MOD_01_UTILS.esc(r.title) + '</div>' +
+              '<span class="v102-jc-pct" style="color:' + fillColor + ';">' + Math.round(r.pct) + '%</span>' +
             '</div>' +
-            '<div style="font-size:12px;font-weight:600;color:#0f172a;margin-bottom:3px;">' + MOD_01_UTILS.esc(r.status) + '</div>' +
-            stepperHtml +
-            '<div class="nlm-prog-bar"><div class="nlm-prog-fill" style="width:' + Math.max(0, Math.min(100, r.pct)) + '%;' + barColor + '"></div></div>' +
-            '<div class="muted" style="font-size:11px;margin-top:3px;">' + MOD_01_UTILS.esc(r.sub || '') + '</div>' +
-            ((r.kind === 'CLOUD' && r.jobObj && Array.isArray(r.jobObj.steps) && r.jobObj.steps.length > 1 && r.phase !== 'PHASE_OCR_ERROR')
-              ? ('<div class="v996-pass-rerun-strip"><span class="muted" style="font-size:10.5px;font-weight:700;white-space:nowrap;">🔄 Chạy lại từng lượt:</span>' +
-                  r.jobObj.steps.map(function (stIt, sIdx) {
-                    var sec = r.jobObj.completedSections && r.jobObj.completedSections[stIt.key];
-                    var ch = sec ? Number(sec.chars || 0) : 0;
-                    var pCls = sec && sec.done ? (ch < 600 ? ' is-weak' : ' is-done') : '';
-                    var chTxt = ch > 0 ? (' (' + (ch >= 1000 ? (Math.round(ch / 100) / 10 + 'k') : ch) + ')') : '';
-                    return '<button type="button" class="v996-pass-btn' + pCls + '" data-nlm-rerun-jk="' + MOD_01_UTILS.esc(r.id) + '" data-nlm-rerun-step="' + MOD_01_UTILS.esc(stIt.key) + '" data-nlm-rerun-idx="' + (sIdx + 1) + '" title="Chạy đè lại riêng Lượt ' + (sIdx + 1) + ' (' + MOD_01_UTILS.esc(stIt.label || stIt.key) + ')">🔄 L' + (sIdx + 1) + chTxt + '</button>';
-                  }).join('') +
-                '</div>')
-              : '') +
+            '<div class="v102-jc-bar"><div class="v102-jc-fill" style="width:' + Math.max(4, Math.min(100, r.pct)) + '%;background:' + fillColor + ';"></div></div>' +
+            '<div class="v102-jc-foot">' +
+              '<div class="v102-jc-meta">' + MOD_01_UTILS.esc(shortLine) + '</div>' +
+              '<div class="v102-jc-acts">' + primaryBtn + moreMenu + '</div>' +
+            '</div>' +
           '</div>';
         }).join('');
 
@@ -21889,8 +21982,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
 
         var hdrLbl = isKw
-          ? ('✍️ Danh sách Bài Theo Chủ Đề đã xử lý (' + keys.length + ')')
-          : ('📂 Danh sách File Tài Liệu đã xử lý (' + keys.length + ')');
+          ? ('✍️ Bài Chủ Đề (' + keys.length + ')')
+          : ('📂 Bài Đã Tạo (' + keys.length + ')');
 
         bar.style.display = 'block';
         var rowsHtml = keys.length
@@ -21899,18 +21992,18 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               var isAct = (nlmSt.activeJobKey === k) ? (' active' + (isKw ? ' mode-kw' : '')) : '';
               var stIc = j.phaseStatus === 'PHASE_DONE_READY' ? '✅' : '⏳';
               var chCnt = Number(j.finalArticleChars || 0);
-              var metaStr = (j.specialty || 'Y Khoa') + (chCnt > 0 ? (' • ' + Math.round(chCnt / 1000) + 'k kt') : '');
+              var metaStr = (j.specialty || 'Y Khoa') + (chCnt > 0 ? (' • ' + Math.round(chCnt / 1000) + 'k') : '');
               return '<button type="button" class="v962-srcbox-row' + isAct + '" data-v96-switchjob="' + MOD_01_UTILS.esc(k) + '">' +
-                '<span class="v962-srcbox-name">' + stIc + ' <strong>#' + (idx + 1) + '</strong> ' + MOD_01_UTILS.esc(j.keyword || k) + '</span>' +
+                '<span class="v962-srcbox-name">' + stIc + ' ' + MOD_01_UTILS.esc(j.keyword || k) + '</span>' +
                 '<span class="v962-srcbox-meta">' + MOD_01_UTILS.esc(metaStr) + '</span>' +
               '</button>';
             }).join('')
-          : '<div class="muted" style="padding:10px 12px;font-size:12px;">Chưa có bài đã xử lý nào trong ' + (isKw ? 'Phân khu 2 (Viết Theo Chủ Đề)' : 'Phân khu 1 (Xử Lý File Tài Liệu)') + '.</div>';
+          : '<div class="muted" style="padding:10px 12px;font-size:12px;">Chưa có bài nào.</div>';
 
         bar.innerHTML =
           '<div class="v962-srcbox-head">' +
-            '<span>' + hdrLbl + ' <span class="muted" style="font-weight:500;">(Cuộn lên/xuống để chọn)</span></span>' +
-            '<input type="search" id="v962SrcBoxSearch" class="input" value="' + MOD_01_UTILS.esc(nlmSt._switcherSearch || '') + '" placeholder="🔍 Lọc tên nguồn..." style="width:175px;padding:3px 7px;font-size:11.5px;">' +
+            '<span>' + hdrLbl + '</span>' +
+            '<input type="search" id="v962SrcBoxSearch" class="input" value="' + MOD_01_UTILS.esc(nlmSt._switcherSearch || '') + '" placeholder="🔍 Lọc nhanh..." style="width:140px;padding:3px 7px;font-size:11.5px;">' +
           '</div>' +
           '<div class="v962-srcbox-list">' + rowsHtml + '</div>';
 
@@ -21925,7 +22018,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           };
         }
         Array.prototype.forEach.call(bar.querySelectorAll('[data-v96-switchjob]'), function (b) {
-          b.onclick = function () { nlmLoadJobArticle(this.getAttribute('data-v96-switchjob'), false); };
+          b.onclick = function () { nlmLoadJobArticle(this.getAttribute('data-v96-switchjob'), true); };
         });
       }
 
@@ -21967,7 +22060,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           bindNlmPerBlockDeepenButtonsV992();
           nlmRenderWordLinks(j.wordExports, j.folderPathDisplay);
           if (typeof nlmRenderMultiFileSwitcherV96 === 'function') nlmRenderMultiFileSwitcherV96();
-          if (autoScroll) document.getElementById('nlmReaderCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (autoScroll) {
+            if (window.innerWidth <= 860) {
+              document.body.classList.add('v102-nlm-reader-open');
+              if (typeof window.__mfPushPopupState === 'function') window.__mfPushPopupState();
+            } else {
+              document.getElementById('nlmReaderCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
         }).catch(function (e) { MOD_01_UTILS.toast('Lỗi tải bài: ' + e.message, 'err'); });
       }
 
@@ -22127,7 +22227,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           document.getElementById('nlmReaderTitle').textContent = '👁️ Xem Trước Live (' + r.doneSteps + '/' + r.totalSteps + ' Lượt): ' + jobKey;
           document.getElementById('nlmArticleEditor').value = r.content;
           document.getElementById('nlmBookEditable').innerHTML = nlmMdToBookHtml(r.content);
-          document.getElementById('nlmReaderCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (window.innerWidth <= 860) {
+            document.body.classList.add('v102-nlm-reader-open');
+            if (typeof window.__mfPushPopupState === 'function') window.__mfPushPopupState();
+          } else {
+            document.getElementById('nlmReaderCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
           MOD_01_UTILS.toast('Đã nạp bản Xem Trước Live (' + r.doneSteps + '/' + r.totalSteps + ' lượt • ' + r.content.length + ' ký tự)!', 'ok');
         }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'warn'); });
       }
@@ -22507,7 +22612,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             ? 'Nhập <strong>Chủ đề + Yêu cầu</strong> → Thả các file nguồn data (tự cắt 15tr → OCR → NotebookLM viết chính xác bám nguồn) hoặc bỏ trống file để Cloud Deep viết EBM.'
             : 'Chỉ cần <strong>Bước 1: Thả file</strong> + <strong>Bước 2: Chọn loại tài liệu</strong> → Bấm chạy! Hệ thống tự lấy tên bài &amp; chuyên khoa từ file, không cần nhập tay.';
 
-          var targetEng = (isKw && !nlmSt.files.length) ? 'CLOUD_DEEP' : (nlmSt._userPickedEngine ? ((engBot && engBot.value) || 'NOTEBOOKLM') : 'NOTEBOOKLM');
+          var defEng = (window.innerWidth <= 860) ? 'CLOUD_DEEP' : 'NOTEBOOKLM';
+          var targetEng = (isKw && !nlmSt.files.length) ? 'CLOUD_DEEP' : (nlmSt._userPickedEngine ? ((engBot && engBot.value) || defEng) : defEng);
           if (engBot) engBot.value = targetEng;
           if (engTop) engTop.value = targetEng;
 
@@ -26923,7 +27029,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V10.1 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V10.2 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };
@@ -28516,7 +28622,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function goV10MobHome() {
-        document.body.classList.remove('v99-mob-reader-open', 'v10-mob-extra-open', 'v10-mob-hdr-hide');
+        document.body.classList.remove('v99-mob-reader-open', 'v102-nlm-reader-open', 'v10-mob-extra-open', 'v10-mob-hdr-hide');
         var artSh = document.getElementById('v10MobArticleSheet');
         if (artSh) artSh.classList.remove('open');
         if (window.innerWidth <= 860) {
@@ -28570,9 +28676,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }
         var on = Boolean(enableEdit);
         ed.setAttribute('contenteditable', on ? 'true' : 'false');
+        var edWrap = document.getElementById('nlmBookEditorWrap');
+        if (edWrap) edWrap.classList.toggle('v102-editing', on);
         if (btn) {
           btn.classList.toggle('is-editing', on);
-          btn.textContent = on ? '🔒 Khóa Đọc' : '✏️ Bật Sửa';
+          btn.textContent = on ? '🔒 Khóa Đọc' : '✏️ Sửa';
         }
       }
 
@@ -28862,6 +28970,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var sheetOv = document.getElementById('v10MobArticleSheet');
         if (sheetOv) sheetOv.addEventListener('click', function (ev) { if (ev.target === sheetOv) sheetOv.classList.remove('open'); });
         bindClick('btnV10CloseArticleSheet', function () { if (sheetOv) sheetOv.classList.remove('open'); });
+        bindClick('btnV102CloseNlmReader', function () { document.body.classList.remove('v102-nlm-reader-open'); });
 
         renderV10MobileHomeDashboard();
       }
