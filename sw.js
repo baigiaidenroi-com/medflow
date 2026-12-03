@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v12-4-pro-zerofake-drivesyncresume-f5proof';
+const CACHE_NAME = 'medflow-full-v12-5-pro-autosync-gasurl-allusers';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -20,7 +20,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const u = req.url || '';
   // Tuyet doi khong cache cac API dong (Apps Script, Gemini, PubMed, FDA, cdnjs)
-  if (u.indexOf('script.google.com') !== -1 || u.indexOf('googleapis.com') !== -1 || u.indexOf('ncbi.nlm.nih.gov') !== -1 || u.indexOf('api.fda.gov') !== -1) return;
+  if (u.indexOf('gas_config.json') !== -1 || u.indexOf('script.google.com') !== -1 || u.indexOf('googleapis.com') !== -1 || u.indexOf('ncbi.nlm.nih.gov') !== -1 || u.indexOf('api.fda.gov') !== -1) return;
   // Network-first cho trang chinh de luon nhan ban cap nhat moi nhat tren Vercel, fallback cache khi mat wifi!
   event.respondWith(
     fetch(req).then((resp) => {
