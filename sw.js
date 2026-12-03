@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v996-pro-modelname-autodoc-customtype-rerunpass';
+const CACHE_NAME = 'medflow-full-v10-0-pro-mobile-3tier-launchpad';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
