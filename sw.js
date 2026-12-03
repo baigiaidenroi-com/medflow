@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v11-2-pro-phase3-shift24h-zalo20-fsrs-png';
+const CACHE_NAME = 'medflow-full-v11-3-pro-ultrasoundpro-fasttopic-drivelock';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
