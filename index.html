@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V12.7 PRO — Cách Ly 100% Tài Khoản (Cả Admin) • Đồng Bộ Làm Việc Xuyên Thiết Bị</title>
+  <title>MedFlow Studio V12.8 PRO — Hiển Thị Tài Khoản Trực Quan (Hi Admin / User) • Đổi Acc 1 Chạm &amp; Đồng Bộ Máy Chủ Toàn Hệ Thống</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -6943,6 +6943,145 @@
       font-size: 12px;
     }
     body.theme-dark .v124-drive-audit-bar { background: #0f172a; border-color: #3b82f6; }
+
+    /* ============================================================================
+     * V12.8 PRO: VISUAL ACCOUNT IDENTITY BAR + 1-TAP ACCOUNT SWITCHER + GAS SYNC BOX
+     * ============================================================================ */
+    .v128-mob-top-acc {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1.5px solid #93c5fd;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 11px;
+      font-weight: 900;
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .v128-mob-top-acc.is-admin {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #fef3c7, #ede9fe);
+      color: #7c2d12;
+    }
+    body.theme-dark .v128-mob-top-acc { background: #1e293b; border-color: #3b82f6; color: #bfdbfe; }
+    body.theme-dark .v128-mob-top-acc.is-admin { background: #451a03; border-color: #f59e0b; color: #fde68a; }
+
+    .v128-home-acc-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+      border-radius: 14px;
+      border: 1.5px solid #93c5fd;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+    }
+    .v128-home-acc-bar.is-admin {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #fffbeb 0%, #f5f3ff 100%);
+      box-shadow: 0 2px 10px rgba(217, 119, 6, 0.12);
+    }
+    body.theme-dark .v128-home-acc-bar { background: linear-gradient(135deg, #0f172a, #132a3e); border-color: #3b82f6; }
+    body.theme-dark .v128-home-acc-bar.is-admin { background: linear-gradient(135deg, #2d1a05, #1e1b4b); border-color: #d97706; }
+
+    .v128-acc-av {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      background: #dbeafe;
+      border: 1.5px solid #60a5fa;
+    }
+    .v128-home-acc-bar.is-admin .v128-acc-av {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+    .v128-acc-greet {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--text-main, #0f172a);
+      line-height: 1.2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .v128-acc-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    body.theme-dark .v128-acc-sub { color: #cbd5e1; }
+    .v128-acc-acts {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .v128-acc-pillbtn {
+      padding: 6px 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong, #cbd5e1);
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .v128-acc-pillbtn.primary {
+      background: #2563eb;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+    body.theme-dark .v128-acc-pillbtn { background: #1e293b; border-color: #475569; color: #f8fafc; }
+
+    .v128-sw-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      padding: 10px 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border, #e2e8f0);
+      background: var(--bg-card, #ffffff);
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+    .v128-sw-card.active {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+    body.theme-dark .v128-sw-card { background: #0f172a; border-color: #334155; }
+    body.theme-dark .v128-sw-card.active { background: #052e16; border-color: #10b981; }
+
+    .v128-bcast-box {
+      display: none;
+      margin-top: 9px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      border: 1.5px solid #93c5fd;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+    .v128-bcast-box.is-ok { border-color: #34d399; background: #ecfdf5; color: #065f46; }
+    .v128-bcast-box.is-warn { border-color: #f59e0b; background: #fffbeb; color: #92400e; }
   </style>
 </head>
 <body>
@@ -6950,9 +7089,10 @@
   <!-- ================= V10.0 PRO: MOBILE 3-TIER SHELL (HIDDEN ON PC >860PX) ================= -->
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về Tầng 1 Bảng Tác Chiến">
-      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V12.7</span>
+      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V12.8</span>
     </button>
     <div class="v10-mt-right">
+      <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Xem tài khoản đang đăng nhập &amp; Đổi tài khoản nhanh">👤 ...</button>
       <button type="button" class="v10-mt-iconbtn" id="btnV11MobFontCycle" title="Đổi cỡ chữ 3 nấc (Chuẩn / To / BS Lớn Tuổi)" style="font-size:12px;font-weight:900;">A+</button>
       <button type="button" class="v10-mt-iconbtn" id="btnV10MobThemeToggle" title="Bật/Tắt Chế Độ Tối OLED Trực Đêm">🌙</button>
       <button type="button" class="v10-mt-syspill" id="btnV10MobSysPill" title="Trạng thái API Key &amp; Trung Tâm Hệ Thống">
@@ -6971,6 +7111,21 @@
 
   <!-- TẦNG 1: BẢNG TÁC CHIẾN LÂM SÀNG (0 TRÙNG LẶP VỚI THANH ĐÁY!) -->
   <section id="v10MobHomeScreen" aria-label="Bảng tác chiến di động">
+    <!-- V12.8 PRO: THANH CHÀO TÀI KHOẢN TRỰC QUAN (LUÔN BIẾT RÕ ĐANG LÀ ADMIN HAY USER NÀO + ĐỔI ACC & ĐỒNG BỘ 1 CHẠM!) -->
+    <div class="v128-home-acc-bar" id="v128MobHomeAccBar">
+      <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+        <div class="v128-acc-av" id="v128HomeAccAv">👤</div>
+        <div style="min-width:0;flex:1;">
+          <div class="v128-acc-greet" id="v128HomeAccGreet">Hi, ...</div>
+          <div class="v128-acc-sub" id="v128HomeAccSub">Đang tải không gian riêng...</div>
+        </div>
+      </div>
+      <div class="v128-acc-acts">
+        <button type="button" class="v128-acc-pillbtn" id="btnV128HomeSwitchAcc" title="Đổi tài khoản / Xem thông tin Acc">🔄 Đổi Acc</button>
+        <button type="button" class="v128-acc-pillbtn primary" id="btnV128HomeSyncNow" title="Đồng bộ máy chủ Apps Script mới nhất từ Admin">☁️ Đồng bộ</button>
+      </div>
+    </div>
+
     <form class="v10-search-box" id="v10MobSearchForm" action="javascript:void(0)" autocomplete="off">
       <span style="font-size:16px;">🔍</span>
       <input id="v10MobSearchInp" type="search" enterkeyhint="search" placeholder="Tìm bệnh, thuốc, ICD-10 (hỗ trợ: sốt + phát ban)...">
@@ -7133,7 +7288,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V12.7 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V12.8 PRO</span></div>
         </div>
       </div>
     </div>
@@ -8548,10 +8703,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V12.7 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V12.8 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
-        <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">🔄 Đổi Tài Khoản</button>
+          <button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button>
+          <button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button>
+        </div>
       </div>
       <!-- PORTAL AN TOAN DANH CHO USER THUONG KHI ADMIN BAT KHOA PIN -->
       <div id="v8UserSysPortal" style="display:none;padding:18px;overflow-y:auto;flex:1;">
@@ -8910,7 +9069,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" id="btnSaveGas" style="font-weight:900;">📡 Lưu &amp; Đồng Bộ Toàn Bộ Users</button>
-          <button type="button" class="btn btn-green" id="btnV125CopyUserSyncLink" style="font-weight:800;">📋 Copy Link Đồng Bộ Gửi Users</button>
+          <button type="button" class="btn btn-purple" id="btnV128AdminPullGasCloud" style="font-weight:800;">🔄 Kéo Link Mới Từ Cloud</button>
+          <button type="button" class="btn btn-green" id="btnV125CopyUserSyncLink" style="font-weight:800;">📋 Copy Link Đồng Bộ</button>
           <button type="button" class="btn" id="btnTestPing">Kiểm Tra Ping</button>
           <button type="button" class="btn" id="btnInitSheets"
             data-tip-title="Khởi Tạo Drive & 6 Tabs Sheets Y Khoa"
@@ -8919,6 +9079,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             data-tip-outcome="Sẵn sàng lưu giáo trình 11 khối Y khoa và hàng đợi 2 luồng video.">Khởi Tạo Sheets</button>
         </div>
         <div id="gasDiagText" class="muted" style="margin-top:8px;line-height:1.5;">Môi trường: đang kiểm tra...</div>
+        <div id="v128GasBroadcastStatus" class="v128-bcast-box"></div>
       </div>
 
       
@@ -9366,7 +9527,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V12.7 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V12.8 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -9413,7 +9574,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V12.7_PRO_ZEROLEAK_MULTIUSER_CROSSDEVICE',
+      BUILD_ID: 'MEDFLOW_V12.8_PRO_SMARTGASSYNC_VISUALSWITCHER',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -9470,7 +9631,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         mf4_gemini_keys: 1, mf4_model_name: 1, mf4_logs: 1, mf4_workbook_url: 1,
         mf4_auto_sync_fb: 1, mf4_ai_concurrency: 1, mf6_nlm_accs: 1,
         mf7_verified_gemini_models: 1, mf7_model_benchmarks: 1,
-        mf8_ui_theme: 1, mf8_sidebar_pin: 1, mf82_top_radar_hidden: 1, mf11_font_level_v1: 1
+        mf8_ui_theme: 1, mf8_sidebar_pin: 1, mf82_top_radar_hidden: 1, mf11_font_level_v1: 1, mf128_recent_accounts: 1
       };
       var _resolveLsUid = function () {
         if (_lsActiveUid) return _lsActiveUid;
@@ -19349,7 +19510,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V12.7 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V12.8 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -19478,9 +19639,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V12.7 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V12.8 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V12.7</span> <strong>Cách Ly Tuyệt Đối 100% Dữ Liệu Từng Tài Khoản (Bao Gồm Cả Admin) + Đồng Bộ Làm Việc Xuyên Thiết Bị (PC ↔ Mobile):</strong> Diệt sạch 6 điểm rò rỉ dữ liệu giữa Admin và User trên cùng trình duyệt &amp; máy chủ: (1) Tự động gắn nhãn <code>u:&lt;userId&gt;::</code> cho toàn bộ 20+ khóa <code>localStorage</code> cá nhân (Sổ Tay, AI Gom, Bộ sưu tập, 15 Gần đây, Sổ trực 24h, Hồ sơ ca khám, FSRS, AI Chat, Sổ bẫy); (2) Tách riêng hoàn toàn kho <code>IndexedDB</code> lưu Checkpoint &amp; file PDF OCR theo từng User (<code>medflow_ocr_checkpoints_v127_&lt;uid&gt;</code>) + xóa sạch RAM khi đăng xuất; (3) Cách ly tuyệt đối trên <code>Code.gs</code> cho <strong>Super Brain (<code>07_SUPER_BRAIN</code> riêng)</strong>, <strong>Xưởng Nạp OCR</strong>, <strong>Facebook Saved &amp; Khu Cách Ly</strong>, <strong>Web Uy Tín riêng</strong> và <strong>Sao lưu / Khôi phục Drive</strong> (Admin cũng chỉ thấy &amp; sao lưu dữ liệu riêng của Admin!); (4) Bổ sung cơ chế <strong>Đồng Bộ Không Gian Làm Việc Lên Drive (<code>00_USER_WORKSPACE_STATE_&lt;uid&gt;.json</code>) + Tự Nạp Các Mẻ OCR Từ Drive Khi Đăng Nhập</strong> — mở bất kỳ máy tính hay điện thoại nào đều nhớ y nguyên 100% công việc để tiếp tục ngay!</li>' +
+                '<li><span class="v963-new-badge">NEW V12.8</span> <strong>Thanh Chào Tài Khoản Trực Quan Ngay Home (<code>👑 Hi, Admin</code> / <code>👤 Hi, [Tên]</code>) + Bộ Chuyển Đổi Tài Khoản 1 Chạm + Sửa Dứt Điểm Đồng Bộ Apps Script Cho Mobile Admin &amp; Users:</strong> Gắn ngay thanh nhận diện tài khoản trực quan ở đỉnh <strong>Home Mobile</strong> và <strong>Thanh Đỉnh Mọi Tab</strong> giúp luôn biết rõ đang dùng <code>Admin</code> hay <code>User</code> nào, kèm nút <strong><code>🔄 Đổi Acc</code></strong> mở danh sách tài khoản đã đăng nhập trên máy (chạm 1 phát đổi acc sạch RAM, điền sẵn username) và nút <strong><code>☁️ Đồng bộ</code></strong> (áp dụng cho cả <strong>Mobile Admin</strong> lẫn <strong>Users</strong>); sửa lỗi hộp báo cáo GitHub bị <code>checkConnection()</code> ghi đè mất dấu, tự dò đúng nhánh <code>main/master</code> &amp; thư mục chứa <code>index.html</code> khi tự đẩy <code>gas_config.json</code> lên GitHub, đồng thời thêm nút <strong><code>⬇️ Tải gas_config.json Chuẩn</code></strong> và không còn ghi đè ngược link <code>9.3.3</code> cũ khi upload bản mới!</li>' +
+                '<li><span class="v963-new-badge b-green">V12.7</span> <strong>Cách Ly Tuyệt Đối 100% Dữ Liệu Từng Tài Khoản (Bao Gồm Cả Admin) + Đồng Bộ Làm Việc Xuyên Thiết Bị (PC ↔ Mobile):</strong> Diệt sạch 6 điểm rò rỉ dữ liệu giữa Admin và User trên cùng trình duyệt &amp; máy chủ: (1) Tự động gắn nhãn <code>u:&lt;userId&gt;::</code> cho toàn bộ 20+ khóa <code>localStorage</code> cá nhân (Sổ Tay, AI Gom, Bộ sưu tập, 15 Gần đây, Sổ trực 24h, Hồ sơ ca khám, FSRS, AI Chat, Sổ bẫy); (2) Tách riêng hoàn toàn kho <code>IndexedDB</code> lưu Checkpoint &amp; file PDF OCR theo từng User (<code>medflow_ocr_checkpoints_v127_&lt;uid&gt;</code>) + xóa sạch RAM khi đăng xuất; (3) Cách ly tuyệt đối trên <code>Code.gs</code> cho <strong>Super Brain (<code>07_SUPER_BRAIN</code> riêng)</strong>, <strong>Xưởng Nạp OCR</strong>, <strong>Facebook Saved &amp; Khu Cách Ly</strong>, <strong>Web Uy Tín riêng</strong> và <strong>Sao lưu / Khôi phục Drive</strong> (Admin cũng chỉ thấy &amp; sao lưu dữ liệu riêng của Admin!); (4) Bổ sung cơ chế <strong>Đồng Bộ Không Gian Làm Việc Lên Drive (<code>00_USER_WORKSPACE_STATE_&lt;uid&gt;.json</code>) + Tự Nạp Các Mẻ OCR Từ Drive Khi Đăng Nhập</strong> — mở bất kỳ máy tính hay điện thoại nào đều nhớ y nguyên 100% công việc để tiếp tục ngay!</li>' +
                 '<li><span class="v963-new-badge b-green">V12.6</span> <strong>Thuật Toán Tách Sách Chụp 2 Trang (Trái → Phải) + Chống Nghiêng Auto-Deskew + Phát Hiện Lớp Chữ Lỗi CamScanner &amp; Chống Cắt Cụt OCR 100%:</strong> Giải quyết dứt điểm lỗi mất nửa dưới / mất hẳn Mặt Phải (Trang 2) trên PDF sách chụp tay bằng di động: (1) <strong>Bộ phát hiện độ phủ không gian lớp chữ</strong> tự loại bỏ lớp text OCR lởm khởm có sẵn trong PDF CamScanner để chạy Vision toàn mặt; (2) <strong>Thuật toán tìm gáy sách bằng Năng Lượng Biên Ngang (Minimum-Edge-Energy Gutter Finder)</strong> tìm chính xác rãnh giữa kể cả khi gáy lệch 40%–45% hay có bóng tối, tự tách riêng <strong>Trang Trái (Trang 1)</strong> và <strong>Trang Phải (Trang 2)</strong> ở độ phân giải gấp đôi (<strong>2800px → mỗi mặt ~1400px</strong>); (3) <strong>Auto-Deskew xoay thẳng độc lập từng mặt (-4.5°..+4.5°)</strong> + khử bóng gáy sâu; (4) Nâng <code>maxOutputTokens: 8192</code>, tắt thinking thừa trên Flash OCR, trả về mảng <code>items</code> khớp 1-1 không lệch trang và <strong>tự cắt đôi Trên/Dưới OCR lại nếu gặp trang quá dày chữ bị <code>MAX_TOKENS</code></strong>!</li>' +
                 '<li><span class="v963-new-badge b-green">V12.5</span> <strong>Đồng Bộ Tự Động Link Apps Script Từ Admin Tới 100% Tài Khoản Users (3 Lớp Bất Tử):</strong> (1) Khi Admin bấm <strong><code>📡 Lưu &amp; Đồng Bộ Toàn Bộ Users</code></strong>, máy chủ tự khóa link chuẩn trên <code>PropertiesService</code> VÀ tự đẩy file <strong><code>gas_config.json</code></strong> thẳng lên GitHub/Vercel (không cache) — mọi User chỉ cần mở lại app là tự động nhận link GAS mới nhất; (2) Mọi phản hồi <code>ping / authStatus / syncAll</code> đều đính kèm <code>canonicalGasUrl</code> để trình duyệt User tự chuyển hướng ngầm; (3) Hỗ trợ <strong>Link Tự Đồng Bộ 1 Chạm (<code>?gas=...</code>)</strong> gửi qua Zalo + nút <strong><code>🔄 Đồng Bộ Máy Chủ Mới Nhất</code></strong> ngay trong Cổng Người Dùng!</li>' +
                 '<li><span class="v963-new-badge b-green">V12.4</span> <strong>Chống Hoàn Thành Ảo (Zero-Fake Gate) + Lưu Cả File PDF Gốc Vào IndexedDB Chống F5 + Quét &amp; Tiếp Tục Trực Tiếp Từ Google Drive:</strong> Diệt tận gốc 2 lỗi nghiêm trọng gây ra <em>"xong ảo"</em> ở Mẻ 2+ (cấm nuốt lỗi Vision OCR — gặp lỗi 429/mạng tự thử lại 2 lần có nhịp nghỉ 2 giây rồi <strong>dừng đúng tại mẻ lỗi tô đỏ</strong> chứ tuyệt đối không bỏ qua thành xanh; đồng thời <strong>chặn cứng kết quả giả <code>[[SUPER_BRAIN_SECTION]] KHÔNG TÌM THẤY...</code></strong> bằng cách bơm văn bản OCR vào <code>ragChunks</code> khi dự phòng và kiểm duyệt độ dài/nội dung trước khi chốt); lưu luôn <strong>file PDF/ảnh gốc vào kho IndexedDB (<code>raw_files</code>)</strong> + giữ nguyên thẻ lịch sử qua F5 nên <strong>tải lại trang 100% không mất file &amp; bấm <code>▶ Làm tiếp</code> chạy tiếp ngay không cần chọn lại file</strong>; bổ sung nút <strong><code>☁️ Quét Drive &amp; Tiếp Tục</code></strong> kiểm tra tận nơi trên Google Drive đang có những mẻ nào, bấm vào từng chip <strong><code>✅ M1</code></strong> xem trực tiếp file thật trên Drive (có nút <code>🔄 OCR lại riêng Mẻ này</code>), và sửa gọn thanh đỉnh trình đọc không còn chồng chữ trên Mobile!</li>' +
@@ -26334,18 +26496,183 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         return String(u.role || '').toUpperCase() === 'ADMIN';
       }
 
+      function rememberV128RecentAccount(u) {
+        if (!u || !u.username) return;
+        try {
+          var arr = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get('mf128_recent_accounts', '[]'), []);
+          if (!Array.isArray(arr)) arr = [];
+          var unameLow = String(u.username).trim().toLowerCase();
+          arr = arr.filter(function (x) { return x && String(x.username || '').toLowerCase() !== unameLow; });
+          arr.unshift({
+            userId: String(u.userId || unameLow),
+            username: String(u.username),
+            displayName: String(u.displayName || u.username),
+            role: String(u.role || 'USER').toUpperCase(),
+            lastUsedAt: Date.now()
+          });
+          MOD_01_UTILS.ls.set('mf128_recent_accounts', JSON.stringify(arr.slice(0, 8)), true);
+        } catch (eR) {}
+      }
+
+      function getShortGasSuffixV128() {
+        var u = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || '').trim();
+        var m = u.match(/\/s\/([A-Za-z0-9_-]+)\/exec/i);
+        return m ? ('...' + m[1].slice(-6) + '/exec') : '(mặc định)';
+      }
+
       function updateTopAccountChipUI() {
         var chip = document.getElementById('btnTopAccountChip');
+        var mTopAcc = document.getElementById('btnV128MobTopAcc');
+        var hBar = document.getElementById('v128MobHomeAccBar');
+        var hAv = document.getElementById('v128HomeAccAv');
+        var hGreet = document.getElementById('v128HomeAccGreet');
+        var hSub = document.getElementById('v128HomeAccSub');
         var u = getCurrentLoggedUser();
-        if (!chip) return;
+
         if (!u) {
-          chip.className = 'v88-acc-chip';
-          chip.textContent = '🔐 Đăng nhập';
+          if (chip) { chip.className = 'v88-acc-chip'; chip.textContent = '🔐 Đăng nhập'; }
+          if (mTopAcc) { mTopAcc.className = 'v128-mob-top-acc'; mTopAcc.textContent = '🔐 Đăng nhập'; }
+          if (hBar) hBar.classList.remove('is-admin');
+          if (hAv) hAv.textContent = '🔐';
+          if (hGreet) hGreet.textContent = 'Chưa đăng nhập';
+          if (hSub) hSub.textContent = 'Chạm Đổi Acc để đăng nhập vào kho riêng';
           return;
         }
+        rememberV128RecentAccount(u);
         var isA = String(u.role || '').toUpperCase() === 'ADMIN';
-        chip.className = 'v88-acc-chip' + (isA ? ' is-admin' : '');
-        chip.textContent = (isA ? '👑 ' : '👤 ') + String(u.displayName || u.username || 'User').slice(0, 16);
+        var dispName = String(u.displayName || u.username || 'User').trim();
+        var shortNm = isA ? (dispName.toLowerCase() === 'admin' ? 'Admin' : dispName) : dispName;
+        var srvVer = st._lastServerBuildShort || 'Đang nối...';
+
+        if (chip) {
+          chip.className = 'v88-acc-chip' + (isA ? ' is-admin' : '');
+          chip.textContent = (isA ? '👑 Hi, ' : '👤 Hi, ') + shortNm.slice(0, 15) + ' ▾';
+        }
+        if (mTopAcc) {
+          mTopAcc.className = 'v128-mob-top-acc' + (isA ? ' is-admin' : '');
+          mTopAcc.textContent = (isA ? '👑 ' : '👤 ') + (isA ? 'Admin' : shortNm.slice(0, 10));
+        }
+        if (hBar) hBar.classList.toggle('is-admin', isA);
+        if (hAv) hAv.textContent = isA ? '👑' : '🩺';
+        if (hGreet) hGreet.textContent = 'Hi, ' + shortNm + (isA ? ' (Quản Trị)' : '');
+        if (hSub) hSub.textContent = '@' + String(u.username || '') + ' • Kho riêng • Server: ' + srvVer;
+      }
+
+      function runUniversalServerSyncV128(btnEl) {
+        var oldT = btnEl ? btnEl.textContent : '';
+        if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ Đang đồng bộ...'; }
+        return hydrateCentralGasUrlV125(true).then(function (hRes) {
+          var activeSuffix = getShortGasSuffixV128();
+          return MOD_03_STORAGE.callGas({ action: 'ping' }, 22000).then(function (pr) {
+            if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldT; }
+            var bId = String((pr && pr.buildId) || 'UNKNOWN');
+            var mVer = bId.match(/V\d+(?:\.\d+)?/i);
+            st._lastServerBuildShort = mVer ? mVer[0].toUpperCase() : bId.slice(0, 14);
+            updateTopAccountChipUI();
+            var isOldServer = bId.indexOf('V12.') === -1 && bId.indexOf('V11.') === -1;
+            if (isOldServer) {
+              MOD_01_UTILS.toast('⚠️ Máy chủ đang nối (' + activeSuffix + ') vẫn là bản cũ: ' + bId + '! Trên PC Admin hãy bấm "📡 Lưu & Đồng Bộ Toàn Bộ Users" rồi xem khung báo GitHub.', 'warn');
+            } else {
+              MOD_01_UTILS.toast('✅ Đã đồng bộ chuẩn mới nhất: ' + bId + ' (' + activeSuffix + ')!', 'ok');
+              if (hRes && hRes.updated) {
+                setTimeout(function () { window.location.reload(); }, 900);
+              } else {
+                hydrateAccountSessionV127();
+              }
+            }
+            return pr;
+          });
+        }).catch(function (e) {
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldT; }
+          MOD_01_UTILS.toast('❌ Lỗi đồng bộ máy chủ: ' + e.message, 'err');
+        });
+      }
+
+      function openV128AccountSwitcherModal() {
+        var cur = getCurrentLoggedUser();
+        var isA = Boolean(cur && String(cur.role || '').toUpperCase() === 'ADMIN');
+        var recents = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get('mf128_recent_accounts', '[]'), []);
+        if (!Array.isArray(recents)) recents = [];
+        var suffix = getShortGasSuffixV128();
+        var srvVer = st._lastServerBuildShort || 'Chưa ping';
+
+        var curCardHtml = cur
+          ? ('<div style="padding:11px 12px;border-radius:12px;border:2px solid ' + (isA ? '#f59e0b' : '#2563eb') + ';background:' + (isA ? '#fffbeb' : '#eff6ff') + ';margin-bottom:11px;">' +
+              '<div style="display:flex;align-items:center;gap:9px;">' +
+                '<div style="font-size:26px;line-height:1;">' + (isA ? '👑' : '🩺') + '</div>' +
+                '<div style="min-width:0;flex:1;">' +
+                  '<div style="font-weight:900;font-size:15px;color:#0f172a;">' + MOD_01_UTILS.esc(cur.displayName || cur.username) + ' <span class="pill ' + (isA ? 'pill-amber' : 'pill-blue') + '" style="font-size:10.5px;font-weight:900;">' + (isA ? 'ADMIN' : 'USER') + '</span></div>' +
+                  '<div class="muted" style="font-size:12px;margin-top:2px;">Tài khoản: <code>@' + MOD_01_UTILS.esc(cur.username) + '</code> • Dữ liệu cách ly 100%</div>' +
+                  '<div class="muted" style="font-size:11.5px;margin-top:2px;">Máy chủ: <code>' + MOD_01_UTILS.esc(suffix) + '</code> • Bản: <strong>' + MOD_01_UTILS.esc(srvVer) + '</strong></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>')
+          : '<div class="empty-state" style="margin-bottom:10px;"><p>Chưa đăng nhập tài khoản nào.</p></div>';
+
+        var others = recents.filter(function (x) { return x && (!cur || String(x.username).toLowerCase() !== String(cur.username).toLowerCase()); });
+        var listHtml = '<div style="font-size:12px;font-weight:900;color:#475569;margin-bottom:6px;text-transform:uppercase;">⚡ Chuyển Nhanh Tài Khoản Trên Máy Này:</div>' +
+          (others.length
+            ? others.map(function (acc, idx) {
+                var aAdm = String(acc.role || '').toUpperCase() === 'ADMIN';
+                return '<div class="v128-sw-card" data-v128-sw-uname="' + MOD_01_UTILS.esc(acc.username) + '">' +
+                  '<div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">' +
+                    '<span style="font-size:20px;">' + (aAdm ? '👑' : '👤') + '</span>' +
+                    '<div style="min-width:0;flex:1;">' +
+                      '<div style="font-weight:900;font-size:13.5px;color:var(--text-main);">' + MOD_01_UTILS.esc(acc.displayName || acc.username) + '</div>' +
+                      '<div class="muted" style="font-size:11.5px;">@' + MOD_01_UTILS.esc(acc.username) + ' • ' + (aAdm ? 'Quản Trị Viên' : 'Người Dùng Chuẩn') + '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<span class="btn btn-sm btn-primary" style="font-weight:800;">Chuyển ▸</span>' +
+                '</div>';
+              }).join('')
+            : '<div class="muted" style="font-size:12px;margin-bottom:8px;">Chưa có tài khoản thứ 2 nào từng đăng nhập trên máy này. Bấm "➕ Đăng Nhập Tài Khoản Khác" bên dưới để thêm!</div>');
+
+        var actsHtml =
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px;">' +
+            '<button type="button" class="btn btn-primary" id="btnV128SwSyncCloud" style="grid-column:1 / -1;font-weight:900;">🔄 Đồng Bộ Máy Chủ &amp; Dữ Liệu Mới Nhất</button>' +
+            '<button type="button" class="btn btn-green" id="btnV128SwAddOther" style="font-weight:800;">➕ Đăng Nhập Acc Khác</button>' +
+            '<button type="button" class="btn btn-purple" id="btnV128SwOpenSys" style="font-weight:800;">⚙️ ' + (isA ? 'Trung Tâm Admin' : 'Cài Đặt &amp; Drive') + '</button>' +
+            (cur ? '<button type="button" class="btn btn-red" id="btnV128SwLogout" style="grid-column:1 / -1;font-weight:800;">🚪 Đăng Xuất Tài Khoản Hiện Tại</button>' : '') +
+          '</div>';
+
+        MOD_01_UTILS.modal.open('👤 Quản Lý & Chuyển Đổi Tài Khoản', curCardHtml + listHtml + actsHtml);
+        setTimeout(function () {
+          Array.prototype.forEach.call(document.querySelectorAll('[data-v128-sw-uname]'), function (el) {
+            el.onclick = function () {
+              var targetU = this.getAttribute('data-v128-sw-uname') || '';
+              MOD_01_UTILS.modal.close();
+              doLogoutCurrentUser();
+              setTimeout(function () {
+                var uInp = document.getElementById('inpLoginUsername');
+                var pInp = document.getElementById('inpLoginPassword');
+                if (uInp) uInp.value = targetU;
+                if (pInp) { pInp.value = ''; pInp.focus(); }
+              }, 80);
+            };
+          });
+          var bSync = document.getElementById('btnV128SwSyncCloud');
+          if (bSync) bSync.onclick = function () { runUniversalServerSyncV128(this); };
+          var bOther = document.getElementById('btnV128SwAddOther');
+          if (bOther) bOther.onclick = function () {
+            MOD_01_UTILS.modal.close();
+            if (cur) doLogoutCurrentUser();
+            else openLoginGateOverlay(false);
+            setTimeout(function () {
+              var uInp = document.getElementById('inpLoginUsername');
+              if (uInp) { uInp.value = ''; uInp.focus(); }
+            }, 80);
+          };
+          var bSys = document.getElementById('btnV128SwOpenSys');
+          if (bSys) bSys.onclick = function () {
+            MOD_01_UTILS.modal.close();
+            openSysCenter(isA ? 'overview' : 'keys');
+          };
+          var bLo = document.getElementById('btnV128SwLogout');
+          if (bLo) bLo.onclick = function () {
+            MOD_01_UTILS.modal.close();
+            doLogoutCurrentUser();
+          };
+        }, 30);
       }
 
       function openLoginGateOverlay(showDefaultHint) {
@@ -26639,8 +26966,16 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var accChip = document.getElementById('btnTopAccountChip');
         if (accChip) accChip.onclick = function () {
           if (!getCurrentLoggedUser()) openLoginGateOverlay(false);
-          else openSysCenter(isCurrentUserVerifiedAdmin() ? 'users' : 'keys');
+          else openV128AccountSwitcherModal();
         };
+        var bMobTopAcc = document.getElementById('btnV128MobTopAcc');
+        if (bMobTopAcc) bMobTopAcc.onclick = function () { openV128AccountSwitcherModal(); };
+        var bHomeSw = document.getElementById('btnV128HomeSwitchAcc');
+        if (bHomeSw) bHomeSw.onclick = function () { openV128AccountSwitcherModal(); };
+        var bHomeSync = document.getElementById('btnV128HomeSyncNow');
+        if (bHomeSync) bHomeSync.onclick = function () { runUniversalServerSyncV128(this); };
+        var bSysSw = document.getElementById('btnV128SysSwitchAcc');
+        if (bSysSw) bSysSw.onclick = function () { closeSysCenter(); openV128AccountSwitcherModal(); };
         var lForm = document.getElementById('v88LoginForm');
         if (lForm) lForm.onsubmit = function (ev) {
           ev.preventDefault();
@@ -29427,7 +29762,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V12.7 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V12.8 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };
@@ -29698,25 +30033,50 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           b.disabled = true; b.textContent = '⏳ Đang đồng bộ cho toàn bộ Users...';
           if (diag) diag.textContent = '⏳ Đang kiểm tra Ping & phát sóng link GAS mới tới toàn bộ Users...';
 
+          var bBox = document.getElementById('v128GasBroadcastStatus');
+          if (bBox) { bBox.style.display = 'block'; bBox.className = 'v128-bcast-box'; bBox.textContent = '⏳ Đang phát sóng link mới lên Server & tự đẩy gas_config.json lên GitHub/Vercel...'; }
+
           MOD_03_STORAGE.callGas({ action: 'adminBroadcastGasUrl', gasUrl: newGas }, 45000).then(function (r) {
             b.disabled = false; b.textContent = '📡 Lưu & Đồng Bộ Toàn Bộ Users';
             if (r && r.ok) {
-              var msg = '✅ ONLINE: ' + (r.buildId || '') + ' | ' + (r.githubMsg || 'Đã đồng bộ trên Server!');
-              if (diag) diag.innerHTML = '<strong>' + MOD_01_UTILS.esc(msg) + '</strong>';
+              if (bBox) {
+                bBox.style.display = 'block';
+                bBox.className = 'v128-bcast-box ' + (r.githubPushed ? 'is-ok' : 'is-warn');
+                bBox.innerHTML =
+                  '<div><strong>' + MOD_01_UTILS.esc(r.githubMsg || 'Đã đồng bộ!') + '</strong></div>' +
+                  '<div class="muted" style="font-size:11.5px;margin-top:4px;">Link chuẩn: <code>' + MOD_01_UTILS.esc(newGas) + '</code> • Build: <strong>' + MOD_01_UTILS.esc(r.buildId || '') + '</strong></div>' +
+                  (!r.githubPushed
+                    ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;"><button type="button" class="btn btn-sm btn-green" id="btnV128DlGasCfg" style="font-weight:800;">⬇️ Tải gas_config.json Chuẩn (Thả Lên GitHub)</button><button type="button" class="btn btn-sm btn-primary" id="btnV128CpSyncInline" style="font-weight:800;">📋 Copy Link Đồng Bộ 1 Chạm</button></div>'
+                    : '');
+                var bDlC = document.getElementById('btnV128DlGasCfg');
+                if (bDlC) bDlC.onclick = function () {
+                  var txtJson = r.gasConfigJson || JSON.stringify({ gasUrl: newGas, buildId: r.buildId || MOD_00_CONFIG.BUILD_ID, updatedAt: Date.now(), updatedIso: new Date().toISOString() }, null, 2);
+                  MOD_01_UTILS.downloadFile('gas_config.json', txtJson, 'application/json');
+                  MOD_01_UTILS.toast('⬇️ Đã tải gas_config.json chuẩn — chỉ cần upload đè lên GitHub là 100% máy tự nhận!', 'ok');
+                };
+                var bCpIn = document.getElementById('btnV128CpSyncInline');
+                if (bCpIn) bCpIn.onclick = function () { var bC = document.getElementById('btnV125CopyUserSyncLink'); if (bC) bC.click(); };
+              }
               MOD_01_UTILS.toast(r.githubPushed
-                ? '🎉 Đã tự động cập nhật cho 100% Users qua GitHub/Vercel (~15s)!'
-                : '✅ Đã lưu trên Server! Hãy bấm "📋 Copy Link Đồng Bộ Gửi Users" gửi nhóm Zalo (hoặc nạp GitHub Token để lần sau tự đẩy 100%).', 'ok');
+                ? '🎉 Đã TỰ ĐỘNG đẩy gas_config.json lên GitHub/Vercel! Chờ ~20s là Mobile Admin & Users bấm Đồng bộ nhận ngay!'
+                : '⚠️ Đã lưu trên Server nhưng GitHub chưa cho tự ghi — xem khung vàng ngay bên dưới để tải gas_config.json hoặc Copy Link 1 chạm!', r.githubPushed ? 'ok' : 'warn');
               checkConnection();
               return;
             }
             throw new Error((r && r.error) || 'Không đồng bộ được');
           }).catch(function (e) {
             b.disabled = false; b.textContent = '📡 Lưu & Đồng Bộ Toàn Bộ Users';
-            if (diag) diag.textContent = 'Đã lưu trên máy Admin (lưu ý Broadcast: ' + e.message + '). Bấm "📋 Copy Link Đồng Bộ Gửi Users" để gửi nhanh cho User!';
-            MOD_01_UTILS.toast('Đã lưu trên máy này! Có thể bấm Copy Link Đồng Bộ gửi Users.', 'warn');
+            if (bBox) {
+              bBox.style.display = 'block';
+              bBox.className = 'v128-bcast-box is-warn';
+              bBox.innerHTML = '<strong>⚠️ Đã lưu trên máy PC này, nhưng Broadcast lỗi: ' + MOD_01_UTILS.esc(e.message) + '</strong><br>Hãy bấm <strong>📋 Copy Link Đồng Bộ</strong> gửi qua Zalo hoặc tải <code>gas_config.json</code> đẩy lên GitHub.';
+            }
+            MOD_01_UTILS.toast('Đã lưu trên máy này! Xem khung vàng để đẩy cho Mobile & Users.', 'warn');
             checkConnection();
           });
         };
+        var bAdmPull = document.getElementById('btnV128AdminPullGasCloud');
+        if (bAdmPull) bAdmPull.onclick = function () { runUniversalServerSyncV128(this); };
         var bCpSync = document.getElementById('btnV125CopyUserSyncLink');
         if (bCpSync) bCpSync.onclick = function () {
           var u = (document.getElementById('inpGasUrl').value || MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '')).trim();
@@ -29725,22 +30085,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           }
           var baseOrigin = window.location.origin + window.location.pathname;
           var syncUrl = baseOrigin + '?gas=' + encodeURIComponent(u);
-          MOD_01_UTILS.copyText(syncUrl, '📋 Đã copy Link Tự Đồng Bộ 1 Chạm! Gửi link này vào Zalo — User bấm vào là tự nhận Apps Script mới ngay!');
+          MOD_01_UTILS.copyText(syncUrl, '📋 Đã copy Link Tự Đồng Bộ 1 Chạm! Gửi link này vào Zalo — cả Mobile Admin & Users bấm mở là tự cập nhật ngay!');
         };
         var bUsrSync = document.getElementById('btnV125UserSyncServer');
-        if (bUsrSync) bUsrSync.onclick = function () {
-          var btn = this; btn.disabled = true; btn.textContent = '⏳ Đang đồng bộ máy chủ từ Admin...';
-          hydrateCentralGasUrlV125(true).then(function (res) {
-            return MOD_03_STORAGE.callGas({ action: 'ping' }, 20000).then(function (pr) {
-              btn.disabled = false; btn.textContent = '🔄 Đồng Bộ Máy Chủ Mới Nhất (Từ Admin)';
-              MOD_01_UTILS.toast('✅ Đã đồng bộ máy chủ mới nhất: ' + ((pr && pr.buildId) || 'ONLINE') + '!', 'ok');
-              setTimeout(function () { window.location.reload(); }, 700);
-            });
-          }).catch(function (e) {
-            btn.disabled = false; btn.textContent = '🔄 Đồng Bộ Máy Chủ Mới Nhất (Từ Admin)';
-            MOD_01_UTILS.toast('⚠️ Chưa cập nhật được (' + e.message + '). Hãy báo Admin gửi Link Đồng Bộ 1 chạm!', 'warn');
-          });
-        };
+        if (bUsrSync) bUsrSync.onclick = function () { runUniversalServerSyncV128(this); };
         document.getElementById('btnTestPing').onclick = function () {
           MOD_03_STORAGE.callGas({ action: 'ping' }).then(function (r) {
             document.getElementById('gasDiagText').textContent = 'ONLINE: ' + r.buildId;
@@ -31071,6 +31419,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           st._serverSyncedOnce = true;
           pill.textContent = 'Sheets: ONLINE'; pill.className = 'pill pill-green';
           diag.textContent = 'Kết nối trực tiếp Apps Script (' + (r.buildId || '') + ') + Gemini Proxy 0-CORS SẴN SÀNG';
+          var mSrvV = String(r.buildId || '').match(/V\d+(?:\.\d+)?/i);
+          st._lastServerBuildShort = mSrvV ? mSrvV[0].toUpperCase() : String(r.buildId || 'ONLINE').slice(0, 14);
+          updateTopAccountChipUI();
           if (r.automation) renderAutomationHub(r.automation);
           if (r.pcWorker) renderPcWorkerStatus(r.pcWorker);
           MOD_03_STORAGE.syncAllWithSheets('pull').then(function (sr) {
