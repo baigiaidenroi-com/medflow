@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ===============================================================================
-MEDFLOW STUDIO V8.6 CLOUD AUTO PRO — GITHUB ACTIONS CLOUD WORKER (0 VND)
+MEDFLOW STUDIO V13.0 PRO — ANDROID TERMUX & GITHUB CLOUD WORKER (AUTO-SYNC GAS_CONFIG)
 - Chay 100% tren may ao GitHub Actions (KHONG CAN CAI DAT LEN PC HAY DIEN THOAI)
 - Tu dong nhan hang doi FIFO tu Google Sheets (Code.gs)
 - Tai phu de YouTube/TikTok -> Neu KHONG CO phu de: tu dong cat audio & boc bang
@@ -38,9 +38,15 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
+WORKER_VERSION = "V13.0 PRO"
+GAS_CONFIG_URLS = [
+    "https://medflow-studio.vercel.app/gas_config.json",
+    "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
+]
+WORKER_RAW_URL = "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/cloud_worker/medflow_cloud_worker.py"
 DEFAULT_GAS_URL = (
     "https://script.google.com/macros/s/"
-    "AKfycbz71s6EwKxEJWI2sQCaW9UdEz0bnnNEsbqLDP09jNn0AnTweOT_sQ9iUCzyjmAHbuZlzA/exec"
+    "AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec"
 )
 GAS_URL = (os.environ.get("GAS_EXEC_URL") or "").strip() or DEFAULT_GAS_URL
 APP_SECRET = (os.environ.get("APP_SECRET") or "").strip()
@@ -100,9 +106,9 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "isHomeWorker": IS_HOME_WORKER,
     "workerRole": "MEDFLOW_CLOUD_WORKER",
     "workerName": (
-        "Android Home Worker V9.8.4 (IP Viet Nam 24/7)" if IS_TERMUX
-        else ("Home Worker V9.8.4 (IP Viet Nam 24/7)" if IS_HOME_WORKER
-              else "Cloud Worker V9.8.4 (GitHub Actions + Groq Whisper)")
+        f"Android Home Worker {WORKER_VERSION} (IP Viet Nam 24/7)" if IS_TERMUX
+        else (f"Home Worker {WORKER_VERSION} (IP Viet Nam 24/7)" if IS_HOME_WORKER
+              else f"Cloud Worker {WORKER_VERSION} (GitHub Actions + Groq Whisper)")
     ),
     "ytdlpVersion": "",
     "hasFfmpeg": True,
@@ -111,7 +117,7 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "isBusy": False,
     "activeQueueUuid": "",
     "activeQueueOwnerUid": "",
-    "activePhase": "Khoi dong Cloud Worker V9.8.4...",
+    "activePhase": f"Khoi dong Worker {WORKER_VERSION}...",
     "activeStepNum": 1,
     "activePercent": 5,
     "activeEta": "",
@@ -166,6 +172,61 @@ def remaining_runtime_sec() -> float:
 # -----------------------------------------------------------------------------
 # GOI API GOOGLE APPS SCRIPT (CO RETRY CHONG LOI MANG TAM THOI)
 # -----------------------------------------------------------------------------
+def sync_central_gas_url(quiet: bool = False) -> bool:
+    """V13.0 PRO: Tu dong lay link Apps Script moi nhat tu gas_config.json (Vercel / GitHub) de dong bo 100% voi Admin!"""
+    global GAS_URL
+    if (os.environ.get("GAS_EXEC_URL") or "").strip():
+        return False
+    ts = int(time.time())
+    for cfg_base in GAS_CONFIG_URLS:
+        try:
+            r = requests.get(
+                f"{cfg_base}?t={ts}",
+                headers={"Cache-Control": "no-cache", "Pragma": "no-cache"},
+                timeout=12,
+            )
+            if r.status_code == 200:
+                data = r.json()
+                u = str((data or {}).get("gasUrl") or "").strip()
+                if re.match(r"^https://script\.google\.com/macros/s/[A-Za-z0-9_-]{20,}/exec$", u):
+                    changed = (u != GAS_URL)
+                    GAS_URL = u
+                    if not quiet or changed:
+                        m_suf = re.search(r"/s/([A-Za-z0-9_-]+)/exec$", u)
+                        suf = ("..." + m_suf.group(1)[-6:] + "/exec") if m_suf else u[-20:]
+                        log_cmd(f"[GAS-SYNC] Da dong bo link Apps Script chuan tu Cloud ({suf}) ✓")
+                    return changed
+        except Exception:
+            continue
+    return False
+
+
+def check_remote_worker_update() -> bool:
+    """V13.0 PRO: Kiem tra xem tren GitHub co ban Worker moi hon khong -> tu tai & yeu cau restart sach."""
+    if not IS_HOME_WORKER:
+        return False
+    try:
+        r = requests.get(
+            f"{WORKER_RAW_URL}?t={int(time.time())}",
+            headers={"Cache-Control": "no-cache"},
+            timeout=15,
+        )
+        if r.status_code == 200 and len(r.text) > 10000:
+            m = re.search(r'^WORKER_VERSION\s*=\s*"([^"]+)"', r.text, re.M)
+            remote_ver = m.group(1).strip() if m else ""
+            if remote_ver and remote_ver != WORKER_VERSION:
+                target_path = os.path.abspath(__file__)
+                tmp_path = target_path + ".new"
+                with open(tmp_path, "w", encoding="utf-8") as f:
+                    f.write(r.text)
+                os.replace(tmp_path, target_path)
+                log_cmd(f"[AUTO-UPDATE] Phat hien ban moi {remote_ver} (hien tai {WORKER_VERSION}) -> Da tu cap nhat, khoi dong lai sau 6s!")
+                return True
+    except Exception:
+        pass
+    return False
+
+
 def call_gas(payload: Dict[str, Any], timeout: int = 90, retries: int = 3) -> Dict[str, Any]:
     body = dict(payload)
     if APP_SECRET:
@@ -1616,7 +1677,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             "status": "PROCESSING",
             "items": pl_items,
             "cardUuid": last_card_uuid,
-            "currentStep": f"Turbo V9.8.4: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
+            "currentStep": f"Turbo {WORKER_VERSION}: Xong {done_count}/{total} vid • Con {max(0, total - done_count)} vid ({batch_sz} luong)",
             "progressPercent": pct_after,
             "etaText": f"Con {max(0, total - done_count)} vid",
         }, retries=1)
@@ -1722,6 +1783,20 @@ def main() -> None:
     if IS_HOME_WORKER:
         wait_for_internet(180)
         cleanup_stale_temp_dirs(6.0)
+    sync_central_gas_url(quiet=False)
+    srv_ver_lbl = "N/A"
+    try:
+        pr = call_gas({"action": "ping", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=20, retries=2)
+        if pr.get("ok"):
+            b_id = str(pr.get("buildId") or "")
+            m_v = re.search(r"V\d+(?:\.\d+)?", b_id, re.I)
+            srv_ver_lbl = m_v.group(0).upper() if m_v else (b_id[:16] or "ONLINE")
+            c_url = str(pr.get("canonicalGasUrl") or "").strip()
+            if c_url and c_url != GAS_URL and re.match(r"^https://script\.google\.com/macros/s/[A-Za-z0-9_-]{20,}/exec$", c_url):
+                GAS_URL = c_url
+                log_cmd("[GAS-SYNC] Tu dong chuyen huong sang link GAS chuan tu Server ✓")
+    except Exception:
+        pass
     ver = get_ytdlp_version()
     pot_ok = check_pot_server_alive()
     js_rt = "deno" if HAS_DENO else "node"
@@ -1739,8 +1814,10 @@ def main() -> None:
         log_cmd("[HYBRID] Android/Home Worker (IP Viet Nam) dang ONLINE -> GitHub Actions nhuong quyen de tai toc do cao 0 loi bot!")
         return
 
+    m_gs = re.search(r"/s/([A-Za-z0-9_-]+)/exec$", GAS_URL)
+    gas_suf = ("..." + m_gs.group(1)[-6:]) if m_gs else "custom"
     log_cmd(
-        f"=== MEDFLOW V9.8.4 [{mode_lbl}] ONLINE | yt-dlp {ver} | JS={js_rt} "
+        f"=== MEDFLOW {WORKER_VERSION} [{mode_lbl}] ONLINE | Server={srv_ver_lbl} ({gas_suf}) | yt-dlp {ver} | JS={js_rt} "
         f"| aria2c={'ON-8X' if HAS_ARIA2 else 'OFF'} | PO_Token={'ON' if pot_ok else 'OFF'} | Groq={'CO' if GROQ_API_KEY else 'CHUA CAI'} ==="
     )
 
@@ -1784,7 +1861,10 @@ def main() -> None:
                     SYSTEM_PAUSED = False
                     continue
                 if time.time() - last_refresh_ts >= 300:
+                    sync_central_gas_url(quiet=True)
                     prepare_cookies()
+                    if check_remote_worker_update():
+                        break
                     last_refresh_ts = time.time()
                 if time.time() - last_cleanup_ts >= 86400:
                     cleanup_stale_temp_dirs(6.0)

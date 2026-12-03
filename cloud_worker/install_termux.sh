@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -e
 echo "========================================================================="
-echo "  MEDFLOW STUDIO V9.6.1 AUTO-RECONNECT TURBO — CAI DAT TU DONG 1-CLICK ANDROID WORKER 24/7"
+echo "  MEDFLOW STUDIO V13.0 PRO — CAI DAT TU DONG 1-CLICK ANDROID WORKER 24/7 (AUTO-UPDATE + GAS SYNC)"
 echo "  (0 VND • IP Viet Nam Khong Chan Bot • Khong Can Sua Key • Tu Chay 24/7)"
 echo "========================================================================="
 
@@ -33,7 +33,15 @@ export CLOUD_PACING_SEC="0.2"
 export CLOUD_MAX_RUNTIME_SEC="86400"
 RAW_URL="https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/cloud_worker/medflow_cloud_worker.py"
 while true; do
-  curl -sf "$RAW_URL" -o "$HOME/medflow/worker.py" || true
+  TS=$(date +%s)
+  echo "[MedFlow] Dang kiem tra ban Worker moi nhat tu GitHub..."
+  if curl -fsSL -H "Cache-Control: no-cache" "${RAW_URL}?t=${TS}" -o "$HOME/medflow/worker.py.tmp" && [ -s "$HOME/medflow/worker.py.tmp" ]; then
+    mv -f "$HOME/medflow/worker.py.tmp" "$HOME/medflow/worker.py"
+    echo "[MedFlow] Da cap nhat worker.py moi nhat tu GitHub ✓"
+  else
+    rm -f "$HOME/medflow/worker.py.tmp"
+    echo "[MedFlow] Khong tai duoc ban moi (dung ban san co tren may)."
+  fi
   python "$HOME/medflow/worker.py"
   echo "[MedFlow 24/7] Tu khoi dong lai sau 6 giay..."
   sleep 6

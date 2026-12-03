@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v13-0-pro-megabook600p-autobackfill-selectall';
+const CACHE_NAME = 'medflow-full-v13-1-pro-1click-oauth-250mb-blobresume';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
