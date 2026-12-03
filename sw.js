@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v11-5-pro-visualmap3tier-paralleltopics-bgdock';
+const CACHE_NAME = 'medflow-full-v12-0-pro-unified-smooth-ingest-smartkeyrouter';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

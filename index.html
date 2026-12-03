@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V11.5 PRO — Bản Đồ Kho 3 Tầng Trực Quan • Viết Nhiều Chủ Đề Song Song &amp; Thanh Chạy Ngầm Live</title>
+  <title>MedFlow Studio V12.0 PRO — Động Cơ Siêu Mượt Đồng Nhất Cả 2 Tab Xưởng Nạp • Chống Key Lỗi 100% &amp; 0 Lời Chào AI</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -6823,6 +6823,34 @@
       padding: 10px 12px 24px;
       overflow-y: auto;
     }
+
+    /* V12.0 PRO: CLEAN SINGLE-ROW FILE CHIP ON MOBILE */
+    .nlm-file-chip {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 7px 9px !important;
+      border-radius: 10px !important;
+      box-sizing: border-box !important;
+    }
+    .v120-fchip-name {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+      font-weight: 800 !important;
+      font-size: 12.5px !important;
+    }
+    .v120-fchip-meta {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 5px !important;
+    }
   </style>
 </head>
 <body>
@@ -6830,7 +6858,7 @@
   <!-- ================= V10.0 PRO: MOBILE 3-TIER SHELL (HIDDEN ON PC >860PX) ================= -->
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về Tầng 1 Bảng Tác Chiến">
-      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V11.5</span>
+      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V12.0</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v10-mt-iconbtn" id="btnV11MobFontCycle" title="Đổi cỡ chữ 3 nấc (Chuẩn / To / BS Lớn Tuổi)" style="font-size:12px;font-weight:900;">A+</button>
@@ -7013,7 +7041,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V11.5 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V12.0 PRO</span></div>
         </div>
       </div>
     </div>
@@ -8407,7 +8435,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V11.5 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V12.0 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -9223,7 +9251,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V11.5 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V12.0 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -9270,7 +9298,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V11.5_PRO_VISUALMAP3TIER_PARALLELTOPICS_BGDOCK',
+      BUILD_ID: 'MEDFLOW_V12.0_PRO_UNIFIED_SMOOTH_INGEST_SMARTKEYROUTER',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -19147,7 +19175,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V11.5 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V12.0 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -19276,9 +19304,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V11.5 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V12.0 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V11.5</span> <strong>Bản Đồ Kho 3 Tầng Trực Quan (Scale 10.000+ Bài) + Chạy Song Song Nhiều Chủ Đề + Thanh Kiểm Soát Chạy Ngầm Live + Xóa Sạch Trùng Lặp Ở Mở Rộng:</strong> Gỡ bỏ hoàn toàn 3 nút trùng với màn hình Home khỏi mục <strong>🧰 Mở Rộng &amp; Nhóm</strong>; đại tu <strong>🗺️ Bản Đồ Kho Tri Thức</strong> thành <strong>3 tầng trực quan (Tầng 1: Thanh tỷ trọng màu + Lưới TẤT CẢ nguồn YouTube / Xưởng Nạp / FB / PDF / TikTok trên 1 màn hình → Tầng 2: Danh sách Kênh/Thư mục → Tầng 3: Bài viết phân trang 25 bài/lượt)</strong> hết cảnh cuộn mỏi tay qua hàng nghìn video YouTube; cho phép <strong>✍️ Viết nhiều Chủ Đề chạy song song cùng lúc</strong> trên nhiều thẻ tiến độ độc lập (mỗi bài dùng 1 API Key riêng, có nút <strong><code>⋯</code></strong> chọn <code>🔄 Chạy lại</code> / <code>📖 Đọc</code> / <code>❌ Hủy</code>); ra mắt <strong>Thanh Kiểm Soát Chạy Ngầm Live</strong> nổi gọn phía trên thanh đáy — bấm <strong>Chạy ngầm</strong> không bao giờ biến mất mà luôn hiện <code>%</code>, tên Model &amp; danh sách điều khiển tất cả tác vụ đang chạy!</li>' +
+                '<li><span class="v963-new-badge">NEW V12.0</span> <strong>Đại Tu Triệt Để Cả 2 Tab Xưởng Nạp Chạy Mượt Như AI Gom Nhóm + Bộ Xoay Key Tự Né Key Hỏng 100% + Cắt Sạch 100% Lời Chào AI:</strong> Vá tận gốc lỗi <code>HTTP 400 API key not valid</code> khiến dàn 6–7 Key bị kẹt lặp lại ở Key #3/#4 — nay máy chủ tự lọc <strong>ưu tiên toàn bộ Key khỏe lên đầu</strong> và tự bỏ qua Key lỗi trong &lt;200ms (không tốn lượt thử, không đứng chờ); thống nhất cả <strong>📂 Nạp File / Ảnh</strong> (PDF, Word, Text, Chụp Sách) lẫn <strong>✍️ Viết Chủ Đề</strong> dùng chung <strong>Động Cơ Siêu Mượt 1 Lượt (giống hệt AI Gom Nhóm)</strong> — rút chữ &amp; Vision OCR siêu tốc không tạo 10 thư mục chờ, chạy song song nhiều bài, <strong>tự động bật Full nội dung tràn viền ngay khi xong</strong> &amp; tự lưu ngầm Drive + Tủ Hồ Sơ; cắt sạch 100% lời chào AI (<em>"Chào bạn, tôi là Giáo sư..."</em>) ở cả máy chủ lẫn trình duyệt, và sửa gọn hiển thị tên file trên Mobile!</li>' +
+                '<li><span class="v963-new-badge b-green">V11.5</span> <strong>Bản Đồ Kho 3 Tầng Trực Quan (Scale 10.000+ Bài) + Chạy Song Song Nhiều Chủ Đề + Thanh Kiểm Soát Chạy Ngầm Live + Xóa Sạch Trùng Lặp Ở Mở Rộng:</strong> Gỡ bỏ hoàn toàn 3 nút trùng với màn hình Home khỏi mục <strong>🧰 Mở Rộng &amp; Nhóm</strong>; đại tu <strong>🗺️ Bản Đồ Kho Tri Thức</strong> thành <strong>3 tầng trực quan (Tầng 1: Thanh tỷ trọng màu + Lưới TẤT CẢ nguồn YouTube / Xưởng Nạp / FB / PDF / TikTok trên 1 màn hình → Tầng 2: Danh sách Kênh/Thư mục → Tầng 3: Bài viết phân trang 25 bài/lượt)</strong> hết cảnh cuộn mỏi tay qua hàng nghìn video YouTube; cho phép <strong>✍️ Viết nhiều Chủ Đề chạy song song cùng lúc</strong> trên nhiều thẻ tiến độ độc lập (mỗi bài dùng 1 API Key riêng, có nút <strong><code>⋯</code></strong> chọn <code>🔄 Chạy lại</code> / <code>📖 Đọc</code> / <code>❌ Hủy</code>); ra mắt <strong>Thanh Kiểm Soát Chạy Ngầm Live</strong> nổi gọn phía trên thanh đáy — bấm <strong>Chạy ngầm</strong> không bao giờ biến mất mà luôn hiện <code>%</code>, tên Model &amp; danh sách điều khiển tất cả tác vụ đang chạy!</li>' +
                 '<li><span class="v963-new-badge b-green">V11.4</span> <strong>Lõi Siêu Tốc Turbo Core — Diệt Tận Gốc Lỗi <code>Quá thời gian phản hồi (60s)</code> Ở Cả 2 Tab Xưởng Nạp Bài:</strong> Tối ưu hóa <code>getOrCreateInfra_()</code> &amp; <code>medNlmGetJobFolders_()</code> cắt giảm từ <strong>62 lệnh Drive/Sheets tuần tự xuống còn 1–4 lệnh</strong> (tốc độ phản hồi toàn hệ thống tăng gấp <strong>10–20 lần</strong>, từ 45–70 giây xuống còn <strong>1.5–3 giây</strong>); tách <code>medNlmSaveRawSource</code> sang chạy ngầm không chặn luồng OCR; chặn xung đột polling 5.5s; đồng thời bổ sung <strong>kênh xử lý trực tiếp siêu tốc <code>generateFileEbmDirect</code> (~15–25s)</strong> làm dự phòng tự động cho cả tab <strong>📂 Nạp File / Ảnh</strong> lẫn <strong>✍️ Viết Chủ Đề</strong> (hiện Progress Bar + tên Model Gemini thật, tự bung Full Tràn Viền &amp; tự lưu Drive + Tủ Hồ Sơ)!</li>' +
                 '<li><span class="v963-new-badge b-green">V11.3</span> <strong>Bộ Công Cụ Siêu Âm Pro (TI-RADS • BI-RADS • O-RADS • Doppler • Sản Khoa • Tạng) + Viết Chủ Đề 15 Giây + Fix Popup Cẩm Nang Full Tràn Viền + Cài App PWA &amp; Khóa Drive Gốc Trong Admin:</strong> Viết lại hoàn toàn <strong>✍️ Viết Chủ Đề (0 file)</strong> chạy thẳng 1 lượt ~15 giây giống hệt AI Gom (hiện Progress Bar + Model Gemini thật, 0 tạo thư mục chờ 75s, tự lưu vào Tủ Hồ Sơ &amp; Drive); sửa dứt điểm lỗi <strong>Popup Hướng Dẫn bị ẩn sau Admin</strong> (nâng <code>z-index: 9750</code>) và tự động chuyển toàn bộ bảng 4 cột trong Cẩm Nang thành thẻ đọc phẳng tràn viền sắc nét trên Mobile; đưa thẻ <strong>📲 Cài App PWA về màn hình chính</strong> &amp; ô <strong>📂 Gắn/Khóa Link Drive Gốc Toàn App</strong> lên ngay đầu Trung Tâm Quản Trị; tái bố trí <strong>Mobile Home chuẩn Bác sĩ Siêu âm</strong> (<code>🩻 Siêu Âm Pro</code> • <code>☑️ Chọn Nhiều &amp; Gộp</code> • <code>🗺️ Bản Đồ Kho</code> • <code>📚 AI Gom &amp; Sổ Tay</code> • <code>📋 Sổ Trực 24h</code> • <code>🧰 Mở Rộng</code> — đưa Ôn Thi &amp; Podcast gọn vào Mở Rộng); bắt buộc <strong>gõ tên Sổ Tay / AI Gom</strong> trước khi tạo, tự động lưu cả <strong>Drive + Tủ Hồ Sơ</strong> và hiển thị đầy đủ 100% mọi Sổ Tay đã tạo!</li>' +
                 '<li><span class="v963-new-badge b-green">V11.2</span> <strong>Giai Đoạn 3 Hoàn Thiện — Sổ Trực 24h &amp; Hẹn Giờ + Camera XN/Toa 3s + 20 Phiếu Zalo &amp; ICD-10 + Podcast 60s + FSRS 3 Mức + Xuất Ảnh PNG &amp; Radar Phác Đồ Cũ:</strong> Ra mắt <strong>📋 Sổ Tua Trực 24h Ẩn Danh</strong> (tự xóa sau 48h, tick checklist từng giường, <strong>⏱️ hẹn giờ 15p/30p/1h/2h có chuông rung</strong> &amp; xuất bàn giao <strong>SBAR gửi Zalo 1 chạm</strong>); nâng cấp <strong>🩻 Camera Chụp Phiếu XN / Toa Thuốc 3 Giây</strong> (chụp thẳng camera sau, tự điền Hồ sơ ca khám &amp; hiện tên Model Gemini thật); bổ sung <strong>💬 20 Mẫu Phiếu Dặn Dò Zalo chuẩn</strong> + <strong>🗣️ Dịch Kết Quả CĐHA sang ngôn ngữ bình dân cho người nhà</strong> + <strong>🏥 Tra Mã ICD-10 Hai Chiều BHYT (65+ mã phổ biến)</strong>; thêm <strong>⚡ Podcast Tóm Tắt Siêu Nhanh 60 Giây</strong>; nâng cấp <strong>🎓 Flashcard 1 Tay thành 3 mức FSRS</strong> (<code>Quên 10p</code> • <code>Khó 2 ngày</code> • <code>Nhớ 14 ngày</code>); tích hợp <strong>🖼️ Xuất Thẻ Ảnh PNG 15 Giây</strong> và <strong>🚨 Cảnh báo Phác Đồ Cũ &gt;3 năm (Guideline Drift Radar)</strong> kèm nút 1 chạm hỏi AI cập nhật 2025–2026!</li>' +
@@ -22567,7 +22596,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             : (/\.pdf$/.test(low) ? '<span class="pill pill-blue" style="font-size:10px;">📕 PDF (Tự cắt nếu &gt;' + maxChunk + 'tr)</span>'
               : (/\.docx$/.test(low) ? '<span class="pill pill-purple" style="font-size:10px;">📘 Word (Chỉ OCR ảnh nếu có)</span>'
                 : '<span class="pill pill-amber" style="font-size:10px;">🖼️ Ảnh OCR</span>'));
-          return '<span class="nlm-file-chip">📄 ' + MOD_01_UTILS.esc(f.name) + ' <span class="muted">(' + sz + ')</span> ' + tag + ' <button type="button" data-nlmrm="' + i + '" style="border:none;background:none;color:#dc2626;cursor:pointer;font-weight:900;padding:0 2px;">×</button></span>';
+          return '<div class="nlm-file-chip"><span class="v120-fchip-name">📄 ' + MOD_01_UTILS.esc(f.name) + '</span><span class="v120-fchip-meta"><span class="muted" style="font-size:11px;">' + sz + '</span>' + tag + '<button type="button" data-nlmrm="' + i + '" style="border:none;background:none;color:#dc2626;cursor:pointer;font-weight:900;font-size:15px;padding:0 3px;">×</button></span></div>';
         }).join('');
         Array.prototype.forEach.call(box.querySelectorAll('[data-nlmrm]'), function (btn) {
           btn.onclick = function () { nlmSt.files.splice(Number(this.getAttribute('data-nlmrm')), 1); nlmRenderSelectedFiles(); };
@@ -23487,6 +23516,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }, Promise.resolve());
 
         planChain.then(function () {
+          if (String(task.executionEngine || '').toUpperCase() === 'CLOUD_DEEP') {
+            delete nlmSt.localOcrJobs[trackKey];
+            nlmSt.activeOcrWorkers = Math.max(0, nlmSt.activeOcrWorkers - 1);
+            nlmRenderMultiActiveBars();
+            nlmPumpOcrQueue();
+            runSmoothUnifiedFilePipelineV120(task, chunkPlans, allImages, renderPdfPageToJpegB64V993);
+            return;
+          }
           var totalWork = chunkPlans.length + Math.ceil(allImages.length / 2) + 1;
           var mLiveFile = getActiveGeminiModelLabelV996();
           updLocal(10, 'Bước 1/4: Khởi tạo nhanh (' + mLiveFile + ')...', chunkPlans.length + ' chặng tài liệu + ' + allImages.length + ' ảnh đính kèm');
@@ -23762,8 +23799,26 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       function nlmMdToBookHtml(md, opts) {
         opts = opts || {};
         var showDeepBtn = Boolean(opts.showDeepBtn);
-        // V9.9.2 CRITICAL FIX: Giu nguyen dau `## ` / `### ` truoc khi tach dong de MỌI khối (So sánh, Phản biện, Khối 1..11) đều tách thành thẻ riêng biệt!
-        var rawLines = String(md || '').replace(/\r\n/g, '\n')
+        // V12.0 UNIVERSAL GREETING STRIPPER: Cat sach 100% loi chao AI o MOI noi trong app!
+        var cleanedMdV120 = String(md || '').replace(/\r\n/g, '\n').trim();
+        var _gLines = cleanedMdV120.split('\n');
+        var _firstH = -1;
+        for (var _gi = 0; _gi < Math.min(_gLines.length, 22); _gi++) {
+          var _gtr = _gLines[_gi].trim();
+          if (/^(?:#{1,4}\s*)?(?:\*\*)?(?:[📘🩺🚨⚖️🧠📌✨🔥⚡💊🏥]*\s*)?(?:KHỐI|Khối)\s*\d+\b/i.test(_gtr) || /^#{1,2}\s+/.test(_gtr)) {
+            _firstH = _gi;
+            break;
+          }
+        }
+        if (_firstH > 0) {
+          cleanedMdV120 = _gLines.slice(_firstH).join('\n').trim();
+        } else {
+          while (_gLines.length > 1 && /^\s*(?:chào|kính chào|xin chào|với tư cách|tôi là|dưới đây là|sau đây là|kết quả bóc tách)/i.test(_gLines[0])) {
+            _gLines.shift();
+          }
+          cleanedMdV120 = _gLines.join('\n').trim();
+        }
+        var rawLines = cleanedMdV120
           .replace(/(^|\n)[ \t]*\*[ \t]*•[ \t]*(\[\s*[xX ]?\s*\])[ \t]*/g, '$1- $2 ')
           .replace(/(^|\n)[ \t]*[-•*]+[ \t]*(\[\s*[xX ]?\s*\])[ \t]*\n+[ \t]*(?=\S)/g, '$1- $2 ')
           .replace(/(^|\n)[ \t]*[-•*]+[ \t]*\n+[ \t]*(?=\S)/g, '$1- ')
@@ -29150,7 +29205,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V11.5 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V12.0 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };
@@ -32854,6 +32909,183 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>');
       }
 
+      function runSmoothUnifiedFilePipelineV120(task, chunkPlans, allImages, renderPdfPageFn) {
+        var seq = ++_v115TaskSeq;
+        var tid = 'F120_' + Date.now() + '_' + seq;
+        var activeMod = getActiveGeminiModelLabelV996();
+        var tObj = {
+          id: tid,
+          kind: 'FILE',
+          workMode: task.workMode || 'DOCS_NLM',
+          title: task.keyword || 'Tài liệu Y khoa',
+          model: activeMod,
+          pct: 10,
+          status: 'running',
+          stepText: 'Đang đọc nội dung tài liệu...',
+          startedAt: Date.now(),
+          cancelled: false,
+          resultEntry: null,
+          driveUrl: '',
+          retryFn: function () { runSmoothUnifiedFilePipelineV120(task, chunkPlans, allImages, renderPdfPageFn); }
+        };
+        window._v115BgTasks[tid] = tObj;
+        renderV115AllBgUi();
+        MOD_01_UTILS.toast('🚀 Đang xử lý siêu mượt "' + tObj.title + '" (' + activeMod + ')...', 'info');
+
+        var textParts = [];
+        var scanImages = (allImages || []).slice();
+
+        var scanChain = (chunkPlans || []).reduce(function (pr, pl) {
+          return pr.then(function () {
+            if (tObj.cancelled || !pl) return;
+            if (pl.kind === 'text' && pl.text) {
+              textParts.push('=== FILE: ' + (pl.fileName || '') + ' ===\n' + pl.text);
+              return;
+            }
+            if (pl.pdfJsDoc && pl.sP && pl.eP) {
+              var pChain = Promise.resolve();
+              var maxPagesQuick = Math.min(pl.eP, pl.sP + 60);
+              for (var p = pl.sP; p <= maxPagesQuick; p++) {
+                (function (pgNo) {
+                  pChain = pChain.then(function () {
+                    if (tObj.cancelled) return;
+                    return pl.pdfJsDoc.getPage(pgNo).then(function (pg) { return pg.getTextContent(); }).then(function (tc) {
+                      var ln = (tc.items || []).map(function (x) { return x.str || ''; }).join(' ').replace(/\s+/g, ' ').trim();
+                      var badFont = (typeof nlmDetectCorruptedViFont === 'function') ? nlmDetectCorruptedViFont(ln) : false;
+                      if (ln.length >= 60 && !badFont) {
+                        textParts.push('=== [TRANG ' + pgNo + '] ===\n' + ln);
+                      } else if (typeof renderPdfPageFn === 'function' && scanImages.length < 18) {
+                        return renderPdfPageFn(pl.pdfJsDoc, pgNo, 1360, 0.76).then(function (b64) {
+                          if (b64) scanImages.push({ name: 'Trang_' + pgNo + '.jpg', pageNo: pgNo, mimeType: 'image/jpeg', base64: b64 });
+                        }).catch(function () {});
+                      }
+                    }).catch(function () {});
+                  });
+                })(p);
+              }
+              return pChain;
+            }
+          });
+        }, Promise.resolve());
+
+        scanChain.then(function () {
+          if (tObj.cancelled) return;
+          if (!scanImages.length) return;
+          var batches = [];
+          for (var i = 0; i < scanImages.length; i += 3) batches.push(scanImages.slice(i, i + 3));
+          return batches.reduce(function (prB, slice, bi) {
+            return prB.then(function () {
+              if (tObj.cancelled) return;
+              tObj.pct = Math.min(44, 15 + Math.round(((bi + 1) / batches.length) * 28));
+              tObj.stepText = 'Vision OCR ảnh ' + (bi * 3 + 1) + '–' + Math.min(scanImages.length, (bi + 1) * 3) + '/' + scanImages.length + '...';
+              renderV115AllBgUi();
+              return MOD_03_STORAGE.callGas({
+                action: 'medNlmQuickVisionOcr',
+                images: slice,
+                keyOffset: seq + bi,
+                model: activeMod
+              }, 85000).then(function (vr) {
+                if (vr && vr.ok && vr.text) textParts.push(vr.text);
+              });
+            });
+          }, Promise.resolve());
+        }).then(function () {
+          if (tObj.cancelled) return;
+          var fullExtracted = textParts.join('\n\n').trim();
+          if (fullExtracted.length < 30) {
+            throw new Error('Không đọc được chữ từ file/ảnh (file rỗng hoặc ảnh quá mờ).');
+          }
+          tObj.pct = 48;
+          tObj.stepText = 'Đang biên soạn 11 Khối (' + Math.round(fullExtracted.length / 1000) + 'k kt)...';
+          renderV115AllBgUi();
+
+          tObj.timerId = setInterval(function () {
+            if (tObj.cancelled || tObj.status !== 'running') { clearInterval(tObj.timerId); return; }
+            var sec = Math.round((Date.now() - tObj.startedAt) / 1000);
+            tObj.pct = Math.min(95, Math.max(tObj.pct, 48 + Math.round(sec * 1.6)));
+            renderV115AllBgUi();
+          }, 900);
+
+          return MOD_03_STORAGE.callGas({
+            action: 'generateFileEbmDirect',
+            title: task.keyword,
+            specialty: task.specialty || '',
+            docProfileCode: task.docProfileCode || 'GUIDELINE',
+            presetType: task.presetType || 'GUIDELINE',
+            customDocType: task.customDocType || '',
+            requirement: task.requirement || '',
+            extractedText: fullExtracted.slice(0, 110000),
+            keyOffset: seq - 1,
+            model: activeMod
+          }, 95000).then(function (r) {
+            if (r && r.ok && r.reportMarkdown) return r;
+            throw new Error((r && r.error) || 'AI tạm bận, hãy bấm Làm tiếp.');
+          });
+        }).then(function (r) {
+          if (!r || tObj.cancelled) return;
+          if (tObj.timerId) { clearInterval(tObj.timerId); tObj.timerId = null; }
+          var entry = {
+            id: 'DOC_' + Date.now() + '_' + seq,
+            kind: 'SYNTHESIS',
+            title: task.keyword,
+            specialty: r.suggestedSpecialty || task.specialty || 'Đa Khoa',
+            sourceCount: 1,
+            sourcesMeta: [],
+            groundingLinks: [],
+            reportMarkdown: r.reportMarkdown,
+            modelUsed: r.modelUsed || activeMod,
+            savedAt: MOD_01_UTILS.nowIso()
+          };
+          tObj.status = 'done';
+          tObj.pct = 100;
+          tObj.model = entry.modelUsed;
+          tObj.stepText = 'Hoàn tất • Đang tự lưu Drive & Kho...';
+          tObj.finishedAt = Date.now();
+          tObj.resultEntry = entry;
+          saveRecentSynthesisCacheV991(entry);
+          renderV115AllBgUi();
+
+          var syOvF = document.getElementById('v991SynthesisOverlay');
+          var cardPopF = document.body.classList.contains('v99-mob-reader-open') || document.body.classList.contains('v103-stacked-reader');
+          if (!(syOvF && syOvF.classList.contains('open')) && !cardPopF) {
+            openAiSynthesisFullscreenViewerV991(entry);
+            MOD_01_UTILS.toast('✅ Đã hoàn tất "' + task.keyword + '" (' + entry.modelUsed + ') — tự lưu Kho & Drive!', 'ok');
+          } else {
+            MOD_01_UTILS.toast('✅ Đã hoàn tất "' + task.keyword + '" (' + entry.modelUsed + ') — bấm 📖 Đọc!', 'ok');
+          }
+
+          var autoHtml = buildStandaloneHtmlDocumentV991(task.keyword, nlmMdToBookHtml(entry.reportMarkdown, { isSynthesis: true }), true);
+          MOD_03_STORAGE.callGas({
+            action: 'saveSynthesisOrHandbookToDrive',
+            kind: task.workMode === 'KEYWORD_CLOUD' ? 'TOPIC_EBM' : 'SYNTHESIS',
+            title: task.keyword,
+            specialty: entry.specialty,
+            sourceCount: 1,
+            htmlContent: autoHtml,
+            markdownContent: entry.reportMarkdown,
+            groundingLinks: [],
+            saveToVault: true
+          }, 60000).then(function (sr) {
+            if (sr && sr.ok) {
+              entry.driveUrl = sr.htmlUrl || sr.txtUrl || '';
+              tObj.driveUrl = entry.driveUrl;
+              tObj.stepText = 'Đã lưu Kho & Google Drive ✓';
+              saveRecentSynthesisCacheV991(entry);
+              renderV115AllBgUi();
+              MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {});
+            }
+          }).catch(function () {});
+        }).catch(function (e) {
+          if (tObj.timerId) { clearInterval(tObj.timerId); tObj.timerId = null; }
+          if (tObj.cancelled) return;
+          tObj.status = 'error';
+          tObj.stepText = 'Lỗi: ' + (e && e.message ? e.message : 'Thử lại');
+          tObj.finishedAt = Date.now();
+          renderV115AllBgUi();
+          MOD_01_UTILS.toast('❌ Lỗi "' + task.keyword + '": ' + e.message, 'err');
+        });
+      }
+
       function extractQuickLocalTextFromPlansV114(chunkPlans) {
         if (!Array.isArray(chunkPlans) || !chunkPlans.length) return Promise.resolve('');
         var parts = [];
@@ -32891,7 +33123,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var tObj = {
           id: tid,
           kind: 'FILE',
-          workMode: 'DOCS_NLM',
+          workMode: task.workMode || 'DOCS_NLM',
           title: task.keyword || 'Tài liệu Y khoa',
           model: activeMod,
           pct: 18,
@@ -32953,7 +33185,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           tObj.stepText = 'Hoàn tất • Đang tự lưu Drive & Kho...'; tObj.finishedAt = Date.now(); tObj.resultEntry = entry;
           saveRecentSynthesisCacheV991(entry);
           renderV115AllBgUi();
-          MOD_01_UTILS.toast('✅ Đã xử lý xong file "' + task.keyword + '" (' + entry.modelUsed + ')!', 'ok');
+          var syOvF = document.getElementById('v991SynthesisOverlay');
+          var cardPopF = document.body.classList.contains('v99-mob-reader-open') || document.body.classList.contains('v103-stacked-reader');
+          if (!(syOvF && syOvF.classList.contains('open')) && !cardPopF) {
+            openAiSynthesisFullscreenViewerV991(entry);
+            MOD_01_UTILS.toast('✅ Đã xử lý xong "' + task.keyword + '" (' + entry.modelUsed + ') — tự lưu Kho & Drive!', 'ok');
+          } else {
+            MOD_01_UTILS.toast('✅ Đã xử lý xong "' + task.keyword + '" (' + entry.modelUsed + ') — bấm 📖 Đọc!', 'ok');
+          }
           var autoHtml = buildStandaloneHtmlDocumentV991(task.keyword, nlmMdToBookHtml(entry.reportMarkdown, { isSynthesis: true }), true);
           MOD_03_STORAGE.callGas({
             action: 'saveSynthesisOrHandbookToDrive', kind: 'SYNTHESIS', title: task.keyword,
@@ -33206,7 +33445,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           tObj.resultEntry = entry;
           saveRecentSynthesisCacheV991(entry);
           renderV115AllBgUi();
-          MOD_01_UTILS.toast('✅ Đã viết xong "' + task.keyword + '" (' + entry.modelUsed + ') — bấm 📖 Đọc để xem ngay!', 'ok');
+          var syOvNow = document.getElementById('v991SynthesisOverlay');
+          var cardPopNow = document.body.classList.contains('v99-mob-reader-open') || document.body.classList.contains('v103-stacked-reader');
+          if (!(syOvNow && syOvNow.classList.contains('open')) && !cardPopNow) {
+            openAiSynthesisFullscreenViewerV991(entry);
+            MOD_01_UTILS.toast('✅ Đã viết xong "' + task.keyword + '" (' + entry.modelUsed + ') — tự lưu Kho & Drive!', 'ok');
+          } else {
+            MOD_01_UTILS.toast('✅ Đã viết xong "' + task.keyword + '" (' + entry.modelUsed + ') — bấm 📖 Đọc để xem!', 'ok');
+          }
 
           var autoHtml = buildStandaloneHtmlDocumentV991(task.keyword, nlmMdToBookHtml(entry.reportMarkdown, { isSynthesis: true }), true);
           MOD_03_STORAGE.callGas({
