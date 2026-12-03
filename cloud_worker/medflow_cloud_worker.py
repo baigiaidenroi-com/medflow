@@ -1918,5 +1918,107 @@ def main() -> None:
             trigger_self_continuation()
 
 
+
+# ==============================================================================
+# V12.2 PRO: OPTIONAL NATIVE PADDLEOCR / PP-STRUCTURE PYTHON ENGINE + XY-CUT
+# (Graceful fallback if paddleocr is not installed on lightweight laptops)
+# ==============================================================================
+class MedFlowPaddleOCREngine:
+    """Ported PaddleOCR / PP-StructureV3 reading-order (XY-Cut) + optional native PaddleOCR."""
+    def __init__(self, lang="vi", use_angle_cls=True, drop_score=0.55):
+        self.lang = lang
+        self.use_angle_cls = use_angle_cls
+        self.drop_score = drop_score
+        self._ocr = None
+        self.available = False
+        try:
+            from paddleocr import PaddleOCR  # type: ignore
+            self._ocr = PaddleOCR(use_angle_cls=use_angle_cls, lang=lang, show_log=False)
+            self.available = True
+        except Exception:
+            self.available = False
+
+    @staticmethod
+    def _projection(boxes, indices, axis):
+        max_c = max((int(boxes[i][axis + 2]) for i in indices), default=1) + 2
+        arr = [0] * max(1, max_c)
+        for idx in indices:
+            lo = max(0, int(boxes[idx][axis]))
+            hi = min(len(arr) - 1, int(boxes[idx][axis + 2]))
+            for k in range(lo, hi + 1):
+                arr[k] += 1
+        return arr
+
+    @staticmethod
+    def _split_profile(arr, min_val=0, min_gap=8):
+        segs, in_seg, st = [], False, 0
+        for i, v in enumerate(arr):
+            if v > min_val and not in_seg:
+                in_seg, st = True, i
+            elif v <= min_val and in_seg:
+                in_seg = False
+                segs.append([st, i - 1])
+        if in_seg:
+            segs.append([st, len(arr) - 1])
+        if len(segs) <= 1:
+            return segs
+        merged = [segs[0]]
+        for s in segs[1:]:
+            if s[0] - merged[-1][1] < min_gap:
+                merged[-1][1] = s[1]
+            else:
+                merged.append(s)
+        return merged
+
+    @classmethod
+    def xycut_sort_boxes(cls, boxes, indices=None, depth=0):
+        """Exact recursive XY-Cut box ordering (PaddleOCR ppstructure/recovery/xycut.py)."""
+        if indices is None:
+            indices = list(range(len(boxes)))
+        if len(indices) <= 1 or depth > 14:
+            return sorted(indices, key=lambda i: (boxes[i][1], boxes[i][0]))
+        med_h = sorted((boxes[i][3] - boxes[i][1]) for i in indices)[len(indices) // 2] or 12
+        y_segs = cls._split_profile(cls._projection(boxes, indices, 1), 0, max(4, int(med_h * 0.9)))
+        if len(y_segs) > 1:
+            out = []
+            for lo, hi in y_segs:
+                sub = [i for i in indices if lo - 1 <= (boxes[i][1] + boxes[i][3]) * 0.5 <= hi + 1]
+                if sub and len(sub) < len(indices):
+                    out.extend(cls.xycut_sort_boxes(boxes, sub, depth + 1))
+            if len(out) == len(indices):
+                return out
+        x_segs = cls._split_profile(cls._projection(boxes, indices, 0), 0, max(14, int(med_h * 1.8)))
+        if len(x_segs) > 1:
+            buckets = [[i for i in indices if lo - 1 <= (boxes[i][0] + boxes[i][2]) * 0.5 <= hi + 1] for lo, hi in x_segs]
+            if sum(len(b) for b in buckets) == len(indices) and all(len(b) < len(indices) for b in buckets):
+                out = []
+                for b in buckets:
+                    out.extend(cls.xycut_sort_boxes(boxes, b, depth + 1))
+                return out
+        return sorted(indices, key=lambda i: (round(boxes[i][1] / max(1, med_h * 0.5)), boxes[i][0]))
+
+    def ocr_image_path(self, img_path):
+        if not self.available or self._ocr is None:
+            return {"ok": False, "error": "PaddleOCR chua cai tren may nay (pip install paddleocr)."}
+        raw = self._ocr.ocr(img_path, cls=self.use_angle_cls)
+        boxes, texts, scores = [], [], []
+        for page_res in (raw or []):
+            for item in (page_res or []):
+                poly, (txt, conf) = item[0], item[1]
+                if conf < self.drop_score or not str(txt).strip():
+                    continue
+                xs = [p[0] for p in poly]
+                ys = [p[1] for p in poly]
+                boxes.append((min(xs), min(ys), max(xs), max(ys)))
+                texts.append(str(txt).strip())
+                scores.append(float(conf))
+        if not boxes:
+            return {"ok": True, "text": "", "avg_conf": 0.0, "lines": 0}
+        order = self.xycut_sort_boxes(boxes)
+        ordered_text = "\n".join(texts[i] for i in order)
+        avg_conf = round((sum(scores) / len(scores)) * 100, 1)
+        return {"ok": True, "text": ordered_text, "avg_conf": avg_conf, "lines": len(order)}
+
+
 if __name__ == "__main__":
     main()

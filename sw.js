@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v12-1-pro-zerojank-universalfallback-ingest';
+const CACHE_NAME = 'medflow-full-v12-2-pro-paddleocr-structurev3-docengine';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
