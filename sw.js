@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v10-0-pro-mobile-3tier-launchpad';
+const CACHE_NAME = 'medflow-full-v10-1-pro-phase3-bestmodel-3retry';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

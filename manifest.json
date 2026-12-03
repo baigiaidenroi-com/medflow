@@ -1,5 +1,5 @@
 {
-  "name": "MedFlow Studio V10.0 PRO — Mobile 3-Tier Clinical Cockpit",
+  "name": "MedFlow Studio V10.1 PRO — Best-First AI & Mobile 3-Tier",
   "short_name": "MedFlow PRO",
   "description": "Hệ sinh thái quản lý phác đồ 11 Khối, Super Brain AI, 15 Nguồn Chứng Cứ, 10 Công Cụ Trực & Luyện Thi Nội Trú/USMLE.",
   "start_url": "/",
@@ -15,5 +15,14 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "share_title",
+      "text": "share_text",
+      "url": "share_url"
+    }
+  }
 }
