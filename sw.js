@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v13-3-pro-vercel-oauth-instant-sync';
+const CACHE_NAME = 'medflow-full-v13-5-phase1-pro-vercel-oauth-instant-sync';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
