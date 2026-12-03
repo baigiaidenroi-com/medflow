@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v12-3-pro-seqbatch-checkpoint-visualpipe';
+const CACHE_NAME = 'medflow-full-v12-4-pro-zerofake-drivesyncresume-f5proof';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
