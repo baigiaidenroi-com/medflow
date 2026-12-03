@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v12-2-pro-paddleocr-structurev3-docengine';
+const CACHE_NAME = 'medflow-full-v992-p3-complete-mobilepro-synthcards';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
