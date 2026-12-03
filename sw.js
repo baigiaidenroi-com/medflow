@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v12-0-pro-unified-smooth-ingest-smartkeyrouter';
+const CACHE_NAME = 'medflow-full-v12-1-pro-zerojank-universalfallback-ingest';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
