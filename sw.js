@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v992-p3-complete-mobilepro-synthcards';
+const CACHE_NAME = 'medflow-full-v993-pro-ocr-vision-customtag-flatreader';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
