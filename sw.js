@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v10-4-pro-ingestsource-fastpopup-recent15';
+const CACHE_NAME = 'medflow-full-v10-5-pro-instantsearch-flatsynth-vaultback';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

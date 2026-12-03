@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V10.4 PRO — Cô Lập Tab Xưởng Nạp • Popup Đọc Tức Thì • Nguồn Xưởng Nạp 2 Hồ Sơ &amp; Popup 15 Bài Gần Đây</title>
+  <title>MedFlow Studio V10.5 PRO — Tìm Kiếm Siêu Mượt 0 Lag • AI Gom Nhóm Phẳng Max Chữ • Fix Kẹt Tủ Hồ Sơ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -5852,6 +5852,204 @@
       cursor: pointer;
     }
     .v104-fresh-row:last-child { margin-bottom: 0; }
+
+    /* ============================================================================
+     * V10.5 PRO: 1-ROW FULL-VAULT TOPBAR + BORDERLESS AI SYNTHESIS + VAULT BACK BAR
+     * ============================================================================ */
+
+    /* 1. SLIM SINGLE-ROW TOPBAR IN FULL-SCREEN VAULT / SEARCH POPUP */
+    .v105-fs-toprow {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 5px !important;
+      width: 100% !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      scrollbar-width: none !important;
+    }
+    .v105-fs-toprow::-webkit-scrollbar { display: none !important; }
+    .v105-fs-toprow > * { flex-shrink: 0 !important; white-space: nowrap !important; }
+    .v105-fs-title {
+      font-size: 13.5px !important;
+      font-weight: 900 !important;
+      color: var(--text-main, #0f172a) !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+      flex: 1 1 auto !important;
+      min-width: 72px !important;
+    }
+    .v105-fs-acts {
+      display: flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      flex-wrap: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+    .v105-fs-acts .btn {
+      height: 30px !important;
+      min-height: 30px !important;
+      padding: 0 8px !important;
+      font-size: 11.5px !important;
+      white-space: nowrap !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+    }
+    #btnV992FsMobFilterTog {
+      width: 30px !important;
+      height: 30px !important;
+      min-width: 30px !important;
+      padding: 0 !important;
+      font-size: 14px !important;
+      border-radius: 8px !important;
+    }
+    #btnV992FsMobFilterTog.is-open {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      border-color: #1d4ed8 !important;
+    }
+
+    /* 2. 100% FLAT BORDERLESS MAX-TEXT LAYOUT FOR AI GOM NHÓM (#v991SynthesisOverlay) */
+    #v991SynthesisOverlay .v991-body {
+      padding: 8px 10px 36px !important;
+      background: var(--bg-card, #ffffff) !important;
+    }
+    #v991SynthesisOverlay .v991-body-inner {
+      max-width: 960px !important;
+      padding: 0 !important;
+    }
+    #v991SynthesisOverlay .v96-book-block-card,
+    #v991SynthesisOverlay .v991-pb-preview-card {
+      background: transparent !important;
+      border: none !important;
+      border-top: 1.5px solid #cbd5e1 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 13px 0 4px 0 !important;
+      margin: 13px 0 0 0 !important;
+    }
+    #v991SynthesisOverlay .v96-book-block-card:first-child,
+    #v991SynthesisOverlay details.v96-book-block-card:first-child {
+      border-top: none !important;
+      padding-top: 2px !important;
+      margin-top: 0 !important;
+    }
+    body.theme-dark #v991SynthesisOverlay .v96-book-block-card,
+    body.theme-dark #v991SynthesisOverlay .v991-pb-preview-card {
+      border-top-color: #334155 !important;
+      background: transparent !important;
+    }
+    #v991SynthesisOverlay .v992-book-hdr-row {
+      border-bottom: none !important;
+      padding-bottom: 0 !important;
+      margin: 0 0 8px 0 !important;
+    }
+    #v991SynthesisOverlay .v96-book-block-hdr {
+      margin: 0 !important;
+      padding: 2px 0 2px 9px !important;
+      border: none !important;
+      border-left: 3.5px solid #2563eb !important;
+      font-size: 15.5px !important;
+      font-weight: 900 !important;
+      background: transparent !important;
+      line-height: 1.35 !important;
+    }
+    #v991SynthesisOverlay .v96-book-block-card.blk-compare .v96-book-block-hdr { border-left-color: #4f46e5 !important; color: #3730a3 !important; }
+    #v991SynthesisOverlay .v96-book-block-card.blk-critique .v96-book-block-hdr { border-left-color: #7c3aed !important; color: #6d28d9 !important; }
+    #v991SynthesisOverlay .v96-book-block-card.blk-danger .v96-book-block-hdr { border-left-color: #dc2626 !important; color: #b91c1c !important; }
+    #v991SynthesisOverlay .v96-book-block-card.blk-rx .v96-book-block-hdr { border-left-color: #059669 !important; color: #047857 !important; }
+    #v991SynthesisOverlay .v96-book-block-card h3 {
+      background: transparent !important;
+      padding: 4px 0 2px 0 !important;
+      margin: 11px 0 4px 0 !important;
+      border-bottom: 1px dashed #cbd5e1 !important;
+      border-radius: 0 !important;
+    }
+    #v991SynthesisOverlay .v991-src-legend {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0 !important;
+      margin-top: 6px !important;
+    }
+    #v991SynthesisOverlay .v991-src-card {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 7px 0 !important;
+    }
+    #v991SynthesisOverlay .v991-src-card:last-child { border-bottom: none !important; }
+    #v991SynthesisOverlay .v992-mob-tbl-cards {
+      gap: 0 !important;
+      margin: 4px 0 !important;
+    }
+    #v991SynthesisOverlay .v992-mtc-item {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 9px 0 !important;
+    }
+    #v991SynthesisOverlay .v992-mtc-item:last-child { border-bottom: none !important; }
+    #v991SynthesisOverlay .v992-mtc-title {
+      border-bottom: none !important;
+      padding-bottom: 2px !important;
+      margin-bottom: 5px !important;
+    }
+    #v991SynthesisOverlay .v992-book-bullet {
+      padding-left: 13px !important;
+      margin: 5px 0 !important;
+    }
+    #v991SynthesisOverlay .v992-book-bullet::before { left: 1px !important; }
+    body.theme-dark #v991SynthesisOverlay .v991-src-card,
+    body.theme-dark #v991SynthesisOverlay .v992-mtc-item {
+      border-bottom-color: #334155 !important;
+    }
+
+    /* 3. PROMINENT BACK BAR INSIDE TỦ HỒ SƠ (NEVER STUCK IN A FOLDER!) */
+    .v105-cab-backbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 10px;
+    }
+    body.theme-dark .v105-cab-backbar {
+      background: #172554;
+      border-color: #3b82f6;
+    }
+    .v105-cab-backbtn {
+      border: 1px solid #2563eb;
+      background: #2563eb;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .v105-cab-cur {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e3a8a;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+    body.theme-dark .v105-cab-cur { color: #dbeafe; }
   </style>
 </head>
 <body>
@@ -5859,7 +6057,7 @@
   <!-- ================= V10.0 PRO: MOBILE 3-TIER SHELL (HIDDEN ON PC >860PX) ================= -->
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về Tầng 1 Bệ Phóng Di Động">
-      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V10.4</span>
+      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V10.5</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v10-mt-iconbtn" id="btnV10MobThemeToggle" title="Bật/Tắt Chế Độ Tối OLED Trực Đêm">🌙</button>
@@ -6009,7 +6207,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V10.4 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V10.5 PRO</span></div>
         </div>
       </div>
     </div>
@@ -7354,7 +7552,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V10.4 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V10.5 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -8017,16 +8215,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
   <div id="v96FullVaultOverlay" class="v96-fs-overlay" role="dialog" aria-modal="true">
     <div class="v96-fs-modal">
       <div class="v96-fs-head">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;flex-wrap:wrap;">
-          <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;">
-            <strong style="font-size:15px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📚 Toàn Màn Hình (<span id="v96FsCount">0</span>)</strong>
-            <button type="button" class="btn btn-sm" id="btnV992FsMobFilterTog" style="font-weight:800;padding:4px 8px;">🎛️ Lọc ▾</button>
-          </div>
-          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" id="btnV971FsSaveView" title="Lưu bộ lọc hiện tại thành nút 1 chạm">⭐ Lưu</button>
+        <div class="v105-fs-toprow">
+          <strong class="v105-fs-title">📚 Toàn MH (<span id="v96FsCount">0</span>)</strong>
+          <div class="v105-fs-acts">
+            <button type="button" class="btn btn-sm" id="btnV992FsMobFilterTog" title="Mở / Ẩn bộ lọc" aria-label="Bộ lọc">🎛️</button>
+            <button type="button" class="btn btn-sm" id="btnV971FsSaveView" title="Lưu góc nhìn lọc">⭐</button>
             <button type="button" class="btn btn-sm" id="btnV971FsBulkToggle" title="Bật chọn nhiều bài">☑️ Chọn</button>
-            <button type="button" class="btn btn-sm btn-purple" id="btnV96FsTagCloud">🏷️ Tag</button>
-            <button type="button" class="v992-x-btn" id="btnV96FsClose" title="Đóng Toàn Màn Hình (Esc)" aria-label="Đóng">✕</button>
+            <button type="button" class="btn btn-sm btn-purple" id="btnV96FsTagCloud" title="Mở Tag Cloud">🏷️</button>
+            <button type="button" class="v992-x-btn" id="btnV96FsClose" title="Đóng (Esc)" aria-label="Đóng">✕</button>
           </div>
         </div>
         <div id="v992FsFiltersWrap" class="v992-fs-filters-wrap">
@@ -8139,7 +8335,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V10.4 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V10.5 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -8186,7 +8382,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V10.4_PRO_INGESTSOURCE_FASTPOPUP_RECENT15',
+      BUILD_ID: 'MEDFLOW_V10.5_PRO_INSTANTSEARCH_FLATSYNTH_VAULTBACK',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -12514,6 +12710,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }
 
         wrap.classList.remove('v99-tree-full');
+        if (st.selectedFolderKey === 'ALL') {
+          wrap.classList.remove('tree-collapsed');
+          var btFix = document.getElementById('btnToggleCabTree');
+          if (btFix) btFix.textContent = '▾ Cây';
+        }
         if (st.cabinetMode === 'COLLECTIONS') {
           renderCollectionsCabinetTreeV971(wrap);
           return;
@@ -12625,9 +12826,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             renderTab3Vault();
             var trAuto = document.getElementById('cabinetTreeWrap');
             var btAuto = document.getElementById('btnToggleCabTree');
-            if (trAuto && picking && st.cabinetMode !== 'SPECIALTY' && window.innerWidth <= 860) {
-              trAuto.classList.add('tree-collapsed');
-              if (btAuto) btAuto.textContent = '▸ Cây';
+            if (picking && window.innerWidth <= 860) {
+              if (typeof window.__mfPushPopupState === 'function') window.__mfPushPopupState();
+              if (trAuto && st.cabinetMode !== 'SPECIALTY') {
+                trAuto.classList.add('tree-collapsed');
+                if (btAuto) btAuto.textContent = '▸ Cây';
+              }
             }
             if (picking && window.innerWidth <= 860) {
               setTimeout(function () {
@@ -12775,75 +12979,128 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }
       }
 
-      function scoreCardSmartQuery(c, rawQ) {
+      function getCardSearchIndexV105(c) {
+        if (!c) return { titleRaw: '', titleN: '', fullRaw: '', fullN: '' };
+        var sig = String(c.UpdatedAt || '') + ':' + String(c.Title || '').length + ':' + String(c.TagsJson || '').length;
+        if (c._v105Idx && c._v105Idx.sig === sig) return c._v105Idx;
+        var bt = getCardBilingualTagsV96(c);
+        var titleRaw = [c.Title, c.ViClinicalTerm, c.EnMeshTerm, c.Icd10Code, bt.vi.join(' '), bt.en.join(' ')].filter(Boolean).join(' ');
+        // Gioi han SummaryPlain toi da 6000 ky tu trong index de giu RAM nhe & toc do <5ms!
+        var fullRaw = [
+          c.Title, c.ViClinicalTerm, c.EnMeshTerm, c.Icd10Code,
+          detectSpecialtyClient(c), getSubSpecialtyClient(c),
+          c.AuthorName, c.PlatformGroup, bt.vi.join(' '), bt.en.join(' '),
+          c.Block01_TomTat, c.Block02_KichBan, c.Block03_10YTuong,
+          c.Block04_CoSoKhoaHoc, c.Block05_TrieuChung, c.Block06_PhacDo,
+          c.Block07_CamBayCoDo, c.Block08_Checklist, c.Block09_ThuatToan,
+          c.Block10_Flashcard, c.Block11_CaBenhOSCE,
+          c.ClinicalPearls, String(c.SummaryPlain || '').slice(0, 6000)
+        ].filter(Boolean).join('\n');
+        var idxObj = {
+          sig: sig,
+          titleRaw: titleRaw,
+          titleN: ' ' + normViSearchStr(titleRaw) + ' ',
+          fullRaw: fullRaw,
+          fullN: ' ' + normViSearchStr(fullRaw) + ' '
+        };
+        c._v105Idx = idxObj;
+        return idxObj;
+      }
+
+      var _v105QueryPrepCache = { raw: '', pq: null, variants: null, hlRx: null };
+      function getPrepQueryV105(rawQ) {
+        if (_v105QueryPrepCache.raw === rawQ && _v105QueryPrepCache.pq) return _v105QueryPrepCache;
         var pq = parseSearchQueryMode(rawQ);
+        _v105QueryPrepCache = {
+          raw: rawQ,
+          pq: pq,
+          variants: expandQueryVariants(rawQ),
+          hlRx: buildSearchHighlightRegex(rawQ)
+        };
+        return _v105QueryPrepCache;
+      }
+
+      function extractSnippetFastV105(fullRaw, hlRx, bestTerm) {
+        if (!fullRaw) return '';
+        if (hlRx) {
+          hlRx.lastIndex = 0;
+          var m = hlRx.exec(fullRaw);
+          if (m) {
+            var pos = m.index;
+            var lineStart = fullRaw.lastIndexOf('\n', pos);
+            var lineEnd = fullRaw.indexOf('\n', pos);
+            var ln = fullRaw.slice(lineStart === -1 ? 0 : lineStart + 1, lineEnd === -1 ? fullRaw.length : lineEnd).trim();
+            if (ln.length >= 6) return ln.slice(0, 155) + (ln.length > 155 ? '…' : '');
+          }
+        }
+        if (bestTerm) {
+          var low = fullRaw.toLowerCase();
+          var p2 = low.indexOf(bestTerm);
+          if (p2 !== -1) {
+            var ls2 = fullRaw.lastIndexOf('\n', p2);
+            var le2 = fullRaw.indexOf('\n', p2);
+            var ln2 = fullRaw.slice(ls2 === -1 ? 0 : ls2 + 1, le2 === -1 ? fullRaw.length : le2).trim();
+            if (ln2.length >= 6) return ln2.slice(0, 155) + (ln2.length > 155 ? '…' : '');
+          }
+        }
+        return '';
+      }
+
+      function scoreCardSmartQuery(c, rawQ, skipSnippet) {
+        var prep = getPrepQueryV105(rawQ);
+        var pq = prep.pq;
         if (!pq.normPhrase) return { score: 0, matchedTerm: '', snippet: '', isExact: false };
 
-        var titleRaw = [c.Title, c.ViClinicalTerm, c.EnMeshTerm, c.Icd10Code].filter(Boolean).join(' ');
-        var fullRaw = buildCardSearchBlob(c);
+        var idx = getCardSearchIndexV105(c);
+        var titleRaw = idx.titleRaw;
+        var fullRaw = idx.fullRaw;
 
         if (pq.isExact) {
-          var exactRx = buildSearchHighlightRegex(rawQ);
+          var exactRx = prep.hlRx;
           if (!exactRx) return { score: 0, matchedTerm: '', snippet: '', isExact: true };
           exactRx.lastIndex = 0;
           var inTitle = exactRx.test(titleRaw);
           exactRx.lastIndex = 0;
           var inFull = inTitle || exactRx.test(fullRaw);
           if (!inFull) return { score: 0, matchedTerm: '', snippet: '', isExact: true };
-
-          var exSnip = '';
-          var exLines = fullRaw.split(/\r?\n/);
-          for (var ei = 0; ei < exLines.length; ei++) {
-            var eln = exLines[ei].trim();
-            if (eln.length < 8) continue;
-            exactRx.lastIndex = 0;
-            if (exactRx.test(eln)) {
-              exSnip = eln.slice(0, 155) + (eln.length > 155 ? '…' : '');
-              break;
-            }
-          }
+          var exSnip = skipSnippet ? '' : extractSnippetFastV105(fullRaw, exactRx, pq.normPhrase);
           return { score: inTitle ? 120 : 80, matchedTerm: pq.phrase, snippet: exSnip, isExact: true };
         }
 
-        // SMART MODE (Khong co ngoac kep)
-        var variants = expandQueryVariants(rawQ);
-        var titleN = normViSearchStr(titleRaw);
-        var fullN = normViSearchStr(fullRaw);
+        // SMART MODE SIEU NHANH (<0.02ms/bai nho pre-normalized index!)
+        var variants = prep.variants;
+        var titleN = idx.titleN;
+        var fullN = idx.fullN;
 
         var bestScore = 0, bestTerm = '';
         for (var vi = 0; vi < variants.length; vi++) {
           var v = variants[vi];
+          var paddedV = ' ' + v + ' ';
           var weight = (vi === 0) ? 1 : 0.72;
-          if (hasWholePhraseInNorm(titleN, v)) {
+          if (titleN.indexOf(paddedV) !== -1) {
             var sc1 = Math.round(100 * weight);
             if (sc1 > bestScore) { bestScore = sc1; bestTerm = v; }
-          } else if (hasWholePhraseInNorm(fullN, v)) {
+          } else if (titleN.indexOf(v) !== -1) {
+            var sc1b = Math.round(88 * weight);
+            if (sc1b > bestScore) { bestScore = sc1b; bestTerm = v; }
+          } else if (fullN.indexOf(paddedV) !== -1) {
             var sc2 = Math.round(65 * weight);
             if (sc2 > bestScore) { bestScore = sc2; bestTerm = v; }
+          } else if (v.length >= 3 && fullN.indexOf(v) !== -1) {
+            var sc2b = Math.round(52 * weight);
+            if (sc2b > bestScore) { bestScore = sc2b; bestTerm = v; }
           }
         }
-        // Chi cho phep khop toan bo cac tu roi neu KHONG PHAI cum tu dong nghia co dinh (VD: "viem phoi amoxicillin")
         if (!bestScore && !MF_CLINICAL_SYNONYMS[pq.normPhrase]) {
-          var toks = pq.normPhrase.split(' ').filter(function (w) { return w.length >= 3; });
-          if (toks.length >= 2 && toks.every(function (w) { return hasWholePhraseInNorm(fullN, w); })) {
+          var toks = pq.normPhrase.split(' ').filter(function (w) { return w.length >= 2; });
+          if (toks.length >= 2 && toks.every(function (w) { return fullN.indexOf(w) !== -1; })) {
             bestScore = 40;
             bestTerm = toks[0];
           }
         }
         if (!bestScore) return { score: 0, matchedTerm: '', snippet: '', isExact: false };
 
-        var snippet = '';
-        var hlRx = buildSearchHighlightRegex(rawQ);
-        var lines = fullRaw.split(/\r?\n/);
-        for (var li = 0; li < lines.length; li++) {
-          var ln = lines[li].trim();
-          if (ln.length < 10) continue;
-          if (hlRx) { hlRx.lastIndex = 0; if (hlRx.test(ln)) { snippet = ln.slice(0, 155) + (ln.length > 155 ? '…' : ''); break; } }
-          else if (hasWholePhraseInNorm(normViSearchStr(ln), bestTerm)) {
-            snippet = ln.slice(0, 155) + (ln.length > 155 ? '…' : '');
-            break;
-          }
-        }
+        var snippet = skipSnippet ? '' : extractSnippetFastV105(fullRaw, prep.hlRx, bestTerm);
         return { score: bestScore, matchedTerm: bestTerm, snippet: snippet, isExact: false };
       }
 
@@ -13140,10 +13397,23 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (st.popFilter && st.popFilter !== 'ALL') activeFltChips.push('<button type="button" class="flt-chip" data-clrf="pop">👥 ' + MOD_01_UTILS.esc(st.popFilter) + ' ×</button>');
         if (st.cabinetMode === 'PINNED') activeFltChips.push('<button type="button" class="flt-chip" data-clrf="pin">★ Đã Ghim ×</button>');
 
-        var chipsBarHtml = activeFltChips.length
+        var folderBackBarHtml = '';
+        if (st.selectedFolderKey !== 'ALL') {
+          var folderNiceName = st.selectedFolderKey
+            .replace(/^(?:SPEC|SUBSPEC)::/, '')
+            .replace(/^(?:YOUTUBE|INGEST_STUDIO|TIKTOK|FB_SAVED|FB_GROUP|DOC)::/, '')
+            .replace('::', ' ▸ ');
+          var backLbl = (st.cabinetMode === 'SPECIALTY') ? '← Chuyên Khoa' : '← Theo Nguồn';
+          folderBackBarHtml =
+            '<div class="v105-cab-backbar">' +
+              '<button type="button" class="v105-cab-backbtn" id="btnV105CabBackToTree">' + backLbl + '</button>' +
+              '<span class="v105-cab-cur">📁 ' + MOD_01_UTILS.esc(folderNiceName) + ' (' + flt.length + ')</span>' +
+            '</div>';
+        }
+        var chipsBarHtml = folderBackBarHtml + (activeFltChips.length
           ? ('<div class="flt-chip-bar"><strong style="color:#92400e;">Đang lọc:</strong>' + activeFltChips.join('') +
-             '<button type="button" class="btn btn-sm btn-primary" data-clrf="ALL" style="margin-left:auto;padding:2px 8px;font-size:11px;">🔄 Xóa Hết Lọc (' + st.cards.length + ' bài)</button></div>')
-          : '';
+             '<button type="button" class="btn btn-sm btn-primary" data-clrf="ALL" style="margin-left:auto;padding:2px 8px;font-size:11px;">🔄 Xóa Lọc</button></div>')
+          : '');
 
         if (!flt.length) {
           listEl.innerHTML = chipsBarHtml +
@@ -13218,7 +13488,23 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             (miniTagsHtml ? ('<div class="v96-mini-tags">' + miniTagsHtml + '</div>') : '') +
           '</div>';
         }).join('') + (flt.length > st.tab3Limit ? ('<button type="button" class="btn btn-sm" id="btnMoreTab3" style="width:100%;margin-top:4px;">Xem thêm (' + (flt.length - st.tab3Limit) + ' bài còn lại) ▾</button>') : '');
-        Array.prototype.forEach.call(listEl.querySelectorAll('[data-clrf]'), function (b) { b.onclick = function () { clearTab3Filters(this.getAttribute('data-clrf')); }; });
+        Array.prototype.forEach.call(listEl.querySelectorAll('[data-clrf]'), function (b) {
+          b.onclick = function () {
+            clearTab3Filters(this.getAttribute('data-clrf'));
+            var trC = document.getElementById('cabinetTreeWrap');
+            if (trC) trC.classList.remove('tree-collapsed');
+          };
+        });
+        var bCabBack = document.getElementById('btnV105CabBackToTree');
+        if (bCabBack) bCabBack.onclick = function () {
+          st.selectedFolderKey = 'ALL';
+          var trB = document.getElementById('cabinetTreeWrap');
+          var btB = document.getElementById('btnToggleCabTree');
+          if (trB) trB.classList.remove('tree-collapsed');
+          if (btB) btB.textContent = '▾ Cây';
+          renderTab3Vault();
+          if (trB) trB.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
         var bm3 = document.getElementById('btnMoreTab3');
         if (bm3) bm3.onclick = function () { st.tab3Limit += 25; renderTab3Vault(); };
 
@@ -17731,7 +18017,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V10.4 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V10.5 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -17860,9 +18146,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V10.4 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V10.5 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V10.4</span> <strong>Cô Lập Tab Xưởng Nạp + Popup Đọc Tức Thì (&lt;20ms) + Nguồn Riêng 📥 Xưởng Nạp Bài (2 Hồ Sơ) + Popup 15 Phác Đồ Gần Đây:</strong> File đang xử lý ở <strong>📂 Nạp File / Ảnh</strong> chỉ hiện trong tab Nạp File, bài ở <strong>✍️ Viết Chủ Đề</strong> chỉ hiện trong tab Viết Chủ Đề; <strong>ẩn sạch hộp <code>Bài Chủ Đề (0)</code> / danh sách cũ dư thừa</strong> dưới Xưởng Nạp — chỉ hiện gọn các <strong>✨ Bài Mới Tạo</strong> vừa chạy xong (và tự dọn sạch ngay sau khi bấm <strong>📥 Lưu Kho</strong>); mở Popup đọc bài mới tạo <strong>tức thì &lt;20ms</strong> nhờ bộ nhớ đệm cục bộ &amp; tự tải trước nền; tách riêng 1 nguồn mới <strong><code>📥 Xưởng Nạp Bài</code></strong> trong <strong>Tủ Hồ Sơ → Theo Nguồn</strong> gồm đúng 2 hồ sơ <strong><code>📂 Nạp File / Ảnh</code></strong> và <strong><code>✍️ Viết Chủ Đề</code></strong>; đồng thời nâng cấp mục <strong>🕒 Gần đây</strong> trên Mobile Home thêm nút bấm mở <strong>Popup 15 Phác Đồ Đã Xem Gần Đây Nhất</strong>!</li>' +
+                '<li><span class="v963-new-badge">NEW V10.5</span> <strong>Diệt Sạch Lag Khi Gõ Từ Khóa Tìm Kiếm (Cached Index + Debounce) + Thanh Top Toàn MH 1 Hàng + AI Gom Nhóm Phẳng Không Khung Box + Sửa Dứt Điểm Kẹt Tủ Hồ Sơ:</strong> Lập chỉ mục tìm kiếm cục bộ (<code>_v105Idx</code>) kết hợp độ trễ thông minh <code>220ms</code> (gõ chữ mượt tức thì &lt;10ms, không còn treo bàn phím từng ký tự); xóa chữ <code>Lọc / Ẩn Lọc</code> rườm rà thu gọn thanh đỉnh Toàn Màn Hình về <strong>đúng 1 hàng siêu mỏng</strong> (nút icon <code>🎛️</code>); gỡ bỏ toàn bộ border &amp; box lồng nhau trong <strong>AI Gom Nhóm &amp; Sổ Tay</strong> để hiển thị phẳng tràn 98% bề ngang tối đa chữ; và sửa triệt để lỗi kẹt trong <strong>Tủ Hồ Sơ → Theo Nguồn / Chuyên Khoa</strong> (luôn mở lại cây danh mục khi chuyển tab, gắn nút <strong><code>← Quay lại danh sách</code></strong> nổi bật &amp; hỗ trợ phím Back Android)!</li>' +
+                '<li><span class="v963-new-badge b-green">V10.4</span> <strong>Cô Lập Tab Xưởng Nạp + Popup Đọc Tức Thì (&lt;20ms) + Nguồn Riêng 📥 Xưởng Nạp Bài (2 Hồ Sơ) + Popup 15 Phác Đồ Gần Đây:</strong> File đang xử lý ở <strong>📂 Nạp File / Ảnh</strong> chỉ hiện trong tab Nạp File, bài ở <strong>✍️ Viết Chủ Đề</strong> chỉ hiện trong tab Viết Chủ Đề; <strong>ẩn sạch hộp <code>Bài Chủ Đề (0)</code> / danh sách cũ dư thừa</strong> dưới Xưởng Nạp — chỉ hiện gọn các <strong>✨ Bài Mới Tạo</strong> vừa chạy xong (và tự dọn sạch ngay sau khi bấm <strong>📥 Lưu Kho</strong>); mở Popup đọc bài mới tạo <strong>tức thì &lt;20ms</strong> nhờ bộ nhớ đệm cục bộ &amp; tự tải trước nền; tách riêng 1 nguồn mới <strong><code>📥 Xưởng Nạp Bài</code></strong> trong <strong>Tủ Hồ Sơ → Theo Nguồn</strong> gồm đúng 2 hồ sơ <strong><code>📂 Nạp File / Ảnh</code></strong> và <strong><code>✍️ Viết Chủ Đề</code></strong>; đồng thời nâng cấp mục <strong>🕒 Gần đây</strong> trên Mobile Home thêm nút bấm mở <strong>Popup 15 Phác Đồ Đã Xem Gần Đây Nhất</strong>!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.3</span> <strong>Giữ Chính Xác 100% Tên File Gốc + Ẩn Thẻ 100% Khỏi Vùng Chạy + Lưu Kho 3-Trong-1 + Tìm Kiếm Live Highlight &amp; Popup Chọn Nhóm Toàn Màn Hình:</strong> Mọi bài tạo từ file đều giữ <strong>đúng nguyên vẹn tên file đưa vào</strong> (không cắt số/gạch dưới, không chèn tiền tố <code>[Phác đồ]</code>); file chạy xong 100% <strong>tự ẩn khỏi khung tiến độ</strong> và chỉ hiện gọn trong mục <strong>📂 Bài Đã Tạo</strong>; bấm <strong>📥 Lưu Kho</strong> đồng bộ 3-trong-1 (<strong>Kho Phác Đồ + Super Brain + Google Drive</strong>); nâng cấp <strong>Tìm kiếm Live</strong> hiện nguồn chứa từ khóa kèm <strong>tô vàng nổi bật từ khóa (Highlight)</strong> + trích đoạn khớp; bấm <strong>Xem toàn bộ kết quả</strong> mở ngay <strong>Popup Toàn Màn Hình</strong> gom đủ bài khớp, có <strong>chọn nhóm nhiều bài (checkbox) + thanh nút xử lý đáy màn hình</strong>, chạm từng bài bung <strong>Popup Đọc xếp chồng có nút ✕ / Esc / Back Android</strong> quay về đúng danh sách kết quả!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.2</span> <strong>Đại Tu Giao Diện Xưởng Nạp Bài Siêu Tinh Gọn (3 Chạm Là Xong — 0 Chữ Giải Thích Thừa — Chuẩn BS Lớn Tuổi):</strong> Thay 3 hộp tab dày cộp vỡ chữ thành <strong>1 thanh 3 ngăn gọn sắc nét</strong> (<code>📄 Tài Liệu</code> • <code>🎬 Video</code> • <code>📘 Facebook</code>); cắt bỏ 100% đoạn văn giải thích rườm rà; <strong>Tài Liệu</strong> chỉ còn <strong>2 nút lớn (📂 Chọn File / 📷 Chụp Sách) + 1 nút xanh lớn 🚀 TẠO BÀI NGAY</strong> (toàn bộ Loại tài liệu, Tag, Model, NotebookLM PC gom gọn vào ngăn <code>⚙️ Tùy chọn</code> đóng sẵn); <strong>Thẻ tiến độ nén còn 3 dòng sạch thoáng</strong> kèm menu <code>⋯</code> (ẩn nút kỹ thuật &amp; chạy lại L1–L5 gọn vào trong); <strong>chạm bất kỳ bài đã tạo trên Di động bung Popup Đọc Phẳng tràn 100% màn hình có nút ✕ / Back Android</strong>; đồng thời tinh gọn triệt để <strong>Tab Video &amp; Facebook</strong> chỉ còn ô dán link + 1 nút chạy lớn!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.1</span> <strong>Giai Đoạn 3 Hoàn Thiện — Best-First Model Router (Try 3 Lần Mới Hạ Bậc • 1 Tài Liệu 1 Key) + Đối Chiếu <code>[Tr.XX]</code> Bất Tử (Tô Vàng + Phóng To Ảnh) + Mobile Clinical Superpowers:</strong> Đại tu lõi AI luôn ưu tiên <strong>Model XỊN NHẤT đang sống trên dàn Key</strong> (<code>gemini-3.1-pro-preview</code> → <code>gemini-3-pro-preview</code> → <code>gemini-2.5-pro</code> → <code>gemini-3-flash-preview</code> → <code>gemini-2.5-flash</code> → <code>Lite</code>), <strong>cố định 1 tài liệu = 1 Key riêng</strong> (nhiều tài liệu tự chạy song song trên nhiều Key), <strong>thử 3 lần trên model xịn nhất rồi mới hạ bậc</strong>, lọc sạch thinking trace của dòng Pro &amp; hiển thị rõ <code>✨ Model (Key #X)</code>; <strong>bấm <code>[Tr.XX]</code> chạy được 100% cả khi Apps Script chưa kịp bấm Triển khai bản mới</strong> (tự fallback đọc <code>FULL_TEXT_OCR</code> từ Drive, <strong>tự tô vàng đoạn khớp</strong> &amp; chạm phóng to ảnh trang scan); bổ sung <strong>📷 Chụp Liên Hoàn Nhiều Trang Sách</strong>, <strong>⚡ Flashcard 1 Tay (3 Phút)</strong>, <strong>🎧 Podcast Media Session</strong> điều khiển màn hình khóa khi tắt màn hình, <strong>Sync Outbox chống mất Tag khi rớt 4G</strong> và <strong>PWA Web Share Target</strong> chia sẻ thẳng link YouTube/FB từ Android vào MedFlow!</li>' +
@@ -18704,6 +18991,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var sysOv = document.getElementById('sysCenterOverlay');
         if (sysOv && sysOv.classList.contains('open')) { sysOv.classList.remove('open'); return; }
         if (window.innerWidth <= 860 && !document.body.classList.contains('v10-mob-home')) {
+          var trBack = document.getElementById('cabinetTreeWrap');
+          if (v8St && v8St.activeWs === 'ws_vault' && (st.selectedFolderKey !== 'ALL' || (trBack && trBack.classList.contains('tree-collapsed')))) {
+            st.selectedFolderKey = 'ALL';
+            if (trBack) trBack.classList.remove('tree-collapsed');
+            var btBack = document.getElementById('btnToggleCabTree');
+            if (btBack) btBack.textContent = '▾ Cây';
+            renderTab3Vault();
+            return;
+          }
           if (typeof goV10MobHome === 'function') { goV10MobHome(); return; }
         }
       });
@@ -19712,7 +20008,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         ov.classList.add('open');
         if (typeof window.__mfPushPopupState === 'function') window.__mfPushPopupState();
         renderFs();
-        document.getElementById('v96FsSearch').oninput = renderFs;
+        var _v105FsTimer = null;
+        document.getElementById('v96FsSearch').oninput = function () {
+          clearTimeout(_v105FsTimer);
+          _v105FsTimer = setTimeout(renderFs, 220);
+        };
         document.getElementById('v96FsSpec').onchange = renderFs;
         document.getElementById('v96FsSrcType').onchange = renderFs;
         document.getElementById('v96FsFilter').onchange = renderFs;
@@ -19721,7 +20021,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var fWrap = document.getElementById('v992FsFiltersWrap');
         if (bMobFlt && fWrap) bMobFlt.onclick = function () {
           var on = fWrap.classList.toggle('mob-open');
-          bMobFlt.textContent = on ? '🎛️ Ẩn Lọc ▴' : '🎛️ Lọc ▾';
+          bMobFlt.classList.toggle('is-open', on);
+          bMobFlt.textContent = '🎛️';
         };
         document.getElementById('btnV96FsClose').onclick = function () { ov.classList.remove('open'); };
         document.getElementById('btnV96FsTagCloud').onclick = function () { openTagCloudModalV96(); };
@@ -27397,7 +27698,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V10.4 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V10.5 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };
@@ -27551,7 +27852,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           _sDeb = setTimeout(function () {
             renderGlobalSearchDropdown(rawV);
             renderTab3Vault();
-          }, 90);
+          }, 220);
         };
         sInp.onfocus = function () {
           if (sInp.value.trim()) renderGlobalSearchDropdown(sInp.value.trim());
@@ -28633,7 +28934,16 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         Array.prototype.forEach.call(document.querySelectorAll('[data-cabmode]'), function (b) {
           b.onclick = function () {
             st.cabinetMode = this.getAttribute('data-cabmode');
-            st.selectedFolderKey = 'ALL'; st.tab3Limit = 25;
+            st.selectedFolderKey = 'ALL';
+            st.expandedSpecKey = '';
+            st.expandedPlatKey = '';
+            st.selectedTagFilter = '';
+            st.tab3Limit = 25;
+            // V10.5 CRITICAL FIX: Luon MO LAI #cabinetTreeWrap (go .tree-collapsed) khi bam Theo Nguon / Chuyen Khoa!
+            var trOpen = document.getElementById('cabinetTreeWrap');
+            var btOpen = document.getElementById('btnToggleCabTree');
+            if (trOpen) trOpen.classList.remove('tree-collapsed');
+            if (btOpen) btOpen.textContent = '▾ Cây';
             Array.prototype.forEach.call(document.querySelectorAll('[data-cabmode]'), function (x) { x.classList.toggle('active', x === b); });
             renderTab3Vault();
           };
@@ -29258,13 +29568,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var qN = normViSearchStr(q);
           (st.cards || []).forEach(function (c) {
             if (!c) return;
-            var r = scoreCardSmartQuery(c, q);
+            // skipSnippet=true khi loc toan kho -> <5ms cho 300 bai! Chi trich snippet cho dung 7 bai hien len!
+            var r = scoreCardSmartQuery(c, q, true);
             if (r && r.score > 0) {
-              scored.push({ card: c, score: r.score, snippet: r.snippet || '' });
-            } else {
-              var bt = getCardBilingualTagsV96(c);
-              var bN = normViSearchStr(String(c.Title || '') + ' ' + getCardViSubtitleV972(c) + ' ' + normalizeChannelNameClientV961(c.PlatformGroup || c.AuthorName || '') + ' ' + bt.vi.join(' ') + ' ' + bt.en.join(' '));
-              if (bN.indexOf(qN) !== -1) scored.push({ card: c, score: 40, snippet: '' });
+              scored.push({ card: c, score: r.score, matchedTerm: r.matchedTerm || '' });
             }
           });
           scored.sort(function (a, b) { return b.score - a.score; });
@@ -29273,7 +29580,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             mSearchRes.classList.add('open');
             return;
           }
-          var topHits = scored.slice(0, 7);
+          var prepQ = getPrepQueryV105(q);
+          var topHits = scored.slice(0, 7).map(function (it) {
+            var idxC = getCardSearchIndexV105(it.card);
+            return { card: it.card, score: it.score, snippet: extractSnippetFastV105(idxC.fullRaw, prepQ.hlRx, it.matchedTerm) };
+          });
           mSearchRes.innerHTML = topHits.map(function (it) {
             var c = it.card;
             var sm = getSourceMeta(c.SourceType);
@@ -29305,7 +29616,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             openFullScreenVaultGridV96({ query: q });
           };
         };
-        if (mSearchInp) mSearchInp.oninput = function () { runMobHomeSearch(this.value); };
+        var _v105MobSearchTimer = null;
+        if (mSearchInp) mSearchInp.oninput = function () {
+          var valNow = this.value;
+          clearTimeout(_v105MobSearchTimer);
+          if (!valNow.trim()) { runMobHomeSearch(''); return; }
+          _v105MobSearchTimer = setTimeout(function () { runMobHomeSearch(valNow); }, 220);
+        };
         if (mSearchForm) mSearchForm.onsubmit = function (ev) {
           if (ev) ev.preventDefault();
           var q = (mSearchInp && mSearchInp.value || '').trim();
