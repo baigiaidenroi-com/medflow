@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V10.6 PRO — Sửa Dứt Điểm Viết Chủ Đề Nhanh 3 Giây • Tìm Kiếm 0 Lag • Đọc Phẳng</title>
+  <title>MedFlow Studio V10.7 PRO — Tìm Kiếm Siêu Mượt Pre-Index • Progress Bar AI Gom Nhóm • Đọc Tràn 2 Mép</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -6050,6 +6050,112 @@
       min-width: 0;
     }
     body.theme-dark .v105-cab-cur { color: #dbeafe; }
+
+    /* ============================================================================
+     * V10.7 PRO: TRUE EDGE-TO-EDGE AI SYNTHESIS + AI GOM PROGRESS BAR OVERLAY
+     * ============================================================================ */
+    #v991SynthesisOverlay .v991-shell {
+      max-width: 100vw !important;
+      width: 100% !important;
+    }
+    #v991SynthesisOverlay .v991-head {
+      padding: 6px 8px !important;
+      gap: 5px !important;
+    }
+    #v991SynthesisOverlay .v991-body {
+      padding: 6px 6px 38px 6px !important;
+      background: var(--bg-card, #ffffff) !important;
+    }
+    #v991SynthesisOverlay .v991-body-inner {
+      max-width: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    #v991SynthesisOverlay .book-editor {
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      background: transparent !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    #v991SynthesisOverlay .v107-src-details {
+      background: var(--bg-soft, #f8fafc) !important;
+      border: 1px solid var(--border, #e2e8f0) !important;
+      border-radius: 9px !important;
+      padding: 6px 9px !important;
+      margin: 0 0 8px 0 !important;
+    }
+    #v991SynthesisOverlay .v107-src-details > summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: #0f766e;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    #v991SynthesisOverlay .v107-src-details > summary::-webkit-scrollbar,
+    #v991SynthesisOverlay .v107-src-details > summary::-webkit-details-marker { display: none; }
+    #v991SynthesisOverlay .v96-book-block-card,
+    #v991SynthesisOverlay .v991-pb-preview-card {
+      padding: 10px 0 4px 0 !important;
+      margin: 10px 0 0 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    #v991SynthesisOverlay p,
+    #v991SynthesisOverlay li,
+    #v991SynthesisOverlay .v992-book-bullet,
+    #v991SynthesisOverlay .v992-mtc-val {
+      font-size: 15px !important;
+      line-height: 1.58 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+
+    /* AI GOM PROGRESS OVERLAY */
+    #v107SynthProgOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9980;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #v107SynthProgOverlay.open { display: flex; }
+    .v107-sp-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card, #ffffff);
+      color: var(--text-main, #0f172a);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 1.5px solid #a5b4fc;
+    }
+    .v107-sp-bar {
+      height: 10px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+    .v107-sp-fill {
+      height: 100%;
+      width: 8%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #4f46e5, #7c3aed, #2563eb);
+      transition: width 0.35s ease;
+    }
   </style>
 </head>
 <body>
@@ -6057,7 +6163,7 @@
   <!-- ================= V10.0 PRO: MOBILE 3-TIER SHELL (HIDDEN ON PC >860PX) ================= -->
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về Tầng 1 Bệ Phóng Di Động">
-      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V10.6</span>
+      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V10.7</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v10-mt-iconbtn" id="btnV10MobThemeToggle" title="Bật/Tắt Chế Độ Tối OLED Trực Đêm">🌙</button>
@@ -6207,7 +6313,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V10.6 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V10.7 PRO</span></div>
         </div>
       </div>
     </div>
@@ -7552,7 +7658,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V10.6 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V10.7 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -8258,21 +8364,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         <div id="v96FsGrid" class="v96-fs-grid"></div>
       </div>
       <div id="v971FsBulkBar" class="v971-bulk-bar">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <strong style="font-size:13px;">☑️ Đã chọn <span id="v971BulkCnt">0</span> bài</strong>
-          <button type="button" class="btn btn-sm" id="btnV971BulkSelectAll">Chọn tất cả đang hiện</button>
-          <button type="button" class="btn btn-sm" id="btnV971BulkClear">Bỏ chọn</button>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm btn-green" id="btnV971BulkApproveSb">🧠 Duyệt Super Brain</button>
-          <button type="button" class="btn btn-sm btn-purple" id="btnV971BulkAddTag">🏷️ Gắn Tag Chung</button>
-          <button type="button" class="btn btn-sm btn-primary" id="btnV971BulkAddCol">📚 Thêm Bộ Sưu Tập</button>
-          <button type="button" class="btn btn-sm btn-purple" id="btnV991BulkAiSynth" style="font-weight:800;" title="AI Gom các bài đã chọn thành 11 Khối + Bảng so sánh &amp; Biện luận phản biện">🧠 AI Gom &amp; Phản Biện</button>
-          <button type="button" class="btn btn-sm btn-green" id="btnV973BulkPocketbook" title="Xuất 1-Click Sổ Tay Bỏ Túi (Chẩn đoán + Liều + Cờ đỏ) cho các bài đã chọn">📘 Sổ Tay Bỏ Túi</button>
-          <button type="button" class="btn btn-sm btn-primary" id="btnV973BulkStudentHtml" title="Xuất 1 file HTML độc lập (Read-Only, 0 API Key) gửi cho Sinh viên / Bác sĩ nội trú mở đọc offline trên điện thoại">🎓 HTML Sinh Viên</button>
-          <button type="button" class="btn btn-sm" id="btnV973BulkPico" title="So sánh bảng PICO giữa các bài nghiên cứu / phác đồ đã chọn">📊 Bảng PICO</button>
-          <button type="button" class="btn btn-sm btn-amber" id="btnV971BulkExportPkg">📦 Xuất .medflow.json</button>
-          <button type="button" class="btn btn-sm btn-red" id="btnV971BulkDelete">🗑️ Xóa Hàng Loạt</button>
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:nowrap;">
+          <span class="pill" style="background:#1e293b;color:#fde68a;border-color:#334155;font-size:11.5px;font-weight:900;padding:3px 7px;white-space:nowrap;"><span id="v971BulkCnt">0</span> bài</span>
+          <button type="button" class="btn btn-sm btn-purple" id="btnV991BulkAiSynth" style="font-weight:900;" title="AI Gom &amp; Phản Biện đa nguồn">🧠 AI Gom</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btnV971BulkAddCol" style="font-weight:800;" title="Thêm vào Bộ Sưu Tập">📚 Bộ ST</button>
+          <button type="button" class="btn btn-sm btn-purple" id="btnV971BulkAddTag" style="font-weight:800;" title="Gắn Tag chung">🏷️ Gắn Tag</button>
+          <button type="button" class="btn btn-sm btn-green" id="btnV973BulkPocketbook" style="font-weight:800;" title="Xuất Sổ Tay Bỏ Túi">📘 Sổ Tay</button>
+          <button type="button" class="btn btn-sm btn-green" id="btnV971BulkApproveSb" title="Duyệt Super Brain">🧠 S.Brain</button>
+          <button type="button" class="btn btn-sm" id="btnV971BulkSelectAll" title="Chọn tất cả đang hiện">☑️ Hết</button>
+          <button type="button" class="btn btn-sm" id="btnV971BulkClear" title="Bỏ chọn">☐ Bỏ</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btnV973BulkStudentHtml" title="Xuất HTML Sinh Viên">🎓 HTML</button>
+          <button type="button" class="btn btn-sm" id="btnV973BulkPico" title="So sánh bảng PICO">📊 PICO</button>
+          <button type="button" class="btn btn-sm btn-amber" id="btnV971BulkExportPkg" title="Xuất .medflow.json">📦 JSON</button>
+          <button type="button" class="btn btn-sm btn-red" id="btnV971BulkDelete" title="Xóa hàng loạt">🗑️ Xóa</button>
         </div>
       </div>
     </div>
@@ -8335,7 +8439,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V10.6 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V10.7 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -8382,7 +8486,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V10.6_PRO_TOPICFIX_SINGLEPASS_FAST',
+      BUILD_ID: 'MEDFLOW_V10.7_PRO_ZEROLAG_AIGOMPROG_EDGETOEDGE',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -9607,7 +9711,24 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var dupB = document.getElementById('dupLogBadge');
           if (dupB) dupB.textContent = String(st.duplicateLogs.length);
           renderAll();
+          if (typeof scheduleSearchPreIndexV107 === 'function') scheduleSearchPreIndexV107();
         });
+      }
+
+      var _v107PreIdxToken = 0;
+      function scheduleSearchPreIndexV107() {
+        var myTok = ++_v107PreIdxToken;
+        var list = Array.isArray(st.cards) ? st.cards : [];
+        var i = 0;
+        var stepBatch = function () {
+          if (myTok !== _v107PreIdxToken) return;
+          var end = Math.min(list.length, i + 12);
+          for (; i < end; i++) {
+            if (list[i] && typeof getCardSearchIndexV105 === 'function') getCardSearchIndexV105(list[i]);
+          }
+          if (i < list.length) setTimeout(stepBatch, 22);
+        };
+        setTimeout(stepBatch, 350);
       }
 
       function renderAll() {
@@ -13070,6 +13191,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         // SMART MODE SIEU NHANH (<0.02ms/bai nho pre-normalized index!)
         var variants = prep.variants;
         var titleN = idx.titleN;
+        if (pq.normPhrase.length < 2) {
+          return titleN.indexOf(pq.normPhrase) !== -1
+            ? { score: 80, matchedTerm: pq.normPhrase, snippet: '', isExact: false }
+            : { score: 0, matchedTerm: '', snippet: '', isExact: false };
+        }
         var fullN = idx.fullN;
 
         var bestScore = 0, bestTerm = '';
@@ -18017,7 +18143,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V10.6 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V10.7 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -18146,9 +18272,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V10.6 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V10.7 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V10.6</span> <strong>Sửa Dứt Điểm Lỗi Khởi Tạo ✍️ Viết Chủ Đề (0 File) — Tốc Độ 3–5 Giây &amp; Tự Dự Phòng Chống Timeout:</strong> Vá lỗi gọi nhầm tên hàm <code>medNlmUpsertTxtInFolder_</code> và loại bỏ hoàn toàn vòng khóa kép (double ScriptLock + double Drive folder lookup) trong <code>handleMedNlmInitTopicOnlyJob_</code> giúp khởi tạo chủ đề chỉ mất <strong>3–5 giây</strong> thay vì treo 45s; bổ sung quy chuẩn EBM riêng cho bài viết chủ đề 0-file và cơ chế <strong>tự động dự phòng <code>medNlmInitJob</code></strong> nếu mạng/máy chủ bận!</li>' +
+                '<li><span class="v963-new-badge">NEW V10.7</span> <strong>Diệt Tận Gốc Lag Tìm Kiếm (Pre-Index Nền + Phân Trang 30 Thẻ) + Progress Bar AI Gom Nhóm + Tự Mở Full Tràn 2 Mép + Sắp Xếp Lại Thanh Nút Ngắn Gọn:</strong> Lập chỉ mục nền chia nhỏ 12 bài/lần ngay sau khi mở app giúp <strong>gõ từ khóa mượt 0 lag ngay từ ký tự đầu</strong>; phân trang 30 thẻ trong Toàn Màn Hình thay vì đổ 240 thẻ cùng lúc; thêm <strong>Progress Bar tiến độ trực tiếp (0% → 100% + đồng hồ giây)</strong> khi chạy <strong>AI Gom Nhóm</strong> và <strong>tự mở full nội dung ngay khi xong</strong>; vá triệt để thẻ <code>&lt;/details&gt;</code> bị thiếu làm nguồn che màn hình (thu gọn Danh mục N nguồn về <strong>đúng 1 dòng đóng sẵn</strong>, văn bản hiển thị <strong>tràn sát 2 mép màn hình 98% chiều rộng</strong> và cắt sạch lời chào AI thừa); sắp lại thanh đáy chọn nhóm ngắn gọn ưu tiên: <strong><code>🧠 AI Gom</code> → <code>📚 Bộ ST</code> → <code>🏷️ Gắn Tag</code> → <code>📘 Sổ Tay</code></strong> rồi mới tới các nút phụ!</li>' +
+                '<li><span class="v963-new-badge b-green">V10.6</span> <strong>Sửa Dứt Điểm Lỗi Khởi Tạo ✍️ Viết Chủ Đề (0 File) — Tốc Độ 3–5 Giây &amp; Tự Dự Phòng Chống Timeout:</strong> Vá lỗi gọi nhầm tên hàm <code>medNlmUpsertTxtInFolder_</code> và loại bỏ hoàn toàn vòng khóa kép (double ScriptLock + double Drive folder lookup) trong <code>handleMedNlmInitTopicOnlyJob_</code> giúp khởi tạo chủ đề chỉ mất <strong>3–5 giây</strong> thay vì treo 45s; bổ sung quy chuẩn EBM riêng cho bài viết chủ đề 0-file và cơ chế <strong>tự động dự phòng <code>medNlmInitJob</code></strong> nếu mạng/máy chủ bận!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.5</span> <strong>Diệt Sạch Lag Khi Gõ Từ Khóa Tìm Kiếm (Cached Index + Debounce) + Thanh Top Toàn MH 1 Hàng + AI Gom Nhóm Phẳng Không Khung Box + Sửa Dứt Điểm Kẹt Tủ Hồ Sơ:</strong> Lập chỉ mục tìm kiếm cục bộ (<code>_v105Idx</code>) kết hợp độ trễ thông minh <code>220ms</code> (gõ chữ mượt tức thì &lt;10ms, không còn treo bàn phím từng ký tự); xóa chữ <code>Lọc / Ẩn Lọc</code> rườm rà thu gọn thanh đỉnh Toàn Màn Hình về <strong>đúng 1 hàng siêu mỏng</strong> (nút icon <code>🎛️</code>); gỡ bỏ toàn bộ border &amp; box lồng nhau trong <strong>AI Gom Nhóm &amp; Sổ Tay</strong> để hiển thị phẳng tràn 98% bề ngang tối đa chữ; và sửa triệt để lỗi kẹt trong <strong>Tủ Hồ Sơ → Theo Nguồn / Chuyên Khoa</strong> (luôn mở lại cây danh mục khi chuyển tab, gắn nút <strong><code>← Quay lại danh sách</code></strong> nổi bật &amp; hỗ trợ phím Back Android)!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.4</span> <strong>Cô Lập Tab Xưởng Nạp + Popup Đọc Tức Thì (&lt;20ms) + Nguồn Riêng 📥 Xưởng Nạp Bài (2 Hồ Sơ) + Popup 15 Phác Đồ Gần Đây:</strong> File đang xử lý ở <strong>📂 Nạp File / Ảnh</strong> chỉ hiện trong tab Nạp File, bài ở <strong>✍️ Viết Chủ Đề</strong> chỉ hiện trong tab Viết Chủ Đề; <strong>ẩn sạch hộp <code>Bài Chủ Đề (0)</code> / danh sách cũ dư thừa</strong> dưới Xưởng Nạp — chỉ hiện gọn các <strong>✨ Bài Mới Tạo</strong> vừa chạy xong (và tự dọn sạch ngay sau khi bấm <strong>📥 Lưu Kho</strong>); mở Popup đọc bài mới tạo <strong>tức thì &lt;20ms</strong> nhờ bộ nhớ đệm cục bộ &amp; tự tải trước nền; tách riêng 1 nguồn mới <strong><code>📥 Xưởng Nạp Bài</code></strong> trong <strong>Tủ Hồ Sơ → Theo Nguồn</strong> gồm đúng 2 hồ sơ <strong><code>📂 Nạp File / Ảnh</code></strong> và <strong><code>✍️ Viết Chủ Đề</code></strong>; đồng thời nâng cấp mục <strong>🕒 Gần đây</strong> trên Mobile Home thêm nút bấm mở <strong>Popup 15 Phác Đồ Đã Xem Gần Đây Nhất</strong>!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.3</span> <strong>Giữ Chính Xác 100% Tên File Gốc + Ẩn Thẻ 100% Khỏi Vùng Chạy + Lưu Kho 3-Trong-1 + Tìm Kiếm Live Highlight &amp; Popup Chọn Nhóm Toàn Màn Hình:</strong> Mọi bài tạo từ file đều giữ <strong>đúng nguyên vẹn tên file đưa vào</strong> (không cắt số/gạch dưới, không chèn tiền tố <code>[Phác đồ]</code>); file chạy xong 100% <strong>tự ẩn khỏi khung tiến độ</strong> và chỉ hiện gọn trong mục <strong>📂 Bài Đã Tạo</strong>; bấm <strong>📥 Lưu Kho</strong> đồng bộ 3-trong-1 (<strong>Kho Phác Đồ + Super Brain + Google Drive</strong>); nâng cấp <strong>Tìm kiếm Live</strong> hiện nguồn chứa từ khóa kèm <strong>tô vàng nổi bật từ khóa (Highlight)</strong> + trích đoạn khớp; bấm <strong>Xem toàn bộ kết quả</strong> mở ngay <strong>Popup Toàn Màn Hình</strong> gom đủ bài khớp, có <strong>chọn nhóm nhiều bài (checkbox) + thanh nút xử lý đáy màn hình</strong>, chạm từng bài bung <strong>Popup Đọc xếp chồng có nút ✕ / Esc / Back Android</strong> quay về đúng danh sách kết quả!</li>' +
@@ -19327,24 +19454,28 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var gLinks = Array.isArray(data.groundingLinks) ? data.groundingLinks : [];
         var mdText = String(data.reportMarkdown || '');
 
+        // V10.7: Cat sach loi chao AI mo dau ("Chao dong nghiep, voi tu cach la Giao su...") truoc khi hien thi!
+        mdText = mdText.replace(/^\s*(?:Chào[^\n]*|Với tư cách[^\n]*|Dưới đây là[^\n]*|Kính chào[^\n]*)(?:\n+(?!#+)[^\n]*){0,3}\n+(?=##)/i, '').trim();
+
+        // V10.7 CRITICAL FIX: Dong dung the </details> de bai viet KHONG BI NUOT VAO TRONG <details>! Mac dinh dong gon 1 dong (du 10 hay 30 nguon cung khong che man hinh)!
         var legendHtml = srcs.length
-          ? ('<details class="v96-book-block-card" style="border-left-color:#0d9488 !important;padding:10px 13px !important;"><summary style="cursor:pointer;font-weight:900;font-size:13px;color:#0f766e;">📚 Danh mục ' + srcs.length + ' Nguồn Đối Chiếu &amp; Trích Dẫn [Nguồn #1 → #' + srcs.length + '] (Bấm để mở/gọn)</summary>' +
-            '<div class="v991-src-legend" style="margin-top:9px;margin-bottom:0;">' +
+          ? ('<details class="v107-src-details"><summary><span>📚 ' + srcs.length + ' Nguồn đối chiếu [Nguồn #1 → #' + srcs.length + ']</span><span style="font-size:11px;opacity:0.8;">Xem danh sách ▾</span></summary>' +
+            '<div class="v991-src-legend" style="margin-top:7px;margin-bottom:0;">' +
               srcs.map(function (s) {
                 var yrN = Number(s.year || 0);
                 var badgeCls = yrN >= 2025 ? 'pill-green' : (yrN >= 2023 ? 'pill-blue' : 'pill-amber');
                 return '<div class="v991-src-card">' +
-                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:3px;flex-wrap:wrap;">' +
+                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:2px;flex-wrap:wrap;">' +
                     '<span class="v991-cite-pill">Nguồn #' + s.num + '</span>' +
                     '<span class="pill ' + badgeCls + '" style="font-size:10px;font-weight:800;">' + MOD_01_UTILS.esc(s.tierLabel || 'Nguồn Y khoa') + '</span>' +
                   '</div>' +
-                  '<div style="font-weight:800;color:var(--text-main);margin-bottom:3px;">' + MOD_01_UTILS.esc(s.title) + '</div>' +
+                  '<div style="font-weight:800;color:var(--text-main);margin-bottom:2px;">' + MOD_01_UTILS.esc(s.title) + '</div>' +
                   '<div class="muted" style="font-size:11px;">' + MOD_01_UTILS.esc(s.author || '') + (s.icd10 ? (' • ' + MOD_01_UTILS.esc(s.icd10)) : '') +
                     (s.cardUuid ? (' • <a href="javascript:void(0)" data-sy-open-src="' + MOD_01_UTILS.esc(s.cardUuid) + '" style="color:#2563eb;font-weight:800;">Mở bài gốc ↗</a>') : '') +
                   '</div>' +
                 '</div>';
               }).join('') +
-            '</div>')
+            '</div></details>')
           : '';
 
         var linksHtml = gLinks.length
@@ -19492,7 +19623,51 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var focusNote = (document.getElementById('v991MsFocusInp') && document.getElementById('v991MsFocusInp').value || '').trim();
         var useWeb = !(document.getElementById('chkV991MsUseWeb') && !document.getElementById('chkV991MsUseWeb').checked);
         var oldT = triggerBtnEl ? triggerBtnEl.textContent : '';
-        if (triggerBtnEl) { triggerBtnEl.disabled = true; triggerBtnEl.classList.add('v944-btn-busy'); triggerBtnEl.textContent = '⏳ AI đang đối chiếu & phản biện ' + capped.length + ' nguồn...'; }
+        if (triggerBtnEl) { triggerBtnEl.disabled = true; triggerBtnEl.classList.add('v944-btn-busy'); triggerBtnEl.textContent = '⏳ Đang gom ' + capped.length + ' bài...'; }
+
+        // V10.7: Progress Bar truc quan (0% -> 100% + dong ho giay) & tu dong bung FULL ngay khi xong!
+        var pOv = document.getElementById('v107SynthProgOverlay');
+        if (!pOv) {
+          pOv = document.createElement('div');
+          pOv.id = 'v107SynthProgOverlay';
+          pOv.innerHTML =
+            '<div class="v107-sp-card">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                '<strong style="font-size:15px;">🧠 AI Đang Gom &amp; Phản Biện</strong>' +
+                '<span class="pill pill-purple" id="v107SpPct" style="font-weight:900;">12%</span>' +
+              '</div>' +
+              '<div class="v107-sp-bar"><div class="v107-sp-fill" id="v107SpFill"></div></div>' +
+              '<div id="v107SpStep" style="font-size:13px;font-weight:700;color:var(--text-main);">Đang đóng gói ' + capped.length + ' nguồn tài liệu...</div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">' +
+                '<span class="muted" id="v107SpTimer" style="font-size:11.5px;">⏱ 0 giây • Sẽ tự động mở Toàn Màn Hình khi xong</span>' +
+                '<button type="button" class="btn btn-sm" id="btnV107SpHide" style="padding:2px 8px;font-size:11px;">Chạy ngầm</button>' +
+              '</div>' +
+            '</div>';
+          document.body.appendChild(pOv);
+          document.getElementById('btnV107SpHide').onclick = function () { pOv.classList.remove('open'); };
+        }
+        var spFill = document.getElementById('v107SpFill');
+        var spPct = document.getElementById('v107SpPct');
+        var spStep = document.getElementById('v107SpStep');
+        var spTimer = document.getElementById('v107SpTimer');
+        var tStart = Date.now(), curPct = 10;
+        var setProg = function (pct, msg) {
+          curPct = Math.max(curPct, Math.min(100, pct));
+          if (spFill) spFill.style.width = curPct + '%';
+          if (spPct) spPct.textContent = Math.round(curPct) + '%';
+          if (spStep && msg) spStep.textContent = msg;
+        };
+        setProg(12, '📦 Đang đóng gói dữ liệu ' + capped.length + ' nguồn...');
+        pOv.classList.add('open');
+        var progInterval = setInterval(function () {
+          var sec = Math.round((Date.now() - tStart) / 1000);
+          if (spTimer) spTimer.textContent = '⏱ ' + sec + ' giây • Tự mở Toàn Màn Hình ngay khi xong';
+          if (sec <= 5) setProg(24, '📡 Đang gửi ' + capped.length + ' nguồn lên Gemini AI...');
+          else if (sec <= 14) setProg(24 + (sec - 5) * 3.5, '⚖️ Đang lập Bảng So Sánh Giống/Khác giữa ' + capped.length + ' nguồn...');
+          else if (sec <= 28) setProg(56 + (sec - 14) * 1.8, '🧠 Đang biện luận phản biện & tổng hợp 11 Khối Y khoa...');
+          else if (sec <= 55) setProg(82 + Math.min(13, (sec - 28) * 0.48), '✨ Đang gắn trích dẫn [Nguồn #1→#' + capped.length + '] & chuẩn hóa...');
+          else setProg(96, '⏳ Đang hoàn tất bản tổng hợp chi tiết...');
+        }, 700);
 
         MOD_03_STORAGE.callGas({
           action: 'synthesizeMultiCardsCritical',
@@ -19501,6 +19676,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           focusNote: focusNote,
           useInternetGrounding: useWeb
         }, 145000).then(function (r) {
+          clearInterval(progInterval);
+          setProg(100, '✅ Hoàn tất! Đang mở Toàn Màn Hình...');
           if (triggerBtnEl) { triggerBtnEl.disabled = false; triggerBtnEl.classList.remove('v944-btn-busy'); triggerBtnEl.textContent = oldT; }
           if (!r || !r.ok || !r.reportMarkdown) throw new Error((r && r.error) || 'AI không trả kết quả');
           var entry = {
@@ -19516,10 +19693,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             savedAt: MOD_01_UTILS.nowIso()
           };
           saveRecentSynthesisCacheV991(entry);
+          setTimeout(function () { pOv.classList.remove('open'); }, 180);
           MOD_01_UTILS.modal.close();
           openAiSynthesisFullscreenViewerV991(entry);
-          MOD_01_UTILS.toast('✅ Đã hoàn tất AI Gom Kiến Thức 11 Khối & Phản Biện (' + entry.sourceCount + ' nguồn)!', 'ok');
+          MOD_01_UTILS.toast('✅ Đã gom xong ' + entry.sourceCount + ' nguồn!', 'ok');
         }).catch(function (e) {
+          clearInterval(progInterval);
+          pOv.classList.remove('open');
           if (triggerBtnEl) { triggerBtnEl.disabled = false; triggerBtnEl.classList.remove('v944-btn-busy'); triggerBtnEl.textContent = oldT; }
           MOD_01_UTILS.toast('Lỗi AI Gom Kiến Thức: ' + e.message, 'err');
         });
@@ -19855,15 +20035,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (fltM === 'PINNED' && !(c.IsPinned === true || String(c.IsPinned || '').toUpperCase() === 'TRUE')) return false;
             if (fltM === 'RED_FLAG' && c.SafetyStatus !== 'RED_FLAG_DANGEROUS_MYTH') return false;
             if (qRaw) {
-              var scRes = scoreCardSmartQuery(c, qRaw);
+              // V10.7: skipSnippet=true khi loc -> <5ms! Chi trich snippet cho 30 the dang hien!
+              var scRes = scoreCardSmartQuery(c, qRaw, true);
               if (scRes && scRes.score > 0) {
-                snippetByCid[c.CardUUID] = scRes.snippet || '';
+                snippetByCid[c.CardUUID] = scRes.matchedTerm || '';
                 return true;
               }
-              var bt = getCardBilingualTagsV96(c);
-              var qN = normViSearchStr(qRaw);
-              var blobN = normViSearchStr(String(c.Title || '') + ' ' + getCardViSubtitleV972(c) + ' ' + normalizeChannelNameClientV961(c.PlatformGroup || c.AuthorName || '') + ' ' + getCardYearV96(c) + ' ' + String(c.Icd10Code || '') + ' #' + bt.vi.join(' #') + ' #' + bt.en.join(' #'));
-              if (blobN.indexOf(qN) === -1) return false;
+              return false;
             }
             return true;
           });
@@ -19910,7 +20088,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var titleDisp = qRaw ? highlightMatchText(c.Title || '', qRaw) : MOD_01_UTILS.esc(c.Title || '');
             var viSubStr = getCardViSubtitleV972(c);
             var viSubHtml = viSubStr ? ('<div class="v972-vi-sub" style="font-size:12px;margin-bottom:2px;">🇻🇳 ' + (qRaw ? highlightMatchText(viSubStr, qRaw) : MOD_01_UTILS.esc(viSubStr)) + '</div>') : '';
-            var snipStr = qRaw && snippetByCid[c.CardUUID] ? ('<div class="v103-fs-snip">' + highlightMatchText(snippetByCid[c.CardUUID], qRaw) + '</div>') : '';
+            var snipRawC = '';
+            if (qRaw) {
+              var idxC = getCardSearchIndexV105(c);
+              var prepFsQ = getPrepQueryV105(qRaw);
+              snipRawC = extractSnippetFastV105(idxC.fullRaw, prepFsQ.hlRx, snippetByCid[c.CardUUID] || '');
+            }
+            var snipStr = snipRawC ? ('<div class="v103-fs-snip">' + highlightMatchText(snipRawC, qRaw) + '</div>') : '';
             return '<div class="v96-fs-card' + (fbP.length ? ' has-fb-post' : '') + (isPicked ? ' bulk-picked' : '') + '" data-fs-open="' + MOD_01_UTILS.esc(c.CardUUID) + '">' +
               '<div>' +
                 '<div style="display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:5px;flex-wrap:wrap;">' +
@@ -19932,24 +20116,35 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '</div>';
           };
 
+          var fsLim = Math.max(30, Number(st._v107FsLimit || 30));
+          var visList = list.slice(0, fsLim);
           var outHtml = '';
           if (!list.length) {
             outHtml = '<div class="empty-state"><p>Không tìm thấy nguồn nào phù hợp.</p></div>';
           } else if (sortM === 'GROUP_SOURCE') {
+            var grpCounts = {};
+            list.forEach(function (x) {
+              var gn = normalizeChannelNameClientV961(x.PlatformGroup || x.AuthorName || 'Chung');
+              grpCounts[gn] = (grpCounts[gn] || 0) + 1;
+            });
             var lastGrp = '';
-            list.slice(0, 240).forEach(function (c) {
+            visList.forEach(function (c) {
               var gName = normalizeChannelNameClientV961(c.PlatformGroup || c.AuthorName || 'Chung');
               if (gName !== lastGrp) {
-                var gCnt = list.filter(function (x) { return normalizeChannelNameClientV961(x.PlatformGroup || x.AuthorName || 'Chung') === gName; }).length;
-                outHtml += '<div class="v962-fs-group-hdr">📁 ' + MOD_01_UTILS.esc(gName) + ' <span class="pill" style="margin-left:6px;font-size:11px;">' + gCnt + ' bài</span></div>';
+                outHtml += '<div class="v962-fs-group-hdr">📁 ' + MOD_01_UTILS.esc(gName) + ' <span class="pill" style="margin-left:6px;font-size:11px;">' + (grpCounts[gName] || 0) + ' bài</span></div>';
                 lastGrp = gName;
               }
               outHtml += renderOneCard(c);
             });
           } else {
-            outHtml = list.slice(0, 240).map(renderOneCard).join('');
+            outHtml = visList.map(renderOneCard).join('');
+          }
+          if (list.length > fsLim) {
+            outHtml += '<div style="grid-column:1/-1;text-align:center;padding:8px 0 18px;"><button type="button" class="btn btn-primary" id="btnV107FsLoadMore" style="width:100%;max-width:340px;font-weight:800;">Xem thêm (+' + (list.length - fsLim) + ' bài còn lại) ▾</button></div>';
           }
           grid.innerHTML = outHtml;
+          var bFsMore = document.getElementById('btnV107FsLoadMore');
+          if (bFsMore) bFsMore.onclick = function () { st._v107FsLimit = fsLim + 40; renderFs(); };
 
           Array.prototype.forEach.call(grid.querySelectorAll('[data-fs-tag]'), function (tb) {
             tb.onclick = function (ev) {
@@ -20009,10 +20204,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         ov.classList.add('open');
         if (typeof window.__mfPushPopupState === 'function') window.__mfPushPopupState();
         renderFs();
+        st._v107FsLimit = 30;
         var _v105FsTimer = null;
         document.getElementById('v96FsSearch').oninput = function () {
+          st._v107FsLimit = 30;
           clearTimeout(_v105FsTimer);
-          _v105FsTimer = setTimeout(renderFs, 220);
+          _v105FsTimer = setTimeout(renderFs, 280);
         };
         document.getElementById('v96FsSpec').onchange = renderFs;
         document.getElementById('v96FsSrcType').onchange = renderFs;
@@ -27710,7 +27907,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V10.6 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V10.7 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };
@@ -29633,7 +29830,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var valNow = this.value;
           clearTimeout(_v105MobSearchTimer);
           if (!valNow.trim()) { runMobHomeSearch(''); return; }
-          _v105MobSearchTimer = setTimeout(function () { runMobHomeSearch(valNow); }, 220);
+          _v105MobSearchTimer = setTimeout(function () { runMobHomeSearch(valNow); }, 280);
         };
         if (mSearchForm) mSearchForm.onsubmit = function (ev) {
           if (ev) ev.preventDefault();

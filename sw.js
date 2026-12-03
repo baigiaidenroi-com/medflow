@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v10-6-pro-topicfix-singlepass-fast';
+const CACHE_NAME = 'medflow-full-v10-7-pro-zerolag-aigomprog-edgetoedge';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
