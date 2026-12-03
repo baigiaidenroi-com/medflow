@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V11.0 PRO — Home 0 Trùng Lặp • Hồ Sơ Ca Đang Khám • Nhảy Nhanh K1–K12 &amp; Hỏi AI Bài Đang Đọc</title>
+  <title>MedFlow Studio V11.1 PRO — Đọc Tràn Viền Toàn App • Truy Xuất Ngược [Nguồn #N • Tr.XX] • 4 Vũ Khí Giường Bệnh Offline</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -6292,6 +6292,223 @@
     }
     .v11-ask-msg.u { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; align-self: flex-end; max-width: 90%; font-weight: 700; }
     .v11-ask-msg.a { background: var(--bg-soft, #f8fafc); border: 1px solid var(--border, #e2e8f0); color: var(--text-main, #0f172a); }
+
+    /* ============================================================================
+     * V11.1 PRO: UNIVERSAL EDGE-TO-EDGE FLAT READING + CLICKABLE CITE-BACK + PHASE 2 TOOLS
+     * ============================================================================ */
+    .v111-cite-btn {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 7px !important;
+      border-radius: 999px !important;
+      margin: 1px 2px !important;
+      background: #ede9fe !important;
+      color: #5b21b6 !important;
+      border: 1px solid #a78bfa !important;
+      font-size: 0.84em !important;
+      font-weight: 800 !important;
+      cursor: pointer !important;
+      vertical-align: baseline;
+      line-height: 1.35;
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+    .v111-cite-btn:active { transform: scale(0.95); background: #5b21b6 !important; color: #ffffff !important; }
+    body.theme-dark .v111-cite-btn { background: #3b0764 !important; color: #e9d5ff !important; border-color: #8b5cf6 !important; }
+
+    .v111-model-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    body.theme-dark .v111-model-pill { background: #172554; color: #93c5fd; border-color: #3b82f6; }
+
+    /* UNIVERSAL EDGE-TO-EDGE FLAT TEXT READING FOR ALL DOCUMENT VIEWERS ON MOBILE (<=860PX) */
+    @media (max-width: 860px) {
+      /* 1. Kho Phác Đồ (#tab3Detail) */
+      body.v99-mob-reader-open #tab3 .split-layout > article#tab3Detail,
+      body.v103-stacked-reader #tab3 .split-layout > article#tab3Detail {
+        padding: 0 7px 86px 7px !important;
+        background: var(--bg-card, #ffffff) !important;
+      }
+      body.v99-mob-reader-open .v99-mob-topbar,
+      body.v103-stacked-reader .v99-mob-topbar {
+        margin: 0 -7px 8px -7px !important;
+        padding: 7px 8px !important;
+      }
+      #tab3Detail .sec-block,
+      #tab3Detail .q15-col,
+      #tab3Detail .v96-book-block-card,
+      #tab3Detail .v992-mtc-item,
+      #nlmBookEditable .v96-book-block-card,
+      #nlmBookEditable .v992-mtc-item,
+      #nightQuickCardViewer .q15-col,
+      #modalBody .sec-block,
+      #modalBody .v96-book-block-card {
+        background: transparent !important;
+        border: none !important;
+        border-top: 1.5px solid #e2e8f0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 11px 0 4px 0 !important;
+        margin: 10px 0 0 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      #tab3Detail .sec-block[style*="dc2626"],
+      #tab3Detail .q15-col.rf {
+        background: rgba(254, 242, 242, 0.55) !important;
+        border-top: 2px solid #ef4444 !important;
+        padding: 10px 6px 6px 6px !important;
+      }
+      body.theme-dark #tab3Detail .sec-block[style*="dc2626"],
+      body.theme-dark #tab3Detail .q15-col.rf {
+        background: rgba(69, 10, 10, 0.45) !important;
+      }
+      body.theme-dark #tab3Detail .sec-block,
+      body.theme-dark #tab3Detail .q15-col,
+      body.theme-dark #nlmBookEditable .v96-book-block-card,
+      body.theme-dark #modalBody .sec-block {
+        border-top-color: #334155 !important;
+      }
+      #tab3Detail .sec-title,
+      #nlmBookEditable .v96-book-block-hdr {
+        border: none !important;
+        border-left: 3.5px solid #2563eb !important;
+        padding: 2px 0 2px 8px !important;
+        margin: 0 0 7px 0 !important;
+        background: transparent !important;
+        font-size: 15.5px !important;
+        font-weight: 900 !important;
+        line-height: 1.35 !important;
+      }
+      #tab3Detail .rich-block,
+      #nlmBookEditable.book-editor {
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        font-size: 15px !important;
+        line-height: 1.58 !important;
+      }
+      body.v102-nlm-reader-open #nlmBookEditable.book-editor {
+        padding: 6px 7px 36px 7px !important;
+      }
+      /* 2. AI Chat Assistant Responses — Full Width Edge-to-Edge */
+      #tab5 .chat-msg.assistant {
+        max-width: 100% !important;
+        width: 100% !important;
+        border: none !important;
+        border-top: 1.5px solid var(--border, #e2e8f0) !important;
+        border-radius: 0 !important;
+        padding: 10px 4px !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      /* 3. Modal Body Full Width */
+      .modal-body {
+        padding: 10px 9px 28px 9px !important;
+      }
+    }
+
+    /* PHASE 2 BEDSIDE WEAPON UI COMPONENTS */
+    .v111-tab-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid var(--border, #e2e8f0);
+      padding-bottom: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .v111-tab-row::-webkit-scrollbar { display: none; }
+    .v111-tab-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong, #cbd5e1);
+      background: var(--bg-soft, #f8fafc);
+      color: var(--text-main, #334155);
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .v111-tab-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .v111-dose-card {
+      padding: 10px 11px;
+      border-radius: 11px;
+      border: 1.5px solid #bfdbfe;
+      background: #f8fbff;
+      margin-bottom: 8px;
+    }
+    body.theme-dark .v111-dose-card { background: #0f172a; border-color: #1e3a8a; }
+    .v111-dose-big {
+      font-size: 17px;
+      font-weight: 900;
+      color: #047857;
+      margin: 4px 0;
+    }
+    body.theme-dark .v111-dose-big { color: #34d399; }
+    .v111-tap-pad {
+      width: 100%;
+      min-height: 118px;
+      border-radius: 16px;
+      border: 2.5px solid #2563eb;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      color: #1e3a8a;
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .v111-tap-pad:active { transform: scale(0.97); background: #bfdbfe; }
+    body.theme-dark .v111-tap-pad { background: #172554; color: #dbeafe; border-color: #60a5fa; }
+    .v111-bro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .v111-bro-box {
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border, #e2e8f0);
+      background: var(--bg-soft, #f8fafc);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .v111-bro-box.is-red { background: #fef2f2; border-color: #fca5a5; }
+    body.theme-dark .v111-bro-box.is-red { background: #450a0a; border-color: #ef4444; }
+    .v111-compat-res {
+      padding: 11px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 9px;
+    }
+    .v111-compat-res.st-ok { background: #ecfdf5; border: 1.5px solid #34d399; color: #065f46; }
+    .v111-compat-res.st-warn { background: #fffbeb; border: 1.5px solid #fbbf24; color: #92400e; }
+    .v111-compat-res.st-bad { background: #fef2f2; border: 1.5px solid #f87171; color: #991b1b; }
   </style>
 </head>
 <body>
@@ -6299,7 +6516,7 @@
   <!-- ================= V10.0 PRO: MOBILE 3-TIER SHELL (HIDDEN ON PC >860PX) ================= -->
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về Tầng 1 Bảng Tác Chiến">
-      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V11.0</span>
+      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V11.1</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v10-mt-iconbtn" id="btnV11MobFontCycle" title="Đổi cỡ chữ 3 nấc (Chuẩn / To / BS Lớn Tuổi)" style="font-size:12px;font-weight:900;">A+</button>
@@ -6352,16 +6569,16 @@
 
     <!-- 6 NÚT TÁC CHIẾN THỰC TẾ — 100% KHÔNG TRÙNG VỚI THANH ĐÁY (Home/Kho/Nạp/Trực/AI)! -->
     <div class="v10-big-grid">
-      <button type="button" class="v10-big-card c-vault" data-v11-act="calc">
+      <button type="button" class="v10-big-card c-vault" data-v11-act="realdose">
         <div class="v10-bc-top"><span class="v10-bc-ic">💊</span><span class="v10-bc-badge" id="v11CalcBadge">Offline</span></div>
-        <div class="v10-bc-title">Tính Liều &amp; Thang Điểm</div>
-        <div class="v10-bc-desc">mg/kg Nhi, dịch truyền, IMCI, eGFR, CURB-65</div>
+        <div class="v10-bc-title">Đổi Liều &amp; Biệt Dược</div>
+        <div class="v10-bc-desc">mg/kg → mL si-rô, gói, ống • tra biệt dược VN</div>
       </button>
 
-      <button type="button" class="v10-big-card c-tools" data-v11-act="night">
-        <div class="v10-bc-top"><span class="v10-bc-ic">🚨</span><span class="v10-bc-badge">&lt;50ms</span></div>
-        <div class="v10-bc-title">Trực Đêm Cấp Cứu</div>
-        <div class="v10-bc-desc">Tra thẻ cấp cứu 15s offline không cần WiFi</div>
+      <button type="button" class="v10-big-card c-tools" data-v11-act="broselow">
+        <div class="v10-bc-top"><span class="v10-bc-ic">🚨</span><span class="v10-bc-badge">10 giây</span></div>
+        <div class="v10-bc-title">Cấp Cứu 10s &amp; Đếm Nhịp</div>
+        <div class="v10-bc-desc">Broselow NKQ/Adrenalin theo kg + Tap IMCI</div>
       </button>
 
       <button type="button" class="v10-big-card c-ingest" data-v11-act="sbar">
@@ -6464,7 +6681,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V11.0 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V11.1 PRO</span></div>
         </div>
       </div>
     </div>
@@ -7026,8 +7243,36 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               data-tip-what="Mở giao diện cấp cứu tối toàn màn hình chạy 100% từ IndexedDB (tra phác đồ ghim &amp; thẻ 15 giây ngay cả khi mất wifi bệnh viện).">🌙 Mở Trực Đêm Offline (&lt;50ms)</button>
           </div>
 
-          <div class="v8-tool-grp-lbl">1. XỬ LÝ TẠI GIƯỜNG BỆNH — 100% OFFLINE (&lt;50MS, KHÔNG CẦN WIFI)</div>
+          <div class="v8-tool-grp-lbl">1. XỬ LÝ TẠI GIƯỜNG BỆNH — 100% OFFLINE (&lt;10MS, TỰ ĐỔ CA KHÁM)</div>
           <div class="v8-tool-grid">
+            <button type="button" class="v8-tool-card" id="btnV111OpenRealDose">
+              <div class="v8-tc-ic">💊</div>
+              <div>
+                <div class="v8-tc-title">Đổi Liều Si-rô / Ống &amp; Biệt Dược <span class="v963-new-badge">NEW</span></div>
+                <div class="v8-tc-sub">Quy đổi mg/kg → mL si-rô, gói, viên, ống + tra ngược biệt dược VN (Augmentin, Zinnat, Klacid...) &amp; trần liều</div>
+              </div>
+            </button>
+            <button type="button" class="v8-tool-card" id="btnV111OpenBroselowTap">
+              <div class="v8-tc-ic">🚨</div>
+              <div>
+                <div class="v8-tc-title">Cấp Cứu 10s (Broselow) &amp; Đếm Nhịp <span class="v963-new-badge">NEW</span></div>
+                <div class="v8-tc-sub">Ống NKQ, Adrenalin CPR/SPV, sốc điện, Midazolam theo kg + chạm màn hình đếm nhịp thở/tim IMCI</div>
+              </div>
+            </button>
+            <button type="button" class="v8-tool-card" id="btnV111OpenZScoreFluids">
+              <div class="v8-tc-ic">🫀</div>
+              <div>
+                <div class="v8-tc-title">Z-Score Tim Nhi &amp; Bù Dịch <span class="v963-new-badge">NEW</span></div>
+                <div class="v8-tc-sub">Tính Z-Score siêu âm tim nhi (Haycock BSA) + dịch 4-2-1, Sốt xuất huyết, DKA &amp; bù Na+ an toàn</div>
+              </div>
+            </button>
+            <button type="button" class="v8-tool-card" id="btnV111OpenIvPreg">
+              <div class="v8-tc-ic">🧪</div>
+              <div>
+                <div class="v8-tc-title">Tương Kỵ IV &amp; Thuốc Thai Kỳ <span class="v963-new-badge">NEW</span></div>
+                <div class="v8-tc-sub">Kiểm tra tương kỵ đường truyền Y-site, dung môi pha chuẩn + an toàn thuốc thai kỳ &amp; cho con bú</div>
+              </div>
+            </button>
             <button type="button" class="v8-tool-card" id="btnOpenClinicalCalc">
               <div class="v8-tc-ic">🩺</div>
               <div>
@@ -7809,7 +8054,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V11.0 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V11.1 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -8590,7 +8835,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V11.0 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V11.1 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -8637,7 +8882,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V11.0_PRO_PHASE1_HOME_PATIENTBAR_ASKCARD_TOPICFIX',
+      BUILD_ID: 'MEDFLOW_V11.1_PRO_PHASE2_BEDSIDE_UNIVERSALFLAT_CITEBACK',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -15067,7 +15312,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var matched = runOffline();
           var b = this, aiBox = document.getElementById('sympAiBox');
           b.disabled = true; b.textContent = '⏳ AI đang tổng hợp CĐPB...';
-          aiBox.innerHTML = '<div class="empty-state"><p>⏳ Đang phân tích triệu chứng &amp; đối chiếu với ' + matched.length + ' bài trong kho...</p></div>';
+          aiBox.innerHTML = '<div class="empty-state"><p>⏳ <strong>' + MOD_01_UTILS.esc(getActiveGeminiModelLabelV996()) + '</strong> đang phân tích triệu chứng &amp; đối chiếu với ' + matched.length + ' bài trong kho...</p></div>';
           MOD_03_STORAGE.callGas({
             action: 'analyzeSymptomsFromVault',
             symptoms: q,
@@ -18359,7 +18604,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V11.0 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V11.1 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -18488,9 +18733,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V11.0 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V11.1 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V11.0</span> <strong>Giai Đoạn 1 — Tái Thiết Kế Mobile Home 0 Trùng Lặp + Thanh Hồ Sơ Ca Đang Khám + Nhảy Nhanh K1–K12 + 💬 Hỏi AI Bài Đang Đọc + Sửa Dứt Điểm Viết Chủ Đề:</strong> Vá triệt để lỗi <code>medNlmUpsertTxtInFolder_</code> ngay từ tầng trình duyệt (tự bắt <code>{ok:false}</code> và chạy dự phòng mượt kể cả khi Apps Script chưa kịp bấm triển khai); bổ sung nút cỡ chữ <strong><code>A+</code> (3 nấc cho BS lớn tuổi)</strong> trên thanh đỉnh; <strong>Mobile Home mới xóa sạch 4 nút trùng với thanh đáy</strong>, thay bằng <strong>Thanh Hồ Sơ Ca Đang Khám</strong> (Tuổi • kg • cm • Creatinin → tự tính <strong>BSA Haycock/Mosteller, BMI, eGFR</strong> &amp; đổ thẳng vào toàn bộ máy tính/phác đồ), lối tắt <strong><code>🕒 15 Gần đây</code> + <code>★ Đã Ghim</code></strong> và <strong>6 nút tác chiến thực tế</strong> (<code>💊 Tính Liều</code> • <code>🚨 Trực Đêm</code> • <code>📋 SBAR/SOAP</code> • <code>🎓 Ôn Thi 1 Tay</code> • <code>🎧 Podcast HD</code> • <code>🧰 Mở Rộng</code>); gom gọn header <strong>Tủ Hồ Sơ</strong> trên Mobile thành 1 hàng trượt ngang; thêm nút <strong><code>📑 K1–12</code> nhảy khối nhanh</strong>, <strong><code>💬 Hỏi AI</code> trực tiếp trên bài đang đọc</strong> và hộp <strong><code>📌 Ghi chú cá nhân</code></strong> ngay đầu mỗi phác đồ!</li>' +
+                '<li><span class="v963-new-badge">NEW V11.1</span> <strong>Giai Đoạn 2 — Đọc Phẳng Tràn Viền Toàn App + Minh Bạch Model Gemini Mọi Nơi + Truy Xuất Ngược <code>[Nguồn #N • Tr.XX]</code> &amp; 4 Vũ Khí Giường Bệnh 100% Offline:</strong> Áp dụng chuẩn đọc <strong>Full Tràn Viền không khung box</strong> cho toàn bộ mọi văn bản trong app (Kho Phác Đồ, Xưởng Nạp Bài, AI Gom, AI Chat, Trực Đêm, 15 Nguồn); luôn hiển thị <strong>tên Model Gemini thật đang chạy</strong> ngay trên Progress Bar AI Gom, đầu bài tổng hợp, Hỏi AI bài đọc, CĐPB &amp; OpenFDA; trong <strong>AI Gom Nhóm</strong> tự động trình bày <strong>gạch đầu dòng thoáng mắt</strong> và biến mọi thẻ <strong><code>📚 Nguồn #N • Tr.XX</code></strong> thành <strong>nút bấm truy xuất ngược</strong> mở thẳng đúng trang gốc OCR/Ảnh hoặc bài phác đồ gốc để kiểm chứng 1 chạm; ra mắt <strong>4 Vũ Khí Giường Bệnh 100% Offline (&lt;10ms)</strong>: (1) <strong>💊 Quy Đổi Liều Thực Tế (mL Si-rô / Gói / Viên / Ống) + Biệt Dược VN</strong>, (2) <strong>🚨 Thẻ Cấp Cứu 10s (Broselow) + Tap Counter nhịp thở/tim IMCI</strong>, (3) <strong>🫀 Z-Score Siêu Âm Tim Nhi (Haycock BSA) &amp; Bù Dịch SXH/DKA/Hạ Na+</strong>, (4) <strong>🧪 Tương Kỵ IV (Y-Site) &amp; Thuốc Thai Kỳ/Cho Con Bú</strong>!</li>' +
+                '<li><span class="v963-new-badge b-green">V11.0</span> <strong>Giai Đoạn 1 — Tái Thiết Kế Mobile Home 0 Trùng Lặp + Thanh Hồ Sơ Ca Đang Khám + Nhảy Nhanh K1–K12 + 💬 Hỏi AI Bài Đang Đọc + Sửa Dứt Điểm Viết Chủ Đề:</strong> Vá triệt để lỗi <code>medNlmUpsertTxtInFolder_</code> ngay từ tầng trình duyệt (tự bắt <code>{ok:false}</code> và chạy dự phòng mượt kể cả khi Apps Script chưa kịp bấm triển khai); bổ sung nút cỡ chữ <strong><code>A+</code> (3 nấc cho BS lớn tuổi)</strong> trên thanh đỉnh; <strong>Mobile Home mới xóa sạch 4 nút trùng với thanh đáy</strong>, thay bằng <strong>Thanh Hồ Sơ Ca Đang Khám</strong> (Tuổi • kg • cm • Creatinin → tự tính <strong>BSA Haycock/Mosteller, BMI, eGFR</strong> &amp; đổ thẳng vào toàn bộ máy tính/phác đồ), lối tắt <strong><code>🕒 15 Gần đây</code> + <code>★ Đã Ghim</code></strong> và <strong>6 nút tác chiến thực tế</strong> (<code>💊 Tính Liều</code> • <code>🚨 Trực Đêm</code> • <code>📋 SBAR/SOAP</code> • <code>🎓 Ôn Thi 1 Tay</code> • <code>🎧 Podcast HD</code> • <code>🧰 Mở Rộng</code>); gom gọn header <strong>Tủ Hồ Sơ</strong> trên Mobile thành 1 hàng trượt ngang; thêm nút <strong><code>📑 K1–12</code> nhảy khối nhanh</strong>, <strong><code>💬 Hỏi AI</code> trực tiếp trên bài đang đọc</strong> và hộp <strong><code>📌 Ghi chú cá nhân</code></strong> ngay đầu mỗi phác đồ!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.7</span> <strong>Diệt Tận Gốc Lag Tìm Kiếm (Pre-Index Nền + Phân Trang 30 Thẻ) + Progress Bar AI Gom Nhóm + Tự Mở Full Tràn 2 Mép + Sắp Xếp Lại Thanh Nút Ngắn Gọn:</strong> Lập chỉ mục nền chia nhỏ 12 bài/lần ngay sau khi mở app giúp <strong>gõ từ khóa mượt 0 lag ngay từ ký tự đầu</strong>; phân trang 30 thẻ trong Toàn Màn Hình thay vì đổ 240 thẻ cùng lúc; thêm <strong>Progress Bar tiến độ trực tiếp (0% → 100% + đồng hồ giây)</strong> khi chạy <strong>AI Gom Nhóm</strong> và <strong>tự mở full nội dung ngay khi xong</strong>; vá triệt để thẻ <code>&lt;/details&gt;</code> bị thiếu làm nguồn che màn hình (thu gọn Danh mục N nguồn về <strong>đúng 1 dòng đóng sẵn</strong>, văn bản hiển thị <strong>tràn sát 2 mép màn hình 98% chiều rộng</strong> và cắt sạch lời chào AI thừa); sắp lại thanh đáy chọn nhóm ngắn gọn ưu tiên: <strong><code>🧠 AI Gom</code> → <code>📚 Bộ ST</code> → <code>🏷️ Gắn Tag</code> → <code>📘 Sổ Tay</code></strong> rồi mới tới các nút phụ!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.6</span> <strong>Sửa Dứt Điểm Lỗi Khởi Tạo ✍️ Viết Chủ Đề (0 File) — Tốc Độ 3–5 Giây &amp; Tự Dự Phòng Chống Timeout:</strong> Vá lỗi gọi nhầm tên hàm <code>medNlmUpsertTxtInFolder_</code> và loại bỏ hoàn toàn vòng khóa kép (double ScriptLock + double Drive folder lookup) trong <code>handleMedNlmInitTopicOnlyJob_</code> giúp khởi tạo chủ đề chỉ mất <strong>3–5 giây</strong> thay vì treo 45s; bổ sung quy chuẩn EBM riêng cho bài viết chủ đề 0-file và cơ chế <strong>tự động dự phòng <code>medNlmInitJob</code></strong> nếu mạng/máy chủ bận!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.5</span> <strong>Diệt Sạch Lag Khi Gõ Từ Khóa Tìm Kiếm (Cached Index + Debounce) + Thanh Top Toàn MH 1 Hàng + AI Gom Nhóm Phẳng Không Khung Box + Sửa Dứt Điểm Kẹt Tủ Hồ Sơ:</strong> Lập chỉ mục tìm kiếm cục bộ (<code>_v105Idx</code>) kết hợp độ trễ thông minh <code>220ms</code> (gõ chữ mượt tức thì &lt;10ms, không còn treo bàn phím từng ký tự); xóa chữ <code>Lọc / Ẩn Lọc</code> rườm rà thu gọn thanh đỉnh Toàn Màn Hình về <strong>đúng 1 hàng siêu mỏng</strong> (nút icon <code>🎛️</code>); gỡ bỏ toàn bộ border &amp; box lồng nhau trong <strong>AI Gom Nhóm &amp; Sổ Tay</strong> để hiển thị phẳng tràn 98% bề ngang tối đa chữ; và sửa triệt để lỗi kẹt trong <strong>Tủ Hồ Sơ → Theo Nguồn / Chuyên Khoa</strong> (luôn mở lại cây danh mục khi chuyển tab, gắn nút <strong><code>← Quay lại danh sách</code></strong> nổi bật &amp; hỗ trợ phím Back Android)!</li>' +
@@ -19704,7 +19950,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '</div></div>')
           : '';
 
-        var renderedMdHtml = legendHtml + '<div class="book-editor" style="padding:0;border:none;background:transparent;">' + nlmMdToBookHtml(mdText) + '</div>' + linksHtml;
+        var renderedMdHtml = legendHtml + '<div class="book-editor" style="padding:0;border:none;background:transparent;">' + nlmMdToBookHtml(mdText, { isSynthesis: true }) + '</div>' + linksHtml;
 
         var ov = document.getElementById('v991SynthesisOverlay');
         var hd = document.getElementById('v991SynthHead');
@@ -19715,6 +19961,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v992-sy-topbar">' +
             '<div class="v992-sy-title-wrap">' +
               '<span class="pill pill-purple" style="font-size:10.5px;font-weight:900;flex-shrink:0;">🧠 ' + srcs.length + ' nguồn</span>' +
+              '<span class="v111-model-pill">✨ ' + MOD_01_UTILS.esc(data.modelUsed || getActiveGeminiModelLabelV996()) + '</span>' +
               '<span class="v992-sy-title-txt" id="v992SyTitleDisp">' + MOD_01_UTILS.esc(titleVal) + '</span>' +
             '</div>' +
             '<div class="v992-sy-icon-bar">' +
@@ -19763,10 +20010,82 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           });
         }
 
+        var openSourceVerificationV111 = function (srcObj, pageStart, pageEnd, snippetHint) {
+          if (!srcObj) return MOD_01_UTILS.toast('Không tìm thấy nguồn tương ứng!', 'warn');
+          var matchedCard = (st.cards || []).find(function (c) { return c && c.CardUUID === srcObj.cardUuid; });
+          var jk = srcObj.sourceUid || (matchedCard && matchedCard.SourceUid) || '';
+          var isDocJob = jk && (String(srcObj.sourceType || (matchedCard && matchedCard.SourceType) || '').toUpperCase().indexOf('NOTEBOOKLM') !== -1 || (nlmSt && nlmSt.jobsIndex && nlmSt.jobsIndex[jk]));
+          if (pageStart > 0 && isDocJob && typeof loadSourcePageIntoModalV995 === 'function') {
+            _v995SrcModalState.snippetHint = snippetHint || '';
+            loadSourcePageIntoModalV995(jk, pageStart, Math.max(pageStart, pageEnd || pageStart));
+            return;
+          }
+          if (srcObj.cardUuid && typeof openCardStackedPopupV103 === 'function') {
+            openCardStackedPopupV103(srcObj.cardUuid, '← AI Gom');
+            if (pageStart > 0) {
+              MOD_01_UTILS.toast('📖 Đang mở Nguồn #' + srcObj.num + ' (Trang ' + pageStart + '): ' + (srcObj.title || ''), 'info');
+            }
+          } else if (srcObj.cardUuid) {
+            ov.classList.remove('open');
+            openExactCardInVaultV962(srcObj.cardUuid);
+          }
+        };
+
         Array.prototype.forEach.call(bd.querySelectorAll('[data-sy-open-src]'), function (a) {
           a.onclick = function () {
-            ov.classList.remove('open');
-            openExactCardInVaultV962(this.getAttribute('data-sy-open-src'));
+            var cid = this.getAttribute('data-sy-open-src');
+            var sObj = srcs.find(function (x) { return x && x.cardUuid === cid; }) || { cardUuid: cid, num: '?' };
+            openSourceVerificationV111(sObj, 0, 0, '');
+          };
+        });
+
+        // V11.1: Bam vao bat ky the [📚 Nguồn #N • Tr.XX] nao de truy xuat nguoc dung trang/bai nguon goc (double check 1 cham)!
+        Array.prototype.forEach.call(bd.querySelectorAll('.v111-cite-btn'), function (cb) {
+          cb.onclick = function (ev) {
+            if (ev) ev.stopPropagation();
+            var rawC = String(this.getAttribute('data-cite-raw') || '');
+            var srcNums = [];
+            var mAll = rawC.match(/#\s*(\d+)/g) || [];
+            mAll.forEach(function (tok) {
+              var n = parseInt(tok.replace(/[^\d]/g, ''), 10);
+              if (n > 0 && srcNums.indexOf(n) === -1) srcNums.push(n);
+            });
+            var mPg = rawC.match(/(?:Tr\.?|Trang|p\.?)\s*(\d+)(?:\s*[-–]\s*(\d+))?/i);
+            var pStart = mPg ? parseInt(mPg[1], 10) : 0;
+            var pEnd = (mPg && mPg[2]) ? Math.min(pStart + 3, parseInt(mPg[2], 10)) : pStart;
+            var parentRow = this.closest('.v992-book-bullet, .v992-mtc-field, p, td');
+            var hintS = parentRow ? String(parentRow.textContent || '').slice(0, 160) : '';
+
+            if (!srcNums.length) return;
+            if (srcNums.length === 1) {
+              var sOne = srcs.find(function (x) { return Number(x.num) === srcNums[0]; });
+              openSourceVerificationV111(sOne, pStart, pEnd, hintS);
+              return;
+            }
+            // Nhieu nguon trong 1 the (VD: Nguồn #1, #3) -> hien bang chon nhanh 1 cham!
+            var pickHtml = srcNums.map(function (sn) {
+              var sIt = srcs.find(function (x) { return Number(x.num) === sn; });
+              if (!sIt) return '';
+              return '<button type="button" class="v104-fresh-row" data-v111-pick-s="' + sn + '" style="width:100%;text-align:left;">' +
+                '<div style="flex:1;min-width:0;">' +
+                  '<div style="font-weight:900;font-size:13px;color:#5b21b6;">📚 Nguồn #' + sn + (pStart ? (' • Trang ' + pStart) : '') + '</div>' +
+                  '<div style="font-weight:800;font-size:13px;margin-top:2px;">' + MOD_01_UTILS.esc(sIt.title || '') + '</div>' +
+                  '<div class="muted" style="font-size:11px;">' + MOD_01_UTILS.esc(sIt.author || '') + '</div>' +
+                '</div>' +
+                '<span class="btn btn-sm btn-primary">Mở ↗</span>' +
+              '</button>';
+            }).join('');
+            MOD_01_UTILS.modal.open('🔎 Chọn Nguồn Để Kiểm Chứng Ngược', pickHtml);
+            setTimeout(function () {
+              Array.prototype.forEach.call(document.querySelectorAll('[data-v111-pick-s]'), function (pb) {
+                pb.onclick = function () {
+                  var sn = Number(this.getAttribute('data-v111-pick-s'));
+                  MOD_01_UTILS.modal.close();
+                  var sTgt = srcs.find(function (x) { return Number(x.num) === sn; });
+                  openSourceVerificationV111(sTgt, pStart, pEnd, hintS);
+                };
+              });
+            }, 30);
           };
         });
 
@@ -19849,9 +20168,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           pOv.id = 'v107SynthProgOverlay';
           pOv.innerHTML =
             '<div class="v107-sp-card">' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
                 '<strong style="font-size:15px;">🧠 AI Đang Gom &amp; Phản Biện</strong>' +
                 '<span class="pill pill-purple" id="v107SpPct" style="font-weight:900;">12%</span>' +
+              '</div>' +
+              '<div style="margin-top:5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                '<span class="v111-model-pill" id="v111SpModelBadge">✨ Model: ...</span>' +
+                '<span class="muted" style="font-size:11px;">(Best-First • Tự thử 3 lần)</span>' +
               '</div>' +
               '<div class="v107-sp-bar"><div class="v107-sp-fill" id="v107SpFill"></div></div>' +
               '<div id="v107SpStep" style="font-size:13px;font-weight:700;color:var(--text-main);">Đang đóng gói ' + capped.length + ' nguồn tài liệu...</div>' +
@@ -19874,7 +20197,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (spPct) spPct.textContent = Math.round(curPct) + '%';
           if (spStep && msg) spStep.textContent = msg;
         };
-        setProg(12, '📦 Đang đóng gói dữ liệu ' + capped.length + ' nguồn...');
+        var activeModelSyn = getActiveGeminiModelLabelV996();
+        var spModEl = document.getElementById('v111SpModelBadge');
+        if (spModEl) spModEl.textContent = '✨ Model: ' + activeModelSyn;
+        setProg(12, '📦 Đang đóng gói ' + capped.length + ' nguồn gửi ' + activeModelSyn + '...');
         pOv.classList.add('open');
         var progInterval = setInterval(function () {
           var sec = Math.round((Date.now() - tStart) / 1000);
@@ -22804,12 +23130,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         var out = [], i = 0, inBlockCard = false, secCounter = 0;
         var closeCard = function () { if (inBlockCard) { out.push('</div>'); inBlockCard = false; } };
+        var isSynthesisMode = Boolean(opts.isSynthesis);
         var fmtInline = function (s) {
           return styleInlineMedicalText(s, false)
             .replace(/__(.+?)__/g, '<strong>$1</strong>')
             .replace(/\[Nguồn:([^\]]+)\]/gi, '<span class="book-cite-pill">📚 Nguồn:$1</span>')
-            .replace(/\[(Nguồn\s*#[^\]]+)\]/gi, '<span class="v991-cite-pill">📚 $1</span>')
+            .replace(/\[(Nguồn\s*#[^\]]+)\]/gi, function (fullM, innerC) {
+              return '<button type="button" class="v991-cite-pill v111-cite-btn" contenteditable="false" data-cite-raw="' + MOD_01_UTILS.esc(innerC) + '" title="Bấm để mở kiểm chứng đúng nguồn &amp; trang gốc">📚 ' + innerC + '</button>';
+            })
             .replace(/\[Tài liệu nguồn không đề cập\]/gi, '<span class="book-missing-pill">⚠️ Tài liệu nguồn không đề cập</span>');
+        };
+        var fmtCellBulletsV111 = function (rawCell) {
+          var s = String(rawCell || '—').trim();
+          if (!isSynthesisMode || s === '—' || s.length < 28) return fmtInline(s);
+          var parts = s.split(/\s*(?:<br\s*\/?>|;\s+(?=[A-ZÀ-Ỹ0-9\[]|[-•*])|\s+•\s+)\s*/i).map(function (p) { return p.replace(/^[-•*]\s*/, '').trim(); }).filter(Boolean);
+          if (parts.length <= 1) return '<div class="v992-book-bullet">' + fmtInline(s) + '</div>';
+          return parts.map(function (p) { return '<div class="v992-book-bullet">' + fmtInline(p) + '</div>'; }).join('');
         };
         var classifyBlockCls = function (h) {
           var low = String(h || '').toLowerCase();
@@ -22868,7 +23204,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                   var fields = hdrs.slice(1).map(function (hLbl, ci) {
                     var val = r[ci + 1] || '—';
                     var fCls = /khác|mâu thuẫn/i.test(hLbl) ? ' f-diff' : (/khuyến nghị|áp dụng|lưu ý/i.test(hLbl) ? ' f-rec' : '');
-                    return '<div class="v992-mtc-field' + fCls + '"><div class="v992-mtc-lbl">' + MOD_01_UTILS.esc(hLbl) + '</div><div>' + fmtInline(val) + '</div></div>';
+                    return '<div class="v992-mtc-field' + fCls + '"><div class="v992-mtc-lbl">' + MOD_01_UTILS.esc(hLbl) + '</div><div>' + fmtCellBulletsV111(val) + '</div></div>';
                   }).join('');
                   return '<div class="v992-mtc-item"><div class="v992-mtc-title">📌 ' + fmtInline(rowTitle) + '</div>' + fields + '</div>';
                 }).join('');
@@ -22903,7 +23239,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           } else if (/^[-•*]\s+/.test(t)) {
             out.push('<div class="v992-book-bullet">' + fmtInline(t.replace(/^[-•*]\s+/, '')) + '</div>');
           } else {
-            out.push('<p>' + fmtInline(t) + '</p>');
+            if (isSynthesisMode && inBlockCard) {
+              out.push('<div class="v992-book-bullet">' + fmtInline(t) + '</div>');
+            } else {
+              out.push('<p>' + fmtInline(t) + '</p>');
+            }
           }
           i++;
         }
@@ -27844,7 +28184,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (!dr) return MOD_01_UTILS.toast('Hãy nhập ít nhất 2 tên thuốc!', 'warn');
           var b = this, box = document.getElementById('drugIntResultBox');
           b.disabled = true; b.textContent = '⏳ Đang kéo nhãn thuốc OpenFDA & kiểm tra tương tác...';
-          box.innerHTML = '<div class="empty-state"><p>⏳ Đang đối chiếu dữ liệu nhãn thuốc FDA &amp; dược lâm sàng...</p></div>';
+          box.innerHTML = '<div class="empty-state"><p>⏳ <strong>' + MOD_01_UTILS.esc(getActiveGeminiModelLabelV996()) + '</strong> đang đối chiếu nhãn thuốc OpenFDA &amp; dược lâm sàng...</p></div>';
           MOD_03_STORAGE.callGas({
             action: 'checkDrugInteractionsClinical',
             drugsText: dr,
@@ -28136,7 +28476,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V11.0 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V11.1 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };
@@ -30597,7 +30937,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             logEl.appendChild(uDiv);
             var aDiv = document.createElement('div');
             aDiv.className = 'v11-ask-msg a';
-            aDiv.textContent = '⏳ Gemini đang đọc bài phác đồ & trả lời...';
+            aDiv.textContent = '⏳ ' + getActiveGeminiModelLabelV996() + ' đang đọc bài phác đồ & trả lời...';
             logEl.appendChild(aDiv);
             logEl.scrollTop = logEl.scrollHeight;
             inpEl.value = '';
@@ -30668,7 +31008,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         Array.prototype.forEach.call(document.querySelectorAll('#v10MobHomeScreen [data-v11-act]'), function (btn) {
           btn.onclick = function () {
             var act = this.getAttribute('data-v11-act');
-            if (act === 'calc') {
+            if (act === 'realdose') {
+              openV111RealDoseConverterModal();
+            } else if (act === 'broselow') {
+              openV111BroselowTapModal();
+            } else if (act === 'calc') {
               openClinicalCalculatorModal();
               setTimeout(function () {
                 var pt = getV11ActivePatient();
@@ -30696,6 +31040,572 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bExExam) bExExam.onclick = function () { enterV10MobTier2('ws_exam'); };
       }
 
+      /* ============================================================================
+       * V11.1 PRO (GIAI ĐOẠN 2): 4 VŨ KHÍ GIƯỜNG BỆNH 100% OFFLINE (<10MS)
+       * 1. Quy đổi liều thực tế (mL si-rô / gói / viên / ống) + Biệt dược VN
+       * 2. Thẻ Cấp Cứu 10s (Digital Broselow) + Tap Counter đếm nhịp thở/tim IMCI
+       * 3. Z-Score Siêu âm tim Nhi (Haycock BSA) + Bù dịch SXH / DKA / Hạ Na+
+       * 4. Tương kỵ đường truyền IV (Y-Site) + An toàn thuốc Thai kỳ / Cho con bú
+       * ============================================================================ */
+
+      var V111_VN_DRUGS_DB = [
+        { gen: 'Paracetamol (Acetaminophen)', brands: 'Hapacol 150/250, Efferalgan, Panadol, Tylenol, Doliprane', cat: 'Hạ sốt – Giảm đau',
+          doseMgKg: 15, minMgKg: 10, maxMgKg: 15, perMode: 'dose', freq: 'mỗi 4–6 giờ (tối đa 4–5 lần/ngày)', maxDailyMg: 4000, maxSingleMg: 1000,
+          forms: [
+            { lbl: 'Si-rô 160mg / 5mL (32mg/mL)', mgPerUnit: 32, unit: 'mL' },
+            { lbl: 'Si-rô 250mg / 5mL (50mg/mL)', mgPerUnit: 50, unit: 'mL' },
+            { lbl: 'Gói bột Hapacol 150mg', mgPerUnit: 150, unit: 'gói' },
+            { lbl: 'Gói bột Hapacol 250mg', mgPerUnit: 250, unit: 'gói' },
+            { lbl: 'Viên nén 500mg', mgPerUnit: 500, unit: 'viên' },
+            { lbl: 'Truyền TM Perfalk/Perfalgan 10mg/mL', mgPerUnit: 10, unit: 'mL (truyền 15p)' }
+          ], note: '⚠️ Không vượt 60–75 mg/kg/ngày ở trẻ em hoặc 4g/ngày ở người lớn (nguy cơ độc gan).' },
+        { gen: 'Ibuprofen', brands: 'Brufen, Sotstop, Nurofen, Gofen', cat: 'Hạ sốt – Kháng viêm',
+          doseMgKg: 10, minMgKg: 5, maxMgKg: 10, perMode: 'dose', freq: 'mỗi 6–8 giờ', maxDailyMg: 2400, maxSingleMg: 400,
+          forms: [
+            { lbl: 'Si-rô 100mg / 5mL (20mg/mL)', mgPerUnit: 20, unit: 'mL' },
+            { lbl: 'Viên 200mg', mgPerUnit: 200, unit: 'viên' },
+            { lbl: 'Viên 400mg', mgPerUnit: 400, unit: 'viên' }
+          ], note: '🚨 CHỐNG CHỈ ĐỊNH tuyệt đối trong Sốt xuất huyết Dengue, trẻ <6 tháng, mất nước nặng, loét dạ dày.' },
+        { gen: 'Amoxicillin + Clavulanic (tính theo Amox)', brands: 'Augmentin, Klamentin, Clamoxyl, Curam', cat: 'Kháng sinh Beta-lactam',
+          doseMgKg: 80, minMgKg: 45, maxMgKg: 90, perMode: 'day', split: 2, freq: 'chia 2 lần/ngày (sáng – chiều)', maxDailyMg: 3000, maxSingleMg: 1000,
+          forms: [
+            { lbl: 'Si-rô Augmentin 457mg/5mL (400mg Amox/5mL = 80mg/mL)', mgPerUnit: 80, unit: 'mL' },
+            { lbl: 'Si-rô Augmentin 600mg/5mL (ES = 120mg Amox/mL)', mgPerUnit: 120, unit: 'mL' },
+            { lbl: 'Gói Augmentin 250mg', mgPerUnit: 250, unit: 'gói' },
+            { lbl: 'Gói Augmentin 500mg', mgPerUnit: 500, unit: 'gói' },
+            { lbl: 'Viên 1g (875/125mg)', mgPerUnit: 875, unit: 'viên' }
+          ], note: 'Liều cao 80–90 mg/kg/ngày dùng cho Viêm tai giữa cấp, Viêm phổi cộng đồng nghi phế cầu kháng. Uống đầu bữa ăn giảm tiêu chảy.' },
+        { gen: 'Amoxicillin đơn chất', brands: 'Clamoxyl, Ospamox, Amoxil', cat: 'Kháng sinh Beta-lactam',
+          doseMgKg: 80, minMgKg: 50, maxMgKg: 90, perMode: 'day', split: 2, freq: 'chia 2–3 lần/ngày', maxDailyMg: 3000, maxSingleMg: 1000,
+          forms: [
+            { lbl: 'Si-rô 250mg / 5mL (50mg/mL)', mgPerUnit: 50, unit: 'mL' },
+            { lbl: 'Gói 250mg', mgPerUnit: 250, unit: 'gói' },
+            { lbl: 'Viên 500mg', mgPerUnit: 500, unit: 'viên' }
+          ], note: 'Lựa chọn bậc 1 Viêm phổi cộng đồng trẻ em ngoại trú & Viêm họng liên cầu (50 mg/kg/ngày × 10 ngày).' },
+        { gen: 'Cefuroxim axetil', brands: 'Zinnat, Zinmax, Cefurovid', cat: 'Kháng sinh Cephalosporin II',
+          doseMgKg: 30, minMgKg: 20, maxMgKg: 30, perMode: 'day', split: 2, freq: 'chia 2 lần/ngày sau ăn', maxDailyMg: 1000, maxSingleMg: 500,
+          forms: [
+            { lbl: 'Hỗn dịch Zinnat 125mg / 5mL (25mg/mL)', mgPerUnit: 25, unit: 'mL' },
+            { lbl: 'Gói Zinnat 125mg', mgPerUnit: 125, unit: 'gói' },
+            { lbl: 'Viên Zinnat 250mg', mgPerUnit: 250, unit: 'viên' },
+            { lbl: 'Viên Zinnat 500mg', mgPerUnit: 500, unit: 'viên' }
+          ], note: 'Uống ngay sau bữa ăn để tăng hấp thu tối đa.' },
+        { gen: 'Cefixim', brands: 'Suprax, Cefixim 100/200, Fixim', cat: 'Kháng sinh Cephalosporin III uống',
+          doseMgKg: 8, minMgKg: 8, maxMgKg: 8, perMode: 'day', split: 1, freq: '1 lần/ngày (hoặc chia 2)', maxDailyMg: 400, maxSingleMg: 400,
+          forms: [
+            { lbl: 'Hỗn dịch 100mg / 5mL (20mg/mL)', mgPerUnit: 20, unit: 'mL' },
+            { lbl: 'Gói 100mg', mgPerUnit: 100, unit: 'gói' },
+            { lbl: 'Viên 200mg', mgPerUnit: 200, unit: 'viên' }
+          ], note: 'Tốt cho nhiễm khuẩn tiết niệu, tiêu chảy xâm nhập; kém nhạy với phế cầu (không ưu tiên viêm phổi).' },
+        { gen: 'Azithromycin', brands: 'Zithromax, Azicine, Zmax', cat: 'Kháng sinh Macrolid',
+          doseMgKg: 10, minMgKg: 10, maxMgKg: 10, perMode: 'day', split: 1, freq: '1 lần/ngày × 3–5 ngày', maxDailyMg: 500, maxSingleMg: 500,
+          forms: [
+            { lbl: 'Hỗn dịch Zithromax 200mg / 5mL (40mg/mL)', mgPerUnit: 40, unit: 'mL' },
+            { lbl: 'Gói 250mg', mgPerUnit: 250, unit: 'gói' },
+            { lbl: 'Viên 500mg', mgPerUnit: 500, unit: 'viên' }
+          ], note: 'Lựa chọn hàng đầu cho viêm phổi không điển hình (Mycoplasma), ho gà. Thận trọng kéo dài QT.' },
+        { gen: 'Clarithromycin', brands: 'Klacid, Claribiotic', cat: 'Kháng sinh Macrolid',
+          doseMgKg: 15, minMgKg: 15, maxMgKg: 15, perMode: 'day', split: 2, freq: 'chia 2 lần/ngày', maxDailyMg: 1000, maxSingleMg: 500,
+          forms: [
+            { lbl: 'Hỗn dịch Klacid 125mg / 5mL (25mg/mL)', mgPerUnit: 25, unit: 'mL' },
+            { lbl: 'Hỗn dịch Klacid 250mg / 5mL (50mg/mL)', mgPerUnit: 50, unit: 'mL' },
+            { lbl: 'Viên Klacid 250mg', mgPerUnit: 250, unit: 'viên' },
+            { lbl: 'Viên Klacid 500mg', mgPerUnit: 500, unit: 'viên' }
+          ], note: '⚠️ Ức chế mạnh CYP3A4 — kiểm tra tương tác Statin, Domperidon, thuốc kéo dài QT.' },
+        { gen: 'Ceftriaxon (IV / IM)', brands: 'Rocephin, Ceftriaxon 1g', cat: 'Kháng sinh Tiêm C3G',
+          doseMgKg: 75, minMgKg: 50, maxMgKg: 100, perMode: 'day', split: 1, freq: '1 lần/ngày (Viêm màng não: 100 mg/kg/ngày chia 2)', maxDailyMg: 4000, maxSingleMg: 2000,
+          forms: [
+            { lbl: 'Lọ 1g pha 10mL (100mg/mL)', mgPerUnit: 100, unit: 'mL' },
+            { lbl: 'Lọ 1g pha 20mL (50mg/mL)', mgPerUnit: 50, unit: 'mL' }
+          ], note: '🚨 CCĐ tuyệt đối ở sơ sinh vàng da tăng Bilirubin tự do & KHÔNG truyền chung đường Calci / Ringer Lactat.' },
+        { gen: 'Vancomycin (Truyền TM chậm)', brands: 'Vancocin, Vancomycin 500mg/1g', cat: 'Kháng sinh MRSA',
+          doseMgKg: 60, minMgKg: 40, maxMgKg: 60, perMode: 'day', split: 4, freq: 'chia 4 lần (mỗi 6h) — truyền chậm ≥60 phút', maxDailyMg: 4000, maxSingleMg: 1500,
+          forms: [
+            { lbl: 'Dung dịch pha loãng chuẩn 5mg/mL', mgPerUnit: 5, unit: 'mL (truyền ≥60–90p)' }
+          ], note: '⚠️ Nồng độ pha ≤5 mg/mL, truyền ≥60 phút tránh Hội chứng người đỏ. Chỉnh liều theo eGFR & theo dõi nồng độ đáy/AUC.' },
+        { gen: 'Prednisolon / Methylprednisolon', brands: 'Medrol 4/16mg, Solu-Medrol 40mg, Prednisolon 5mg', cat: 'Corticoid',
+          doseMgKg: 1, minMgKg: 1, maxMgKg: 2, perMode: 'day', split: 1, freq: 'uống buổi sáng sau ăn (Cơn hen: 1–2 mg/kg/ngày × 3–5 ngày)', maxDailyMg: 60, maxSingleMg: 60,
+          forms: [
+            { lbl: 'Viên Medrol 4mg (tương đương 5mg Pred)', mgPerUnit: 4, unit: 'viên' },
+            { lbl: 'Viên Prednisolon 5mg', mgPerUnit: 5, unit: 'viên' },
+            { lbl: 'Viên Medrol 16mg', mgPerUnit: 16, unit: 'viên' },
+            { lbl: 'Lọ Solu-Medrol 40mg/mL (IV)', mgPerUnit: 40, unit: 'mL' }
+          ], note: 'Dùng ngắn ngày (<5–7 ngày) không cần giảm liều từ từ.' },
+        { gen: 'Dexamethason (Viêm thanh quản / Croup)', brands: 'Dexamethason 0.5mg, 4mg/mL', cat: 'Corticoid',
+          doseMgKg: 0.6, minMgKg: 0.15, maxMgKg: 0.6, perMode: 'dose', freq: '1 liều duy nhất (uống hoặc TB/TM)', maxDailyMg: 16, maxSingleMg: 16,
+          forms: [
+            { lbl: 'Ống tiêm 4mg / 1mL', mgPerUnit: 4, unit: 'mL' },
+            { lbl: 'Viên nén 0.5mg', mgPerUnit: 0.5, unit: 'viên' }
+          ], note: 'Croup (viêm thanh khí phế quản cấp): 0.15–0.6 mg/kg 1 liều duy nhất (tối đa 10–16 mg).' },
+        { gen: 'Ondansetron (Chống nôn)', brands: 'Zofran, Ondansetron 4mg/2mL', cat: 'Chống nôn',
+          doseMgKg: 0.15, minMgKg: 0.15, maxMgKg: 0.15, perMode: 'dose', freq: '1 liều trước bù dịch ORS 15–30p (tối đa 4–8mg)', maxDailyMg: 16, maxSingleMg: 8,
+          forms: [
+            { lbl: 'Ống 4mg / 2mL (2mg/mL)', mgPerUnit: 2, unit: 'mL' },
+            { lbl: 'Viên tan 4mg', mgPerUnit: 4, unit: 'viên' }
+          ], note: '⚠️ Tránh dùng ở bệnh nhân hội chứng QT dài bẩm sinh.' }
+      ];
+
+      var V111_BRAND_LOOKUP = [
+        ['Augmentin / Klamentin / Curam', 'Amoxicillin + Acid Clavulanic', 'Kháng sinh Beta-lactam / Ức chế Beta-lactamase'],
+        ['Zinnat', 'Cefuroxim axetil', 'Cephalosporin thế hệ 2 (uống sau ăn)'],
+        ['Klacid', 'Clarithromycin', 'Macrolid (ức chế CYP3A4)'],
+        ['Zithromax', 'Azithromycin', 'Macrolid (1 lần/ngày × 3–5 ngày)'],
+        ['Hapacol / Efferalgan / Panadol', 'Paracetamol (Acetaminophen)', 'Hạ sốt – Giảm đau (10–15 mg/kg/lần)'],
+        ['Brufen / Sotstop / Nurofen', 'Ibuprofen', 'NSAID (CCĐ trong Sốt xuất huyết!)'],
+        ['Medrol / Solu-Medrol', 'Methylprednisolon', 'Corticoid (4mg = 5mg Prednisolon)'],
+        ['Ventolin', 'Salbutamol (Albuterol)', 'Giãn phế quản SABA (khí dung/xịt)'],
+        ['Pulmicort', 'Budesonid', 'Corticoid hít/khí dung (ICS)'],
+        ['Symbicort', 'Budesonid + Formoterol', 'ICS + LABA (Hen/COPD — cắt & ngừa cơn MART)'],
+        ['Seretide', 'Fluticason + Salmeterol', 'ICS + LABA (Ngừa cơn Hen/COPD)'],
+        ['Singulair', 'Montelukast', 'Kháng thụ thể Leukotrien (4mg / 5mg / 10mg)'],
+        ['Aerius / Clarinex', 'Desloratadin', 'Kháng Histamin H1 thế hệ 2 (không gây buồn ngủ)'],
+        ['Zyrtec', 'Cetirizin', 'Kháng Histamin H1 thế hệ 2'],
+        ['Nexium', 'Esomeprazol', 'PPI ức chế bơm proton (uống trước ăn 30p)'],
+        ['Coversyl', 'Perindopril', 'ƯCMC (ACEi) trị THA & suy tim'],
+        ['Amlor', 'Amlodipin', 'Chẹn kênh Calci (CCB) trị THA'],
+        ['Concor', 'Bisoprolol', 'Chẹn Beta chọn lọc β1 (THA, suy tim, rung nhĩ)'],
+        ['Betaloc ZOK', 'Metoprolol succinat', 'Chẹn Beta chọn lọc β1 phóng thích kéo dài'],
+        ['Lipitor', 'Atorvastatin', 'Statin cường độ cao (tối ưu LDL-C)'],
+        ['Crestor', 'Rosuvastatin', 'Statin cường độ cao'],
+        ['Glucophage', 'Metformin', 'Đầu tay ĐTĐ týp 2 (ngưng nếu eGFR <30)'],
+        ['Forxiga', 'Dapagliflozin', 'SGLT2i (ĐTĐ týp 2, Suy tim HFrEF/HFpEF, CKD)'],
+        ['Jardiance', 'Empagliflozin', 'SGLT2i (ĐTĐ týp 2, Suy tim, CKD)'],
+        ['Plavix', 'Clopidogrel', 'Kháng kết tập tiểu cầu P2Y12'],
+        ['Xarelto', 'Rivaroxaban', 'Kháng đông đường uống DOAC (ức chế Xa)'],
+        ['Eliquis', 'Apixaban', 'Kháng đông đường uống DOAC (ức chế Xa)'],
+        ['Lasix', 'Furosemid', 'Lợi tiểu quai (giảm quá tải dịch, phù phổi)'],
+        ['Aldactone', 'Spironolacton', 'Kháng Aldosteron (giữ Kali — theo dõi K+ & eGFR)'],
+        ['Oresol / Hydrite', 'Dung dịch bù nước điện giải chuẩn áp lực thẩm thấu thấp (245 mOsm/L)', 'Bù nước tiêu chảy cấp (pha ĐÚNG lượng nước trên gói)']
+      ];
+
+      function openV111RealDoseConverterModal() {
+        var pt = getV11ActivePatient();
+        var defW = pt.weightKg > 0 ? String(pt.weightKg) : '12';
+        var h =
+          '<div class="v111-tab-row">' +
+            '<button type="button" class="v111-tab-btn active" id="v111DoseTab1">💊 Đổi Liều mL / Gói / Ống</button>' +
+            '<button type="button" class="v111-tab-btn" id="v111DoseTab2">🔎 Tra Biệt Dược VN ↔ Hoạt Chất</button>' +
+          '</div>' +
+          '<div id="v111DosePane1">' +
+            '<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:7px;margin-bottom:8px;">' +
+              '<div class="field" style="margin:0;"><label style="font-size:11.5px;font-weight:800;">Cân nặng (kg):</label>' +
+                '<input id="v111DoseW" type="number" step="0.5" min="1" max="150" class="input" value="' + MOD_01_UTILS.esc(defW) + '" style="font-weight:900;font-size:15px;"></div>' +
+              '<div class="field" style="margin:0;"><label style="font-size:11.5px;font-weight:800;">Tìm thuốc / biệt dược:</label>' +
+                '<input id="v111DoseQ" type="search" class="input" placeholder="VD: Augmentin, Hapacol, Zinnat..."></div>' +
+            '</div>' +
+            '<select id="v111DoseSel" class="select" style="font-weight:800;margin-bottom:8px;"></select>' +
+            '<div style="display:grid;grid-template-columns:1fr 1.4fr;gap:7px;margin-bottom:9px;">' +
+              '<div class="field" style="margin:0;"><label style="font-size:11.5px;font-weight:800;">Liều chọn (mg/kg):</label>' +
+                '<input id="v111DoseMgKg" type="number" step="0.1" class="input" style="font-weight:800;"></div>' +
+              '<div class="field" style="margin:0;"><label style="font-size:11.5px;font-weight:800;">Dạng bào chế thực tế:</label>' +
+                '<select id="v111DoseForm" class="select"></select></div>' +
+            '</div>' +
+            '<div id="v111DoseOut"></div>' +
+          '</div>' +
+          '<div id="v111DosePane2" style="display:none;">' +
+            '<input id="v111BrandSearch" type="search" class="input" style="margin-bottom:8px;" placeholder="🔍 Gõ tên biệt dược (Zinnat, Concor, Nexium...) hoặc hoạt chất...">' +
+            '<div id="v111BrandList" style="max-height:55dvh;overflow-y:auto;"></div>' +
+          '</div>';
+        MOD_01_UTILS.modal.open('💊 Đổi Liều Thực Tế (mL/Gói/Ống) & Biệt Dược VN (Offline)', h);
+        setTimeout(function () {
+          var selEl = document.getElementById('v111DoseSel');
+          var formEl = document.getElementById('v111DoseForm');
+          var wEl = document.getElementById('v111DoseW');
+          var qEl = document.getElementById('v111DoseQ');
+          var mgEl = document.getElementById('v111DoseMgKg');
+          var outEl = document.getElementById('v111DoseOut');
+
+          var fillDrugOpts = function (qStr) {
+            var qn = normViSearchStr(qStr || '');
+            var list = V111_VN_DRUGS_DB.map(function (d, idx) { return { d: d, idx: idx }; }).filter(function (x) {
+              return !qn || normViSearchStr(x.d.gen + ' ' + x.d.brands + ' ' + x.d.cat).indexOf(qn) !== -1;
+            });
+            selEl.innerHTML = list.map(function (x) {
+              return '<option value="' + x.idx + '">' + MOD_01_UTILS.esc(x.d.gen + ' (' + x.d.brands.split(',')[0] + ')') + '</option>';
+            }).join('');
+            if (list.length) loadSelectedDrug();
+          };
+
+          var loadSelectedDrug = function () {
+            var d = V111_VN_DRUGS_DB[Number(selEl.value || 0)] || V111_VN_DRUGS_DB[0];
+            mgEl.value = String(d.doseMgKg);
+            formEl.innerHTML = d.forms.map(function (f, fi) {
+              return '<option value="' + fi + '">' + MOD_01_UTILS.esc(f.lbl) + '</option>';
+            }).join('');
+            calcNow();
+          };
+
+          var calcNow = function () {
+            var d = V111_VN_DRUGS_DB[Number(selEl.value || 0)] || V111_VN_DRUGS_DB[0];
+            var f = d.forms[Number(formEl.value || 0)] || d.forms[0];
+            var w = Math.max(0.5, parseFloat(wEl.value) || 0);
+            var mgKg = Math.max(0.01, parseFloat(mgEl.value) || d.doseMgKg);
+            var split = d.perMode === 'day' ? (d.split || 2) : 1;
+            var rawTotalDay = d.perMode === 'day' ? (w * mgKg) : (w * mgKg * 4);
+            var rawSingle = d.perMode === 'day' ? (rawTotalDay / split) : (w * mgKg);
+            var cappedSingle = Math.min(rawSingle, d.maxSingleMg || 99999);
+            var cappedDay = Math.min(rawTotalDay, d.maxDailyMg || 99999);
+            var isCapped = rawSingle > (d.maxSingleMg || 99999) || (d.perMode === 'day' && rawTotalDay > (d.maxDailyMg || 99999));
+            var unitsPerDose = cappedSingle / Math.max(0.01, f.mgPerUnit);
+            var dispUnit = unitsPerDose >= 10 ? (Math.round(unitsPerDose * 10) / 10) : (Math.round(unitsPerDose * 100) / 100);
+            var rxCopy = d.gen + ' (' + f.lbl + ') — BN ' + w + ' kg:\n→ ' + dispUnit + ' ' + f.unit + '/lần (' + Math.round(cappedSingle * 10) / 10 + ' mg/lần), ' + d.freq + '.';
+
+            outEl.innerHTML =
+              '<div class="v111-dose-card">' +
+                '<div style="font-size:11.5px;color:#475569;font-weight:700;">' + MOD_01_UTILS.esc(d.cat + ' • Biệt dược: ' + d.brands) + '</div>' +
+                '<div class="v111-dose-big">👉 ' + dispUnit + ' ' + MOD_01_UTILS.esc(f.unit) + ' / lần <span style="font-size:13px;color:#1d4ed8;">(' + (Math.round(cappedSingle * 10) / 10) + ' mg/lần)</span></div>' +
+                '<div style="font-size:13px;font-weight:800;margin-bottom:4px;">🕒 ' + MOD_01_UTILS.esc(d.freq) + (d.perMode === 'day' ? (' • Tổng/ngày: ' + Math.round(cappedDay) + ' mg') : '') + '</div>' +
+                (isCapped ? '<div style="padding:5px 8px;border-radius:7px;background:#fef2f2;border:1px solid #fca5a5;color:#b91c1c;font-size:12px;font-weight:800;margin:5px 0;">🚨 ĐÃ GIỚI HẠN TRẦN AN TOÀN TỐI ĐA (Max ' + (d.maxSingleMg || d.maxDailyMg) + ' mg)!</div>' : '') +
+                '<div style="font-size:12px;color:#334155;margin-top:4px;">' + MOD_01_UTILS.esc(d.note) + '</div>' +
+                '<button type="button" class="btn btn-sm btn-green" id="btnV111CopyRxDose" style="margin-top:8px;width:100%;font-weight:800;">📋 Copy Y Lệnh Dán Toa / Bệnh Án</button>' +
+              '</div>';
+            document.getElementById('btnV111CopyRxDose').onclick = function () {
+              MOD_01_UTILS.copyText(rxCopy, '📋 Đã copy y lệnh liều thực tế!');
+            };
+          };
+
+          var renderBrands = function (qStr) {
+            var qn = normViSearchStr(qStr || '');
+            var bl = V111_BRAND_LOOKUP.filter(function (row) {
+              return !qn || normViSearchStr(row.join(' ')).indexOf(qn) !== -1;
+            });
+            document.getElementById('v111BrandList').innerHTML = bl.length ? bl.map(function (row) {
+              return '<div style="padding:8px 0;border-bottom:1px solid var(--border);">' +
+                '<div style="font-weight:900;font-size:13.5px;color:#1d4ed8;">' + MOD_01_UTILS.esc(row[0]) + '</div>' +
+                '<div style="font-weight:800;font-size:13px;color:#047857;">→ ' + MOD_01_UTILS.esc(row[1]) + '</div>' +
+                '<div class="muted" style="font-size:11.5px;">' + MOD_01_UTILS.esc(row[2]) + '</div>' +
+              '</div>';
+            }).join('') : '<div class="muted" style="padding:12px;text-align:center;">Không thấy thuốc khớp.</div>';
+          };
+
+          selEl.onchange = loadSelectedDrug;
+          formEl.onchange = calcNow;
+          wEl.oninput = calcNow;
+          mgEl.oninput = calcNow;
+          qEl.oninput = function () { fillDrugOpts(this.value); };
+          document.getElementById('v111BrandSearch').oninput = function () { renderBrands(this.value); };
+          document.getElementById('v111DoseTab1').onclick = function () {
+            this.classList.add('active'); document.getElementById('v111DoseTab2').classList.remove('active');
+            document.getElementById('v111DosePane1').style.display = 'block'; document.getElementById('v111DosePane2').style.display = 'none';
+          };
+          document.getElementById('v111DoseTab2').onclick = function () {
+            this.classList.add('active'); document.getElementById('v111DoseTab1').classList.remove('active');
+            document.getElementById('v111DosePane2').style.display = 'block'; document.getElementById('v111DosePane1').style.display = 'none';
+            renderBrands(document.getElementById('v111BrandSearch').value);
+          };
+          fillDrugOpts('');
+        }, 40);
+      }
+
+      function openV111BroselowTapModal() {
+        var pt = getV11ActivePatient();
+        var defW = pt.weightKg > 0 ? String(pt.weightKg) : '14';
+        var defAgeMo = pt.ageVal > 0 ? String(pt.ageUnit === 'mo' ? pt.ageVal : Math.round(pt.ageVal * 12)) : '36';
+        var h =
+          '<div class="v111-tab-row">' +
+            '<button type="button" class="v111-tab-btn active" id="v111BroTab1">🚨 Thẻ Cấp Cứu 10s (Broselow)</button>' +
+            '<button type="button" class="v111-tab-btn" id="v111BroTab2">🫁 Đếm Nhịp Thở / Tim (Tap)</button>' +
+          '</div>' +
+          '<div id="v111BroPane1">' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+              '<strong style="font-size:12.5px;">⚖️ Cân nặng (kg):</strong>' +
+              '<input id="v111BroW" type="number" step="0.5" min="2" max="120" class="input" value="' + MOD_01_UTILS.esc(defW) + '" style="width:74px;font-weight:900;font-size:15px;">' +
+              [4, 8, 12, 16, 20, 30, 50].map(function (w) {
+                return '<button type="button" class="btn btn-sm" data-bro-w="' + w + '" style="padding:3px 7px;font-size:11px;">' + w + 'kg</button>';
+              }).join('') +
+            '</div>' +
+            '<div id="v111BroOut"></div>' +
+          '</div>' +
+          '<div id="v111BroPane2" style="display:none;">' +
+            '<div style="display:flex;align-items:center;gap:7px;margin-bottom:9px;">' +
+              '<strong style="font-size:12.5px;">Tuổi BN (tháng):</strong>' +
+              '<input id="v111TapAgeMo" type="number" min="0" max="1200" class="input" value="' + MOD_01_UTILS.esc(defAgeMo) + '" style="width:85px;font-weight:800;">' +
+              '<button type="button" class="btn btn-sm btn-red" id="btnV111TapReset">↺ Đặt lại</button>' +
+            '</div>' +
+            '<button type="button" class="v111-tap-pad" id="btnV111TapPad">' +
+              '<span style="font-size:28px;" id="v111TapRateBig">CHẠM THEO NHỊP</span>' +
+              '<span style="font-size:12.5px;font-weight:700;" id="v111TapSub">Chạm đều 4+ nhịp liên tiếp để tính lần/phút</span>' +
+            '</button>' +
+            '<div id="v111TapVerdict" style="margin-top:9px;font-size:13px;"></div>' +
+          '</div>';
+        MOD_01_UTILS.modal.open('🚨 Cấp Cứu 10 Giây (Broselow) & Đếm Nhịp IMCI (Offline)', h);
+        setTimeout(function () {
+          var renderBro = function () {
+            var w = Math.max(2, parseFloat(document.getElementById('v111BroW').value) || 14);
+            var estAge = w <= 10 ? (w < 6 ? 0.25 : 1) : (w < 30 ? Math.max(1, (w - 8) / 2) : Math.min(16, w / 3));
+            var ettCuff = w < 4 ? 3.0 : (w < 8 ? 3.5 : (w < 12 ? 4.0 : Math.min(7.5, Math.round(((estAge / 4) + 3.5) * 2) / 2)));
+            var ettUncuff = Math.min(8.0, ettCuff + 0.5);
+            var depthCm = Math.round(ettCuff * 3 * 10) / 10;
+            var blade = w < 6 ? 'Miller 0–1' : (w < 14 ? 'Miller 1 / Mac 1–2' : (w < 26 ? 'Mac 2' : 'Mac 3'));
+            var epiCprMl = Math.min(10, Math.round(w * 0.1 * 10) / 10);
+            var epiAnaMl = Math.min(0.5, Math.round(w * 0.01 * 100) / 100);
+            var defib1 = Math.min(200, Math.round(w * 2));
+            var defib2 = Math.min(360, Math.round(w * 4));
+            var amioMg = Math.min(300, Math.round(w * 5));
+            var midazIv = Math.min(5, Math.round(w * 0.1 * 10) / 10);
+            var midazIm = Math.min(10, Math.round(w * 0.2 * 10) / 10);
+            var gluc10Ml = Math.min(250, Math.round(w * 2));
+            var bolus20 = Math.min(1000, Math.round(w * 20));
+            var band = w < 6 ? '#9ca3af' : (w < 10 ? '#ec4899' : (w < 12 ? '#ef4444' : (w < 15 ? '#a855f7' : (w < 19 ? '#eab308' : (w < 24 ? '#94a3b8' : (w < 30 ? '#3b82f6' : '#22c55e'))))));
+            document.getElementById('v111BroOut').innerHTML =
+              '<div style="padding:6px 10px;border-radius:9px;background:' + band + ';color:#fff;font-weight:900;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,0.4);">🎨 Dải Broselow ước tính • Cân nặng: ' + w + ' kg</div>' +
+              '<div class="v111-bro-grid">' +
+                '<div class="v111-bro-box"><strong>🫁 Nội Khí Quản (NKQ):</strong><br>• Có bóng: <strong>' + ettCuff + '</strong> | Không bóng: <strong>' + ettUncuff + '</strong><br>• Độ sâu: <strong>' + depthCm + ' cm</strong> (mép môi)<br>• Lưỡi đèn: <strong>' + blade + '</strong></div>' +
+                '<div class="v111-bro-box is-red"><strong>💉 Adrenalin Cấp Cứu:</strong><br>• <strong>CPR (IV 1:10.000):</strong> <strong>' + epiCprMl + ' mL</strong> (0.01 mg/kg)<br>• <strong>Sốc phản vệ (TB 1:1.000):</strong> <strong>' + epiAnaMl + ' mL</strong></div>' +
+                '<div class="v111-bro-box is-red"><strong>⚡ Sốc Điện &amp; Loạn Nhịp:</strong><br>• Khử rung lần 1: <strong>' + defib1 + ' J</strong><br>• Lần 2+: <strong>' + defib2 + ' J</strong><br>• Amiodaron: <strong>' + amioMg + ' mg</strong> IV</div>' +
+                '<div class="v111-bro-box"><strong>🧠 Cắt Cơn Co Giật:</strong><br>• Midazolam IV: <strong>' + midazIv + ' mg</strong><br>• Midazolam TB/Mũi: <strong>' + midazIm + ' mg</strong><br>• Hạ đường huyết D10%: <strong>' + gluc10Ml + ' mL</strong></div>' +
+                '<div class="v111-bro-box" style="grid-column:1/-1;"><strong>💧 Bolus Dịch Chống Sốc (NaCl 0.9% / Ringer Lactat):</strong> <strong>' + Math.round(bolus20 / 2) + ' – ' + bolus20 + ' mL</strong> (10–20 mL/kg, đánh giá lại sau mỗi bolus; cẩn trọng 10 mL/kg nếu nghi sốc tim).</div>' +
+              '</div>';
+          };
+          document.getElementById('v111BroW').oninput = renderBro;
+          Array.prototype.forEach.call(document.querySelectorAll('[data-bro-w]'), function (b) {
+            b.onclick = function () { document.getElementById('v111BroW').value = this.getAttribute('data-bro-w'); renderBro(); };
+          });
+          renderBro();
+
+          var taps = [];
+          var resetTap = function () {
+            taps = [];
+            document.getElementById('v111TapRateBig').textContent = 'CHẠM THEO NHỊP';
+            document.getElementById('v111TapSub').textContent = 'Chạm đều 4+ nhịp liên tiếp để tính lần/phút';
+            document.getElementById('v111TapVerdict').innerHTML = '';
+          };
+          document.getElementById('btnV111TapReset').onclick = resetTap;
+          document.getElementById('btnV111TapPad').onclick = function () {
+            var now = Date.now();
+            if (taps.length && now - taps[taps.length - 1] > 4500) taps = [];
+            taps.push(now);
+            if (taps.length > 16) taps.shift();
+            if (taps.length < 2) {
+              document.getElementById('v111TapRateBig').textContent = 'Nhịp #1...';
+              return;
+            }
+            var avgMs = (taps[taps.length - 1] - taps[0]) / (taps.length - 1);
+            var rate = Math.round(60000 / Math.max(120, avgMs));
+            document.getElementById('v111TapRateBig').textContent = rate + ' lần/phút';
+            document.getElementById('v111TapSub').textContent = 'Đã đếm ' + taps.length + ' nhịp • Chạm tiếp để tăng độ chính xác';
+
+            var ageMo = parseFloat(document.getElementById('v111TapAgeMo').value) || 0;
+            var rrCut = ageMo < 2 ? 60 : (ageMo < 12 ? 50 : (ageMo < 60 ? 40 : (ageMo < 144 ? 30 : 20)));
+            var isFast = rate >= rrCut;
+            document.getElementById('v111TapVerdict').innerHTML =
+              '<div class="v111-compat-res ' + (isFast ? 'st-bad' : 'st-ok') + '">' +
+                '<strong>🫁 Đánh giá Nhịp Thở IMCI (' + ageMo + ' tháng — ngưỡng thở nhanh ≥ ' + rrCut + ' l/p):</strong><br>' +
+                (isFast ? ('🚨 <strong>THỞ NHANH (' + rate + ' ≥ ' + rrCut + ' l/p)</strong> — Kiểm tra rút lõm lồng ngực &amp; SpO2 ngay!') : ('✅ <strong>Trong ngưỡng bình thường</strong> nếu đo nhịp thở (' + rate + ' &lt; ' + rrCut + ' l/p).')) +
+              '</div>';
+          };
+
+          document.getElementById('v111BroTab1').onclick = function () {
+            this.classList.add('active'); document.getElementById('v111BroTab2').classList.remove('active');
+            document.getElementById('v111BroPane1').style.display = 'block'; document.getElementById('v111BroPane2').style.display = 'none';
+          };
+          document.getElementById('v111BroTab2').onclick = function () {
+            this.classList.add('active'); document.getElementById('v111BroTab1').classList.remove('active');
+            document.getElementById('v111BroPane2').style.display = 'block'; document.getElementById('v111BroPane1').style.display = 'none';
+          };
+        }, 40);
+      }
+
+      function openV111ZScoreAndFluidsModal() {
+        var pt = getV11ActivePatient();
+        var defW = pt.weightKg > 0 ? String(pt.weightKg) : '14';
+        var defH = pt.heightCm > 0 ? String(pt.heightCm) : '95';
+        // Pettersen et al. (Detroit 2008, Haycock BSA) pediatric echo regression constants: ln(y) = b0 + b1*bsa + b2*bsa^2 + b3*bsa^3, sd = sqrt(mse)
+        var ECHO_STRUCTS = [
+          { key: 'AoV',   lbl: 'Vòng van ĐMC (Aortic Annulus)',    b0: 0.431, b1: 1.563, b2: -0.608, b3: 0.105, sd: 0.095 },
+          { key: 'AoRoot',lbl: 'Xoang Valsalva (Aortic Root)',     b0: 0.722, b1: 1.531, b2: -0.594, b3: 0.104, sd: 0.094 },
+          { key: 'AscAo', lbl: 'ĐMC lên (Ascending Aorta)',        b0: 0.548, b1: 1.612, b2: -0.654, b3: 0.119, sd: 0.105 },
+          { key: 'MPA',   lbl: 'Thân ĐMP (Main Pulmonary Artery)', b0: 0.565, b1: 1.572, b2: -0.631, b3: 0.112, sd: 0.110 },
+          { key: 'LVIDd', lbl: 'Thất trái tâm trương (LVIDd)',     b0: 1.186, b1: 1.552, b2: -0.641, b3: 0.114, sd: 0.088 },
+          { key: 'IVSd',  lbl: 'Vách liên thất tâm trương (IVSd)', b0: -0.491,b1: 1.244, b2: -0.471, b3: 0.082, sd: 0.138 },
+          { key: 'LVPWd', lbl: 'Thành sau thất trái (LVPWd)',      b0: -0.525,b1: 1.318, b2: -0.512, b3: 0.091, sd: 0.135 },
+          { key: 'MV',    lbl: 'Vòng van hai lá (Mitral Valve)',   b0: 0.728, b1: 1.608, b2: -0.684, b3: 0.123, sd: 0.104 },
+          { key: 'TV',    lbl: 'Vòng van ba lá (Tricuspid Valve)', b0: 0.742, b1: 1.621, b2: -0.692, b3: 0.125, sd: 0.112 }
+        ];
+        var h =
+          '<div class="v111-tab-row">' +
+            '<button type="button" class="v111-tab-btn active" id="v111ZfTab1">🫀 Z-Score Siêu Âm Tim Nhi</button>' +
+            '<button type="button" class="v111-tab-btn" id="v111ZfTab2">💧 Bù Dịch SXH / 4-2-1 / Hạ Na+</button>' +
+          '</div>' +
+          '<div id="v111ZfPane1">' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">' +
+              '<div class="field" style="margin:0;"><label style="font-size:11.5px;font-weight:800;">Cân nặng (kg):</label><input id="v111ZsW" type="number" step="0.5" class="input" value="' + MOD_01_UTILS.esc(defW) + '"></div>' +
+              '<div class="field" style="margin:0;"><label style="font-size:11.5px;font-weight:800;">Chiều cao (cm):</label><input id="v111ZsH" type="number" step="0.5" class="input" value="' + MOD_01_UTILS.esc(defH) + '"></div>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:1.5fr 1fr;gap:7px;margin-bottom:8px;">' +
+              '<div class="field" style="margin:0;"><label style="font-size:11.5px;font-weight:800;">Cấu trúc đo trên Siêu âm:</label>' +
+                '<select id="v111ZsStruct" class="select">' + ECHO_STRUCTS.map(function (s, i) { return '<option value="' + i + '">' + MOD_01_UTILS.esc(s.lbl) + '</option>'; }).join('') + '</select></div>' +
+              '<div class="field" style="margin:0;"><label style="font-size:11.5px;font-weight:800;">Kích thước đo (mm):</label><input id="v111ZsMm" type="number" step="0.5" class="input" value="14" style="font-weight:900;"></div>' +
+            '</div>' +
+            '<div id="v111ZsOut"></div>' +
+          '</div>' +
+          '<div id="v111ZfPane2" style="display:none;">' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">' +
+              '<div class="field" style="margin:0;"><label style="font-size:11.5px;font-weight:800;">Cân nặng (kg):</label><input id="v111FlW" type="number" step="0.5" class="input" value="' + MOD_01_UTILS.esc(defW) + '"></div>' +
+              '<div class="field" style="margin:0;"><label style="font-size:11.5px;font-weight:800;">Na+ máu hiện tại (mmol/L):</label><input id="v111FlNa" type="number" step="1" class="input" value="122"></div>' +
+            '</div>' +
+            '<div id="v111FlOut"></div>' +
+          '</div>';
+        MOD_01_UTILS.modal.open('🫀 Z-Score Siêu Âm Tim Nhi & 💧 Bù Dịch Thực Chiến (Offline)', h);
+        setTimeout(function () {
+          var calcZ = function () {
+            var w = Math.max(1, parseFloat(document.getElementById('v111ZsW').value) || 14);
+            var ht = Math.max(30, parseFloat(document.getElementById('v111ZsH').value) || 95);
+            var mm = Math.max(1, parseFloat(document.getElementById('v111ZsMm').value) || 14);
+            var bsa = 0.024265 * Math.pow(ht, 0.3964) * Math.pow(w, 0.5378);
+            var stObj = ECHO_STRUCTS[Number(document.getElementById('v111ZsStruct').value || 0)] || ECHO_STRUCTS[0];
+            var cm = mm / 10;
+            var predLn = stObj.b0 + stObj.b1 * bsa + stObj.b2 * bsa * bsa + stObj.b3 * bsa * bsa * bsa;
+            var predMm = Math.exp(predLn) * 10;
+            var z = (Math.log(cm) - predLn) / stObj.sd;
+            var zRound = Math.round(z * 100) / 100;
+            var stCls = (z >= -2 && z <= 2) ? 'st-ok' : (Math.abs(z) <= 3 ? 'st-warn' : 'st-bad');
+            var interp = (z >= -2 && z <= 2) ? '✅ BÌNH THƯỜNG (−2.0 đến +2.0)' : (z > 4 ? '🚨 GIÃN NẶNG (Z > +4.0)' : (z > 3 ? '⚠️ GIÃN VỪA (+3.0 đến +4.0)' : (z > 2 ? '⚠️ GIÃN NHẸ (+2.0 đến +3.0)' : '🚨 THIỂU SẢN / NHỎ (Z < −2.0)')));
+            document.getElementById('v111ZsOut').innerHTML =
+              '<div class="v111-compat-res ' + stCls + '">' +
+                '<div style="font-size:12px;">📐 <strong>BSA Haycock:</strong> ' + (Math.round(bsa * 100) / 100) + ' m² • <strong>Giá trị chuẩn kỳ vọng (Z=0):</strong> ' + (Math.round(predMm * 10) / 10) + ' mm</div>' +
+                '<div style="font-size:20px;font-weight:900;margin:5px 0;">Z-Score = ' + (zRound > 0 ? '+' : '') + zRound + '</div>' +
+                '<div style="font-weight:800;">' + interp + '</div>' +
+                '<div class="muted" style="font-size:11px;margin-top:4px;">Tham chiếu mô hình hồi quy Detroit (Haycock BSA) — hỗ trợ tham khảo nhanh tại phòng siêu âm tim nhi.</div>' +
+              '</div>';
+          };
+
+          var calcFl = function () {
+            var w = Math.max(1, parseFloat(document.getElementById('v111FlW').value) || 14);
+            var na = parseFloat(document.getElementById('v111FlNa').value) || 135;
+            var mDay = w <= 10 ? (w * 100) : (w <= 20 ? (1000 + (w - 10) * 50) : (1500 + (w - 20) * 20));
+            var mHr = Math.round((mDay / 24) * 10) / 10;
+            var tbw = w * 0.6;
+            // Adrogue-Madias: delta Na per 1L NaCl 3% (513 mmol/L) = (513 - Na) / (TBW + 1)
+            var dNaPerL = (513 - na) / (tbw + 1);
+            var mlNa3For6 = dNaPerL > 0 ? Math.round((6 / dNaPerL) * 1000) : 0;
+            document.getElementById('v111FlOut').innerHTML =
+              '<div class="v111-dose-card">' +
+                '<strong>1. Dịch Duy Trì Holliday-Segar (4–2–1):</strong>' +
+                '<div class="v111-dose-big">' + mHr + ' mL/giờ <span style="font-size:13px;color:#1d4ed8;">(' + Math.round(mDay) + ' mL / 24h)</span></div>' +
+              '</div>' +
+              '<div class="v111-dose-card">' +
+                '<strong>2. Phác Đồ Dịch Sốt Xuất Huyết Dengue (BN ' + w + ' kg):</strong><br>' +
+                '• Dấu hiệu cảnh báo (6–7 mL/kg/h × 1–2h): <strong>' + Math.round(w * 6) + '–' + Math.round(w * 7) + ' mL/giờ</strong><br>' +
+                '• Giảm dần 5 → 3 → 1.5 mL/kg/h: <strong>' + Math.round(w * 5) + ' → ' + Math.round(w * 3) + ' → ' + Math.round(w * 1.5) + ' mL/giờ</strong><br>' +
+                '• Sốc SXH (Bolus 15–20 mL/kg/1h): <strong>' + Math.round(w * 15) + '–' + Math.round(w * 20) + ' mL/giờ</strong>' +
+              '</div>' +
+              '<div class="v111-compat-res ' + (na < 130 ? 'st-bad' : 'st-ok') + '">' +
+                '<strong>3. Bù Hạ Natri Máu An Toàn (Adrogue-Madias • Na+ = ' + na + ' mmol/L):</strong><br>' +
+                (na < 130
+                  ? ('• 1 lít NaCl 3% làm tăng ~<strong>' + (Math.round(dNaPerL * 10) / 10) + ' mmol/L</strong>.<br>• Để nâng tối đa <strong>+6 mmol/L trong 24h</strong>: truyền tổng ~<strong>' + mlNa3For6 + ' mL NaCl 3%</strong> (~<strong>' + Math.round(mlNa3For6 / 24) + ' mL/giờ</strong>).<br>🚨 <strong>TRẦN AN TOÀN:</strong> KHÔNG nâng quá <strong>8 mmol/L/24h</strong> (tránh hủy myelin cầu não)!')
+                  : '✅ Na+ hiện ≥ 130 mmol/L — theo dõi điện giải đồ định kỳ.') +
+              '</div>';
+          };
+
+          ['v111ZsW', 'v111ZsH', 'v111ZsStruct', 'v111ZsMm'].forEach(function (id) { document.getElementById(id).oninput = document.getElementById(id).onchange = calcZ; });
+          ['v111FlW', 'v111FlNa'].forEach(function (id) { document.getElementById(id).oninput = calcFl; });
+          document.getElementById('v111ZfTab1').onclick = function () {
+            this.classList.add('active'); document.getElementById('v111ZfTab2').classList.remove('active');
+            document.getElementById('v111ZfPane1').style.display = 'block'; document.getElementById('v111ZfPane2').style.display = 'none';
+          };
+          document.getElementById('v111ZfTab2').onclick = function () {
+            this.classList.add('active'); document.getElementById('v111ZfTab1').classList.remove('active');
+            document.getElementById('v111ZfPane2').style.display = 'block'; document.getElementById('v111ZfPane1').style.display = 'none';
+            calcFl();
+          };
+          calcZ();
+        }, 40);
+      }
+
+      function openV111IvCompatPregnancyModal() {
+        var IV_PAIRS = [
+          { a: 'Ceftriaxon', b: 'Ringer Lactat / Dung dịch có Calci', st: 'bad', msg: '🚨 TƯƠNG KỴ TUYỆT ĐỐI: Tạo tủa muối Ceftriaxon-Calci gây tắc mạch phổi & thận (tử vong ở sơ sinh!). Dùng 2 đường truyền riêng biệt hoàn toàn hoặc tráng ống kỹ ở người lớn.' },
+          { a: 'Vancomycin', b: 'Piperacillin-Tazobactam (Tazocin)', st: 'bad', msg: '🚨 TƯƠNG KỴ VẬT LÝ + TĂNG ĐỘC THẬN: Gây đục/kết tủa đường truyền và tăng gấp đôi nguy cơ tổn thương thận cấp (AKI). Truyền 2 đường riêng & cân nhắc đổi sang Cefepim/Meropenem.' },
+          { a: 'Furosemid (Lasix)', b: 'Midazolam / Dopamin / Dobutamin / Gentamicin', st: 'bad', msg: '🚨 TƯƠNG KỴ Y-SITE: Furosemid có pH kiềm mạnh (~9), gây kết tủa tức thì khi gặp dung dịch acid (vận mạch, Midazolam, Aminoglycosid). Tuyệt đối không chung chạc ba!' },
+          { a: 'Phenytoin', b: 'Glucose 5% (D5W)', st: 'bad', msg: '🚨 KẾT TỦA NGAY LẬP TỨC: Phenytoin CHỈ pha với NaCl 0.9% và tráng đường truyền bằng NaCl 0.9% trước/sau khi tiêm.' },
+          { a: 'Amphotericin B', b: 'NaCl 0.9% / Ringer Lactat', st: 'bad', msg: '🚨 KẾT TỦA: Amphotericin B CHỈ pha trong Glucose 5% (D5W), không pha với dung dịch có điện giải.' },
+          { a: 'Gentamicin / Amikacin', b: 'Beta-lactam (Ampicillin / Cefotaxim / Meropenem)', st: 'warn', msg: '⚠️ BẤT HOẠT HÓA HỌC nếu trộn chung 1 bơm tiêm/chai dịch. Phải truyền tách thời điểm hoặc tráng dây truyền giữa 2 thuốc.' },
+          { a: 'Noradrenalin / Adrenalin', b: 'Natri Bicarbonat 8.4%', st: 'bad', msg: '🚨 BẤT HOẠT VẬN MẠCH: Môi trường kiềm mạnh của Bicarbonat phá hủy nhanh Catecholamin. Truyền 2 lòng tĩnh mạch trung tâm riêng.' },
+          { a: 'Meropenem', b: 'Acyclovir / Amphotericin B / Diazepam', st: 'bad', msg: '🚨 TƯƠNG KỴ Y-SITE: Không chạy chung chạc ba.' },
+          { a: 'Ceftriaxon / Cefotaxim', b: 'NaCl 0.9% hoặc Glucose 5%', st: 'ok', msg: '✅ TƯƠNG HỢP TỐT: Dung môi pha chuẩn an toàn (không chứa Calci).' },
+          { a: 'Paracetamol IV (Perfalgan)', b: 'NaCl 0.9% / Glucose 5%', st: 'ok', msg: '✅ TƯƠNG HỢP: Truyền riêng trong 15 phút.' }
+        ];
+        var PREG_DB = [
+          { drug: 'Paracetamol', preg: '🟢 An toàn nhất (cả 3 TCN)', lact: '🟢 An toàn', alt: 'Lựa chọn bậc 1 hạ sốt/giảm đau.' },
+          { drug: 'Ibuprofen / NSAID (Diclofenac, Meloxicam)', preg: '🔴 TRÁNH từ tuần ≥20 (đặc biệt TCN 3: đóng sớm ống ĐM, thiểu ối)', lact: '🟢 Ibuprofen an toàn khi cho bú', alt: 'Dùng Paracetamol trong thai kỳ.' },
+          { drug: 'Amoxicillin / Augmentin / Cefuroxim / Ceftriaxon', preg: '🟢 An toàn (Bậc 1)', lact: '🟢 An toàn', alt: 'Beta-lactam là nhóm ưu tiên số 1 cho thai phụ & mẹ cho con bú.' },
+          { drug: 'Azithromycin / Erythromycin', preg: '🟢 An toàn', lact: '🟢 An toàn', alt: 'Thay thế tốt khi dị ứng Beta-lactam.' },
+          { drug: 'Fluoroquinolon (Ciprofloxacin, Levofloxacin)', preg: '🔴 TRÁNH (nguy cơ tổn thương sụn khớp thai nhi)', lact: '🟡 Thận trọng', alt: 'Đổi sang Beta-lactam hoặc Fosfomycin/Nitrofurantoin (UTIs).' },
+          { drug: 'Tetracyclin / Doxycyclin', preg: '🔴 CHỐNG CHỈ ĐỊNH (vàng răng, ức chế phát triển xương thai)', lact: '🟡 Tránh kéo dài (>21 ngày)', alt: 'Đổi sang Azithromycin / Beta-lactam.' },
+          { drug: 'ACEi / ARB (Perindopril, Losartan, Valsartan...)', preg: '🔴 CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI (độc thận thai, thiểu ối, thai lưu)', lact: '🟡 Enalapril/Captopril được phép', alt: 'Đổi sang Labetalol, Methyldopa hoặc Nifedipin LA.' },
+          { drug: 'Statin (Atorvastatin, Rosuvastatin)', preg: '🔴 NGƯNG NGAY khi mang thai', lact: '🔴 Tránh khi cho con bú', alt: 'Kiểm soát chế độ ăn trong thai kỳ.' },
+          { drug: 'Warfarin', preg: '🔴 GÂY QUÁI THAI (đặc biệt tuần 6–12)', lact: '🟢 An toàn khi cho bú', alt: 'Đổi sang Heparin trọng lượng phân tử thấp (LMWH / Enoxaparin).' },
+          { drug: 'Valproat (Depakine)', preg: '🔴 NGUY CƠ CAO dị tật ống thần kinh & giảm IQ', lact: '🟢 An toàn tương đối', alt: 'Ưu tiên Levetiracetam hoặc Lamotrigin (hội chẩn Thần kinh).' },
+          { drug: 'Metformin / Insulin', preg: '🟢 Insulin bậc 1; Metformin được dùng chọn lọc', lact: '🟢 Cả 2 an toàn', alt: 'Tránh Sulfonylurea thế hệ mới nếu không cần thiết.' },
+          { drug: 'Omeprazol / Esomeprazol / Antacid', preg: '🟢 An toàn (Omeprazol/Famotidin dữ liệu nhiều nhất)', lact: '🟢 An toàn', alt: 'Ưu tiên thay đổi lối sống + Gaviscon/Antacid trước.' },
+          { drug: 'Salbutamol / Budesonid hít (ICS)', preg: '🟢 AN TOÀN — Kiểm soát hen tốt quan trọng hơn nguy cơ thuốc', lact: '🟢 An toàn', alt: 'Không tự ý ngưng ICS khi có thai!' },
+          { drug: 'Cetirizin / Loratadin', preg: '🟢 An toàn (ưu tiên hơn thế hệ 1)', lact: '🟢 An toàn', alt: 'Lựa chọn đầu tay viêm mũi dị ứng / mày đay.' }
+        ];
+
+        var h =
+          '<div class="v111-tab-row">' +
+            '<button type="button" class="v111-tab-btn active" id="v111IpTab1">🧪 Tương Kỵ Đường Truyền IV</button>' +
+            '<button type="button" class="v111-tab-btn" id="v111IpTab2">🤰 Thuốc Thai Kỳ &amp; Cho Con Bú</button>' +
+          '</div>' +
+          '<div id="v111IpPane1">' +
+            '<input id="v111IvSearch" type="search" class="input" style="margin-bottom:8px;" placeholder="🔍 Tìm tên thuốc IV (Ceftriaxon, Vancomycin, Lasix, Phenytoin...)...">' +
+            '<div id="v111IvList" style="max-height:58dvh;overflow-y:auto;"></div>' +
+          '</div>' +
+          '<div id="v111IpPane2" style="display:none;">' +
+            '<input id="v111PregSearch" type="search" class="input" style="margin-bottom:8px;" placeholder="🔍 Tìm thuốc (Ibuprofen, Augmentin, Losartan, Statin...)...">' +
+            '<div id="v111PregList" style="max-height:58dvh;overflow-y:auto;"></div>' +
+          '</div>';
+        MOD_01_UTILS.modal.open('🧪 Tương Kỵ IV (Y-Site) & 🤰 An Toàn Thai Kỳ / Sữa Mẹ (Offline)', h);
+        setTimeout(function () {
+          var renderIv = function (qStr) {
+            var qn = normViSearchStr(qStr || '');
+            var arr = IV_PAIRS.filter(function (x) { return !qn || normViSearchStr(x.a + ' ' + x.b + ' ' + x.msg).indexOf(qn) !== -1; });
+            document.getElementById('v111IvList').innerHTML = arr.length ? arr.map(function (x) {
+              return '<div class="v111-compat-res st-' + x.st + '" style="margin:0 0 7px 0;">' +
+                '<div style="font-weight:900;font-size:13.5px;margin-bottom:3px;">' + MOD_01_UTILS.esc(x.a) + ' &nbsp;+&nbsp; ' + MOD_01_UTILS.esc(x.b) + '</div>' +
+                '<div style="font-size:12.5px;">' + MOD_01_UTILS.esc(x.msg) + '</div>' +
+              '</div>';
+            }).join('') : '<div class="muted" style="padding:12px;text-align:center;">Không thấy cặp thuốc khớp.</div>';
+          };
+          var renderPreg = function (qStr) {
+            var qn = normViSearchStr(qStr || '');
+            var arr = PREG_DB.filter(function (x) { return !qn || normViSearchStr(x.drug + ' ' + x.preg + ' ' + x.lact + ' ' + x.alt).indexOf(qn) !== -1; });
+            document.getElementById('v111PregList').innerHTML = arr.length ? arr.map(function (x) {
+              return '<div style="padding:9px 0;border-bottom:1px solid var(--border);">' +
+                '<div style="font-weight:900;font-size:14px;color:var(--text-main);margin-bottom:3px;">' + MOD_01_UTILS.esc(x.drug) + '</div>' +
+                '<div style="font-size:12.5px;"><strong>🤰 Thai kỳ:</strong> ' + MOD_01_UTILS.esc(x.preg) + '</div>' +
+                '<div style="font-size:12.5px;"><strong>🤱 Cho con bú:</strong> ' + MOD_01_UTILS.esc(x.lact) + '</div>' +
+                '<div class="muted" style="font-size:12px;margin-top:2px;">💡 ' + MOD_01_UTILS.esc(x.alt) + '</div>' +
+              '</div>';
+            }).join('') : '<div class="muted" style="padding:12px;text-align:center;">Không thấy thuốc khớp.</div>';
+          };
+          document.getElementById('v111IvSearch').oninput = function () { renderIv(this.value); };
+          document.getElementById('v111PregSearch').oninput = function () { renderPreg(this.value); };
+          document.getElementById('v111IpTab1').onclick = function () {
+            this.classList.add('active'); document.getElementById('v111IpTab2').classList.remove('active');
+            document.getElementById('v111IpPane1').style.display = 'block'; document.getElementById('v111IpPane2').style.display = 'none';
+          };
+          document.getElementById('v111IpTab2').onclick = function () {
+            this.classList.add('active'); document.getElementById('v111IpTab1').classList.remove('active');
+            document.getElementById('v111IpPane2').style.display = 'block'; document.getElementById('v111IpPane1').style.display = 'none';
+            renderPreg(document.getElementById('v111PregSearch').value);
+          };
+          renderIv('');
+        }, 40);
+      }
+
+      function bindV111Phase2Events() {
+        var b1 = document.getElementById('btnV111OpenRealDose');
+        if (b1) b1.onclick = openV111RealDoseConverterModal;
+        var b2 = document.getElementById('btnV111OpenBroselowTap');
+        if (b2) b2.onclick = openV111BroselowTapModal;
+        var b3 = document.getElementById('btnV111OpenZScoreFluids');
+        if (b3) b3.onclick = openV111ZScoreAndFluidsModal;
+        var b4 = document.getElementById('btnV111OpenIvPreg');
+        if (b4) b4.onclick = openV111IvCompatPregnancyModal;
+      }
+
       function init() {
         MOD_01_UTILS.initTooltipSystem();
         document.getElementById('inpGeminiKeys').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.KEYS, '');
@@ -30716,6 +31626,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         bindV10Mobile3TierEvents();
         bindV101Phase3Events();
         bindV11Phase1Events();
+        bindV111Phase2Events();
         var savedU = getCurrentLoggedUser();
         var savedTok = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim();
         if (savedU && savedTok) {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v11-0-pro-phase1-home-patientbar-topicfix';
+const CACHE_NAME = 'medflow-full-v11-1-pro-phase2-bedside-universalflat-citeback';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
