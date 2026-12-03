@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.9.3 PRO — Vision OCR Cuốn Chiếu (0 Lỗi doPost), Tag Tự Thêm Nổi Bật Tức Thì, Trình Đọc Phẳng Max Diện Tích &amp; Topbar Siêu Mỏng 1 Hàng</title>
+  <title>MedFlow Studio V9.9.4 PRO — Fix Vision OCR Key AQ. + Lưu Full Drive Kiểm Định OCR + Diệt Lỗi Báo Ảo Keys DIE</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -4428,7 +4428,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.9.3 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.9.4 PRO</span></div>
         </div>
       </div>
     </div>
@@ -5950,7 +5950,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.9.3 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.9.4 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -6734,7 +6734,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.9.3 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.9.4 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -6781,7 +6781,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.9.3_PRO_OCR_VISION_CUSTOMTAG_FLATREADER',
+      BUILD_ID: 'MEDFLOW_V9.9.4_PRO_VISION_AQ_AUDITDRIVE_KEYSYNC',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -7549,6 +7549,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               srvLed.push({ index: i + 1, state: kr.ok ? 'OK' : ((kr.status === 503 || kr.status === 429) ? 'BUSY' : 'ERROR'), code: kr.status || 0, msg: kr.ok ? ('Khỏe (' + res.model + ')') : kr.detail });
             });
             renderKeyChips(srvLed);
+            try {
+              if (!st.automation) st.automation = {};
+              st.automation.keyStatuses = Array.isArray(res.keyStatuses) && res.keyStatuses.length ? res.keyStatuses : srvLed;
+              st.automation.savedServerKeyCount = Math.max(Number(st.automation.savedServerKeyCount || 0), srvLed.length);
+              if (res.model) st.automation.model = res.model;
+              if (res.endpointMode) st.automation.endpointMode = res.endpointMode;
+              if (typeof renderHealthAlertBarV87 === 'function') renderHealthAlertBarV87();
+            } catch (eSyncK) {}
             return res;
           });
         }
@@ -16233,7 +16241,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V9.9.3 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V9.9.4 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -16362,9 +16370,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V9.9.3 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V9.9.4 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V9.9.3</span> <strong>Đại Tu Quy Trình OCR Tài Liệu Lớn + Tag Tự Thêm Nổi Bật Tức Thì + Trình Đọc Xưởng Nạp Bài Phẳng Max Diện Tích + Topbar Siêu Mỏng 1 Hàng:</strong> Diệt vĩnh viễn lỗi <code>Argument too large: value</code> bằng cơ chế ghi Drive trước &amp; canh ngưỡng 90KB cho CacheService; <strong>khám mật độ chữ từng trang ngay tại trình duyệt</strong> (trang chữ rút text thuần không gửi Base64 PDF; trang scan/slide nền tối như Điện não đồ tự nén JPEG 1-Canvas gửi lô 2–3 ảnh chạy <strong>Gemini Vision OCR song song</strong>; sách &gt;15 trang chạy <strong>cuốn chiếu 10 trang/nhịp chống tràn RAM</strong> rồi mới ghép &amp; chia mẻ 15 trang gối đầu 1 trang); <strong>Tag bác sĩ tự thêm</strong> (như <code>#TOAN</code>) ghim ngay đỉnh Popup Tag Cloud với <strong>màu vàng hổ phách <code>★</code> nổi bật</strong>, hiện tức thì &amp; giữ 100% sau F5; gỡ bỏ 4 tầng khung box/border trong trình đọc Xưởng Nạp Bài để đạt <strong>max diện tích đọc</strong>, diệt triệt để lỗi lòi <code>&lt;br&gt;</code> &amp; dấu chấm <code>• KHỐI</code> thừa; đồng thời nén Topbar chính và thanh <strong>Sửa nhanh</strong> thành đúng <strong>1 hàng siêu mỏng không vỡ chữ</strong>!</li>' +
+                '<li><span class="v963-new-badge">NEW V9.9.4</span> <strong>Fix Triệt Để Vision OCR Key <code>AQ.</code> + Lưu Đủ 100% File Gốc/Ảnh/OCR/Mẻ Cắt Trên Drive Để Double-Check + Diệt Hẳn Lỗi Báo Ảo <code>Keys DIE</code> Trên Acc User:</strong> Sửa lỗi <code>medNlmBuildVisionReq_</code> ép Key <code>AQ.</code> chạy cứng cổng <code>vertex</code> (giờ tự ưu tiên đúng Model &amp; Endpoint sống như <code>gemini-3-flash-preview / aistudio</code> và tự fallback xoay vòng 2 cổng + model dự phòng); <strong>bỏ đếm nhãn <code>=== [TRANG X] ===</code> làm nội dung OCR</strong> nên tuyệt đối không bao giờ đẩy bài OCR trống sang Bước 4 <strong>Xé Lẻ 5 Lượt</strong> sinh bài <code>[Tài liệu nguồn không đề cập]</code>; <strong>lưu giữ 100% không xóa</strong> toàn bộ file gốc (<code>01_Nguon_Goc</code>), ảnh từng trang scan (<code>01_Anh_Trang_Scan_JPEG</code>), log OCR thô từng lô (<code>02_OCR_Tho_Tung_Lo</code>), <strong><code>00_BAO_CAO_KIEM_DINH_OCR.txt</code></strong> từng trang và các mẻ cắt 15 trang <code>Me_01...txt</code> trên Drive; đồng thời sửa lỗi đánh dấu nhầm lỗi tạm thành <code>DIE</code> giúp mọi tài khoản User hiện đúng <code>🔑 Keys: 6/6 ✓</code>!</li>' +
+                '<li><span class="v963-new-badge b-green">V9.9.3</span> <strong>Đại Tu Quy Trình OCR Tài Liệu Lớn + Tag Tự Thêm Nổi Bật Tức Thì + Trình Đọc Xưởng Nạp Bài Phẳng Max Diện Tích + Topbar Siêu Mỏng 1 Hàng:</strong> Diệt vĩnh viễn lỗi <code>Argument too large: value</code> bằng cơ chế ghi Drive trước &amp; canh ngưỡng 90KB cho CacheService; <strong>khám mật độ chữ từng trang ngay tại trình duyệt</strong> (trang chữ rút text thuần không gửi Base64 PDF; trang scan/slide nền tối như Điện não đồ tự nén JPEG 1-Canvas gửi lô 2–3 ảnh chạy <strong>Gemini Vision OCR song song</strong>; sách &gt;15 trang chạy <strong>cuốn chiếu 10 trang/nhịp chống tràn RAM</strong> rồi mới ghép &amp; chia mẻ 15 trang gối đầu 1 trang); <strong>Tag bác sĩ tự thêm</strong> (như <code>#TOAN</code>) ghim ngay đỉnh Popup Tag Cloud với <strong>màu vàng hổ phách <code>★</code> nổi bật</strong>, hiện tức thì &amp; giữ 100% sau F5; gỡ bỏ 4 tầng khung box/border trong trình đọc Xưởng Nạp Bài để đạt <strong>max diện tích đọc</strong>, diệt triệt để lỗi lòi <code>&lt;br&gt;</code> &amp; dấu chấm <code>• KHỐI</code> thừa; đồng thời nén Topbar chính và thanh <strong>Sửa nhanh</strong> thành đúng <strong>1 hàng siêu mỏng không vỡ chữ</strong>!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.9.2</span> <strong>GĐ3 Hoàn Thiện Toàn Diện (Popup AI Tổng Hợp Full MH Icon Gọn + Mobile Pro + Viết Chủ Đề EBM + AI Làm Sâu Từng Khối):</strong> Đại tu <strong>Popup AI Tổng Hợp &amp; Sổ Tay tràn 100% màn hình</strong> với thanh công cụ <strong>1 dòng icon nhỏ gọn</strong> (<code>✏️</code> <code>☁️</code> <code>📥</code> <code>📘</code> <code>📋</code> <code>🖨️</code> <code>✕</code>), thanh nhảy nhanh từng mục, <strong>tách riêng từng Khối (So sánh / Phản biện / Khối 1–11) thành thẻ viền màu thoáng sạch</strong> và tự đổi bảng so sánh thành thẻ dọc dễ đọc trên điện thoại; sửa triệt để lỗi Di động báo ảo <code>Keys: 0 Key</code> &amp; thiếu bài (đồng bộ <code>pull</code> song song ngay khi mở App); gắn <strong>nút ✕ tròn đỏ trên mọi Popup + bắt nút Back Android</strong>; thu gọn Tag Cloud &amp; Toàn Màn Hình Di động; thêm <strong>Chuyên khoa gõ tay tự do</strong>, rẽ nhánh <strong>0 file = bỏ qua OCR chạy thẳng AI Cloud Deep 5-Pass EBM</strong>, gắn nút <strong>✨ AI Làm Sâu</strong> riêng cho từng Khối 1→12, cùng nút <strong>⚖️ Cân nặng ca khám</strong> &amp; <strong>📊 Cut-Off</strong> trên Popup Di động!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.9.1</span> <strong>GĐ2 Hệ Sinh Thái Chọn Nhiều (Tag Cloud + Tìm Kiếm) → Sổ Tay Xem Ngay &amp; AI Gom Kiến Thức Phản Biện 11 Khối:</strong> Cả <strong>🏷️ Tag Cloud</strong> lẫn <strong>🔍 Ô Tìm Kiếm</strong> đều mở chung Hub <strong>Chọn Nhiều Nguồn</strong>; nút <strong>📘 Sổ Tay Bỏ Túi</strong> vừa tải <code>.HTML</code> về máy vừa <strong>tự bung Popup xem trực tiếp Full Màn Hình</strong> (sửa tên, In/PDF, 1-Click lưu Drive); nút <strong>🧠 AI Gom Kiến Thức &amp; Phản Biện</strong> hợp nhất 2–10 bài thành <strong>Bảng So Sánh Giống/Khác + Biện Luận Nguồn Uy Tín Hơn (kèm Google Search Grounding) + 11 Khối chuẩn gắn trích dẫn <code>[Nguồn #N]</code></strong>, lưu khoa học vào Drive nhánh <code>06_DOI_CHIEU_TONG_ON / 01_TONG_HOP_AI_11_KHOI | 02_SO_TAY_BO_TUI_HTML / [Chuyên Khoa] / [YYYY-MM]</code> + lưu đệm Offline trong <code>⚙️ Kho → 📚 Thư Viện AI Tổng Hợp</code>!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.9.0</span> <strong>GĐ1 Tủ Hồ Sơ Ngăn Kéo Sạch, Popup Đọc Di Động, Lưu Tag Chuẩn &amp; Diệt Sạch Lỗi Rớt Dấu:</strong> PC mặc định Tủ Hồ Sơ chỉ hiện <strong>Topic Lớn</strong> (bấm mở bung <strong>Sub-topic + toàn bộ bài trong Topic Lớn</strong>, bấm Sub-topic lọc đúng bài); Di động chỉ hiện Tủ Hồ Sơ, chạm bài bung <strong>Popup Đọc Full Màn Hình</strong> ưu tiên sẵn <strong>⚡ 15 Giây + Khối 4–7 + Khối 8–9</strong> + thanh ngón cái đáy màn hình mở gọn <code>K1–3</code>, <code>OSCE</code>, <code>Feynman</code>, <code>15 Nguồn</code>, <code>Word/Anki</code>; sửa triệt để <strong>lưu/xóa Tag cố định &amp; đồng bộ Tag Cloud</strong> (hỗ trợ cả Việt/Anh/viết tắt, không tự đẻ lại tag đã xóa); và diệt sạch 100% lỗi rớt dòng lẻ <code>*</code>, <code>• [ ]</code>, <code>- [ ]</code> kèm tô <strong>Đỏ Đậm</strong> mọi Chống chỉ định &amp; Chuyển tuyến khẩn!</li>' +
@@ -20032,7 +20041,26 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var stepDone = 0;
             var globalVisionBatchNo = 0;
             var totalVisionPagesDone = 0;
+            var totalVisionCharsDone = 0;
             var totalTextPagesDone = 0;
+            var srvPreferredMode = (st.automation && st.automation.endpointMode) || '';
+            var srvPreferredModel = (st.automation && st.automation.model) || model;
+
+            // V9.9.4: Luu file goc (<=7MB) len 01_Nguon_Goc tren Drive de bac si double-check cung anh scan & OCR! (File >7MB van co du anh JPEG tung trang trong 01_Anh_Trang_Scan_JPEG)
+            var saveRawChain = (task.files || []).reduce(function (prRaw, rawF) {
+              return prRaw.then(function () {
+                if (!rawF || rawF.size > 7 * 1024 * 1024) return;
+                return rawF.arrayBuffer().then(function (ab) {
+                  return MOD_03_STORAGE.callGas({
+                    action: 'medNlmSaveRawSource',
+                    jobKey: jobKey,
+                    fileName: rawF.name,
+                    mimeType: rawF.type || 'application/octet-stream',
+                    base64Data: nlmBufToB64(ab)
+                  }, 60000).catch(function () {});
+                }).catch(function () {});
+              });
+            }, Promise.resolve());
 
             var flushVisionSliceV993 = function (slice, labelHint) {
               if (!slice || !slice.length) return Promise.resolve();
@@ -20044,14 +20072,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 batchIndex: bNo,
                 images: slice,
                 keys: keys,
-                model: model
-              }, 90000).then(function (vr) {
+                model: srvPreferredModel,
+                endpointMode: srvPreferredMode
+              }, 110000).then(function (vr) {
                 if (!vr || !vr.ok) throw new Error((vr && vr.error) || ('Lỗi Vision OCR lô #' + bNo + ' (' + labelHint + ')'));
-                totalVisionPagesDone += slice.length;
+                totalVisionPagesDone += Number(vr.ocrImagesCount || 0);
+                totalVisionCharsDone += Number(vr.charsCount || 0);
+                if (Number(vr.charsCount || 0) === 0 && Array.isArray(vr.visionErrors) && vr.visionErrors.length) {
+                  MOD_01_UTILS.toast('⚠️ Lô Vision #' + bNo + ' (' + labelHint + ') đọc 0 chữ: ' + vr.visionErrors[0], 'warn');
+                }
               });
             };
 
-            var cChain = chunkPlans.reduce(function (pr, plan, idx) {
+            var cChain = saveRawChain.then(function () { return chunkPlans.reduce(function (pr, plan, idx) {
               var cNo = idx + 1;
               return pr.then(function () {
                 stepDone++;
@@ -20147,7 +20180,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                   }
                 });
               });
-            }, Promise.resolve());
+            }, Promise.resolve()); });
 
             return cChain.then(function () {
               var batches = [];
@@ -20699,8 +20732,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               return new Promise(function (res) { setTimeout(res, 1500); }).then(function () { return runNextPass(stepGuard + 1); });
             });
           }).catch(function (e) {
+            var msg = String((e && e.message) || e || '');
+            if (/đang lưu|thử lại sau|đang bận/i.test(msg) && stepGuard <= 8) {
+              MOD_01_UTILS.toast('⏳ Máy chủ đang ghi dữ liệu khác — tự động thử lại sau 3 giây...', 'info');
+              return new Promise(function (res) { setTimeout(res, 3000); }).then(function () { return runNextPass(stepGuard + 1); });
+            }
             delete _activeCloud5PassJobs[jobKey];
-            MOD_01_UTILS.toast('❌ Tạm dừng Cloud 5-Pass (đã lưu checkpoint các lượt trước): ' + e.message, 'err');
+            MOD_01_UTILS.toast('❌ Tạm dừng Cloud 5-Pass (đã lưu checkpoint các lượt trước): ' + msg, 'err');
             nlmFetchSnapshot();
           });
         }
@@ -20750,10 +20788,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '<strong>' + MOD_01_UTILS.esc(r.keyword) + '</strong> • ' + MOD_01_UTILS.esc(r.docProfileLabel || '') + '<br>' +
               '<span style="font-size:12px;">Tổng: <strong>' + (r.totalPages || 0) + ' trang</strong> • <strong>' + Math.round((r.totalChars || 0) / 1000) + 'k ký tự</strong> • <strong>' + files.length + ' file nguồn sạch</strong> (đã lưu gọn trên Drive).</span>' +
             '</div>' +
-            '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">' +
-              (r.chunksFolderUrl ? ('<a class="btn btn-sm btn-green" href="' + MOD_01_UTILS.esc(r.chunksFolderUrl) + '" target="_blank" rel="noopener">📂 Mở Thư Mục 01_CAC_ME_15_TRANG_TXT ↗</a>') : '') +
-              (r.fullTextFileUrl ? ('<a class="btn btn-sm btn-primary" href="' + MOD_01_UTILS.esc(r.fullTextFileUrl) + '" target="_blank" rel="noopener">📄 File Gộp FULL_TEXT_OCR.txt ↗</a>') : '') +
-              '<button type="button" class="btn btn-sm btn-purple" id="btnModalCopyNlmChatCfg">📋 Copy Cấu Hình Trò Chuyện NLM</button>' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">' +
+              (r.jobFolderUrl ? ('<a class="btn btn-sm btn-green" href="' + MOD_01_UTILS.esc(r.jobFolderUrl) + '" target="_blank" rel="noopener">📁 Thư Mục Gốc Job (Drive) ↗</a>') : '') +
+              (r.auditReportUrl ? ('<a class="btn btn-sm btn-amber" href="' + MOD_01_UTILS.esc(r.auditReportUrl) + '" target="_blank" rel="noopener">📊 Báo Cáo Kiểm Định OCR ↗</a>') : '') +
+              (r.scanImgFolderUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(r.scanImgFolderUrl) + '" target="_blank" rel="noopener">🖼️ Ảnh Trang Scan (JPEG) ↗</a>') : '') +
+              (r.rawOcrLogFolderUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(r.rawOcrLogFolderUrl) + '" target="_blank" rel="noopener">🧾 Log OCR Thô Từng Lô ↗</a>') : '') +
+              (r.chunksFolderUrl ? ('<a class="btn btn-sm btn-green" href="' + MOD_01_UTILS.esc(r.chunksFolderUrl) + '" target="_blank" rel="noopener">📂 Các Mẻ 15tr (.TXT) ↗</a>') : '') +
+              (r.fullTextFileUrl ? ('<a class="btn btn-sm btn-primary" href="' + MOD_01_UTILS.esc(r.fullTextFileUrl) + '" target="_blank" rel="noopener">📄 FULL_TEXT_OCR.txt ↗</a>') : '') +
+              '<button type="button" class="btn btn-sm btn-purple" id="btnModalCopyNlmChatCfg">📋 Copy Cấu Hình NLM</button>' +
             '</div>' +
             '<div style="max-height:32vh;overflow-y:auto;">' + filesHtml + '</div>' +
             stepsHtml +
@@ -25400,7 +25442,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V9.9.3 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V9.9.4 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };
@@ -25622,9 +25664,21 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }
         document.getElementById('btnSaveAiKeys').onclick = function () {
           MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.KEYS, document.getElementById('inpGeminiKeys').value);
-          MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.MODEL, document.getElementById('inpModelName').value.trim() || 'gemini-2.5-flash');
+          var mVal = document.getElementById('inpModelName').value.trim() || 'gemini-3-flash-preview';
+          MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.MODEL, mVal);
           if (concSelEl) MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.AI_CONCURRENCY, concSelEl.value);
-          var p = MOD_04_AI.loadPool(); MOD_01_UTILS.toast('Đã lưu ' + p.length + ' API Key + chế độ ' + (concSelEl ? concSelEl.value : '2') + ' luồng AI!', 'ok');
+          var p = MOD_04_AI.loadPool();
+          MOD_01_UTILS.toast('Đã lưu ' + p.length + ' API Key + chế độ ' + (concSelEl ? concSelEl.value : '2') + ' luồng AI!', 'ok');
+          // V9.9.4: Dong bo ngay dan Key & Model len Server de Acc User luon nhan dung Key song (0 bao DIE ao!)
+          if (MOD_03_STORAGE.hasGasConnection() && p.length && typeof isCurrentUserVerifiedAdmin === 'function' && isCurrentUserVerifiedAdmin()) {
+            MOD_03_STORAGE.callGas({
+              action: 'configureOvernightAutomation',
+              keys: p.map(function (k) { return k.raw; }),
+              model: mVal
+            }, 25000).then(function (ar) {
+              if (ar && ar.ok && typeof renderAutomationHub === 'function') renderAutomationHub(ar);
+            }).catch(function () {});
+          }
         };
         document.getElementById('btnProbeKeys').onclick = function () {
           document.getElementById('btnSaveAiKeys').click();

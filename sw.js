@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v993-pro-ocr-vision-customtag-flatreader';
+const CACHE_NAME = 'medflow-full-v994-pro-vision-aq-auditdrive-keysync';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
