@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V11.1 PRO — Đọc Tràn Viền Toàn App • Truy Xuất Ngược [Nguồn #N • Tr.XX] • 4 Vũ Khí Giường Bệnh Offline</title>
+  <title>MedFlow Studio V11.2 PRO — Sổ Trực 24h &amp; Hẹn Giờ • 20 Phiếu Zalo • ICD-10 • FSRS 3 Mức • Thẻ Ảnh PNG</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -6509,6 +6509,72 @@
     .v111-compat-res.st-ok { background: #ecfdf5; border: 1.5px solid #34d399; color: #065f46; }
     .v111-compat-res.st-warn { background: #fffbeb; border: 1.5px solid #fbbf24; color: #92400e; }
     .v111-compat-res.st-bad { background: #fef2f2; border: 1.5px solid #f87171; color: #991b1b; }
+
+    /* ============================================================================
+     * V11.2 PRO (GIAI ĐOẠN 3): SHIFT TRACKER • BED ALARMS • DRIFT RADAR • FSRS 3-BTN
+     * ============================================================================ */
+    .v112-drift-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      margin: 5px 0;
+      border-radius: 9px;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    body.theme-dark .v112-drift-bar { background: #451a03; border-color: #d97706; color: #fde68a; }
+
+    .v112-bed-card {
+      padding: 10px 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border, #e2e8f0);
+      border-left: 5px solid #2563eb;
+      background: var(--bg-card, #ffffff);
+      margin-bottom: 9px;
+    }
+    .v112-bed-card.sev-red { border-left-color: #dc2626; background: #fff8f8; }
+    .v112-bed-card.sev-amber { border-left-color: #d97706; background: #fffdf5; }
+    .v112-bed-card.sev-green { border-left-color: #059669; }
+    body.theme-dark .v112-bed-card { background: #0f172a; border-color: #334155; }
+    body.theme-dark .v112-bed-card.sev-red { background: #2b0f13; }
+    .v112-bed-chk {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 0;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .v112-bed-chk.done span { text-decoration: line-through; opacity: 0.55; }
+    .v112-alarm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    .v112-alarm-pill.due {
+      background: #dc2626;
+      color: #ffffff;
+      animation: mfPulseMic 1s infinite;
+    }
+    .v101-fc-acts.fsrs-3 {
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 7px !important;
+    }
+    .v101-fc-acts.fsrs-3 button {
+      font-size: 12.5px !important;
+      padding: 12px 6px !important;
+    }
   </style>
 </head>
 <body>
@@ -6516,7 +6582,7 @@
   <!-- ================= V10.0 PRO: MOBILE 3-TIER SHELL (HIDDEN ON PC >860PX) ================= -->
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về Tầng 1 Bảng Tác Chiến">
-      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V11.1</span>
+      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V11.2</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v10-mt-iconbtn" id="btnV11MobFontCycle" title="Đổi cỡ chữ 3 nấc (Chuẩn / To / BS Lớn Tuổi)" style="font-size:12px;font-weight:900;">A+</button>
@@ -6581,10 +6647,10 @@
         <div class="v10-bc-desc">Broselow NKQ/Adrenalin theo kg + Tap IMCI</div>
       </button>
 
-      <button type="button" class="v10-big-card c-ingest" data-v11-act="sbar">
-        <div class="v10-bc-top"><span class="v10-bc-ic">📋</span><span class="v10-bc-badge">Giao ban</span></div>
-        <div class="v10-bc-title">Bàn Giao SBAR / SOAP</div>
-        <div class="v10-bc-desc">Tạo mẫu bàn giao trực &amp; ghi chú bệnh án nhanh</div>
+      <button type="button" class="v10-big-card c-ingest" data-v11-act="shift24">
+        <div class="v10-bc-top"><span class="v10-bc-ic">📋</span><span class="v10-bc-badge" id="v112ShiftBadge">24h • Hẹn giờ</span></div>
+        <div class="v10-bc-title">Sổ Trực 24h &amp; SBAR</div>
+        <div class="v10-bc-desc">Ghi giường bệnh ẩn danh, hẹn giờ 15p/1h &amp; xuất SBAR</div>
       </button>
 
       <button type="button" class="v10-big-card c-exam" data-v11-act="flashcard">
@@ -6681,7 +6747,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V11.1 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V11.2 PRO</span></div>
         </div>
       </div>
     </div>
@@ -7317,8 +7383,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             </button>
           </div>
 
-          <div class="v8-tool-grp-lbl" style="margin-top:16px;">2. HỖ TRỢ CHẨN ĐOÁN, AN TOÀN THUỐC &amp; BÀN GIAO (AI CDS 0đ)</div>
+          <div class="v8-tool-grp-lbl" style="margin-top:16px;">2. SỔ TRỰC, TƯ VẤN ZALO, ICD-10 &amp; AI HỖ TRỢ (0đ)</div>
           <div class="v8-tool-grid">
+            <button type="button" class="v8-tool-card" id="btnV112OpenShift24">
+              <div class="v8-tc-ic">📋</div>
+              <div>
+                <div class="v8-tc-title">Sổ Tua Trực 24h &amp; Hẹn Giờ <span class="v963-new-badge">NEW</span></div>
+                <div class="v8-tc-sub">Quản lý giường bệnh ẩn danh (tự xóa 48h), checklist chờ XN, chuông hẹn 15p/1h &amp; 1 chạm xuất SBAR</div>
+              </div>
+            </button>
+            <button type="button" class="v8-tool-card" id="btnV112OpenZaloIcd">
+              <div class="v8-tc-ic">💬</div>
+              <div>
+                <div class="v8-tc-title">20 Phiếu Zalo • Dịch CĐHA • ICD-10 <span class="v963-new-badge">NEW</span></div>
+                <div class="v8-tc-sub">20 mẫu dặn dò gửi Zalo + dịch kết quả MRI/CT cho bệnh nhân + tra mã ICD-10 BHYT 2 chiều (Offline)</div>
+              </div>
+            </button>
             <button type="button" class="v8-tool-card" id="btnOpenSymptomSearch">
               <div class="v8-tc-ic">🔎</div>
               <div>
@@ -8054,7 +8134,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V11.1 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V11.2 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -8835,7 +8915,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V11.1 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V11.2 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -8882,7 +8962,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V11.1_PRO_PHASE2_BEDSIDE_UNIVERSALFLAT_CITEBACK',
+      BUILD_ID: 'MEDFLOW_V11.2_PRO_PHASE3_SHIFT24H_ZALO20_FSRS_PNG',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -14611,6 +14691,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                     '<button type="button" class="v98-tool-item tc-purple" id="btnV973OpenMindmapSvg">🧠 Bản Đồ Tư Duy (Mindmap SVG)</button>' +
                     '<button type="button" class="v98-tool-item tc-pink" id="btnV98OpenOsceForCard">🩺 Thi Vấn Đáp OSCE Bài Này (AI)</button>' +
                     '<button type="button" class="v98-tool-item tc-blue" id="btnQuizThisCard">🎓 Ôn Thi Nhanh 5 Phút Bài Này</button>' +
+                    '<button type="button" class="v98-tool-item tc-green" id="btnV112ExportPngCard">🖼️ Xuất Thẻ Ảnh PNG 15 Giây (Zalo)</button>' +
                     '<button type="button" class="v98-tool-item tc-slate" id="btnPrintCardSheet">🖨️ In Phiếu Tóm Tắt A4 / A5</button>' +
                     '<button type="button" class="v98-tool-item tc-teal" id="btnShareCardToTeam">🤝 Chia Sẻ Lên Bảng Hội Chẩn Nhóm</button>' +
 
@@ -14669,6 +14750,16 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var bTopPearl = document.getElementById('v11TopPearlBox');
         if (bTopPearl) bTopPearl.onclick = function () {
           if (typeof editTopPersonalPearlV110 === 'function') editTopPersonalPearlV110(detEl, card);
+        };
+        var bPng15 = document.getElementById('btnV112ExportPngCard');
+        if (bPng15) bPng15.onclick = function () {
+          if (typeof exportCardSummaryPngV112 === 'function') exportCardSummaryPngV112(card);
+        };
+        var bDrift = document.getElementById('btnV112DriftCheckAi');
+        if (bDrift) bDrift.onclick = function () {
+          if (typeof openV11AskAiAboutCardModal === 'function') {
+            openV11AskAiAboutCardModal(card, 'So với bài nguồn năm ' + (getCardYearV96(card) || 'cũ') + ' này, các khuyến cáo BYT / WHO / ESC / AAP / AHA mới nhất 2024–2026 đã THAY ĐỔI những điểm quan trọng nào về tiêu chuẩn chẩn đoán, phác đồ bậc 1, liều thuốc hoặc chống chỉ định? Liệt kê rõ bằng gạch đầu dòng.');
+          }
         };
         var bJmp = document.getElementById('btnV11MobQuickJump');
         var jmpPop = document.getElementById('v11MobJumpPop');
@@ -16402,6 +16493,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                   '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB5"> Khối 5 (Chẩn đoán)</label>' +
                   '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB6"> Khối 6 (Phác đồ)</label>' +
                   '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB7" checked> Khối 7 (Cờ đỏ &amp; CCĐ)</label>' +
+                  '<label style="cursor:pointer;color:#b45309;font-weight:900;"><input type="checkbox" id="chkV112Pod60s"> ⚡ Siêu nhanh 60 giây/bài</label>' +
                 '</div>' +
                 '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:7px;padding-top:7px;border-top:1px dashed var(--border);">' +
                   '<select id="v982PodEngine" class="select" style="flex:1;min-width:190px;font-size:11.5px;padding:4px 7px;font-weight:700;">' +
@@ -16495,6 +16587,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
           var buildCardSpeechChunks = function (card, trackNo, totalTracks) {
             var segs = ['Bài số ' + trackNo + ' trên ' + totalTracks + '. ' + (getCardViSubtitleV972(card) || card.Title || '') + '.'];
+            var isBrief60 = Boolean(document.getElementById('chkV112Pod60s') && document.getElementById('chkV112Pod60s').checked);
+            if (isBrief60) {
+              if (card.Block05_TrieuChung) segs.push('Chẩn đoán. ' + String(card.Block05_TrieuChung).slice(0, 260));
+              if (card.Block06_PhacDo) segs.push('Phác đồ bậc 1. ' + String(card.Block06_PhacDo).slice(0, 320));
+              if (card.Block07_CamBayCoDo) segs.push('Cờ đỏ sống còn. ' + String(card.Block07_CamBayCoDo).slice(0, 240));
+              return splitVietnameseSpeechSentencesV982(segs.join(' '));
+            }
             if (document.getElementById('chkV982PodB1').checked && card.Block01_TomTat) segs.push('Tóm tắt cốt lõi. ' + String(card.Block01_TomTat).slice(0, 950));
             if (document.getElementById('chkV982PodB5').checked && card.Block05_TrieuChung) segs.push('Tiêu chuẩn chẩn đoán. ' + String(card.Block05_TrieuChung).slice(0, 850));
             if (document.getElementById('chkV982PodB6').checked && card.Block06_PhacDo) segs.push('Phác đồ và liều thuốc. ' + String(card.Block06_PhacDo).slice(0, 950));
@@ -18604,7 +18703,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V11.1 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V11.2 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -18733,9 +18832,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V11.1 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V11.2 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V11.1</span> <strong>Giai Đoạn 2 — Đọc Phẳng Tràn Viền Toàn App + Minh Bạch Model Gemini Mọi Nơi + Truy Xuất Ngược <code>[Nguồn #N • Tr.XX]</code> &amp; 4 Vũ Khí Giường Bệnh 100% Offline:</strong> Áp dụng chuẩn đọc <strong>Full Tràn Viền không khung box</strong> cho toàn bộ mọi văn bản trong app (Kho Phác Đồ, Xưởng Nạp Bài, AI Gom, AI Chat, Trực Đêm, 15 Nguồn); luôn hiển thị <strong>tên Model Gemini thật đang chạy</strong> ngay trên Progress Bar AI Gom, đầu bài tổng hợp, Hỏi AI bài đọc, CĐPB &amp; OpenFDA; trong <strong>AI Gom Nhóm</strong> tự động trình bày <strong>gạch đầu dòng thoáng mắt</strong> và biến mọi thẻ <strong><code>📚 Nguồn #N • Tr.XX</code></strong> thành <strong>nút bấm truy xuất ngược</strong> mở thẳng đúng trang gốc OCR/Ảnh hoặc bài phác đồ gốc để kiểm chứng 1 chạm; ra mắt <strong>4 Vũ Khí Giường Bệnh 100% Offline (&lt;10ms)</strong>: (1) <strong>💊 Quy Đổi Liều Thực Tế (mL Si-rô / Gói / Viên / Ống) + Biệt Dược VN</strong>, (2) <strong>🚨 Thẻ Cấp Cứu 10s (Broselow) + Tap Counter nhịp thở/tim IMCI</strong>, (3) <strong>🫀 Z-Score Siêu Âm Tim Nhi (Haycock BSA) &amp; Bù Dịch SXH/DKA/Hạ Na+</strong>, (4) <strong>🧪 Tương Kỵ IV (Y-Site) &amp; Thuốc Thai Kỳ/Cho Con Bú</strong>!</li>' +
+                '<li><span class="v963-new-badge">NEW V11.2</span> <strong>Giai Đoạn 3 Hoàn Thiện — Sổ Trực 24h &amp; Hẹn Giờ + Camera XN/Toa 3s + 20 Phiếu Zalo &amp; ICD-10 + Podcast 60s + FSRS 3 Mức + Xuất Ảnh PNG &amp; Radar Phác Đồ Cũ:</strong> Ra mắt <strong>📋 Sổ Tua Trực 24h Ẩn Danh</strong> (tự xóa sau 48h, tick checklist từng giường, <strong>⏱️ hẹn giờ 15p/30p/1h/2h có chuông rung</strong> &amp; xuất bàn giao <strong>SBAR gửi Zalo 1 chạm</strong>); nâng cấp <strong>🩻 Camera Chụp Phiếu XN / Toa Thuốc 3 Giây</strong> (chụp thẳng camera sau, tự điền Hồ sơ ca khám &amp; hiện tên Model Gemini thật); bổ sung <strong>💬 20 Mẫu Phiếu Dặn Dò Zalo chuẩn</strong> + <strong>🗣️ Dịch Kết Quả CĐHA sang ngôn ngữ bình dân cho người nhà</strong> + <strong>🏥 Tra Mã ICD-10 Hai Chiều BHYT (65+ mã phổ biến)</strong>; thêm <strong>⚡ Podcast Tóm Tắt Siêu Nhanh 60 Giây</strong>; nâng cấp <strong>🎓 Flashcard 1 Tay thành 3 mức FSRS</strong> (<code>Quên 10p</code> • <code>Khó 2 ngày</code> • <code>Nhớ 14 ngày</code>); tích hợp <strong>🖼️ Xuất Thẻ Ảnh PNG 15 Giây</strong> và <strong>🚨 Cảnh báo Phác Đồ Cũ &gt;3 năm (Guideline Drift Radar)</strong> kèm nút 1 chạm hỏi AI cập nhật 2025–2026!</li>' +
+                '<li><span class="v963-new-badge b-green">V11.1</span> <strong>Giai Đoạn 2 — Đọc Phẳng Tràn Viền Toàn App + Minh Bạch Model Gemini Mọi Nơi + Truy Xuất Ngược <code>[Nguồn #N • Tr.XX]</code> &amp; 4 Vũ Khí Giường Bệnh 100% Offline:</strong> Áp dụng chuẩn đọc <strong>Full Tràn Viền không khung box</strong> cho toàn bộ mọi văn bản trong app (Kho Phác Đồ, Xưởng Nạp Bài, AI Gom, AI Chat, Trực Đêm, 15 Nguồn); luôn hiển thị <strong>tên Model Gemini thật đang chạy</strong> ngay trên Progress Bar AI Gom, đầu bài tổng hợp, Hỏi AI bài đọc, CĐPB &amp; OpenFDA; trong <strong>AI Gom Nhóm</strong> tự động trình bày <strong>gạch đầu dòng thoáng mắt</strong> và biến mọi thẻ <strong><code>📚 Nguồn #N • Tr.XX</code></strong> thành <strong>nút bấm truy xuất ngược</strong> mở thẳng đúng trang gốc OCR/Ảnh hoặc bài phác đồ gốc để kiểm chứng 1 chạm; ra mắt <strong>4 Vũ Khí Giường Bệnh 100% Offline (&lt;10ms)</strong>: (1) <strong>💊 Quy Đổi Liều Thực Tế (mL Si-rô / Gói / Viên / Ống) + Biệt Dược VN</strong>, (2) <strong>🚨 Thẻ Cấp Cứu 10s (Broselow) + Tap Counter nhịp thở/tim IMCI</strong>, (3) <strong>🫀 Z-Score Siêu Âm Tim Nhi (Haycock BSA) &amp; Bù Dịch SXH/DKA/Hạ Na+</strong>, (4) <strong>🧪 Tương Kỵ IV (Y-Site) &amp; Thuốc Thai Kỳ/Cho Con Bú</strong>!</li>' +
                 '<li><span class="v963-new-badge b-green">V11.0</span> <strong>Giai Đoạn 1 — Tái Thiết Kế Mobile Home 0 Trùng Lặp + Thanh Hồ Sơ Ca Đang Khám + Nhảy Nhanh K1–K12 + 💬 Hỏi AI Bài Đang Đọc + Sửa Dứt Điểm Viết Chủ Đề:</strong> Vá triệt để lỗi <code>medNlmUpsertTxtInFolder_</code> ngay từ tầng trình duyệt (tự bắt <code>{ok:false}</code> và chạy dự phòng mượt kể cả khi Apps Script chưa kịp bấm triển khai); bổ sung nút cỡ chữ <strong><code>A+</code> (3 nấc cho BS lớn tuổi)</strong> trên thanh đỉnh; <strong>Mobile Home mới xóa sạch 4 nút trùng với thanh đáy</strong>, thay bằng <strong>Thanh Hồ Sơ Ca Đang Khám</strong> (Tuổi • kg • cm • Creatinin → tự tính <strong>BSA Haycock/Mosteller, BMI, eGFR</strong> &amp; đổ thẳng vào toàn bộ máy tính/phác đồ), lối tắt <strong><code>🕒 15 Gần đây</code> + <code>★ Đã Ghim</code></strong> và <strong>6 nút tác chiến thực tế</strong> (<code>💊 Tính Liều</code> • <code>🚨 Trực Đêm</code> • <code>📋 SBAR/SOAP</code> • <code>🎓 Ôn Thi 1 Tay</code> • <code>🎧 Podcast HD</code> • <code>🧰 Mở Rộng</code>); gom gọn header <strong>Tủ Hồ Sơ</strong> trên Mobile thành 1 hàng trượt ngang; thêm nút <strong><code>📑 K1–12</code> nhảy khối nhanh</strong>, <strong><code>💬 Hỏi AI</code> trực tiếp trên bài đang đọc</strong> và hộp <strong><code>📌 Ghi chú cá nhân</code></strong> ngay đầu mỗi phác đồ!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.7</span> <strong>Diệt Tận Gốc Lag Tìm Kiếm (Pre-Index Nền + Phân Trang 30 Thẻ) + Progress Bar AI Gom Nhóm + Tự Mở Full Tràn 2 Mép + Sắp Xếp Lại Thanh Nút Ngắn Gọn:</strong> Lập chỉ mục nền chia nhỏ 12 bài/lần ngay sau khi mở app giúp <strong>gõ từ khóa mượt 0 lag ngay từ ký tự đầu</strong>; phân trang 30 thẻ trong Toàn Màn Hình thay vì đổ 240 thẻ cùng lúc; thêm <strong>Progress Bar tiến độ trực tiếp (0% → 100% + đồng hồ giây)</strong> khi chạy <strong>AI Gom Nhóm</strong> và <strong>tự mở full nội dung ngay khi xong</strong>; vá triệt để thẻ <code>&lt;/details&gt;</code> bị thiếu làm nguồn che màn hình (thu gọn Danh mục N nguồn về <strong>đúng 1 dòng đóng sẵn</strong>, văn bản hiển thị <strong>tràn sát 2 mép màn hình 98% chiều rộng</strong> và cắt sạch lời chào AI thừa); sắp lại thanh đáy chọn nhóm ngắn gọn ưu tiên: <strong><code>🧠 AI Gom</code> → <code>📚 Bộ ST</code> → <code>🏷️ Gắn Tag</code> → <code>📘 Sổ Tay</code></strong> rồi mới tới các nút phụ!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.6</span> <strong>Sửa Dứt Điểm Lỗi Khởi Tạo ✍️ Viết Chủ Đề (0 File) — Tốc Độ 3–5 Giây &amp; Tự Dự Phòng Chống Timeout:</strong> Vá lỗi gọi nhầm tên hàm <code>medNlmUpsertTxtInFolder_</code> và loại bỏ hoàn toàn vòng khóa kép (double ScriptLock + double Drive folder lookup) trong <code>handleMedNlmInitTopicOnlyJob_</code> giúp khởi tạo chủ đề chỉ mất <strong>3–5 giây</strong> thay vì treo 45s; bổ sung quy chuẩn EBM riêng cho bài viết chủ đề 0-file và cơ chế <strong>tự động dự phòng <code>medNlmInitJob</code></strong> nếu mạng/máy chủ bận!</li>' +
@@ -28105,18 +28205,43 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var bodyHtml =
           '<div class="safety-banner RED_FLAG_DANGEROUS_MYTH" style="margin-bottom:8px;"><strong>🔒 CẢNH BÁO AN TOÀN &amp; BẢO MẬT:</strong> Bắt buộc <strong>CHE KÍN HỌ TÊN / MÃ BỆNH NHÂN</strong> trước khi tải ảnh lên! Kết quả AI chỉ hỗ trợ <strong>học tập &amp; gợi ý sơ bộ</strong>, tuyệt đối không thay thế bác sĩ CĐHA.</div>' +
           '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
-            '<div class="field"><label>Loại hình ảnh y khoa:</label><select id="selVisModality" class="select"><option value="X-quang ngực (đọc ABCDE)">🩻 X-quang ngực (ABCDE)</option><option value="X-quang bụng / xương khớp">🦴 X-quang bụng / xương khớp</option><option value="Điện tâm đồ (ECG 12 chuyển đạo)">📈 Điện tâm đồ (ECG)</option><option value="CT Scan / MRI / Siêu âm">🧲 CT Scan / MRI / Siêu âm</option><option value="Phiếu kết quả xét nghiệm">🧪 Phiếu xét nghiệm</option></select></div>' +
-            '<div class="field"><label>Chọn ảnh từ máy (.PNG / .JPG / .WEBP):</label><input type="file" id="inpVisImgFile" accept="image/*" class="input" style="padding:4px;"></div>' +
+            '<div class="field"><label>Loại hình ảnh y khoa:</label><select id="selVisModality" class="select">' +
+              '<option value="Phiếu kết quả xét nghiệm (bóc bảng chỉ số &amp; tô cờ đỏ bất thường)">🧪 Phiếu xét nghiệm (Cờ đỏ)</option>' +
+              '<option value="Toa thuốc cũ / Đơn thuốc (Kiểm tra an toàn 3 giây: Trùng nhóm • Quá liều • Tương tác)">💊 Chụp Toa Thuốc (Soi 3s)</option>' +
+              '<option value="X-quang ngực (đọc ABCDE)">🩻 X-quang ngực (ABCDE)</option>' +
+              '<option value="Điện tâm đồ (ECG 12 chuyển đạo)">📈 Điện tâm đồ (ECG)</option>' +
+              '<option value="CT Scan / MRI / Siêu âm">🧲 CT Scan / MRI / Siêu âm</option>' +
+              '<option value="X-quang bụng / xương khớp">🦴 X-quang bụng / xương khớp</option>' +
+            '</select></div>' +
+            '<div class="field"><label>Chụp Camera / Chọn ảnh:</label>' +
+              '<div style="display:flex;gap:5px;">' +
+                '<button type="button" class="btn btn-sm btn-green" id="btnVisCamCapture" style="flex:1;font-weight:800;">📷 Chụp</button>' +
+                '<button type="button" class="btn btn-sm btn-primary" id="btnVisFilePick" style="flex:1;font-weight:800;">📂 Ảnh</button>' +
+              '</div>' +
+              '<input type="file" id="inpVisImgFile" accept="image/*" style="display:none;">' +
+              '<input type="file" id="inpVisCamFile" accept="image/*" capture="environment" style="display:none;">' +
+            '</div>' +
           '</div>' +
-          '<div class="field"><label>Bối cảnh lâm sàng ẩn danh (tùy chọn):</label><input id="inpVisCtx" class="input" placeholder="VD: Bé 18 tháng sốt cao 4 ngày, ho nhiều, SpO2 94% / Nam 62 tuổi đau ngực trái"></div>' +
+          '<div class="field"><label>Bối cảnh lâm sàng ẩn danh (tự điền từ Hồ sơ ca khám nếu có):</label><input id="inpVisCtx" class="input" placeholder="VD: Bé 18 tháng 11kg sốt cao 4 ngày / Nam 62 tuổi eGFR 42"></div>' +
           '<div id="visImgPreviewWrap" style="display:none;text-align:center;margin-bottom:8px;"><img id="visImgPreview" style="max-height:220px;border-radius:8px;border:1px solid var(--border-strong);"></div>' +
-          '<button type="button" class="btn btn-purple" id="btnRunVisAnalysis" style="width:100%;padding:8px;">🩻 Phân Tích Ảnh Y Khoa Bằng Gemini Vision (0đ)</button>' +
+          '<button type="button" class="btn btn-purple" id="btnRunVisAnalysis" style="width:100%;padding:9px;font-weight:800;">🩻 Phân Tích Bằng ' + MOD_01_UTILS.esc(getActiveGeminiModelLabelV996()) + ' Vision</button>' +
           '<div id="visResultBox" style="margin-top:10px;"></div>';
 
         openModal('🩻 Trợ Lý Đọc Ảnh Y Khoa Học Tập (X-quang • CT • MRI • ECG • XN)', bodyHtml, '');
 
-        document.getElementById('inpVisImgFile').onchange = function () {
-          var f = this.files && this.files[0];
+        var ptVis = (typeof getV11ActivePatient === 'function') ? getV11ActivePatient() : {};
+        var mVis = (typeof computeV11PatientMetrics === 'function') ? computeV11PatientMetrics(ptVis) : {};
+        var visCtxInp = document.getElementById('inpVisCtx');
+        if (visCtxInp && (mVis.w > 0 || mVis.ageVal > 0 || mVis.egfr > 0)) {
+          visCtxInp.value = [
+            mVis.ageVal > 0 ? (mVis.ageVal + (mVis.ageUnit === 'mo' ? ' tháng' : ' tuổi')) : '',
+            mVis.w > 0 ? (mVis.w + ' kg') : '',
+            mVis.egfr > 0 ? ('eGFR ' + mVis.egfr) : '',
+            ptVis.allergy ? ('Dị ứng: ' + ptVis.allergy) : '',
+            mVis.preg ? 'Đang mang thai' : ''
+          ].filter(Boolean).join(', ');
+        }
+        var loadVisFileV112 = function (f) {
           if (!f) return;
           imgMime = f.type || 'image/jpeg';
           var rd = new FileReader();
@@ -28128,12 +28253,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           };
           rd.readAsDataURL(f);
         };
+        document.getElementById('btnVisCamCapture').onclick = function () { document.getElementById('inpVisCamFile').click(); };
+        document.getElementById('btnVisFilePick').onclick = function () { document.getElementById('inpVisImgFile').click(); };
+        document.getElementById('inpVisImgFile').onchange = function () { loadVisFileV112(this.files && this.files[0]); };
+        document.getElementById('inpVisCamFile').onchange = function () { loadVisFileV112(this.files && this.files[0]); };
 
         document.getElementById('btnRunVisAnalysis').onclick = function () {
-          if (!imgB64) return MOD_01_UTILS.toast('Hãy chọn 1 file hình ảnh y khoa trước!', 'warn');
+          if (!imgB64) return MOD_01_UTILS.toast('Hãy chụp hoặc chọn 1 ảnh trước!', 'warn');
           var b = this, box = document.getElementById('visResultBox');
-          b.disabled = true; b.textContent = '⏳ Gemini Vision đang phân tích hình ảnh (~12s)...';
-          box.innerHTML = '<div class="empty-state"><p>⏳ Đang đọc hình ảnh theo trình tự chuẩn y khoa...</p></div>';
+          var mLiveV = getActiveGeminiModelLabelV996();
+          b.disabled = true; b.textContent = '⏳ ' + mLiveV + ' đang đọc ảnh...';
+          box.innerHTML = '<div class="empty-state"><p>⏳ <strong>' + MOD_01_UTILS.esc(mLiveV) + '</strong> đang phân tích hình ảnh &amp; trích xuất cờ đỏ...</p></div>';
           MOD_03_STORAGE.callGas({
             action: 'analyzeMedicalImageVision',
             base64Data: imgB64, mimeType: imgMime,
@@ -28476,7 +28606,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V11.1 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V11.2 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };
@@ -30169,6 +30299,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var items = [
           { id: 'btnV11AskThisCardTop',         lbl: '💬 Hỏi AI Trực Tiếp Về Bài Này', cls: 'is-wide' },
           { id: 'btnDetailAddTag',              lbl: '🏷️ + Thêm Tag Tự Thêm ★', cls: 'is-wide' },
+          { id: 'btnV112ExportPngCard',         lbl: '🖼️ Xuất Ảnh PNG 15s' },
           { id: 'btnV972PatientHandoutA5',      lbl: '📄 Phiếu A5 / Zalo' },
           { id: 'btnOpenSocialBrandStudio',     lbl: '📢 Viết Bài FB / Reels' },
           { id: 'btnAddCardToSuperBrain',       lbl: '🧠 Duyệt Super Brain' },
@@ -30507,72 +30638,92 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
+      var V112_FSRS_KEY = 'mf112_fsrs_v1';
+      function getV112FsrsMap() {
+        var m = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get(V112_FSRS_KEY, '{}'), {});
+        return (m && typeof m === 'object') ? m : {};
+      }
+      function saveV112FsrsRating(keyId, daysOffset) {
+        var m = getV112FsrsMap();
+        var now = Date.now();
+        var nextAt = daysOffset <= 0 ? (now + 600000) : (now + daysOffset * 86400000);
+        m[keyId] = { nextAt: nextAt, days: daysOffset, reviewedAt: now };
+        MOD_01_UTILS.ls.set(V112_FSRS_KEY, JSON.stringify(m));
+      }
+
       function openV101OneHandFlashcardDeck() {
-        var deck = [];
+        var fsrsMap = getV112FsrsMap();
+        var nowMs = Date.now();
+        var dueDeck = [], freshDeck = [];
         var cards = (st.cards || []).filter(function (c) { return c && c.Status === 'COMPLETED'; });
         cards.forEach(function (c) {
           var anki = MOD_01_UTILS.safeJson(c.AnkiCardsJson, []);
           var spec = detectSpecialtyClient(c);
           var cTitle = getCardViSubtitleV972(c) || c.Title || 'Phác đồ';
+          var pushItem = function (subKey, q, a) {
+            var fid = c.CardUUID + '::' + subKey;
+            var stF = fsrsMap[fid];
+            var obj = { fid: fid, cardUuid: c.CardUUID, title: cTitle, spec: spec, q: q, a: a, isDue: Boolean(stF && stF.nextAt <= nowMs) };
+            if (stF && stF.nextAt > nowMs) return; // Chua den han -> khong lap lai kien thuc da thuoc!
+            if (obj.isDue) dueDeck.push(obj);
+            else freshDeck.push(obj);
+          };
           if (Array.isArray(anki) && anki.length) {
-            anki.slice(0, 3).forEach(function (ak) {
+            anki.slice(0, 3).forEach(function (ak, ai) {
               var q = ak.front || ak.q || ak.question || '';
               var a = ak.back || ak.a || ak.answer || '';
-              if (q && a) deck.push({ cardUuid: c.CardUUID, title: cTitle, spec: spec, q: q, a: a });
+              if (q && a) pushItem('ak' + ai, q, a);
             });
           } else if (c.Block06_PhacDo || c.Block07_CamBayCoDo) {
-            deck.push({
-              cardUuid: c.CardUUID,
-              title: cTitle,
-              spec: spec,
-              q: '🩺 [' + spec + '] Nêu phác đồ chính & dấu hiệu cờ đỏ quan trọng nhất của: ' + cTitle + '?',
-              a: (c.Block06_PhacDo ? ('💊 PHÁC ĐỒ:\n' + String(c.Block06_PhacDo).slice(0, 420)) : '') + (c.Block07_CamBayCoDo ? ('\n\n🚨 CỜ ĐỎ / CCĐ:\n' + String(c.Block07_CamBayCoDo).slice(0, 340)) : '')
-            });
+            pushItem('core',
+              '🩺 [' + spec + '] Nêu phác đồ chính & dấu hiệu cờ đỏ quan trọng nhất của: ' + cTitle + '?',
+              (c.Block06_PhacDo ? ('💊 PHÁC ĐỒ:\n' + String(c.Block06_PhacDo).slice(0, 420)) : '') + (c.Block07_CamBayCoDo ? ('\n\n🚨 CỜ ĐỎ / CCĐ:\n' + String(c.Block07_CamBayCoDo).slice(0, 340)) : '')
+            );
           }
         });
-        if (!deck.length) return MOD_01_UTILS.toast('Chưa có thẻ Flashcard/Phác đồ nào trong kho để ôn tập!', 'warn');
-        for (var i = deck.length - 1; i > 0; i--) {
+        for (var i = freshDeck.length - 1; i > 0; i--) {
           var j = Math.floor(Math.random() * (i + 1));
-          var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+          var tmp = freshDeck[i]; freshDeck[i] = freshDeck[j]; freshDeck[j] = tmp;
         }
-        deck = deck.slice(0, 15);
+        var deck = dueDeck.concat(freshDeck).slice(0, 15);
+        if (!deck.length) return MOD_01_UTILS.toast('🎉 Tuyệt vời! Hôm nay bạn đã ôn sạch toàn bộ thẻ đến hạn FSRS!', 'ok');
 
         var ov = document.getElementById('v101FlashcardOverlay');
-        if (!ov) {
-          ov = document.createElement('div');
-          ov.id = 'v101FlashcardOverlay';
-          ov.className = 'v101-fc-overlay';
-          ov.innerHTML =
-            '<div class="v101-fc-head">' +
-              '<div><strong style="font-size:15px;">⚡ Flashcard 1 Tay (3 Phút)</strong><div class="muted" id="v101FcProg" style="font-size:11.5px;"></div></div>' +
-              '<button type="button" class="v992-x-btn" id="btnV101FcClose" aria-label="Đóng">✕</button>' +
+        if (ov) ov.remove();
+        ov = document.createElement('div');
+        ov.id = 'v101FlashcardOverlay';
+        ov.className = 'v101-fc-overlay';
+        ov.innerHTML =
+          '<div class="v101-fc-head">' +
+            '<div><strong style="font-size:15px;">⚡ Flashcard 1 Tay FSRS (3 Mức)</strong><div class="muted" id="v101FcProg" style="font-size:11.5px;"></div></div>' +
+            '<button type="button" class="v992-x-btn" id="btnV101FcClose" aria-label="Đóng">✕</button>' +
+          '</div>' +
+          '<div class="v101-fc-stage">' +
+            '<div class="v101-fc-card" id="v101FcCard">' +
+              '<div class="muted" id="v101FcMeta" style="font-size:11.5px;font-weight:800;margin-bottom:8px;"></div>' +
+              '<div class="v101-fc-q" id="v101FcQ"></div>' +
+              '<div class="muted" id="v101FcTapHint" style="font-size:11.5px;margin-top:14px;text-align:center;">👆 Chạm vào thẻ để lật xem đáp án</div>' +
+              '<div class="v101-fc-a" id="v101FcA"></div>' +
             '</div>' +
-            '<div class="v101-fc-stage">' +
-              '<div class="v101-fc-card" id="v101FcCard">' +
-                '<div class="muted" id="v101FcMeta" style="font-size:11.5px;font-weight:800;margin-bottom:8px;"></div>' +
-                '<div class="v101-fc-q" id="v101FcQ"></div>' +
-                '<div class="muted" id="v101FcTapHint" style="font-size:11.5px;margin-top:14px;text-align:center;">👆 Chạm vào thẻ để lật xem đáp án</div>' +
-                '<div class="v101-fc-a" id="v101FcA"></div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="v101-fc-acts">' +
-              '<button type="button" id="btnV101FcAgain" style="background:#fee2e2;color:#b91c1c;">🔴 Quên (Ôn lại)</button>' +
-              '<button type="button" id="btnV101FcGood" style="background:#dcfce7;color:#166534;">🟢 Đã Nhớ ✓</button>' +
-            '</div>';
-          document.body.appendChild(ov);
-        }
+          '</div>' +
+          '<div class="v101-fc-acts fsrs-3">' +
+            '<button type="button" id="btnV101FcAgain" style="background:#fee2e2;color:#b91c1c;">🔴 Quên<br><span style="font-size:10.5px;font-weight:700;">10 phút</span></button>' +
+            '<button type="button" id="btnV112FcHard" style="background:#fef3c7;color:#92400e;">🟡 Khó<br><span style="font-size:10.5px;font-weight:700;">2 ngày</span></button>' +
+            '<button type="button" id="btnV101FcGood" style="background:#dcfce7;color:#166534;">🟢 Nhớ vững<br><span style="font-size:10.5px;font-weight:700;">14 ngày</span></button>' +
+          '</div>';
+        document.body.appendChild(ov);
 
         var idxCur = 0, remembered = 0;
         var cardEl = document.getElementById('v101FcCard');
         var renderCardCur = function () {
           if (idxCur >= deck.length) {
             ov.classList.remove('open');
-            MOD_01_UTILS.toast('🎉 Xong phiên ôn 3 phút! Bạn nhớ ' + remembered + '/' + deck.length + ' thẻ.', 'ok');
+            MOD_01_UTILS.toast('🎉 Hoàn tất phiên FSRS! Nhớ vững: ' + remembered + '/' + deck.length + ' thẻ.', 'ok');
             return;
           }
           var it = deck[idxCur];
           cardEl.classList.remove('flipped');
-          document.getElementById('v101FcProg').textContent = 'Thẻ ' + (idxCur + 1) + '/' + deck.length + ' • Đã nhớ: ' + remembered;
+          document.getElementById('v101FcProg').textContent = 'Thẻ ' + (idxCur + 1) + '/' + deck.length + (it.isDue ? ' • ⏰ Đến hạn ôn' : ' • ✨ Thẻ mới') + ' • Nhớ: ' + remembered;
           document.getElementById('v101FcMeta').textContent = '🩺 ' + it.spec + ' • ' + it.title;
           document.getElementById('v101FcQ').textContent = it.q;
           document.getElementById('v101FcA').innerHTML = MOD_01_UTILS.esc(it.a).replace(/\n/g, '<br>');
@@ -30583,11 +30734,18 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           document.getElementById('v101FcTapHint').style.display = fl ? 'none' : 'block';
         };
         document.getElementById('btnV101FcAgain').onclick = function () {
+          saveV112FsrsRating(deck[idxCur].fid, 0);
           deck.push(deck[idxCur]);
           idxCur++;
           renderCardCur();
         };
+        document.getElementById('btnV112FcHard').onclick = function () {
+          saveV112FsrsRating(deck[idxCur].fid, 2);
+          idxCur++;
+          renderCardCur();
+        };
         document.getElementById('btnV101FcGood').onclick = function () {
+          saveV112FsrsRating(deck[idxCur].fid, 14);
           remembered++;
           idxCur++;
           renderCardCur();
@@ -30835,17 +30993,26 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
       function buildTopPersonalPearlHtmlV110(card) {
         if (!card) return '';
-        var notes = getCardMarginNotesV971(card);
-        var txt = String(notes.top_pearl || '').trim();
-        if (txt) {
-          return '<div class="v11-top-pearl" id="v11TopPearlBox" title="Chạm để sửa ghi chú kinh nghiệm cá nhân">' +
-            '<div><strong>📌 Ghi chú cá nhân của bạn:</strong> ' + MOD_01_UTILS.esc(txt) + '</div>' +
-            '<span style="font-size:11px;font-weight:800;flex-shrink:0;">✏️</span>' +
+        var driftHtml = '';
+        var yr = parseInt(getCardYearV96(card) || '0', 10);
+        var curYr = new Date().getFullYear();
+        if (yr >= 2010 && (curYr - yr) >= 3) {
+          driftHtml = '<div class="v112-drift-bar">' +
+            '<span>⚠️ Nguồn năm ' + yr + ' (cũ ' + (curYr - yr) + ' năm)</span>' +
+            '<button type="button" class="btn btn-sm btn-amber" id="btnV112DriftCheckAi" style="padding:2px 8px;font-size:11px;font-weight:800;">✨ Xem đổi mới 2025–2026</button>' +
           '</div>';
         }
-        return '<div class="v11-top-pearl is-empty" id="v11TopPearlBox">' +
-          '<span>📌 + Thêm ghi chú lâm sàng riêng cho bài này (kinh nghiệm trực / phác đồ khoa)...</span>' +
-        '</div>';
+        var notes = getCardMarginNotesV971(card);
+        var txt = String(notes.top_pearl || '').trim();
+        var pearlHtml = txt
+          ? ('<div class="v11-top-pearl" id="v11TopPearlBox" title="Chạm để sửa ghi chú kinh nghiệm cá nhân">' +
+              '<div><strong>📌 Ghi chú cá nhân của bạn:</strong> ' + MOD_01_UTILS.esc(txt) + '</div>' +
+              '<span style="font-size:11px;font-weight:800;flex-shrink:0;">✏️</span>' +
+            '</div>')
+          : ('<div class="v11-top-pearl is-empty" id="v11TopPearlBox">' +
+              '<span>📌 + Thêm ghi chú lâm sàng riêng cho bài này (kinh nghiệm trực / phác đồ khoa)...</span>' +
+            '</div>');
+        return driftHtml + pearlHtml;
       }
 
       function editTopPersonalPearlV110(detEl, card) {
@@ -30871,7 +31038,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
-      function openV11AskAiAboutCardModal(card) {
+      function openV11AskAiAboutCardModal(card, optAutoQuestion) {
         if (!card) return;
         var pt = getV11ActivePatient();
         var m = computeV11PatientMetrics(pt);
@@ -30975,6 +31142,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           Array.prototype.forEach.call(document.querySelectorAll('[data-v11-qq]'), function (qb) {
             qb.onclick = function () { sendQuestion(quickQs[Number(this.getAttribute('data-v11-qq'))]); };
           });
+          if (optAutoQuestion) sendQuestion(optAutoQuestion);
         }, 40);
       }
 
@@ -31026,6 +31194,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               }, 120);
             } else if (act === 'night') {
               openNightShiftOverlay();
+            } else if (act === 'shift24') {
+              openV112ShiftTrackerModal();
             } else if (act === 'sbar') {
               openSbarScratchpadModal(null);
             } else if (act === 'flashcard') {
@@ -31606,6 +31776,478 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (b4) b4.onclick = openV111IvCompatPregnancyModal;
       }
 
+      /* ============================================================================
+       * V11.2 PRO (GIAI ĐOẠN 3):
+       * 1. Sổ Tua Trực 24h Ẩn Danh (tự xóa 48h) + Hẹn Giờ Giường Bệnh + Xuất SBAR
+       * 2. Thư Viện 20 Phiếu Dặn Dò Zalo + Dịch CĐHA Cho BN + Tra ICD-10 Hai Chiều (65+ mã)
+       * 3. Xuất Thẻ Ảnh PNG 15 Giây (1080x1500px HD)
+       * ============================================================================ */
+
+      var V112_SHIFT_KEY = 'mf112_shift_beds_v1';
+      var _v112AlarmTicker = null;
+
+      function loadV112ShiftBeds() {
+        var arr = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get(V112_SHIFT_KEY, '[]'), []);
+        if (!Array.isArray(arr)) arr = [];
+        var cutoff = Date.now() - 48 * 3600000; // Tu dong xoa sach sau 48h bao mat thong tin BN!
+        var fresh = arr.filter(function (b) { return b && Number(b.createdAt || 0) >= cutoff; });
+        if (fresh.length !== arr.length) MOD_01_UTILS.ls.set(V112_SHIFT_KEY, JSON.stringify(fresh));
+        return fresh;
+      }
+
+      function saveV112ShiftBeds(arr) {
+        MOD_01_UTILS.ls.set(V112_SHIFT_KEY, JSON.stringify(arr || []));
+        updateV112ShiftBadgeUI();
+      }
+
+      function playV112GentleBeep() {
+        try { if (navigator.vibrate) navigator.vibrate([180, 90, 180]); } catch (eV) {}
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          var ac = new Ctx();
+          var osc = ac.createOscillator();
+          var g = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 880;
+          g.gain.setValueAtTime(0.14, ac.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.45);
+          osc.connect(g); g.connect(ac.destination);
+          osc.start(); osc.stop(ac.currentTime + 0.45);
+        } catch (eA) {}
+      }
+
+      function updateV112ShiftBadgeUI() {
+        var beds = loadV112ShiftBeds();
+        var bdg = document.getElementById('v112ShiftBadge');
+        if (bdg) bdg.textContent = beds.length ? (beds.length + ' giường') : '24h • Hẹn giờ';
+      }
+
+      function checkV112BedAlarmsTick() {
+        var beds = loadV112ShiftBeds();
+        var now = Date.now(), changed = false;
+        beds.forEach(function (b) {
+          if (b.alarmAt && !b.alarmFired && b.alarmAt <= now) {
+            b.alarmFired = true;
+            changed = true;
+            playV112GentleBeep();
+            MOD_01_UTILS.toast('⏰ ĐẾN GIỜ KIỂM TRA: ' + b.bed + ' — ' + (b.alarmNote || b.dx || 'Đánh giá lại giường bệnh!'), 'warn');
+          }
+        });
+        if (changed) saveV112ShiftBeds(beds);
+      }
+
+      function openV112ShiftTrackerModal() {
+        var h =
+          '<div style="font-size:13px;">' +
+            '<div style="padding:7px 9px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;font-size:11.5px;margin-bottom:9px;color:#1e3a8a;">' +
+              '🔒 <strong>Ẩn danh 100% cục bộ trên máy</strong> — tự động xóa sạch mọi ghi chú quá 48 giờ. Dùng ghi nhanh số giường, chờ XN &amp; hẹn giờ!' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1.2fr 0.9fr;gap:6px;margin-bottom:6px;">' +
+              '<input id="v112BedCode" class="input" placeholder="Giường (VD: G12 • 3t)" style="font-weight:800;">' +
+              '<input id="v112BedDx" class="input" placeholder="Vấn đề / Chẩn đoán...">' +
+              '<select id="v112BedSev" class="select"><option value="red">🔴 Nặng</option><option value="amber" selected>🟡 Theo dõi</option><option value="green">🟢 Ổn</option></select>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;margin-bottom:10px;">' +
+              '<input id="v112BedTasks" class="input" style="flex:1;" placeholder="Việc cần làm (ngăn dấu phẩy, VD: Chờ CRP 16h, Hct lại 18h)...">' +
+              '<button type="button" class="btn btn-green" id="btnV112AddBed" style="font-weight:900;">+ Thêm</button>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">' +
+              '<button type="button" class="btn btn-sm btn-primary" id="btnV112ExportShiftSbar" style="flex:1;font-weight:800;">📤 Xuất Bàn Giao SBAR (Copy Zalo)</button>' +
+              '<button type="button" class="btn btn-sm" id="btnV112OpenAiSbar">🤖 Mở SBAR AI</button>' +
+              '<button type="button" class="btn btn-sm btn-red" id="btnV112ClearAllBeds">🧹 Xóa Sổ</button>' +
+            '</div>' +
+            '<div id="v112BedsHost" style="max-height:54dvh;overflow-y:auto;"></div>' +
+          '</div>';
+        MOD_01_UTILS.modal.open('📋 Sổ Tua Trực 24 Giờ & ⏱️ Hẹn Giờ Giường Bệnh (Offline)', h);
+        setTimeout(function () {
+          var renderBeds = function () {
+            var beds = loadV112ShiftBeds();
+            var host = document.getElementById('v112BedsHost');
+            if (!host) return;
+            if (!beds.length) {
+              host.innerHTML = '<div class="muted" style="padding:18px;text-align:center;">Sổ trực đang trống — nhập số giường phía trên để bắt đầu theo dõi tua trực!</div>';
+              return;
+            }
+            var now = Date.now();
+            host.innerHTML = beds.map(function (b, bi) {
+              var alarmHtml = '';
+              if (b.alarmAt) {
+                var remMin = Math.ceil((b.alarmAt - now) / 60000);
+                var due = b.alarmAt <= now;
+                alarmHtml = '<span class="v112-alarm-pill' + (due ? ' due' : '') + '">' + (due ? '⏰ ĐÃ ĐẾN GIỜ!' : ('⏱ Còn ' + remMin + 'p')) + '</span>';
+              }
+              var tasksHtml = (b.tasks || []).map(function (tk, ti) {
+                return '<label class="v112-bed-chk' + (tk.done ? ' done' : '') + '">' +
+                  '<input type="checkbox" data-bed-chk="' + bi + ':' + ti + '"' + (tk.done ? ' checked' : '') + '>' +
+                  '<span>' + MOD_01_UTILS.esc(tk.txt) + '</span>' +
+                '</label>';
+              }).join('');
+              return '<div class="v112-bed-card sev-' + MOD_01_UTILS.esc(b.sev || 'amber') + '">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">' +
+                  '<strong style="font-size:14px;">' + (b.sev === 'red' ? '🔴 ' : (b.sev === 'green' ? '🟢 ' : '🟡 ')) + MOD_01_UTILS.esc(b.bed) + ' — ' + MOD_01_UTILS.esc(b.dx || 'Theo dõi') + '</strong>' +
+                  '<div style="display:flex;gap:4px;align-items:center;">' + alarmHtml + '<button type="button" class="btn btn-sm" data-bed-del="' + bi + '" style="padding:1px 6px;font-size:11px;">✕</button></div>' +
+                '</div>' +
+                tasksHtml +
+                '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);align-items:center;">' +
+                  '<span class="muted" style="font-size:11px;font-weight:700;">⏱ Hẹn giờ:</span>' +
+                  [15, 30, 60, 120].map(function (mins) {
+                    return '<button type="button" class="btn btn-sm" data-bed-alm="' + bi + ':' + mins + '" style="padding:2px 7px;font-size:11px;">+' + (mins >= 60 ? (mins / 60 + 'h') : (mins + 'p')) + '</button>';
+                  }).join('') +
+                  (b.alarmAt ? ('<button type="button" class="btn btn-sm btn-red" data-bed-alm="' + bi + ':0" style="padding:2px 6px;font-size:11px;">Tắt</button>') : '') +
+                  '<button type="button" class="btn btn-sm" data-bed-addtk="' + bi + '" style="margin-left:auto;padding:2px 7px;font-size:11px;">+ Việc</button>' +
+                '</div>' +
+              '</div>';
+            }).join('');
+
+            Array.prototype.forEach.call(host.querySelectorAll('[data-bed-chk]'), function (cb) {
+              cb.onchange = function () {
+                var ps = this.getAttribute('data-bed-chk').split(':');
+                var arr = loadV112ShiftBeds();
+                if (arr[ps[0]] && arr[ps[0]].tasks && arr[ps[0]].tasks[ps[1]]) {
+                  arr[ps[0]].tasks[ps[1]].done = this.checked;
+                  saveV112ShiftBeds(arr);
+                  renderBeds();
+                }
+              };
+            });
+            Array.prototype.forEach.call(host.querySelectorAll('[data-bed-del]'), function (db) {
+              db.onclick = function () {
+                var arr = loadV112ShiftBeds();
+                arr.splice(Number(this.getAttribute('data-bed-del')), 1);
+                saveV112ShiftBeds(arr);
+                renderBeds();
+              };
+            });
+            Array.prototype.forEach.call(host.querySelectorAll('[data-bed-alm]'), function (ab) {
+              ab.onclick = function () {
+                var ps = this.getAttribute('data-bed-alm').split(':');
+                var bi = Number(ps[0]), mins = Number(ps[1]);
+                var arr = loadV112ShiftBeds();
+                if (!arr[bi]) return;
+                if (mins <= 0) {
+                  arr[bi].alarmAt = 0; arr[bi].alarmFired = false;
+                  MOD_01_UTILS.toast('🔕 Đã tắt hẹn giờ cho ' + arr[bi].bed, 'info');
+                } else {
+                  arr[bi].alarmAt = Date.now() + mins * 60000;
+                  arr[bi].alarmFired = false;
+                  MOD_01_UTILS.toast('⏰ Đã đặt hẹn giờ ' + arr[bi].bed + ' sau ' + mins + ' phút!', 'ok');
+                }
+                saveV112ShiftBeds(arr);
+                renderBeds();
+              };
+            });
+            Array.prototype.forEach.call(host.querySelectorAll('[data-bed-addtk]'), function (tb) {
+              tb.onclick = function () {
+                var bi = Number(this.getAttribute('data-bed-addtk'));
+                var nt = prompt('Thêm việc cần làm cho giường này:', '');
+                if (!nt || !nt.trim()) return;
+                var arr = loadV112ShiftBeds();
+                if (arr[bi]) {
+                  if (!Array.isArray(arr[bi].tasks)) arr[bi].tasks = [];
+                  arr[bi].tasks.push({ txt: nt.trim(), done: false });
+                  saveV112ShiftBeds(arr);
+                  renderBeds();
+                }
+              };
+            });
+          };
+
+          document.getElementById('btnV112AddBed').onclick = function () {
+            var code = document.getElementById('v112BedCode').value.trim();
+            if (!code) return MOD_01_UTILS.toast('Hãy nhập Số giường / Mã ca!', 'warn');
+            var dx = document.getElementById('v112BedDx').value.trim();
+            var sev = document.getElementById('v112BedSev').value;
+            var rawT = document.getElementById('v112BedTasks').value.trim();
+            var tasks = rawT ? rawT.split(/[,;\n]+/).map(function (x) { return { txt: x.trim(), done: false }; }).filter(function (x) { return x.txt; }) : [];
+            var arr = loadV112ShiftBeds();
+            arr.unshift({ id: 'B_' + Date.now(), bed: code, dx: dx, sev: sev, tasks: tasks, alarmAt: 0, alarmFired: false, createdAt: Date.now() });
+            saveV112ShiftBeds(arr);
+            document.getElementById('v112BedCode').value = '';
+            document.getElementById('v112BedDx').value = '';
+            document.getElementById('v112BedTasks').value = '';
+            renderBeds();
+          };
+          document.getElementById('btnV112ExportShiftSbar').onclick = function () {
+            var beds = loadV112ShiftBeds();
+            if (!beds.length) return MOD_01_UTILS.toast('Sổ trực đang trống!', 'warn');
+            var dt = new Date().toLocaleString('vi-VN');
+            var out = '📋 BÀN GIAO TUA TRỰC SBAR (' + dt + ' — ' + beds.length + ' ca ẩn danh)\n' +
+              '=====================================\n' +
+              beds.map(function (b, idx) {
+                var ic = b.sev === 'red' ? '🔴 [ƯU TIÊN]' : (b.sev === 'green' ? '🟢 [ỔN]' : '🟡 [THEO DÕI]');
+                var pend = (b.tasks || []).filter(function (t) { return !t.done; }).map(function (t) { return '   - [ ] ' + t.txt; });
+                var done = (b.tasks || []).filter(function (t) { return t.done; }).map(function (t) { return '   - [x] ' + t.txt; });
+                return (idx + 1) + '. ' + ic + ' ' + b.bed + ' — ' + (b.dx || 'Theo dõi') + '\n' +
+                  (pend.length ? ('   Cần bàn giao tiếp:\n' + pend.join('\n') + '\n') : '') +
+                  (done.length ? ('   Đã xử lý:\n' + done.join('\n') + '\n') : '');
+              }).join('\n');
+            MOD_01_UTILS.copyText(out, '📋 Đã copy toàn bộ Bàn Giao SBAR — dán thẳng vào Zalo khoa!');
+          };
+          document.getElementById('btnV112OpenAiSbar').onclick = function () { MOD_01_UTILS.modal.close(); openSbarScratchpadModal(null); };
+          document.getElementById('btnV112ClearAllBeds').onclick = function () {
+            if (!confirm('Xóa sạch toàn bộ danh sách giường trực hiện tại?')) return;
+            saveV112ShiftBeds([]);
+            renderBeds();
+          };
+          renderBeds();
+        }, 40);
+      }
+
+      var V112_ZALO_TEMPLATES_20 = [
+        { t: '1. Sốt Xuất Huyết Dengue (Theo dõi tại nhà)', b: 'CHĂM SÓC TẠI NHÀ:\n• Hạ sốt CHỈ dùng Paracetamol 10–15 mg/kg/lần mỗi 4–6 giờ (TUYỆT ĐỐI KHÔNG dùng Ibuprofen, Aspirin).\n• Uống nhiều nước: Oresol, nước lọc, nước trái cây, sữa.\n• Nghỉ ngơi, ăn cháo/súp mềm dễ tiêu, tránh đồ ăn có màu đỏ/nâu/đen (dễ nhầm xuất huyết tiêu hóa).\n• Tái khám xét nghiệm công thức máu mỗi ngày từ ngày thứ 3 đến ngày thứ 7 (giai đoạn hết sốt là lúc dễ chuyển nặng nhất!).\n\n🚨 DẤU HIỆU CẢNH BÁO — ĐƯA ĐẾN BỆNH VIỆN NGAY:\n• Đau bụng nhiều/tăng dần, nôn ói liên tục (≥3 lần/giờ).\n• Lừ đừ, vật vã, bứt rứt, tay chân lạnh ẩm.\n• Chảy máu cam, chảy máu chân răng, nôn ra máu, đi cầu phân đen, tiểu ít (>6 giờ không đi tiểu).' },
+        { t: '2. Trẻ Sốt Cao Co Giật (Hướng dẫn xử trí)', b: 'XỬ TRÍ TẠI CHỖ KHI TRẺ CO GIẬT:\n• Đặt trẻ nằm nghiêng 1 bên nơi an toàn, nới lỏng quần áo.\n• TUYỆT ĐỐI KHÔNG nhét vật cứng, thìa, ngón tay hay vắt chanh vào miệng trẻ.\n• Không đè giữ chặt tay chân trẻ; bấm giờ theo dõi cơn giật.\n• Đặt viên hạ sốt Paracetamol hậu môn (15 mg/kg) nếu đang sốt cao.\n\n🚨 ĐƯA CẤP CỨU NGAY KHI:\n• Cơn giật kéo dài > 5 phút hoặc giật lặp lại trong 24 giờ.\n• Trẻ khó thở, tím tái, hoặc sau cơn giật ngủ li bì khó đánh thức, cổ cứng, nôn vọt.' },
+        { t: '3. Tiêu Chảy Cấp & Cách Pha Oresol Chuẩn', b: 'CHĂM SÓC TẠI NHÀ:\n• Pha ĐÚNG 1 gói Oresol với đúng lượng nước ghi trên bao bì (thường 200 mL nước đun sôi để nguội) — KHÔNG chia nửa gói, KHÔNG pha đặc hơn.\n• Cho uống từng ngụm nhỏ bằng thìa sau mỗi lần đi tiêu lỏng; tiếp tục cho ăn/bú mẹ bình thường, không kiêng khem quá mức.\n• Bổ sung Kẽm 10–14 ngày theo đơn bác sĩ.\n\n🚨 ĐƯA KHÁM NGAY KHI:\n• Mắt trũng, khóc không nước mắt, môi khô, khát dữ dội hoặc bỏ bú/li bì.\n• Đi tiêu phân có máu, sốt cao liên tục, nôn ói tất cả mọi thứ, không tiểu >6 giờ.' },
+        { t: '4. Viêm Tiểu Phế Quản Trẻ Nhỏ', b: 'CHĂM SÓC TẠI NHÀ:\n• Nhỏ mũi bằng nước muối sinh lý NaCl 0.9% và hút mũi nhẹ trước khi bú/ngủ.\n• Chia nhỏ cữ bú/ăn, giữ ấm ngực cổ, tránh khói thuốc lá & khói bếp.\n• Không tự ý dùng thuốc giảm ho/kháng histamin cho trẻ <2 tuổi.\n\n🚨 CẤP CỨU NGAY KHI:\n• Thở nhanh, rút lõm lồng ngực, phập phồng cánh mũi, thở rên.\n• Bú kém (<50% lượng thường ngày), tím môi, ngủ li bì.' },
+        { t: '5. Hen Phế Quản & Cách Dùng Bình Xịt (MDI)', b: 'HƯỚNG DẪN DÙNG THUỐC HÍT:\n• Luôn dùng thuốc dự phòng (ICS) đều đặn mỗi ngày ngay cả khi không lên cơn; súc miệng & nhổ nước sau mỗi lần hít Corticoid.\n• Khi dùng buồng đệm: lắc bình, xịt 1 nhát, hít thở đều 5–6 nhịp rồi mới xịt nhát thứ 2 (cách nhau 30–60 giây).\n• Tránh bụi nhà, lông thú, khói thuốc, nước hoa nồng.\n\n🚨 ĐẾN CẤP CỨU NGAY KHI:\n• Xịt thuốc cắt cơn (Salbutamol/Ventolin) không đỡ sau 15–20 phút hoặc phải xịt lại trước 3–4 giờ.\n• Nói đứt quãng từng từ, co kéo cơ hô hấp, tím môi.' },
+        { t: '6. Bệnh Tay Chân Miệng (Theo dõi biến chứng)', b: 'CHĂM SÓC TẠI NHÀ:\n• Cách ly trẻ 7–10 ngày, rửa tay bằng xà phòng thường xuyên.\n• Ăn thức ăn lỏng, mát, mềm (sữa lạnh, sữa chua, cháo nguội) để giảm đau miệng; không chọc vỡ bóng nước.\n• Hạ sốt Paracetamol khi sốt ≥38.5°C.\n\n🚨 DẤU HIỆU BIẾN CHỨNG THẦN KINH — CẤP CỨU NGAY:\n• Giật mình chới với (đặc biệt lúc mới thiu thiu ngủ).\n• Sốt cao ≥39°C khó hạ hoặc sốt >2 ngày, nôn nhiều.\n• Run chi, đi loạng choạng, yếu tay chân, vã mồ hôi lạnh, da nổi bông.' },
+        { t: '7. Viêm Phổi Ngoại Trú (Dùng kháng sinh đủ ngày)', b: 'CHĂM SÓC TẠI NHÀ:\n• Uống kháng sinh ĐÚNG GIỜ, ĐỦ LIỀU và ĐỦ NGÀY theo đơn (thường 5–7 ngày), không tự ý ngưng dù trẻ hết sốt sau 2 ngày.\n• Uống nhiều nước ấm, vỗ rung nhẹ hỗ trợ long đờm, tái khám sau 48 giờ để đánh giá đáp ứng.\n\n🚨 TÁI KHÁM KHẨN NGAY KHI:\n• Sau 48 giờ uống thuốc vẫn sốt cao không giảm, thở nhanh hơn, rút lõm ngực, bỏ ăn/uống.' },
+        { t: '8. Viêm Tai Giữa Cấp', b: 'CHĂM SÓC TẠI NHÀ:\n• Giảm đau bằng Paracetamol/Ibuprofen theo cân nặng; uống kháng sinh đủ liệu trình nếu được kê.\n• Giữ tai khô ráo, không tự ý ngoáy tai hay nhỏ thuốc không rõ loại khi chưa khám màng nhĩ.\n\n🚨 TÁI KHÁM NGAY KHI:\n• Đau tai tăng dữ dội sau 48h, sưng đỏ đau vùng xương sau tai, chảy mủ tai nhiều, sốt cao, chóng mặt.' },
+        { t: '9. Chăm Sóc Sau Tiêm Chủng (Trẻ Em & Người Lớn)', b: 'THEO DÕI 24–48 GIỜ SAU TIÊM:\n• Sốt nhẹ (<38.5°C), sưng đỏ nhẹ chỗ tiêm là phản ứng bình thường.\n• Chườm mát sạch chỗ tiêm (KHÔNG đắp khoai tây, lá cây, chanh hay dầu nóng!).\n• Mặc đồ thoáng, uống đủ nước, dùng Paracetamol nếu sốt ≥38.5°C hoặc quấy đau nhiều.\n\n🚨 CẤP CỨU NGAY KHI:\n• Khó thở, khò khè, sưng môi/mắt, nổi mề đay toàn thân, sốt >39°C khó hạ, co giật, khóc thét dai dẳng >3 giờ, tím tái.' },
+        { t: '10. Chăm Sóc Vết Khâu / Tiểu Phẫu Tại Nhà', b: 'CHĂM SÓC VẾT THƯƠNG:\n• Giữ vết khâu khô sạch, thay băng vô khuẩn mỗi 1–2 ngày bằng nước muối sinh lý/Betadine theo dặn dò.\n• Không tự ý rắc bột kháng sinh hay đắp lá thuốc; cắt chỉ đúng lịch hẹn (mặt 5 ngày, thân 7–10 ngày, chi/khớp 10–14 ngày).\n\n🚨 KHÁM LẠI NGAY KHI:\n• Vết khâu sưng nóng đỏ lan rộng, rỉ dịch mủ hôi, bung chỉ, chảy máu thấm ướt băng hoặc sốt.' },
+        { t: '11. Tăng Huyết Áp (Theo dõi tại nhà chuẩn ESC)', b: 'HƯỚNG DẪN TẠI NHÀ:\n• Uống thuốc huyết áp ĐỀU ĐẶN mỗi ngày đúng giờ — KHÔNG tự ý ngưng thuốc khi thấy huyết áp đã về bình thường.\n• Đo HA sáng (trước uống thuốc) và tối sau nghỉ 5 phút; ghi sổ mang theo khi tái khám.\n• Ăn nhạt (<5g muối/ngày), hạn chế nước chấm mặn, tập thể dục 30p/ngày.\n\n🚨 CẤP CỨU NGAY KHI:\n• HA ≥ 180/120 mmHg kèm đau ngực, khó thở, đau đầu dữ dội, mờ mắt, yếu liệt nửa người, méo miệng, nói khó.' },
+        { t: '12. Đái Tháo Đường & Xử Trí Hạ Đường Huyết (15-15)', b: 'NGUYÊN TẮC 15-15 KHI HẠ ĐƯỜNG HUYẾT (<70 mg/dL hoặc vã mồ hôi, run tay, đói cồn cào):\n• Ăn/uống ngay 15g đường hấp thu nhanh (3 viên kẹo ngọt / nửa ly nước ngọt có đường / 1 muỗng canh đường pha nước).\n• Đợi 15 phút đo lại đường huyết: nếu vẫn <70 mg/dL, lặp lại lần 2. Khi ổn thì ăn nhẹ thêm tinh bột.\n• Luôn uống thuốc/tiêm Insulin đúng giờ ăn, kiểm tra bàn chân mỗi tối tránh vết loét.\n\n🚨 CẤP CỨU NGAY KHI: Lơ mơ, co giật, hôn mê (KHÔNG đổ nước vào miệng khi bệnh nhân không tỉnh!), hoặc nôn ói nhiều, thở nhanh sâu mùi trái cây.' },
+        { t: '13. Suy Tim Mạn (Theo dõi cân nặng & dịch)', b: 'THEO DÕI MỖI NGÀY:\n• Cân nặng vào mỗi buổi sáng sau đi tiểu, trước ăn sáng (cùng 1 cái cân).\n• Ăn nhạt, hạn chế tổng lượng nước uống theo mức bác sĩ dặn (thường 1.2–1.5L/ngày nếu suy tim nặng).\n• Uống thuốc đều đặn đúng toa.\n\n🚨 TÁI KHÁM KHẨN NGAY KHI:\n• Tăng > 2 kg trong 3 ngày, phù chân tăng nhanh, khó thở tăng khi nằm đầu thấp (phải kê cao gối), ho bọt hồng, choáng ngất.' },
+        { t: '14. Rối Loạn Mỡ Máu & Dùng Statin An Toàn', b: 'HƯỚNG DẪN:\n• Uống Statin đều đặn (thường buổi tối với Simvastatin/Atorvastatin), ăn giảm mỡ động vật, nội tạng, đồ chiên rán, tăng rau xanh & cá.\n• Xét nghiệm lại bộ mỡ máu & men gan sau 6–12 tuần.\n\n🚨 BÁO BÁC SĨ NGAY KHI: Đau cơ lan tỏa bất thường, yếu cơ rõ, nước tiểu sẫm màu như nước trà đậm, vàng da.' },
+        { t: '15. Trào Ngược Dạ Dày Thực Quản (GERD)', b: 'THAY ĐỔI LỐI SỐNG QUAN TRỌNG NHẤT:\n• Uống thuốc ức chế acid (PPI) TRƯỚC ĂN SÁNG 30 PHÚT.\n• Không nằm ngay sau ăn (cách bữa tối ít nhất 2–3 giờ), kê cao đầu giường 15–20 cm.\n• Hạn chế cà phê, rượu bia, đồ chua cay, sô-cô-la, bữa ăn quá no.\n\n🚨 KHÁM SỚM KHI: Nuốt nghẹn, nuốt đau, sụt cân không rõ nguyên nhân, nôn ra máu hoặc đi cầu phân đen.' },
+        { t: '16. Nhiễm Khuẩn Đường Tiết Niệu (UTI)', b: 'CHĂM SÓC TẠI NHÀ:\n• Uống nhiều nước (2–2.5 lít/ngày ở người lớn), không nhịn tiểu, vệ sinh từ trước ra sau.\n• Uống kháng sinh đủ ngày theo đơn.\n\n🚨 ĐẾN BỆNH VIỆN NGAY KHI: Sốt cao rét run, đau tức vùng hông lưng 1 bên, nôn ói nhiều (nghi viêm thận bể thận cấp) hoặc bí tiểu.' },
+        { t: '17. Đau Thắt Lưng Cấp (Lọc Cờ Đỏ Chèn Ép Tủy)', b: 'CHĂM SÓC TẠI NHÀ:\n• Tránh nằm bất động hoàn toàn nhiều ngày; vận động nhẹ nhàng trong ngưỡng chịu đau, tránh cúi gập/bê vật nặng.\n• Chườm ấm vùng cơ co cứng, dùng thuốc giảm đau/giãn cơ đúng liều sau ăn no.\n\n🚨 CẤP CỨU NGAY (HỘI CHỨNG CHÙM ĐUÔI NGỰA):\n• Tê vùng yên ngựa (bẹn, mông), bí tiểu hoặc tiểu/đại tiện không tự chủ, yếu rũ bàn chân đột ngột.' },
+        { t: '18. Viêm Mũi Dị Ứng & Xịt Mũi Đúng Cách', b: 'HƯỚNG DẪN:\n• Rửa mũi nước muối sinh lý trước, xì sạch nhẹ nhàng.\n• Khi xịt Corticoid mũi: hướng vòi xịt chếch ra phía khóe mắt ngoài (TRÁNH xịt thẳng vào vách ngăn giữa mũi gây chảy máu cam).\n• Giặt ga gối nước nóng 60°C hàng tuần, tránh phấn hoa/lông thú.' },
+        { t: '19. Dấu Hiệu Báo Động Thai Kỳ (Sản Phụ Khoa)', b: 'THEO DÕI TẠI NHÀ:\n• Khám thai đúng lịch, đếm cử động thai từ tuần 28 (≥4 lần/giờ sau ăn).\n• Bổ sung Sắt, Acid Folic, Calci đúng hướng dẫn (uống Sắt cách Calci ≥2 giờ).\n\n🚨 ĐI CẤP CỨU SẢN KHOA NGAY KHI:\n• Ra máu âm đạo hoặc rỉ/vỡ nước ối.\n• Đau bụng từng cơn tăng dần, đau đầu dữ dội, hoa mắt, phù đột ngột, đau thượng vị (dấu hiệu Tiền sản giật).\n• Thai máy yếu hẳn hoặc không máy.' },
+        { t: '20. Đau Đầu Migraine (Xử trí cơn sớm)', b: 'CHĂM SÓC:\n• Uống thuốc cắt cơn NGAY KHI mới chớm đau đầu (không đợi đau dữ dội mới uống); nghỉ ngơi phòng tối yên tĩnh.\n• Tránh lạm dụng thuốc giảm đau quá 10–15 ngày/tháng (gây đau đầu do thuốc); ghi nhật ký yếu tố khởi phát (thiếu ngủ, stress, bỏ bữa).\n\n🚨 CẤP CỨU NGAY KHI: Đau đầu sét đánh đột ngột dữ dội nhất cuộc đời, kèm sốt cao cổ cứng, nhìn đôi, yếu liệt, nói ngọng.' }
+      ];
+
+      var V112_ICD10_VN = [
+        ['J00', 'Viêm mũi họng cấp (Cảm lạnh thông thường)'], ['J02.9', 'Viêm họng cấp'], ['J03.9', 'Viêm amidan cấp'],
+        ['J04.0', 'Viêm thanh quản cấp (Croup)'], ['J06.9', 'Nhiễm khuẩn hô hấp trên cấp'], ['J18.9', 'Viêm phổi không đặc hiệu'],
+        ['J20.9', 'Viêm phế quản cấp'], ['J21.9', 'Viêm tiểu phế quản cấp'], ['J44.1', 'COPD đợt cấp'], ['J45.9', 'Hen phế quản'],
+        ['J30.4', 'Viêm mũi dị ứng'], ['H66.9', 'Viêm tai giữa cấp có mủ'],
+        ['A97', 'Sốt xuất huyết Dengue'], ['A97.1', 'Sốt xuất huyết Dengue có dấu hiệu cảnh báo'], ['A97.2', 'Sốt xuất huyết Dengue nặng'],
+        ['B08.4', 'Bệnh Tay Chân Miệng'], ['A09', 'Tiêu chảy và viêm dạ dày ruột nghi nhiễm khuẩn'], ['A08.0', 'Viêm ruột do Rotavirus'],
+        ['A41.9', 'Nhiễm khuẩn huyết (Sepsis)'], ['R57.2', 'Sốc nhiễm khuẩn'], ['T78.2', 'Sốc phản vệ'],
+        ['I10', 'Tăng huyết áp vô căn (nguyên phát)'], ['I20.9', 'Đau thắt ngực'], ['I21.9', 'Nhồi máu cơ tim cấp (STEMI/NSTEMI)'],
+        ['I33.0', 'Viêm nội tâm mạc nhiễm trùng cấp/bán cấp'], ['I48.9', 'Rung nhĩ / Cuồng nhĩ'], ['I50.9', 'Suy tim'],
+        ['I63.9', 'Nhồi máu não (Đột quỵ thiếu máu não)'], ['I61.9', 'Xuất huyết nội sọ'], ['Q21.0', 'Thông liên thất (VSD)'],
+        ['Q21.1', 'Thông liên nhĩ (ASD)'], ['Q25.0', 'Còn ống động mạch (PDA)'], ['Q21.3', 'Tứ chứng Fallot (TOF)'],
+        ['E11.9', 'Đái tháo đường týp 2 không biến chứng'], ['E10.1', 'Đái tháo đường týp 1 có nhiễm toan ceton (DKA)'],
+        ['E78.5', 'Rối loạn chuyển hóa Lipoprotein (Mỡ máu cao)'], ['E05.9', 'Cường giáp / Nhiễm độc giáp'], ['E03.9', 'Suy giáp'],
+        ['E87.1', 'Hạ Natri máu'], ['E87.5', 'Tăng Kali máu'], ['E87.6', 'Hạ Kali máu'], ['E86', 'Mất nước / Giảm thể tích tuần hoàn'],
+        ['K21.9', 'Bệnh trào ngược dạ dày thực quản (GERD)'], ['K29.7', 'Viêm dạ dày'], ['K35.8', 'Viêm ruột thừa cấp'],
+        ['K56.1', 'Lồng ruột cấp'], ['K85.9', 'Viêm tụy cấp'], ['K74.6', 'Xơ gan'], ['K92.2', 'Xuất huyết tiêu hóa'],
+        ['N39.0', 'Nhiễm khuẩn đường tiết niệu (UTI)'], ['N10', 'Viêm thận – bể thận cấp'], ['N17.9', 'Tổn thương thận cấp (AKI)'],
+        ['N18.9', 'Bệnh thận mạn (CKD)'], ['N20.0', 'Sỏi thận'],
+        ['R56.0', 'Co giật do sốt (Sốt cao co giật)'], ['G40.9', 'Động kinh'], ['G43.9', 'Đau đầu Migraine'],
+        ['G00.9', 'Viêm màng não mủ (do vi khuẩn)'], ['G04.9', 'Viêm não'], ['M54.5', 'Đau thắt lưng cấp'],
+        ['L50.9', 'Mày đay cấp'], ['L20.9', 'Viêm da cơ địa'], ['D50.9', 'Thiếu máu thiếu sắt'], ['D56.9', 'Thalassemia (Tan máu bẩm sinh)'],
+        ['P59.9', 'Vàng da sơ sinh'], ['P36.9', 'Nhiễm khuẩn sơ sinh'], ['O14.9', 'Tiền sản giật'], ['O20.0', 'Dọa sảy thai']
+      ];
+
+      function openV112PatientCommsIcdModal() {
+        var h =
+          '<div class="v111-tab-row">' +
+            '<button type="button" class="v111-tab-btn active" id="v112PcTab1">💬 20 Phiếu Zalo</button>' +
+            '<button type="button" class="v111-tab-btn" id="v112PcTab2">🗣️ Dịch CĐHA cho BN</button>' +
+            '<button type="button" class="v111-tab-btn" id="v112PcTab3">🏥 Tra ICD-10 (65+)</button>' +
+          '</div>' +
+          '<div id="v112PcPane1">' +
+            '<input id="v112ZaloSearch" type="search" class="input" style="margin-bottom:7px;" placeholder="🔍 Tìm bệnh (Sốt xuất huyết, Co giật, Oresol, THA, Thai kỳ...)...">' +
+            '<select id="v112ZaloSel" class="select" style="font-weight:800;margin-bottom:7px;"></select>' +
+            '<textarea id="v112ZaloArea" class="textarea" rows="11" style="font-size:13.5px;line-height:1.58;margin-bottom:7px;"></textarea>' +
+            '<button type="button" class="btn btn-green" id="btnV112CopyZaloTpl" style="width:100%;font-weight:900;">📋 Copy Phiếu Dặn Dò Gửi Zalo Ngay</button>' +
+          '</div>' +
+          '<div id="v112PcPane2" style="display:none;">' +
+            '<textarea id="v112TransInp" class="textarea" rows="5" style="font-size:13.5px;margin-bottom:7px;" placeholder="Dán kết quả Siêu âm / MRI / CT / Phiếu XN đầy thuật ngữ chuyên môn vào đây..."></textarea>' +
+            '<button type="button" class="btn btn-purple" id="btnV112RunTranslate" style="width:100%;font-weight:800;margin-bottom:8px;">🗣️ Dịch Sang 5 Dòng Bình Dân Dễ Hiểu (' + MOD_01_UTILS.esc(getActiveGeminiModelLabelV996()) + ')</button>' +
+            '<div id="v112TransOut"></div>' +
+          '</div>' +
+          '<div id="v112PcPane3" style="display:none;">' +
+            '<input id="v112IcdSearch" type="search" class="input" style="margin-bottom:8px;" placeholder="🔍 Gõ tên bệnh (sốt xuất huyết, viêm phổi, A97, I10, suy tim...)...">' +
+            '<div id="v112IcdList" style="max-height:56dvh;overflow-y:auto;"></div>' +
+          '</div>';
+        MOD_01_UTILS.modal.open('💬 20 Phiếu Zalo • 🗣️ Dịch CĐHA • 🏥 Tra Mã ICD-10', h);
+        setTimeout(function () {
+          var selZ = document.getElementById('v112ZaloSel');
+          var areaZ = document.getElementById('v112ZaloArea');
+          var fillZalo = function (qStr) {
+            var qn = normViSearchStr(qStr || '');
+            var list = V112_ZALO_TEMPLATES_20.map(function (it, idx) { return { it: it, idx: idx }; }).filter(function (x) {
+              return !qn || normViSearchStr(x.it.t + ' ' + x.it.b).indexOf(qn) !== -1;
+            });
+            selZ.innerHTML = list.map(function (x) { return '<option value="' + x.idx + '">' + MOD_01_UTILS.esc(x.it.t) + '</option>'; }).join('');
+            if (list.length) {
+              var chosen = V112_ZALO_TEMPLATES_20[list[0].idx];
+              areaZ.value = '📋 HƯỚNG DẪN CHĂM SÓC TẠI NHÀ: ' + chosen.t.replace(/^\d+\.\s*/, '') + '\n\n' + chosen.b;
+            }
+          };
+          selZ.onchange = function () {
+            var chosen = V112_ZALO_TEMPLATES_20[Number(this.value || 0)] || V112_ZALO_TEMPLATES_20[0];
+            areaZ.value = '📋 HƯỚNG DẪN CHĂM SÓC TẠI NHÀ: ' + chosen.t.replace(/^\d+\.\s*/, '') + '\n\n' + chosen.b;
+          };
+          document.getElementById('v112ZaloSearch').oninput = function () { fillZalo(this.value); };
+          document.getElementById('btnV112CopyZaloTpl').onclick = function () {
+            MOD_01_UTILS.copyText(areaZ.value, '📋 Đã copy Phiếu Dặn Dò — dán thẳng gửi Zalo cho người nhà!');
+          };
+          fillZalo('');
+
+          document.getElementById('btnV112RunTranslate').onclick = function () {
+            var txt = (document.getElementById('v112TransInp').value || '').trim();
+            if (txt.length < 10) return MOD_01_UTILS.toast('Hãy dán kết quả CĐHA / XN vào trước!', 'warn');
+            var b = this, out = document.getElementById('v112TransOut');
+            var mLive = getActiveGeminiModelLabelV996();
+            b.disabled = true; b.textContent = '⏳ ' + mLive + ' đang dịch sang ngôn ngữ bình dân...';
+            out.innerHTML = '<div class="muted" style="padding:10px;text-align:center;">⏳ <strong>' + MOD_01_UTILS.esc(mLive) + '</strong> đang biên dịch...</div>';
+            MOD_03_STORAGE.callGas({
+              action: 'clinicalChatRagMultiModel',
+              message: 'NHIỆM VỤ: Chuyển đoạn kết quả cận lâm sàng/CĐHA đầy thuật ngữ sau đây thành ĐÚNG 5 gạch đầu dòng bằng tiếng Việt bình dân, nhẹ nhàng, dễ hiểu, trấn an đúng mực để bác sĩ gửi giải thích cho người nhà bệnh nhân (gồm: 1. Kết quả chính nói gì, 2. Mức độ nặng nhẹ, 3. Hướng xử trí/theo dõi, 4. Điều cần làm tại nhà, 5. Dấu hiệu cần đi khám lại ngay). KHÔNG chào hỏi thừa.\n\nKẾT QUẢ GỐC:\n' + txt,
+              history: [],
+              ragChunks: [],
+              superBrainCoverage: 'Biên dịch bệnh nhân',
+              useGrounding: false,
+              primaryProvider: 'gemini',
+              secondOpinion: false,
+              keys: getActiveClientApiKeysList(),
+              model: MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.MODEL, 'gemini-3-flash-preview')
+            }, 60000).then(function (r) {
+              b.disabled = false; b.textContent = '🗣️ Dịch Sang 5 Dòng Bình Dân Dễ Hiểu (' + mLive + ')';
+              if (!r || !r.ok || !r.primary || !r.primary.text) throw new Error((r && r.error) || 'Lỗi AI');
+              var ans = String(r.primary.text || '').trim();
+              out.innerHTML =
+                '<div style="padding:9px 11px;border-radius:10px;background:#f0fdf4;border:1px solid #86efac;font-size:13.5px;line-height:1.6;">' +
+                  '<div class="muted" style="font-size:11px;margin-bottom:5px;">✨ ' + MOD_01_UTILS.esc(r.primary.modelVersion || mLive) + '</div>' +
+                  MOD_01_UTILS.esc(ans).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>') +
+                  '<button type="button" class="btn btn-sm btn-green" id="btnV112CopyTrans" style="margin-top:8px;width:100%;font-weight:800;">📋 Copy Gửi Người Nhà (Zalo)</button>' +
+                '</div>';
+              document.getElementById('btnV112CopyTrans').onclick = function () { MOD_01_UTILS.copyText(ans, '📋 Đã copy lời giải thích gửi Zalo!'); };
+            }).catch(function (e) {
+              b.disabled = false; b.textContent = '🗣️ Dịch Sang 5 Dòng Bình Dân Dễ Hiểu (' + mLive + ')';
+              out.innerHTML = '<div class="safety-banner RED_FLAG_DANGEROUS_MYTH">❌ ' + MOD_01_UTILS.esc(e.message) + '</div>';
+            });
+          };
+
+          var renderIcd = function (qStr) {
+            var qn = normViSearchStr(qStr || '');
+            var list = V112_ICD10_VN.filter(function (row) { return !qn || normViSearchStr(row[0] + ' ' + row[1]).indexOf(qn) !== -1; });
+            var host = document.getElementById('v112IcdList');
+            host.innerHTML = list.length ? list.map(function (row) {
+              return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);">' +
+                '<div style="min-width:0;flex:1;"><span class="pill" style="background:#0f172a;color:#fde68a;font-weight:900;margin-right:6px;">' + MOD_01_UTILS.esc(row[0]) + '</span><span style="font-size:13px;font-weight:700;">' + MOD_01_UTILS.esc(row[1]) + '</span></div>' +
+                '<button type="button" class="btn btn-sm" data-icd-cp="' + MOD_01_UTILS.esc(row[0] + ' - ' + row[1]) + '" style="flex-shrink:0;">📋</button>' +
+              '</div>';
+            }).join('') : '<div class="muted" style="padding:12px;text-align:center;">Không thấy mã ICD-10 khớp.</div>';
+            Array.prototype.forEach.call(host.querySelectorAll('[data-icd-cp]'), function (cb) {
+              cb.onclick = function () { MOD_01_UTILS.copyText(this.getAttribute('data-icd-cp'), '📋 Đã copy mã ICD-10!'); };
+            });
+          };
+          document.getElementById('v112IcdSearch').oninput = function () { renderIcd(this.value); };
+
+          var setPcTab = function (n) {
+            [1, 2, 3].forEach(function (k) {
+              document.getElementById('v112PcTab' + k).classList.toggle('active', k === n);
+              document.getElementById('v112PcPane' + k).style.display = (k === n) ? 'block' : 'none';
+            });
+            if (n === 3) renderIcd(document.getElementById('v112IcdSearch').value);
+          };
+          document.getElementById('v112PcTab1').onclick = function () { setPcTab(1); };
+          document.getElementById('v112PcTab2').onclick = function () { setPcTab(2); };
+          document.getElementById('v112PcTab3').onclick = function () { setPcTab(3); };
+        }, 40);
+      }
+
+      function exportCardSummaryPngV112(card) {
+        if (!card) return;
+        try {
+          var W = 1080, H = 1500;
+          var cv = document.createElement('canvas');
+          cv.width = W; cv.height = H;
+          var ctx = cv.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          // Top Banner
+          var grad = ctx.createLinearGradient(0, 0, W, 190);
+          grad.addColorStop(0, '#1e3a8a'); grad.addColorStop(1, '#2563eb');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, 205);
+
+          var wrapLines = function (txt, maxW, font, maxL) {
+            ctx.font = font;
+            var words = String(txt || '').replace(/\*\*|__|#+|`/g, '').replace(/\s+/g, ' ').trim().split(' ');
+            var lines = [], cur = '';
+            for (var i = 0; i < words.length; i++) {
+              var test = cur ? (cur + ' ' + words[i]) : words[i];
+              if (ctx.measureText(test).width > maxW && cur) {
+                lines.push(cur);
+                cur = words[i];
+                if (lines.length >= maxL) break;
+              } else cur = test;
+            }
+            if (cur && lines.length < maxL) lines.push(cur);
+            return lines;
+          };
+
+          ctx.fillStyle = '#bfdbfe';
+          ctx.font = 'bold 24px system-ui, -apple-system, sans-serif';
+          ctx.fillText('🩺 MEDFLOW PRO • THẺ TÓM TẮT 15 GIÂY  |  ' + detectSpecialtyClient(card) + (getCardYearV96(card) ? (' • ' + getCardYearV96(card)) : ''), 44, 58);
+
+          ctx.fillStyle = '#ffffff';
+          var titleLines = wrapLines(getCardViSubtitleV972(card) || card.Title || 'Phác đồ Y khoa', W - 88, '900 38px system-ui, -apple-system, sans-serif', 2);
+          titleLines.forEach(function (ln, li) { ctx.fillText(ln, 44, 118 + li * 48); });
+
+          var y = 248;
+          var drawSection = function (hdr, bodyTxt, barColor, bgHex, hdrHex, maxLines) {
+            var lines = wrapLines(bodyTxt || '(Chưa có nội dung)', W - 110, '500 26px system-ui, -apple-system, sans-serif', maxLines);
+            var boxH = 68 + lines.length * 38 + 22;
+            ctx.fillStyle = bgHex;
+            ctx.fillRect(36, y, W - 72, boxH);
+            ctx.fillStyle = barColor;
+            ctx.fillRect(36, y, 10, boxH);
+            ctx.fillStyle = hdrHex;
+            ctx.font = '900 28px system-ui, -apple-system, sans-serif';
+            ctx.fillText(hdr, 64, y + 44);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '500 26px system-ui, -apple-system, sans-serif';
+            lines.forEach(function (ln, li) { ctx.fillText(ln, 64, y + 86 + li * 38); });
+            y += boxH + 22;
+          };
+
+          drawSection('1. CHẨN ĐOÁN & NGƯỠNG CUT-OFF (KHỐI 5)', card.Block05_TrieuChung || card.Block01_TomTat || '', '#2563eb', '#f8fbff', '#1e3a8a', 7);
+          drawSection('2. PHÁC ĐỒ & LIỀU THUỐC CHUẨN (KHỐI 6)', card.Block06_PhacDo || '', '#059669', '#f0fdf4', '#065f46', 8);
+          drawSection('3. 🚨 CHỐNG CHỈ ĐỊNH & CỜ ĐỎ (KHỐI 7)', card.Block07_CamBayCoDo || '', '#dc2626', '#fef2f2', '#b91c1c', 7);
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = '600 22px system-ui, -apple-system, sans-serif';
+          ctx.fillText('Nguồn: ' + String(card.PlatformGroup || card.AuthorName || 'MedFlow Studio').slice(0, 62) + '  •  Tạo ngày ' + new Date().toLocaleDateString('vi-VN'), 44, H - 36);
+
+          var safeName = String(card.Title || 'PhacDo_15s').replace(/[^a-zA-Z0-9À-ỹ_-]+/g, '_').slice(0, 42) + '_15s.png';
+          cv.toBlob(function (blob) {
+            if (!blob) return;
+            var fileObj = null;
+            try { fileObj = new File([blob], safeName, { type: 'image/png' }); } catch (eF) {}
+            if (fileObj && navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+              navigator.share({ files: [fileObj], title: card.Title || 'Thẻ Tóm Tắt 15s' }).catch(function () {
+                var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = safeName; a.click();
+              });
+            } else {
+              var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = safeName; a.click();
+            }
+            MOD_01_UTILS.toast('🖼️ Đã xuất Thẻ Ảnh PNG 15 Giây (' + safeName + ')!', 'ok');
+          }, 'image/png');
+        } catch (e) {
+          MOD_01_UTILS.toast('Không xuất được ảnh PNG: ' + e.message, 'err');
+        }
+      }
+
+      function bindV112Phase3Events() {
+        var bSh = document.getElementById('btnV112OpenShift24');
+        if (bSh) bSh.onclick = openV112ShiftTrackerModal;
+        var bZi = document.getElementById('btnV112OpenZaloIcd');
+        if (bZi) bZi.onclick = openV112PatientCommsIcdModal;
+        updateV112ShiftBadgeUI();
+        if (_v112AlarmTicker) clearInterval(_v112AlarmTicker);
+        _v112AlarmTicker = setInterval(checkV112BedAlarmsTick, 20000);
+        checkV112BedAlarmsTick();
+      }
+
       function init() {
         MOD_01_UTILS.initTooltipSystem();
         document.getElementById('inpGeminiKeys').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.KEYS, '');
@@ -31627,6 +32269,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         bindV101Phase3Events();
         bindV11Phase1Events();
         bindV111Phase2Events();
+        bindV112Phase3Events();
         var savedU = getCurrentLoggedUser();
         var savedTok = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim();
         if (savedU && savedTok) {
