@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v12-5-pro-autosync-gasurl-allusers';
+const CACHE_NAME = 'medflow-full-v12-7-pro-zeroleak-multiuser-crossdevice';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
