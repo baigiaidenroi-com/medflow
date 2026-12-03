@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v12-8-pro-smartgassync-visualswitcher';
+const CACHE_NAME = 'medflow-full-v12-9-pro-userdrivelock-writeverify';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
