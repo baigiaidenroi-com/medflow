@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v12-9-pro-userdrivelock-writeverify';
+const CACHE_NAME = 'medflow-full-v13-0-pro-megabook600p-autobackfill-selectall';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
