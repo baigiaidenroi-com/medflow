@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V13.5 Phase 1 — OAuth Qua Vercel (0 Lỗi Đa Tài Khoản) • Đồng Bộ Máy Chủ Tức Thì</title>
+  <title>MedFlow Studio V13.5 Phase 2 — Kho Đa Drive 15GB + OAuth Qua Vercel • Đồng Bộ Tức Thì</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -7158,6 +7158,48 @@
       .v135-pod-ctrl-row .btn { font-size: 11px !important; padding: 5px 2px !important; }
     }
 
+  
+    /* === V13.5 PHASE 2: KHO DA DRIVE 15GB (MULTI-DRIVE STORAGE POOL) === */
+    .v135-mdr-box {
+      border: 1.5px solid #93c5fd; border-radius: 11px; padding: 11px 12px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4); margin-bottom: 12px;
+    }
+    body.theme-dark .v135-mdr-box { background: #0f172a; border-color: #2563eb; }
+    .v135-mdr-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .v135-mdr-total-bar {
+      width: 100%; height: 9px; border-radius: 999px; background: #cbd5e1;
+      overflow: hidden; margin: 6px 0 8px;
+    }
+    .v135-mdr-total-fill {
+      height: 100%; background: linear-gradient(90deg, #059669, #2563eb); transition: width 0.3s ease;
+    }
+    .v135-mdr-total-fill.warn { background: #d97706; }
+    .v135-mdr-total-fill.full { background: #dc2626; }
+    .v135-mdr-slots { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+    .v135-mdr-slot {
+      border: 1px solid var(--border-strong, #cbd5e1); border-left: 4px solid #64748b;
+      border-radius: 9px; padding: 9px 10px; background: var(--bg-card, #ffffff);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .v135-mdr-slot.is-active { border-left-color: #059669; background: #f0fdf4; border-color: #6ee7b7; }
+    .v135-mdr-slot.is-full { border-left-color: #dc2626; background: #fef2f2; }
+    .v135-mdr-slot.is-warn { border-left-color: #d97706; background: #fffbeb; }
+    body.theme-dark .v135-mdr-slot { background: #1e293b; border-color: #334155; }
+    body.theme-dark .v135-mdr-slot.is-active { background: #064e3b; border-color: #10b981; }
+    .v135-mdr-slot-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+    .v135-mdr-quota-track {
+      width: 100%; height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden;
+    }
+    .v135-mdr-quota-fill { height: 100%; background: #2563eb; border-radius: 999px; }
+    .v135-mdr-quota-fill.warn { background: #d97706; }
+    .v135-mdr-quota-fill.full { background: #dc2626; }
+    .v135-mdr-actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+
   </style>
 </head>
 <body>
@@ -7165,7 +7207,7 @@
   <!-- ================= V10.0 PRO: MOBILE 3-TIER SHELL (HIDDEN ON PC >860PX) ================= -->
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về Tầng 1 Bảng Tác Chiến">
-      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V13.5 P1</span>
+      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V13.5 P2</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Xem tài khoản đang đăng nhập &amp; Đổi tài khoản nhanh">👤 ...</button>
@@ -7365,7 +7407,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V13.5 Phase 1</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V13.5 Phase 2</span></div>
         </div>
       </div>
     </div>
@@ -8286,7 +8328,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                     </div>
                     <div class="muted" id="v90UserDriveStatusTxt" style="font-size:11px;margin-bottom:6px;"></div>
                     <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
-                      <button type="button" class="btn btn-green btn-sm" id="btnUserConnectOwnDriveOAuth">🔗 Kết Nối Drive</button>
+                      <button type="button" class="btn btn-green btn-sm" id="btnUserConnectOwnDriveOAuth">+ Thêm Drive 15GB</button>
+                      <button type="button" class="btn btn-primary btn-sm" id="btnV135Tab1OpenMultiDrive">Kho Đa Drive</button>
                       <a class="btn btn-sm" id="lnkUserOpenOwnDrive" href="https://drive.google.com" target="_blank" rel="noopener" style="display:none;">📂 Mở Drive ↗</a>
                       <button type="button" class="btn btn-sm btn-red" id="btnUserDisconnectDrive" style="display:none;">🔌 Ngắt</button>
                     </div>
@@ -8781,7 +8824,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V13.5 Phase 1)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V13.5 Phase 2 — Kho Đa Drive 15GB)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -8808,7 +8851,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             Chọn <strong>1-Click Google Drive Chính Chủ</strong> để mọi file đứng tên <strong>Chủ sở hữu = Chính Bạn (trừ 15GB của bạn, 0 tốn Drive Admin)</strong>, hoặc dán link thư mục chia sẻ Editor bên dưới.
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-            <button type="button" class="btn btn-green" id="btnV131PortalOAuth1Click" style="flex:1;font-weight:900;padding:8px 12px;">🚀 1-Click Kết Nối Drive Chính Chủ (Chủ Sở Hữu = Bạn)</button>
+            <button type="button" class="btn btn-green" id="btnV131PortalOAuth1Click" style="flex:1;font-weight:900;padding:8px 12px;">+ Thêm Drive 15GB Chính Chủ (OAuth)</button>
+            <button type="button" class="btn btn-primary" id="btnV135PortalOpenMultiDrive" style="font-weight:800;padding:8px 11px;">Kho Đa Drive 15GB</button>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px;">
             <input id="inpV129PortalDriveUrl" class="input" autocomplete="off" style="flex:1;min-width:200px;font-size:12.5px;background:#fff;" placeholder="Hoặc dán link thư mục chia sẻ Editor (https://drive.google.com/drive/folders/...)">
@@ -9333,6 +9377,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             <input type="file" id="inpV131OAuthJsonFile" accept=".json,application/json" style="display:none;">
             <button type="button" class="btn btn-green btn-sm" id="btnV131ImportOAuthJson" style="font-weight:900;">📂 Nạp 1-Click File JSON Google Cloud</button>
             <button type="button" class="btn btn-primary btn-sm" id="btnSaveGoogleOAuthCfg" style="flex:1;">💾 Lưu OAuth Phương Án B</button>
+            <button type="button" class="btn btn-green btn-sm" id="btnV135AdminOpenMultiDrive" style="font-weight:800;">Kho Đa Drive 15GB</button>
             <a class="btn btn-sm" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Mở Google Cloud ↗</a>
           </div>
           <div class="muted" style="font-size:11px;">Cài 1 lần duy nhất tại Google Cloud Console (0đ) → bật Google Drive API → tạo OAuth Web Client → dán Redirect URI trên vào Authorized redirect URIs.</div>
@@ -9632,7 +9677,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V13.5 Phase 1</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V13.5 Phase 2</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -9679,7 +9724,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V13.5_PHASE1_PRO_VERCEL_OAUTH_INSTANT_SYNC',
+      BUILD_ID: 'MEDFLOW_V13.5_PHASE2_MULTI_DRIVE_15GB_PRO',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -18032,7 +18077,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               if (!confirm('Khôi phục an toàn (chỉ nạp bù các bài bị xóa/thiếu từ bản sao lưu này, không làm mất bài mới)?')) return;
               var fid = this.getAttribute('data-restore-snap');
               b.disabled = true; b.textContent = '⏳ Đang khôi phục...';
-              MOD_03_STORAGE.callGas({ action: 'restoreFromDriveBackupSnapshot', fileId: fid }, 90000).then(function (rr) {
+              var dSid = this.getAttribute('data-rest-slot') || ''; MOD_03_STORAGE.callGas({ action: 'restoreFromDriveBackupSnapshot', fileId: fid, driveSlotId: dSid }, 90000).then(function (rr) {
                 b.disabled = false; b.textContent = '✅ Xong';
                 if (!rr || !rr.ok) throw new Error((rr && rr.error) || 'Lỗi khôi phục');
                 MOD_01_UTILS.toast(rr.message, 'ok');
@@ -19792,7 +19837,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V13.5 Phase 1</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V13.5 Phase 2</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -19921,9 +19966,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V13.5 Phase 1)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V13.5 Phase 2 — Kho Đa Drive 15GB)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V13.5 P1</span> <strong>Nút Đồng Bộ &amp; Sao Lưu JSON lên Drive Chính Chủ gọn góc trên phải (cảnh báo nhẹ không chặn luồng nếu đang có OCR chạy dở) + Podcast Y Khoa ghim đỉnh di động (Phát/Tạm dừng/Dừng/Bài trước/Bài kế, 7 tốc độ 1 chạm 1.0x–2.5x, Đặt tên &amp; Tải MP3, danh sách cuộn độc lập bên dưới) + Khóa hàng đợi tuần tự tối đa 1 PDF nặng, tự hạ 4–6 tờ/mẻ cho PDF chụp tay 2 trang &amp; Bước 4 AI 11 Khối Map-Reduce có checkpoint khi vượt 28.000 ký tự.</strong></li>' +
+                '<li><span class="v963-new-badge">NEW V13.5 P2</span> <strong>Kho Đa Drive 15GB (Multi-Drive Pool): Gộp nhiều tài khoản Google Drive 15GB miễn phí thành một kho lưu trữ thống nhất, tự đo dung lượng thực qua Drive API v3, tự động xoay vòng sang Drive kế tiếp khi đầy (ngưỡng 500MB), đọc và khôi phục xuyên kho, thêm/chuyển/gỡ từng Drive ngay trên giao diện.</strong></li>' +
+          '<li><span class="v963-new-badge b-green">V13.5 P1</span> <strong>Nút Đồng Bộ &amp; Sao Lưu JSON lên Drive Chính Chủ gọn góc trên phải (cảnh báo nhẹ không chặn luồng nếu đang có OCR chạy dở) + Podcast Y Khoa ghim đỉnh di động (Phát/Tạm dừng/Dừng/Bài trước/Bài kế, 7 tốc độ 1 chạm 1.0x–2.5x, Đặt tên &amp; Tải MP3, danh sách cuộn độc lập bên dưới) + Khóa hàng đợi tuần tự tối đa 1 PDF nặng, tự hạ 4–6 tờ/mẻ cho PDF chụp tay 2 trang &amp; Bước 4 AI 11 Khối Map-Reduce có checkpoint khi vượt 28.000 ký tự.</strong></li>' +
           '<li><span class="v963-new-badge b-green">V13.3</span> <strong>Chuyển OAuth Callback Sang Vercel (<code>https://medflow-studio.vercel.app/</code>) — Diệt 100% Lỗi <em>"Rất tiếc, không thể mở tệp"</em> Khi Có Nhiều Gmail Trên Điện Thoại + Đồng Bộ Máy Chủ Siêu Tốc <code>fastPing</code> (&lt;1 Giây):</strong> (1) Khi User bấm <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong>, Google trả thẳng về <code>https://medflow-studio.vercel.app/</code> thay vì <code>script.google.com/accounts/...</code> nên không bao giờ bị Google chặn đa tài khoản trên Brave/Chrome/iOS, đồng thời sau này đổi link Apps Script cũng không phải sửa lại Google Cloud; (2) Thay toàn bộ 4 link mặc định <code>9.3.3</code> cũ bằng link chuẩn <code>...XBfvQ/exec</code>, thêm dự phòng GitHub Raw cho <code>gas_config.json</code>, bật <code>fastPing</code> trả lời dưới 1 giây (hết hẳn lỗi quá thời gian 22s khi Termux đang bận) và nhận diện chuẩn bản <code>V13.x</code>!</li>' +
                 '<li><span class="v963-new-badge b-green">V13.2</span> <strong>Vá Lỗi OAuth Callback (<code>ReferenceError: payload</code>) + Tự Tạo Sạch <code>MedFlow_Cua_Toi</code> &amp; 10 Thư Mục Con Cho Drive Chính Chủ:</strong> Khi User bấm <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong> (kể cả khi trước đó đã dán link thư mục chia sẻ cũ), hệ thống tự bỏ qua link cũ, tự tạo thư mục <code>MedFlow_Cua_Toi</code> + 10 nhánh chuẩn với <strong>Chủ sở hữu = Chính User (0 tốn Drive Admin)</strong>, gắn đúng <code>?authuser=</code> mở trúng Gmail và bổ sung nút <strong><code>🔌 Ngắt Drive</code></strong> + test ghi thật qua Drive v3 API!</li>' +
                 '<li><span class="v963-new-badge b-green">V13.1</span> <strong>Nâng Ngưỡng Lưu File PDF Gốc Lên 250MB (Blob Gốc 0 Nhân Đôi RAM) + 1-Click Nạp JSON Google Drive OAuth &amp; Drive Chính Chủ Cho Toàn Bộ Mẻ OCR:</strong> (1) Chấm dứt hoàn toàn lỗi <em>"File gốc quá lớn nên chưa lưu trên máy"</em> với sách 600+ trang (40–250MB) bằng cách lưu thẳng đối tượng <code>File/Blob</code> xuống đĩa IndexedDB; trường hợp đổi sang máy mới chưa có file gốc, bấm <code>▶ Làm tiếp</code> sẽ <strong>bật ngay cửa sổ chọn lại file PDF 1 chạm</strong> để nối tiếp đúng mẻ đang dở; (2) Nâng cấp toàn bộ 6 lệnh lưu/quét mẻ OCR trên <code>Code.gs</code> hỗ trợ <strong>Google Drive Chính Chủ (OAuth v3)</strong> để 100% file &amp; thư mục đứng tên <strong>Chủ sở hữu = Chính User (0 tốn dung lượng Admin)</strong>; (3) Thêm nút <strong><code>📂 Nạp 1-Click File client_secret.json</code></strong> cho Admin (0 cần copy tay Client ID/Secret) và đưa nút <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong> lên ngay đầu Cổng Người Dùng!</li>' +
@@ -22999,7 +23045,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '</div>';
           }).join('') + '</div>';
 
-          MOD_01_UTILS.modal.open('📂 Kho Google Drive Thống Nhất (10 Nhánh Khoa Học)', summaryHtml + cardsHtml);
+          var mdrPoolHtml = (typeof buildMultiDrivePoolHtmlV135 === 'function')
+            ? buildMultiDrivePoolHtmlV135(r.multiDrivePool)
+            : '';
+          MOD_01_UTILS.modal.open('Kho Google Drive Thống Nhất & Kho Đa Drive 15GB', mdrPoolHtml + summaryHtml + cardsHtml);
           setTimeout(function () {
             var bSyncAll = document.getElementById('btnV951SyncAllMissingDrive');
             if (bSyncAll) bSyncAll.onclick = function () {
@@ -23022,6 +23071,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 MOD_01_UTILS.toast('Lỗi đồng bộ Drive: ' + e.message, 'err');
               });
             };
+            var mBodyHub = document.getElementById('modalBody');
+            if (mBodyHub && typeof bindMultiDrivePoolEventsV135 === 'function') {
+              bindMultiDrivePoolEventsV135(mBodyHub, function () { openUnifiedDriveHubModalV951(false); });
+            }
           }, 50);
         }).catch(function (e) {
           MOD_01_UTILS.modal.open('📂 Kho Google Drive Thống Nhất', '<div class="safety-banner RED_FLAG_DANGEROUS_MYTH"><strong>Chưa kết nối được Google Drive:</strong> ' + MOD_01_UTILS.esc(e.message) + '</div>');
@@ -27167,6 +27220,221 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
+      function hasActiveOcrWorkV135() {
+        try {
+          if (window._v135HeavyPdfState && (window._v135HeavyPdfState.activeId || window._v135HeavyPdfState.queue.length > 0)) return true;
+          if (typeof nlmSt !== 'undefined' && nlmSt) {
+            if (Number(nlmSt.activeOcrWorkers || 0) > 0) return true;
+            if (Array.isArray(nlmSt.ocrQueue) && nlmSt.ocrQueue.length > 0) return true;
+            if (nlmSt.localOcrJobs && Object.keys(nlmSt.localOcrJobs).length > 0) return true;
+          }
+          var bgMap = window._v115BgTasks || {};
+          var ids = Object.keys(bgMap);
+          for (var i = 0; i < ids.length; i++) {
+            var tk = bgMap[ids[i]];
+            if (tk && tk.status === 'running' && (tk.kind === 'FILE' || tk.cpId)) return true;
+          }
+        } catch (eOcrChk) {}
+        return false;
+      }
+
+      function executeTopRightSyncBackupJsonV135() {
+        var allBtns = [document.getElementById('btnV135TopSyncJson'), document.getElementById('btnV135MobTopSyncJson')].filter(Boolean);
+        var prevTexts = allBtns.map(function (b) { return b.textContent; });
+        allBtns.forEach(function (b) { b.disabled = true; b.textContent = 'Đang đồng bộ...'; });
+        MOD_01_UTILS.toast('Đang đồng bộ dữ liệu và sao lưu JSON lên Drive Chính Chủ...', 'info');
+
+        var syncPr = (MOD_03_STORAGE && typeof MOD_03_STORAGE.syncAllWithSheets === 'function')
+          ? MOD_03_STORAGE.syncAllWithSheets().then(function () { if (typeof reloadAll === 'function') return reloadAll(); }).catch(function () {})
+          : Promise.resolve();
+
+        syncPr.then(function () {
+          return MOD_03_STORAGE.callGas({ action: 'autoBackupSnapshotToDrive' }, 65000);
+        }).then(function (r) {
+          if (!r || !r.ok) throw new Error((r && r.error) || 'Không sao lưu được JSON lên Drive Chính Chủ.');
+          var drvTag = r.driveEmail ? (' [' + r.driveEmail + (r.poolCount > 1 ? (' • Kho ' + r.poolCount + ' Drive') : '') + ']') : '';
+          MOD_01_UTILS.toast('Đã đồng bộ và sao lưu JSON' + drvTag + ': ' + (r.fileName || 'Backup.json') + ' (' + (r.cardsCount || 0) + ' bài, ' + (r.sizeKb || 0) + ' KB).', 'ok');
+        }).catch(function (err) {
+          MOD_01_UTILS.toast('Lỗi đồng bộ/sao lưu JSON: ' + ((err && err.message) || err), 'err');
+        }).then(function () {
+          allBtns.forEach(function (b, idx) { b.disabled = false; b.textContent = prevTexts[idx] || 'Sync JSON'; });
+        });
+      }
+
+      function runTopRightSyncBackupJsonV135() {
+        if (hasActiveOcrWorkV135()) {
+          MOD_01_UTILS.modal.open(
+            'Cảnh Báo Nhẹ: Đang Có OCR Chạy Dở',
+            '<div style="font-size:13.5px;line-height:1.6;">' +
+              '<p style="margin:0 0 8px;">Hiện đang có tiến trình OCR PDF chạy ngầm. Bạn vẫn có thể đồng bộ và sao lưu bản JSON hiện tại lên Drive Chính Chủ (tiến trình OCR đang chạy không bị hủy), hoặc đóng hộp thoại này để chờ OCR hoàn tất rồi sao lưu bản đầy đủ nhất.</p>' +
+            '</div>',
+            [
+              { label: 'Chờ OCR xong trước', cls: 'btn', onClick: MOD_01_UTILS.modal.close },
+              { label: 'Vẫn đồng bộ & sao lưu JSON', cls: 'btn btn-green', onClick: function () { MOD_01_UTILS.modal.close(); executeTopRightSyncBackupJsonV135(); } }
+            ]
+          );
+          return;
+        }
+        executeTopRightSyncBackupJsonV135();
+      }
+
+      function buildMultiDrivePoolHtmlV135(pool) {
+        var p = pool || { poolCount: 0, totalLimitGb: 0, totalUsedGb: 0, totalFreeGb: 0, totalPctUsed: 0, autoRotateEnabled: true, minFreeMb: 500, slots: [] };
+        var slots = Array.isArray(p.slots) ? p.slots : [];
+        var fillCls = p.totalPctUsed >= 92 ? ' full' : (p.totalPctUsed >= 80 ? ' warn' : '');
+        var summaryLine = slots.length
+          ? ('Tổng gộp <strong>' + slots.length + ' tài khoản Drive 15GB</strong> = <strong>' + p.totalLimitGb + ' GB</strong> • Đã dùng <strong>' + p.totalUsedGb + ' GB</strong> • Còn trống <strong style="color:#059669;">' + p.totalFreeGb + ' GB</strong>')
+          : 'Chưa gắn tài khoản Drive 15GB nào. Bấm <strong>+ Thêm Drive 15GB</strong> để gộp nhiều Gmail miễn phí (15GB x N tài khoản) và tự động xoay vòng khi đầy.';
+
+        var slotsHtml = slots.length
+          ? ('<div class="v135-mdr-slots">' + slots.map(function (sl) {
+              var sCls = sl.isActive ? ' is-active' : (sl.status === 'FULL' || sl.status === 'AUTH_ERROR' ? ' is-full' : (sl.status === 'NEAR_FULL' ? ' is-warn' : ''));
+              var qCls = sl.pctUsed >= 92 ? ' full' : (sl.pctUsed >= 80 ? ' warn' : '');
+              var badgeHtml = sl.isActive
+                ? '<span class="pill pill-green" style="font-weight:800;">Đang ghi chính</span>'
+                : (sl.status === 'AUTH_ERROR'
+                    ? '<span class="pill pill-red" style="font-weight:800;">Lỗi token — kết nối lại</span>'
+                    : (sl.status === 'FULL'
+                        ? '<span class="pill pill-red" style="font-weight:800;">Đã đầy</span>'
+                        : '<span class="pill pill-blue" style="font-weight:700;">Sẵn sàng xoay vòng</span>'));
+              return '<div class="v135-mdr-slot' + sCls + '">' +
+                '<div class="v135-mdr-slot-top">' +
+                  '<div style="min-width:0;flex:1;">' +
+                    '<strong style="font-size:12.5px;word-break:break-all;">#' + sl.index + ' — ' + MOD_01_UTILS.esc(sl.email || sl.label) + '</strong>' +
+                  '</div>' +
+                  badgeHtml +
+                '</div>' +
+                '<div class="v135-mdr-quota-track"><div class="v135-mdr-quota-fill' + qCls + '" style="width:' + Math.min(100, Math.max(2, sl.pctUsed || 0)) + '%;"></div></div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;">' +
+                  '<span class="muted">Dùng <strong>' + sl.usedGb + ' GB</strong> / ' + sl.limitGb + ' GB • Còn trống <strong style="color:#059669;">' + sl.freeGb + ' GB</strong> (' + sl.pctUsed + '%)</span>' +
+                  '<div class="v135-mdr-actions">' +
+                    (!sl.isActive ? ('<button type="button" class="btn btn-sm btn-green" data-mdr-set-active="' + MOD_01_UTILS.esc(sl.slotId) + '">Đặt kho chính</button>') : '') +
+                    (sl.rootFolderUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(sl.rootFolderUrl) + '" target="_blank" rel="noopener">Mở Drive</a>') : '') +
+                    '<button type="button" class="btn btn-sm btn-red" data-mdr-remove="' + MOD_01_UTILS.esc(sl.slotId) + '" data-mdr-email="' + MOD_01_UTILS.esc(sl.email || sl.label) + '">Gỡ</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+            }).join('') + '</div>')
+          : '';
+
+        return '<div class="v135-mdr-box" data-v135-mdr-root="1">' +
+          '<div class="v135-mdr-head">' +
+            '<div>' +
+              '<strong style="font-size:13.5px;color:#1e3a8a;">Kho Đa Drive 15GB (Multi-Drive Pool)</strong>' +
+              '<div style="font-size:12px;color:var(--text-sub);margin-top:2px;">' + summaryLine + '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm btn-green" data-mdr-add="1" style="font-weight:800;">+ Thêm Drive 15GB</button>' +
+              '<button type="button" class="btn btn-sm btn-primary" data-mdr-refresh="1" style="font-weight:800;">Quét dung lượng thực</button>' +
+            '</div>' +
+          '</div>' +
+          (slots.length ? ('<div class="v135-mdr-total-bar"><div class="v135-mdr-total-fill' + fillCls + '" style="width:' + Math.min(100, Math.max(2, p.totalPctUsed || 0)) + '%;"></div></div>') : '') +
+          '<label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;color:var(--text-main);">' +
+            '<input type="checkbox" data-mdr-autorot="1" ' + (p.autoRotateEnabled !== false ? 'checked' : '') + '>' +
+            'Tự động xoay vòng sang tài khoản Drive 15GB còn trống nhiều nhất khi kho hiện tại còn dưới ' + (p.minFreeMb || 500) + ' MB' +
+          '</label>' +
+          slotsHtml +
+        '</div>';
+      }
+
+      function bindMultiDrivePoolEventsV135(containerEl, onReloadFn) {
+        if (!containerEl) return;
+        var root = containerEl.querySelector('[data-v135-mdr-root="1"]');
+        if (!root) return;
+
+        var bAdd = root.querySelector('[data-mdr-add="1"]');
+        if (bAdd) bAdd.onclick = function () {
+          startUserOwnDriveOAuthFlow(this, { poolAction: 'ADD_AND_ACTIVATE' });
+        };
+
+        var bRef = root.querySelector('[data-mdr-refresh="1"]');
+        if (bRef) bRef.onclick = function () {
+          var btn = this;
+          btn.disabled = true; btn.textContent = 'Đang quét...';
+          MOD_03_STORAGE.callGas({ action: 'userMultiDriveGetPool', refreshQuota: true }, 45000).then(function (r) {
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Không quét được dung lượng Drive.');
+            if (r.status) renderUserOwnDriveBoxUI(r.status);
+            MOD_01_UTILS.toast('Đã cập nhật dung lượng thực tế cho ' + ((r.pool && r.pool.poolCount) || 0) + ' tài khoản Drive 15GB.', 'ok');
+            if (typeof onReloadFn === 'function') onReloadFn(r.pool);
+          }).catch(function (e) {
+            btn.disabled = false; btn.textContent = 'Quét dung lượng thực';
+            MOD_01_UTILS.toast('Lỗi quét dung lượng: ' + e.message, 'err');
+          });
+        };
+
+        var chkRot = root.querySelector('[data-mdr-autorot="1"]');
+        if (chkRot) chkRot.onchange = function () {
+          var val = Boolean(this.checked);
+          MOD_03_STORAGE.callGas({ action: 'userMultiDriveUpdateSettings', autoRotateEnabled: val }, 18000).then(function (r) {
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Không lưu được cấu hình xoay vòng.');
+            MOD_01_UTILS.toast(val ? 'Đã bật tự động xoay vòng Kho Đa Drive 15GB.' : 'Đã tắt tự động xoay vòng (chỉ ghi vào kho chính đang chọn).', 'ok');
+          }).catch(function (e) {
+            MOD_01_UTILS.toast('Lỗi lưu cấu hình: ' + e.message, 'err');
+          });
+        };
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-mdr-set-active]'), function (btn) {
+          btn.onclick = function () {
+            var sid = this.getAttribute('data-mdr-set-active');
+            btn.disabled = true; btn.textContent = 'Đang chuyển...';
+            MOD_03_STORAGE.callGas({ action: 'userMultiDriveSetActive', slotId: sid }, 30000).then(function (r) {
+              if (!r || !r.ok) throw new Error((r && r.error) || 'Không chuyển được kho ghi chính.');
+              if (r.status) renderUserOwnDriveBoxUI(r.status);
+              MOD_01_UTILS.toast(r.message || 'Đã chuyển kho ghi chính.', 'ok');
+              if (typeof onReloadFn === 'function') onReloadFn(r.pool);
+            }).catch(function (e) {
+              btn.disabled = false; btn.textContent = 'Đặt kho chính';
+              MOD_01_UTILS.toast('Lỗi chuyển kho: ' + e.message, 'err');
+            });
+          };
+        });
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-mdr-remove]'), function (btn) {
+          btn.onclick = function () {
+            var sid = this.getAttribute('data-mdr-remove');
+            var em = this.getAttribute('data-mdr-email') || 'tài khoản này';
+            if (!confirm('Gỡ ' + em + ' khỏi Kho Đa Drive 15GB? (Các file đã lưu trên Drive đó vẫn giữ nguyên an toàn, không bị xóa.)')) return;
+            btn.disabled = true; btn.textContent = 'Đang gỡ...';
+            MOD_03_STORAGE.callGas({ action: 'userMultiDriveRemoveSlot', slotId: sid }, 25000).then(function (r) {
+              if (!r || !r.ok) throw new Error((r && r.error) || 'Không gỡ được tài khoản Drive.');
+              if (r.status) renderUserOwnDriveBoxUI(r.status);
+              MOD_01_UTILS.toast(r.message || 'Đã gỡ khỏi Kho Đa Drive.', 'info');
+              if (typeof onReloadFn === 'function') onReloadFn(r.pool);
+            }).catch(function (e) {
+              btn.disabled = false; btn.textContent = 'Gỡ';
+              MOD_01_UTILS.toast('Lỗi gỡ Drive: ' + e.message, 'err');
+            });
+          };
+        });
+      }
+
+      function openMultiDrivePoolManagerModalV135(forceRefreshQuota) {
+        MOD_01_UTILS.modal.open(
+          'Quản Lý Kho Đa Drive 15GB (Gộp Nhiều Gmail Miễn Phí)',
+          '<div class="empty-state"><p>Đang tải danh sách và dung lượng thực tế của các tài khoản Google Drive 15GB...</p></div>'
+        );
+        var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
+        MOD_03_STORAGE.callGas({ action: 'userMultiDriveGetPool', refreshQuota: Boolean(forceRefreshQuota) }, 45000).then(function (r) {
+          if (!r || !r.ok) throw new Error((r && r.error) || 'Không tải được Kho Đa Drive 15GB.');
+          if (r.status) renderUserOwnDriveBoxUI(r.status);
+          var noteHtml =
+            '<div class="muted" style="font-size:12px;line-height:1.55;margin-top:8px;">' +
+              'Cơ chế vận hành Kho Đa Drive 15GB: Mỗi lần bấm <strong>+ Thêm Drive 15GB</strong>, Google sẽ mở bảng chọn tài khoản để bạn thêm tiếp Gmail thứ 2, thứ 3... qua cổng OAuth Vercel. Khi kho đang ghi còn dưới ngưỡng dự phòng hoặc file tải lên quá lớn, máy chủ tự xoay vòng sang Drive còn nhiều dung lượng trống nhất, đồng thời vẫn đọc và khôi phục xuyên suốt trên tất cả các Drive đã kết nối.' +
+            '</div>';
+          MOD_01_UTILS.modal.open(
+            'Quản Lý Kho Đa Drive 15GB (Gộp Nhiều Gmail Miễn Phí)',
+            buildMultiDrivePoolHtmlV135(r.pool) + noteHtml
+          );
+          setTimeout(function () {
+            var mBody = document.getElementById('modalBody');
+            bindMultiDrivePoolEventsV135(mBody, function () { openMultiDrivePoolManagerModalV135(false); });
+          }, 40);
+        }).catch(function (e) {
+          var mBody = document.getElementById('modalBody');
+          if (mBody) mBody.innerHTML = '<div class="safety-banner RED_FLAG_DANGEROUS_MYTH">Lỗi tải Kho Đa Drive 15GB: ' + MOD_01_UTILS.esc(e.message) + '</div>';
+        });
+      }
+
       function renderUserOwnDriveBoxUI(ds) {
         if (!ds) return;
         st.myDriveStatus = ds;
@@ -27174,76 +27442,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var txt = document.getElementById('v90UserDriveStatusTxt');
         var lnk = document.getElementById('lnkUserOpenOwnDrive');
         var bDisc = document.getElementById('btnUserDisconnectDrive');
-        function hasActiveOcrWorkV135() {
-          try {
-            if (window._v135HeavyPdfState && (window._v135HeavyPdfState.activeId || window._v135HeavyPdfState.queue.length > 0)) return true;
-            if (typeof nlmSt !== 'undefined' && nlmSt) {
-              if (Number(nlmSt.activeOcrWorkers || 0) > 0) return true;
-              if (Array.isArray(nlmSt.ocrQueue) && nlmSt.ocrQueue.length > 0) return true;
-              if (nlmSt.localOcrJobs && Object.keys(nlmSt.localOcrJobs).length > 0) return true;
-            }
-            var bgMap = window._v115BgTasks || {};
-            var ids = Object.keys(bgMap);
-            for (var i = 0; i < ids.length; i++) {
-              var tk = bgMap[ids[i]];
-              if (tk && tk.status === 'running' && (tk.kind === 'FILE' || tk.cpId)) return true;
-            }
-          } catch (eOcrChk) {}
-          return false;
-        }
 
-        function executeTopRightSyncBackupJsonV135() {
-          var allBtns = [document.getElementById('btnV135TopSyncJson'), document.getElementById('btnV135MobTopSyncJson')].filter(Boolean);
-          var prevTexts = allBtns.map(function (b) { return b.textContent; });
-          allBtns.forEach(function (b) { b.disabled = true; b.textContent = 'Đang đồng bộ...'; });
-          MOD_01_UTILS.toast('Đang đồng bộ dữ liệu và sao lưu JSON lên Drive Chính Chủ...', 'info');
-
-          var syncPr = (MOD_03_STORAGE && typeof MOD_03_STORAGE.syncAllWithSheets === 'function')
-            ? MOD_03_STORAGE.syncAllWithSheets().then(function () { if (typeof reloadAll === 'function') return reloadAll(); }).catch(function () {})
-            : Promise.resolve();
-
-          syncPr.then(function () {
-            return MOD_03_STORAGE.callGas({ action: 'autoBackupSnapshotToDrive' }, 65000);
-          }).then(function (r) {
-            if (!r || !r.ok) throw new Error((r && r.error) || 'Không sao lưu được JSON lên Drive Chính Chủ.');
-            MOD_01_UTILS.toast('Đã đồng bộ và sao lưu JSON lên Drive Chính Chủ: ' + (r.fileName || 'Backup.json') + ' (' + (r.cardsCount || 0) + ' bài, ' + (r.sizeKb || 0) + ' KB).', 'ok');
-          }).catch(function (err) {
-            MOD_01_UTILS.toast('Lỗi đồng bộ/sao lưu JSON: ' + ((err && err.message) || err), 'err');
-          }).then(function () {
-            allBtns.forEach(function (b, idx) { b.disabled = false; b.textContent = prevTexts[idx] || 'Sync JSON'; });
-          });
-        }
-
-        function runTopRightSyncBackupJsonV135() {
-          if (hasActiveOcrWorkV135()) {
-            MOD_01_UTILS.modal.open(
-              'Cảnh Báo Nhẹ: Đang Có OCR Chạy Dở',
-              '<div style="font-size:13.5px;line-height:1.6;">' +
-                '<p style="margin:0 0 8px;">Hiện đang có tiến trình OCR PDF chạy ngầm. Bạn vẫn có thể đồng bộ và sao lưu bản JSON hiện tại lên Drive Chính Chủ (tiến trình OCR đang chạy không bị hủy), hoặc đóng hộp thoại này để chờ OCR hoàn tất rồi sao lưu bản đầy đủ nhất.</p>' +
-              '</div>',
-              [
-                { label: 'Chờ OCR xong trước', cls: 'btn', onClick: MOD_01_UTILS.modal.close },
-                { label: 'Vẫn đồng bộ & sao lưu JSON', cls: 'btn btn-green', onClick: function () { MOD_01_UTILS.modal.close(); executeTopRightSyncBackupJsonV135(); } }
-              ]
-            );
-            return;
-          }
-          executeTopRightSyncBackupJsonV135();
-        }
-
-        var bSyncTop1 = document.getElementById('btnV135TopSyncJson');
-        var bSyncTop2 = document.getElementById('btnV135MobTopSyncJson');
-        if (bSyncTop1) bSyncTop1.onclick = function () { runTopRightSyncBackupJsonV135(); };
-        if (bSyncTop2) bSyncTop2.onclick = function () { runTopRightSyncBackupJsonV135(); };
 
         var bConn = document.getElementById('btnUserConnectOwnDriveOAuth');
         if (!pill || !txt) return;
 
+        var mdP = ds.multiDrivePool || null;
+        var mdCnt = mdP ? Number(mdP.poolCount || 0) : 0;
         if (ds.mode === 'OAUTH_USER_OWN' && ds.oauthConnected) {
           pill.className = 'pill pill-green';
-          pill.textContent = '🟢 Drive Chính Chủ (' + (ds.oauthEmail || 'Đã kết nối') + ')';
-          txt.innerHTML = '✅ <strong>Phương án B đang hoạt động:</strong> Mọi file MP4 / Audio / Phụ đề &amp; Bản in Word từ nay lưu trực tiếp vào <strong>15GB Drive của ' + MOD_01_UTILS.esc(ds.oauthEmail || 'bạn') + '</strong> (0 tốn điện thoại &amp; 0 tốn Drive Admin).';
-          if (bConn) bConn.textContent = '🔄 Đổi Tài Khoản Drive';
+          pill.textContent = mdCnt > 1
+            ? ('Kho Đa Drive (' + mdCnt + 'x15GB • Trống ' + mdP.totalFreeGb + ' GB)')
+            : ('Drive Chính Chủ (' + (ds.oauthEmail || 'Đã kết nối') + ')');
+          txt.innerHTML = mdCnt > 1
+            ? ('<strong>Kho Đa Drive 15GB đang hoạt động:</strong> Đã gộp <strong>' + mdCnt + ' tài khoản (' + mdP.totalLimitGb + ' GB)</strong>, còn trống <strong>' + mdP.totalFreeGb + ' GB</strong>. Đang ghi chính vào <strong>' + MOD_01_UTILS.esc(ds.oauthEmail || 'bạn') + '</strong> (tự xoay vòng khi đầy).')
+            : ('<strong>Drive Chính Chủ đang hoạt động:</strong> Đang lưu vào <strong>15GB Drive của ' + MOD_01_UTILS.esc(ds.oauthEmail || 'bạn') + '</strong>. Bấm <strong>+ Thêm Drive 15GB</strong> để gộp thêm Gmail mở rộng lên 30GB, 45GB+.');
+          if (bConn) bConn.textContent = '+ Thêm Drive 15GB';
           if (bDisc) bDisc.style.display = 'inline-flex';
         } else if (ds.mode === 'SHARED_FOLDER') {
           pill.className = 'pill pill-blue';
@@ -27268,8 +27482,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (pPill && pDesc) {
           if (ds.mode === 'OAUTH_USER_OWN' && ds.oauthConnected) {
             pPill.className = 'pill pill-green';
-            pPill.textContent = '✅ Đã Khóa Drive Chính Chủ';
-            pDesc.innerHTML = 'Đang lưu tự động 100% dữ liệu vào <strong>Google Drive chính chủ (' + MOD_01_UTILS.esc(ds.oauthEmail || '') + ')</strong>.';
+            pPill.textContent = mdCnt > 1 ? ('Kho Đa Drive: ' + mdCnt + 'x15GB (Trống ' + mdP.totalFreeGb + ' GB)') : 'Đã Khóa Drive Chính Chủ';
+            pDesc.innerHTML = mdCnt > 1
+              ? ('Đang gộp <strong>' + mdCnt + ' tài khoản Drive 15GB (tổng ' + mdP.totalLimitGb + ' GB, trống ' + mdP.totalFreeGb + ' GB)</strong>. Kho ghi chính: <strong>' + MOD_01_UTILS.esc(ds.oauthEmail || '') + '</strong> — tự xoay vòng khi đầy.')
+              : ('Đang lưu tự động 100% dữ liệu vào <strong>Google Drive chính chủ (' + MOD_01_UTILS.esc(ds.oauthEmail || '') + ')</strong>. Bấm <strong>+ Thêm Drive 15GB</strong> để gộp thêm Gmail miễn phí.');
           } else if (ds.mode === 'SHARED_FOLDER' && ds.customFolderId) {
             pPill.className = 'pill pill-green';
             pPill.textContent = '✅ Đã Khóa Cứng' + (ds.folderName ? (': ' + ds.folderName) : '');
@@ -27317,12 +27533,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         return (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec').trim();
       }
 
-      function startUserOwnDriveOAuthFlow(btnEl) {
+      function startUserOwnDriveOAuthFlow(btnEl, opts) {
         var oldT = btnEl ? btnEl.textContent : '';
-        if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ Đang mở Google...'; }
-        // V13.3 FIX: Chuyen huong OAuth ve thang Vercel (https://medflow-studio.vercel.app/) -> diet 100% loi "Rat tiec, khong the mo tep" cua script.google.com khi co nhieu Gmail!
+        if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Đang mở Google...'; }
+        // V13.3/V13.5: Chuyen huong OAuth ve thang Vercel de chon them nhieu tai khoan Gmail 15GB 0 loi da tai khoan
         var rUri = getPreferredOAuthRedirectUriV133();
-        MOD_03_STORAGE.callGas({ action: 'userDriveStartOAuth', redirectUri: rUri, driveFolderUrl: '' }, 25000).then(function (r) {
+        var poolAction = (opts && opts.poolAction) || 'ADD_AND_ACTIVATE';
+        MOD_03_STORAGE.callGas({ action: 'userDriveStartOAuth', redirectUri: rUri, driveFolderUrl: '', poolAction: poolAction }, 25000).then(function (r) {
           if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldT; }
           if (!r || !r.ok || !r.authUrl) throw new Error((r && r.error) || 'Chưa cấu hình Google OAuth');
           var isMob = window.innerWidth <= 860 || /Android|iPhone|iPad/i.test(navigator.userAgent || '');
@@ -27345,14 +27562,27 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             MOD_01_UTILS.toast('✅ Đã kết nối Google Drive chính chủ (' + (ev.data.email || '') + ') thành công!', 'ok');
             MOD_03_STORAGE.callGas({ action: 'userDriveGetStatus' }, 15000).then(function (r) {
               if (r && r.ok) renderUserOwnDriveBoxUI(r);
+              var mBodyCur = document.getElementById('modalBody');
+              if (mBodyCur && mBodyCur.querySelector('[data-v135-mdr-root="1"]')) {
+                openMultiDrivePoolManagerModalV135(true);
+              }
             }).catch(function () {});
           }
         });
 
+        var bSyncTop1 = document.getElementById('btnV135TopSyncJson');
+        var bSyncTop2 = document.getElementById('btnV135MobTopSyncJson');
+        if (bSyncTop1) bSyncTop1.onclick = function () { runTopRightSyncBackupJsonV135(); };
+        if (bSyncTop2) bSyncTop2.onclick = function () { runTopRightSyncBackupJsonV135(); };
+
         var bConn = document.getElementById('btnUserConnectOwnDriveOAuth');
-        if (bConn) bConn.onclick = function () { startUserOwnDriveOAuthFlow(this); };
+        if (bConn) bConn.onclick = function () { startUserOwnDriveOAuthFlow(this, { poolAction: 'ADD_AND_ACTIVATE' }); };
         var bPortalOAuth = document.getElementById('btnV131PortalOAuth1Click');
-        if (bPortalOAuth) bPortalOAuth.onclick = function () { startUserOwnDriveOAuthFlow(this); };
+        if (bPortalOAuth) bPortalOAuth.onclick = function () { startUserOwnDriveOAuthFlow(this, { poolAction: 'ADD_AND_ACTIVATE' }); };
+        ['btnV135PortalOpenMultiDrive', 'btnV135Tab1OpenMultiDrive', 'btnV135AdminOpenMultiDrive'].forEach(function (idBtn) {
+          var elM = document.getElementById(idBtn);
+          if (elM) elM.onclick = function () { openMultiDrivePoolManagerModalV135(true); };
+        });
         var bImpOAuth = document.getElementById('btnV131ImportOAuthJson');
         var fImpOAuth = document.getElementById('inpV131OAuthJsonFile');
         if (bImpOAuth && fImpOAuth) {
