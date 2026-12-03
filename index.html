@@ -8703,7 +8703,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V13.3 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V13.4 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -37250,5 +37250,441 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     document.addEventListener('DOMContentLoaded', APP.init);
   })();
   </script>
+
+<!-- ==================== MEDFLOW V13.4 PRO FRONTEND ADDON ==================== -->
+<script id="medflow-v134-pro-addon">
+(function () {
+  if (window.__MF_V134_LOADED__) return;
+  window.__MF_V134_LOADED__ = true;
+
+  var POD_SPEEDS = [1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5];
+  window.mfPodcastRate = Number(localStorage.getItem('mf_pod_rate_v134') || 1.25);
+
+  function getActiveGasUrl() {
+    var keys = ['medflow_gas_url', 'GAS_URL', 'gasUrl', 'mf_gas_url'];
+    for (var i = 0; i < keys.length; i++) {
+      var v = localStorage.getItem(keys[i]);
+      if (v && v.indexOf('https://script.google.com/macros/s/') === 0) return v.trim();
+    }
+    for (var j = 0; j < localStorage.length; j++) {
+      var k = localStorage.key(j);
+      var val = localStorage.getItem(k) || '';
+      if (val.indexOf('https://script.google.com/macros/s/') === 0 && val.indexOf('/exec') !== -1) {
+        return val.trim();
+      }
+    }
+    return '';
+  }
+
+  function getActiveUserId() {
+    var guessKeys = ['medflow_active_user_id', 'activeUserId', 'mf_current_uid', 'currentUser'];
+    for (var i = 0; i < guessKeys.length; i++) {
+      var v = localStorage.getItem(guessKeys[i]);
+      if (v) {
+        try {
+          var p = JSON.parse(v);
+          if (p && (p.id || p.userId || p.username)) return String(p.id || p.userId || p.username);
+        } catch (e) {
+          if (v.length < 40) return v.trim();
+        }
+      }
+    }
+    // Tim prefix u:<userId>:: trong localStorage
+    for (var j = 0; j < localStorage.length; j++) {
+      var k = localStorage.key(j) || '';
+      var m = k.match(/^u:([^:]+)::/);
+      if (m && m[1]) return m[1];
+    }
+    return 'admin';
+  }
+
+  function cleanSlug(str) {
+    return String(str || 'MedFlow')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+      .replace(/[^a-zA-Z0-9._-]+/g, '_')
+      .replace(/_+/g, '_').replace(/^_+|_+$/g, '')
+      .slice(0, 90);
+  }
+
+  function hasActiveOcrRunning() {
+    var txt = document.body ? (document.body.innerText || '') : '';
+    return (txt.indexOf('2.OCR Mẻ') !== -1 || txt.indexOf('Quản Lý Tác Vụ AI Song Song') !== -1) &&
+           (txt.indexOf('Đang OCR') !== -1 || /M\d+\s*\(\d+-\d+\)/.test(txt));
+  }
+
+  function toastV134(msg, isErr) {
+    var old = document.getElementById('mf134Toast');
+    if (old) old.remove();
+    var el = document.createElement('div');
+    el.id = 'mf134Toast';
+    el.style.cssText = 'position:fixed;bottom:76px;right:14px;z-index:2147483640;max-width:340px;padding:12px 14px;border-radius:12px;color:#fff;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.3);background:' + (isErr ? '#dc2626' : '#0f172a') + ';';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.remove(); }, 6500);
+  }
+
+  /* 1) NUT NOI TRUC QUAN: DONG BO & SAO LUU LEN DRIVE (1-CLICK CO CHOT AN TOAN OCR) */
+  function mountFloatingSyncBackupBtn() {
+    if (document.getElementById('mf134SyncBtn')) return;
+    var btn = document.createElement('button');
+    btn.id = 'mf134SyncBtn';
+    btn.type = 'button';
+    btn.title = 'Đồng bộ & Sao lưu kho chữ JSON lên Google Drive Chính Chủ (1-Click)';
+    btn.innerHTML = '☁️ Đồng Bộ & Sao Lưu';
+    btn.style.cssText = 'position:fixed;bottom:68px;left:12px;z-index:9998;padding:9px 13px;border-radius:999px;border:2px solid #0f172a;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;font:800 12px system-ui,sans-serif;box-shadow:0 6px 18px rgba(37,99,235,.35);cursor:pointer;';
+    btn.onclick = async function () {
+      if (hasActiveOcrRunning()) {
+        var go = confirm('⚠️ Phát hiện có tác vụ OCR đang hiển thị trên máy.\nBạn nên đợi mẻ OCR hiện tại xong để tránh làm gián đoạn.\n\nVẫn muốn sao lưu kho chữ JSON lên Drive ngay bây giờ?');
+        if (!go) return;
+      }
+      var gasUrl = getActiveGasUrl();
+      var userId = getActiveUserId();
+      if (!gasUrl) {
+        toastV134('Chưa tìm thấy link máy chủ Apps Script. Hãy mở Cài Đặt để kiểm tra.', true);
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang sao lưu lên Drive...';
+      try {
+        // Gom toan bo du lieu chu cua user hien tai trong localStorage
+        var dump = { exportedAt: new Date().toISOString(), userId: userId, appVersion: 'V13.4 PRO', data: {} };
+        var prefix = 'u:' + userId + '::';
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (!k) continue;
+          if (k.indexOf(prefix) === 0 || k.indexOf('medflow') !== -1 || k.indexOf('articles') !== -1 || k.indexOf('notes') !== -1) {
+            var val = localStorage.getItem(k);
+            if (val && val.length < 2500000) dump.data[k] = val;
+          }
+        }
+        var resp = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'medSyncBackupSnapshot',
+            userId: userId,
+            snapshotJson: JSON.stringify(dump)
+          })
+        });
+        var res = await resp.json();
+        if (!res.ok) throw new Error(res.error || 'Lỗi sao lưu.');
+        var jump = res.switchedFrom ? (' • Tự nhảy sang ' + res.savedOnEmail) : '';
+        toastV134('✅ Đã lưu ' + res.fileName + ' vào ' + res.folderPath + ' (' + res.savedOnEmail + ')' + jump, false);
+      } catch (e) {
+        toastV134('❌ Lỗi Sao Lưu Drive: ' + e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '☁️ Đồng Bộ & Sao Lưu';
+      }
+    };
+    document.body.appendChild(btn);
+  }
+
+  /* 2) PODCAST PRO: TOC DO 1.0x - 2.5x + DAT TEN + TAI MP3 / LUU THANG DRIVE */
+  function splitTextChunks(fullText) {
+    var raw = String(fullText || '').replace(/[#*_`>]+/g, ' ').replace(/\s+/g, ' ').trim();
+    var parts = raw.split(/(?<=[.!?;:\n])\s+/);
+    var chunks = [], buf = '';
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if ((buf + ' ' + p).trim().length <= 175) {
+        buf = (buf + ' ' + p).trim();
+      } else {
+        if (buf) chunks.push(buf);
+        if (p.length <= 175) buf = p;
+        else {
+          var words = p.split(' ');
+          buf = '';
+          for (var w = 0; w < words.length; w++) {
+            if ((buf + ' ' + words[w]).trim().length <= 175) buf = (buf + ' ' + words[w]).trim();
+            else { if (buf) chunks.push(buf); buf = words[w]; }
+          }
+        }
+      }
+    }
+    if (buf) chunks.push(buf);
+    return chunks;
+  }
+
+  function b64ToU8(b64) {
+    var bin = atob(b64), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+  function concatU8(list) {
+    var len = 0;
+    for (var i = 0; i < list.length; i++) len += list[i].length;
+    var out = new Uint8Array(len), off = 0;
+    for (var j = 0; j < list.length; j++) { out.set(list[j], off); off += list[j].length; }
+    return out;
+  }
+  function u8ToB64(bytes) {
+    var bin = '', step = 0x8000;
+    for (var i = 0; i < bytes.length; i += step) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+    }
+    return btoa(bin);
+  }
+
+  function openPodcastExportModal(podRoot) {
+    var titleEl = podRoot.querySelector('h3, h4, .font-bold, [class*="title"]');
+    var rawHeader = (podRoot.innerText || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    var articleTitle = 'Bai_Hoc_Y_Khoa', specialty = '00_Chua_Phan_Loai', icd = 'NoICD';
+    for (var i = 0; i < rawHeader.length; i++) {
+      if (rawHeader[i].indexOf('#1/') === 0 || rawHeader[i].indexOf('#') === 0 && rawHeader[i].length > 10) {
+        articleTitle = rawHeader[i].replace(/^#\d+\/\d+\s*[–-]\s*/, '');
+        if (rawHeader[i + 1] && rawHeader[i + 1].indexOf('•') !== -1) {
+          var segs = rawHeader[i + 1].split('•');
+          specialty = segs[0].replace(/^[^\wÀ-ỹ]+/, '').trim() || specialty;
+          icd = (segs[1] || '').trim() || icd;
+        }
+        break;
+      }
+    }
+    var scriptText = '';
+    if (window.medflowCurrentPodcastScript) {
+      scriptText = String(window.medflowCurrentPodcastScript);
+    } else {
+      // Lay noi dung dang hien thi trong bai hoc tren man hinh
+      var mainContent = document.querySelector('main, article, .article-content, #articleDetail');
+      scriptText = (mainContent ? mainContent.innerText : (podRoot.innerText || '')).slice(0, 12000);
+    }
+
+    var suggested = cleanSlug(icd) + '_' + cleanSlug(articleTitle) + '.mp3';
+    var specFolder = cleanSlug(specialty);
+    var ym = new Date().toISOString().slice(0, 7);
+
+    var old = document.getElementById('mf134PodModal');
+    if (old) old.remove();
+    var m = document.createElement('div');
+    m.id = 'mf134PodModal';
+    m.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.72);z-index:2147483641;display:flex;align-items:center;justify-content:center;padding:14px;';
+    m.innerHTML =
+      '<div style="background:#fff;border-radius:16px;max-width:460px;width:100%;padding:18px;font-family:system-ui,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.35);">' +
+      '<div style="font-weight:800;font-size:16px;color:#0f172a;margin-bottom:6px;">🎧 Đặt Tên & Tải File Âm Thanh Podcast (.mp3)</div>' +
+      '<div style="font-size:12px;color:#475569;margin-bottom:10px;">Thư mục tự động sắp xếp trên Google Drive:<br><code style="background:#f1f5f9;padding:3px 6px;border-radius:6px;display:inline-block;margin-top:4px;word-break:break-all;">MedFlow_Cua_Toi / 11_PODCAST_AUDIO / ' + specFolder + ' / ' + ym + ' /</code></div>' +
+      '<label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Tên file trước khi tải về (có thể sửa):</label>' +
+      '<input id="mf134PodName" type="text" value="' + suggested + '" style="width:100%;box-sizing:border-box;padding:10px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px;margin-bottom:8px;">' +
+      '<label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Chuyên khoa (tên thư mục con):</label>' +
+      '<input id="mf134PodSpec" type="text" value="' + specialty + '" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px;margin-bottom:8px;">' +
+      '<div id="mf134PodSt" style="font-size:12px;color:#0369a1;min-height:20px;margin-bottom:10px;"></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+      '<button id="mf134PodLoc" style="flex:1;padding:10px;border:none;border-radius:10px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;">📥 Tải MP3 Về Máy</button>' +
+      '<button id="mf134PodDrv" style="flex:1;padding:10px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;">☁️ Lưu Thẳng Drive</button>' +
+      '<button id="mf134PodBoth" style="width:100%;padding:10px;border:none;border-radius:10px;background:#0f172a;color:#fff;font-weight:800;cursor:pointer;">⚡ 1-Click: Tải Về Máy + Lưu Đúng Thư Mục Drive</button>' +
+      '<button id="mf134PodCls" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-weight:600;cursor:pointer;">Đóng</button>' +
+      '</div></div>';
+    document.body.appendChild(m);
+
+    var st = m.querySelector('#mf134PodSt');
+    async function runPodExport(mode) {
+      var gasUrl = getActiveGasUrl();
+      var userId = getActiveUserId();
+      if (!gasUrl) { st.textContent = '❌ Chưa có link Apps Script.'; return; }
+      var fileName = (m.querySelector('#mf134PodName').value || suggested).trim();
+      if (!fileName.toLowerCase().endsWith('.mp3')) fileName += '.mp3';
+      var specVal = (m.querySelector('#mf134PodSpec').value || specialty).trim();
+      try {
+        var chunks = splitTextChunks(scriptText);
+        if (!chunks.length) throw new Error('Không tìm thấy nội dung chữ để tạo âm thanh.');
+        var bufs = [];
+        for (var i = 0; i < chunks.length; i++) {
+          st.textContent = '⏳ Đang tạo âm thanh MP3 chuẩn HD: đoạn ' + (i + 1) + '/' + chunks.length + '...';
+          var r = await fetch(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'medPodcastSynthesizeChunk', text: chunks[i], lang: 'vi' })
+          });
+          var d = await r.json();
+          if (!d.ok) throw new Error(d.error || 'Lỗi tạo đoạn âm thanh.');
+          if (d.base64) bufs.push(b64ToU8(d.base64));
+        }
+        var mp3 = concatU8(bufs);
+        if (mode === 'local' || mode === 'both') {
+          var blob = new Blob([mp3], { type: 'audio/mpeg' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = fileName;
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+        }
+        if (mode === 'drive' || mode === 'both') {
+          st.textContent = '☁️ Đang lưu lên Google Drive & tự phân loại thư mục...';
+          var ur = await fetch(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'medPodcastUploadToDrive',
+              userId: userId,
+              fileName: fileName,
+              specialty: specVal,
+              icd: icd,
+              base64Mp3: u8ToB64(mp3)
+            })
+          });
+          var ud = await ur.json();
+          if (!ud.ok) throw new Error(ud.error || 'Lỗi lưu Drive.');
+          var jn = ud.switchedFrom ? (' (Đã tự nhảy sang ' + ud.savedOnEmail + ' ✓)') : '';
+          st.innerHTML = '✅ Đã lưu vào <b>' + ud.folderPath + '</b> trên <b>' + ud.savedOnEmail + '</b>' + jn;
+        } else {
+          st.textContent = '✅ Đã tải file "' + fileName + '" về máy!';
+        }
+      } catch (err) {
+        st.textContent = '❌ ' + err.message;
+      }
+    }
+    m.querySelector('#mf134PodLoc').onclick  = function () { runPodExport('local'); };
+    m.querySelector('#mf134PodDrv').onclick  = function () { runPodExport('drive'); };
+    m.querySelector('#mf134PodBoth').onclick = function () { runPodExport('both'); };
+    m.querySelector('#mf134PodCls').onclick  = function () { m.remove(); };
+  }
+
+  function enhancePodcastModal(root) {
+    if (!root || root.querySelector('#mf134PodControls')) return;
+    // Bo sung day du tuy chon 1.25 -> 2.5x vao <select> toc do co san (neu co)
+    var selects = root.querySelectorAll('select');
+    var rateSelect = null;
+    for (var i = 0; i < selects.length; i++) {
+      if ((selects[i].innerText || '').indexOf('x') !== -1) { rateSelect = selects[i]; break; }
+    }
+    if (rateSelect) {
+      POD_SPEEDS.forEach(function (r) {
+        var exists = Array.prototype.some.call(rateSelect.options, function (o) { return Number(o.value) === r; });
+        if (!exists) {
+          var opt = document.createElement('option');
+          opt.value = String(r);
+          opt.textContent = r + 'x';
+          rateSelect.appendChild(opt);
+        }
+      });
+    }
+
+    var box = document.createElement('div');
+    box.id = 'mf134PodControls';
+    box.style.cssText = 'margin:10px 0;padding:10px;border-radius:12px;background:#f8fafc;border:1.5px solid #cbd5e1;';
+    function renderBar() {
+      box.innerHTML =
+        '<div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:6px;">⚡ Tốc độ nghe nhanh (1 chạm):</div>' +
+        '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">' +
+        POD_SPEEDS.map(function (r) {
+          var act = window.mfPodcastRate === r;
+          return '<button type="button" data-r="' + r + '" style="padding:5px 9px;border-radius:8px;font:700 12px system-ui;cursor:pointer;border:1.5px solid ' + (act ? '#2563eb' : '#cbd5e1') + ';background:' + (act ? '#2563eb' : '#fff') + ';color:' + (act ? '#fff' : '#0f172a') + ';">' + r + 'x</button>';
+        }).join('') +
+        '</div>' +
+        '<button type="button" id="mf134OpenExportPod" style="width:100%;padding:10px;border:none;border-radius:10px;background:linear-gradient(135deg,#0f172a,#1d4ed8);color:#fff;font:800 13px system-ui;cursor:pointer;">📥 Đặt Tên & Tải File Âm Thanh (.mp3) / Lưu Drive Khoa Học</button>';
+      box.querySelectorAll('button[data-r]').forEach(function (b) {
+        b.onclick = function () {
+          window.mfPodcastRate = Number(b.getAttribute('data-r'));
+          localStorage.setItem('mf_pod_rate_v134', String(window.mfPodcastRate));
+          if (rateSelect) {
+            rateSelect.value = String(window.mfPodcastRate);
+            rateSelect.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          renderBar();
+        };
+      });
+      box.querySelector('#mf134OpenExportPod').onclick = function () { openPodcastExportModal(root); };
+    }
+    renderBar();
+    var targetAnchor = rateSelect ? rateSelect.parentElement : root;
+    if (targetAnchor && targetAnchor.parentElement) {
+      targetAnchor.parentElement.insertBefore(box, targetAnchor.nextSibling);
+    } else {
+      root.appendChild(box);
+    }
+  }
+
+  /* 3) THE KHO DA DRIVE 15GB TU NHAY O TRONG CAI DAT & DRIVE */
+  async function enhanceDriveCard(driveSection) {
+    if (!driveSection || driveSection.querySelector('#mf134MultiDriveBox')) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'mf134MultiDriveBox';
+    wrap.style.cssText = 'margin-top:12px;padding:12px;border-radius:12px;background:#f8fafc;border:1.5px solid #93c5fd;font-family:system-ui,sans-serif;';
+    wrap.innerHTML = '<div style="font-size:12px;color:#475569;">⏳ Đang kiểm tra Kho Đa Drive 15GB...</div>';
+    driveSection.appendChild(wrap);
+
+    async function loadPool(force) {
+      var gasUrl = getActiveGasUrl();
+      var userId = getActiveUserId();
+      if (!gasUrl) { wrap.innerHTML = ''; return; }
+      try {
+        var r = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'medGetDrivePool', userId: userId, forceRefresh: !!force })
+        });
+        var d = await r.json();
+        if (!d.ok) throw new Error(d.error || 'Lỗi đọc danh sách Drive');
+        var items = (d.drives || []).map(function (slot) {
+          var col = slot.isAlmostFull ? '#dc2626' : (slot.isActive ? '#16a34a' : '#64748b');
+          var badge = slot.isAlmostFull ? '🔴 Gần đầy • Tự nhảy ổ' : (slot.isActive ? '🟢 Đang ghi tự động' : '⚪ Dự phòng');
+          return '<div style="background:#fff;border:1.5px solid ' + (slot.isActive ? '#16a34a' : '#e2e8f0') + ';border-radius:10px;padding:9px;margin-bottom:7px;">' +
+            '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;gap:6px;flex-wrap:wrap;"><span>Ổ #' + (slot.index + 1) + ': ' + slot.email + '</span><span>' + badge + '</span></div>' +
+            '<div style="height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:6px 0 4px;"><div style="height:100%;width:' + slot.percent + '%;background:' + col + ';"></div></div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;"><span>Đã dùng: <b>' + slot.usageGB + ' / ' + slot.limitGB + ' GB</b> (' + slot.percent + '%)</span>' +
+            (slot.rootFolderId ? '<a href="https://drive.google.com/drive/folders/' + slot.rootFolderId + '" target="_blank" style="color:#2563eb;font-weight:700;text-decoration:none;">Mở ổ ↗</a>' : '') + '</div></div>';
+        }).join('');
+
+        wrap.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap;">' +
+          '<div style="font-weight:800;font-size:13px;color:#0f172a;">☁️ Kho Đa Drive Tự Nhảy Ổ (Tổng: ' + d.totalUsedGB + ' / ' + d.totalLimitGB + ' GB)</div>' +
+          '<button type="button" id="mf134RefPool" style="padding:4px 9px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:11px;font-weight:700;cursor:pointer;">🔄 Quét GB & Share Chéo</button>' +
+          '</div>' +
+          (items || '<div style="font-size:12px;color:#64748b;margin-bottom:8px;">Chưa có ổ Drive Chính Chủ nào. Bấm nút xanh phía trên để kết nối ổ #1.</div>') +
+          '<div style="font-size:11px;color:#334155;">💡 Khi Ổ #1 đạt <b>92% (~13.8 GB)</b>, app tự nhảy sang Ổ #2 và tự cấp quyền xem chéo để mở bài cũ không bị chặn. Bấm lại nút <b>1-Click Kết Nối Drive Chính Chủ</b> bằng Gmail mới để nạp thêm 15GB.</div>';
+        wrap.querySelector('#mf134RefPool').onclick = function () { loadPool(true); };
+      } catch (e) {
+        wrap.innerHTML = '<div style="font-size:12px;color:#b91c1c;">⚠️ Kho Đa Drive V13.4 chưa kích hoạt trên Apps Script (hãy cập nhật Code.gs V13.4).</div>';
+      }
+    }
+    loadPool(false);
+  }
+
+  /* 4) BO CANH GAC OCR CHONG TREO & CHONG DUNG LUONG SONG SONG */
+  function enhanceOcrQueueGuard(ocrModal) {
+    if (!ocrModal || ocrModal.querySelector('#mf134OcrGuard')) return;
+    var txt = ocrModal.innerText || '';
+    var fileCount = (txt.match(/File:/g) || []).length;
+    var stuckMatch = txt.match(/(\d{3,4})s/);
+    var isStuck = stuckMatch && Number(stuckMatch[1]) >= 120;
+    if (fileCount < 2 && !isStuck) return;
+
+    var banner = document.createElement('div');
+    banner.id = 'mf134OcrGuard';
+    banner.style.cssText = 'margin:8px 0;padding:10px 12px;border-radius:12px;background:#fef3c7;border:1.5px solid #f59e0b;color:#78350f;font:600 12px/1.45 system-ui,sans-serif;';
+    banner.innerHTML =
+      '<b>🛡️ Cảnh báo bảo vệ OCR (V13.4):</b> ' +
+      (fileCount >= 2 ? 'Đang có <b>' + fileCount + ' file PDF chạy OCR cùng lúc</b> dễ đụng giới hạn API. Hãy tạm dừng file phụ để chạy tuần tự từng file! ' : '') +
+      (isStuck ? 'Phát hiện mẻ vượt quá <b>' + stuckMatch[1] + ' giây</b> (nguy cơ quá hạn 360s với PDF chụp tay 2 trang). Hãy bấm dấu <b>⋯</b> hủy riêng thẻ treo và chạy lại khi không có file khác chạy kèm.' : '');
+    ocrModal.insertBefore(banner, ocrModal.firstChild.nextSibling || ocrModal.firstChild);
+  }
+
+  /* QUET GIAO DIEN TU DONG KHI MO CAC HOP THOAI */
+  var obs = new MutationObserver(function () {
+    mountFloatingSyncBackupBtn();
+    var allDivs = document.querySelectorAll('div, section');
+    for (var i = 0; i < allDivs.length; i++) {
+      var el = allDivs[i];
+      if (el.childElementCount > 30) continue;
+      var t = el.textContent || '';
+      if (t.indexOf('Podcast Y Khoa') !== -1 && t.indexOf('Nội dung sẽ đọc') !== -1) {
+        enhancePodcastModal(el);
+      } else if (t.indexOf('Thư Mục Google Drive Riêng Của Tài Khoản Này') !== -1 && t.indexOf('1-Click Kết Nối Drive Chính Chủ') !== -1) {
+        enhanceDriveCard(el);
+      } else if (t.indexOf('Quản Lý Tác Vụ AI Song Song') !== -1 && t.indexOf('File:') !== -1) {
+        enhanceOcrQueueGuard(el);
+      }
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', mountFloatingSyncBackupBtn);
+  if (document.body) {
+    mountFloatingSyncBackupBtn();
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
+
 </body>
 </html>
