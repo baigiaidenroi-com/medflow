@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V10.3 PRO — Tên File Chính Xác 100% • Tìm Kiếm Live Highlight &amp; Popup Chọn Nhóm Toàn Màn Hình</title>
+  <title>MedFlow Studio V10.4 PRO — Cô Lập Tab Xưởng Nạp • Popup Đọc Tức Thì • Nguồn Xưởng Nạp 2 Hồ Sơ &amp; Popup 15 Bài Gần Đây</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -5797,6 +5797,61 @@
         color: #ffffff !important;
       }
     }
+
+    /* === V10.4 PRO: INGEST STUDIO SOURCE ACCENT + HOME RECENT 15 BUTTON === */
+    .v82-vitem.src-id-nlm { border-left: 4px solid #7c3aed !important; }
+    .v104-rec-open-btn {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    body.theme-dark .v104-rec-open-btn {
+      background: #172554;
+      border-color: #3b82f6;
+      color: #93c5fd;
+    }
+    .v104-fresh-box {
+      background: linear-gradient(135deg, #f0fdf4, #eff6ff);
+      border: 1.5px solid #86efac;
+      border-radius: 13px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    body.theme-dark .v104-fresh-box {
+      background: #052e16;
+      border-color: #10b981;
+    }
+    .v104-fresh-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+    body.theme-dark .v104-fresh-hdr { color: #6ee7b7; }
+    .v104-fresh-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border, #e2e8f0);
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+    .v104-fresh-row:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -5804,7 +5859,7 @@
   <!-- ================= V10.0 PRO: MOBILE 3-TIER SHELL (HIDDEN ON PC >860PX) ================= -->
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về Tầng 1 Bệ Phóng Di Động">
-      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V10.3</span>
+      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V10.4</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v10-mt-iconbtn" id="btnV10MobThemeToggle" title="Bật/Tắt Chế Độ Tối OLED Trực Đêm">🌙</button>
@@ -5954,7 +6009,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V10.3 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V10.4 PRO</span></div>
         </div>
       </div>
     </div>
@@ -7299,7 +7354,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V10.3 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V10.4 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -7980,7 +8035,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <select id="v96FsSrcType" class="select" style="width:auto;padding:5px 8px;font-size:12px;">
             <option value="ALL">📁 Mọi loại nguồn</option>
             <option value="YOUTUBE">🎬 Video YouTube</option>
-            <option value="DOC">📂 Tài Liệu PDF / Word</option>
+            <option value="INGEST_STUDIO">📥 Xưởng Nạp Bài</option>
+            <option value="DOC">📂 Tài Liệu PDF / Dán Tay</option>
             <option value="FB">📘 Facebook</option>
           </select>
           <select id="v96FsFilter" class="select" style="width:auto;padding:5px 8px;font-size:12px;">
@@ -8083,7 +8139,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V10.3 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V10.4 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -8130,7 +8186,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V10.3_PRO_EXACTNAME_SEARCHPOPUP_SAVE3IN1',
+      BUILD_ID: 'MEDFLOW_V10.4_PRO_INGESTSOURCE_FASTPOPUP_RECENT15',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -10723,10 +10779,31 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       function getSourceMeta(sourceType) {
         var u = String(sourceType || '').toUpperCase();
         if (u.indexOf('YOUTUBE') !== -1) return { key: 'YOUTUBE', label: 'YouTube', shortTag: 'YT', color: '#dc2626', barCls: 'src-id-yt', branchKey: 'YOUTUBE' };
+        if (u.indexOf('NOTEBOOKLM') !== -1 || u.indexOf('INGEST_STUDIO') !== -1) return { key: 'INGEST_STUDIO', label: '📥 Xưởng Nạp Bài', shortTag: 'Xưởng Nạp', color: '#7c3aed', barCls: 'src-id-nlm', branchKey: 'PDF_DOCS' };
         if (u.indexOf('TIKTOK') !== -1) return { key: 'TIKTOK', label: 'TikTok', shortTag: 'TT', color: '#db2777', barCls: 'src-id-tt', branchKey: 'TIKTOK' };
         if (u.indexOf('SAVED') !== -1) return { key: 'FB_SAVED', label: 'Facebook Saved', shortTag: 'FB Saved', color: '#7c3aed', barCls: 'src-id-fbs', branchKey: 'FB_SAVED' };
         if (u.indexOf('FACEBOOK') !== -1 || u.indexOf('SOCIAL') !== -1 || u.indexOf('THREADS') !== -1) return { key: 'FB_GROUP', label: 'Facebook Group / Page', shortTag: 'FB', color: '#2563eb', barCls: 'src-id-fbg', branchKey: 'FB_GROUPS' };
         return { key: 'DOC', label: 'Tài Liệu / PDF / Dán Tay', shortTag: 'Tài Liệu', color: '#059669', barCls: 'src-id-doc', branchKey: 'PDF_DOCS' };
+      }
+
+      function getCardSourceFolderNameV104(c, sm) {
+        var meta = sm || getSourceMeta(c && c.SourceType);
+        if (meta.key === 'INGEST_STUDIO') {
+          var cp = MOD_01_UTILS.safeJson(c && c.ClinicalPlusJson, {});
+          var wm = String((cp && cp.ingest_work_mode) || '').toUpperCase();
+          if (wm === 'KEYWORD_CLOUD') return '✍️ Viết Chủ Đề';
+          if (wm === 'DOCS_NLM') return '📂 Nạp File / Ảnh';
+          var pg = String((c && c.PlatformGroup) || '');
+          if (/viết chủ đề|chủ đề/i.test(pg)) return '✍️ Viết Chủ Đề';
+          if (/nạp file/i.test(pg)) return '📂 Nạp File / Ảnh';
+          if (c && c.SourceUid && typeof nlmSt !== 'undefined' && nlmSt.jobsIndex && nlmSt.jobsIndex[c.SourceUid]) {
+            return nlmDetectJobModeV962(nlmSt.jobsIndex[c.SourceUid]) === 'KEYWORD_CLOUD' ? '✍️ Viết Chủ Đề' : '📂 Nạp File / Ảnh';
+          }
+          var ref = String((cp && cp.official_reference) || (c && c.AuthorName) || '');
+          if (!/\.(pdf|docx?|txt|md|png|jpe?g|webp)/i.test(ref) && /chủ đề|ebm/i.test(ref)) return '✍️ Viết Chủ Đề';
+          return '📂 Nạp File / Ảnh';
+        }
+        return normalizeChannelNameClientV961((c && (c.PlatformGroup || c.AuthorName)) || 'Chung');
       }
 
       function computeLiveQueueSummaryV95() {
@@ -12423,7 +12500,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           st.cards.forEach(function (c) {
             if (c.Status !== 'COMPLETED') return;
             var sm = getSourceMeta(c.SourceType);
-            var fn = normalizeChannelNameClientV961(c.PlatformGroup || c.AuthorName || 'Chung');
+            var fn = getCardSourceFolderNameV104(c, sm);
             var k = sm.key + '::' + fn;
             if (!seenScopes[k]) { seenScopes[k] = { sm: sm, fn: fn, cnt: 0 }; }
             seenScopes[k].cnt++;
@@ -12508,13 +12585,18 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           st.cards.forEach(function (c) {
             var sm = getSourceMeta(c.SourceType);
             if (!tree[sm.key]) tree[sm.key] = { meta: sm, folders: {}, total: 0 };
-            var fn = normalizeChannelNameClientV961(c.PlatformGroup || c.AuthorName || 'Chung');
+            var fn = getCardSourceFolderNameV104(c, sm);
             if (!tree[sm.key].folders[fn]) tree[sm.key].folders[fn] = { total: 0, mastered: 0 };
             tree[sm.key].folders[fn].total++;
             if (c.PracticeStatus === 'MASTERED') tree[sm.key].folders[fn].mastered++;
             tree[sm.key].total++;
           });
-          var pOrder = ['YOUTUBE', 'TIKTOK', 'FB_SAVED', 'FB_GROUP', 'DOC'].filter(function (k) { return tree[k]; });
+          // Dam bao Nguon '📥 Xưởng Nạp Bài' luon hien du 2 ho so (📂 Nạp File / Ảnh & ✍️ Viết Chủ Đề) khi co bai
+          if (tree.INGEST_STUDIO) {
+            if (!tree.INGEST_STUDIO.folders['📂 Nạp File / Ảnh']) tree.INGEST_STUDIO.folders['📂 Nạp File / Ảnh'] = { total: 0, mastered: 0 };
+            if (!tree.INGEST_STUDIO.folders['✍️ Viết Chủ Đề']) tree.INGEST_STUDIO.folders['✍️ Viết Chủ Đề'] = { total: 0, mastered: 0 };
+          }
+          var pOrder = ['YOUTUBE', 'INGEST_STUDIO', 'TIKTOK', 'FB_SAVED', 'FB_GROUP', 'DOC'].filter(function (k) { return tree[k]; });
           wrap.innerHTML = pOrder.length ? pOrder.map(function (pk) {
             var g = tree[pk], closed = (st.expandedPlatKey === pk) ? '' : ' closed';
             var fBtns = Object.keys(g.folders).sort().map(function (fn) {
@@ -13020,7 +13102,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             } else {
               var parts = st.selectedFolderKey.split('::');
               var pk = parts[0], fn = parts.slice(1).join('::');
-              if (getSourceMeta(c.SourceType).key !== pk || normalizeChannelNameClientV961(c.PlatformGroup || c.AuthorName || 'Chung') !== fn) return false;
+              var smF = getSourceMeta(c.SourceType);
+              if (smF.key !== pk || getCardSourceFolderNameV104(c, smF) !== fn) return false;
             }
           }
           if (st.safFilter === 'READY_FOR_AI' && c.Status !== 'READY_FOR_AI' && c.Status !== 'RETRY_AI') return false;
@@ -16874,35 +16957,52 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
        * CROSS-SOURCE RADAR, TAG-TO-POCKETBOOK, BULK SELECT & MARGIN NOTES
        * ============================================================================ */
 
-      // 1) RECENT 10 ARTICLES
+      // 1) RECENT 15 ARTICLES (V10.4 PRO)
       function getRecentCardIdsV971() {
         var arr = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get('mf971_recent_ids', '[]'), []);
-        return Array.isArray(arr) ? arr : [];
+        return Array.isArray(arr) ? arr.slice(0, 15) : [];
       }
       function recordRecentCardV971(cid) {
         if (!cid) return;
         var arr = getRecentCardIdsV971().filter(function (x) { return x !== cid; });
         arr.unshift(cid);
-        MOD_01_UTILS.ls.set('mf971_recent_ids', JSON.stringify(arr.slice(0, 12)));
+        MOD_01_UTILS.ls.set('mf971_recent_ids', JSON.stringify(arr.slice(0, 15)));
       }
       function openRecentCardsModalV971() {
-        var ids = getRecentCardIdsV971();
+        var ids = getRecentCardIdsV971().slice(0, 15);
         var cards = ids.map(function (id) { return (st.cards || []).find(function (c) { return c.CardUUID === id; }); }).filter(Boolean);
         var htmlR = cards.length
           ? cards.map(function (c, i) {
-              return '<div class="v962-tag-art-row">' +
-                '<div style="flex:1;min-width:200px;">' +
-                  '<div style="font-weight:800;font-size:13.5px;">#' + (i + 1) + ' ' + MOD_01_UTILS.esc(c.Title || '') + ' ' + renderCardYearPillV96(c) + '</div>' +
-                  '<div class="muted" style="font-size:11.5px;">🩺 ' + MOD_01_UTILS.esc(detectSpecialtyClient(c)) + ' • ' + MOD_01_UTILS.esc(normalizeChannelNameClientV961(c.PlatformGroup || c.AuthorName || '')) + '</div>' +
+              var sm = getSourceMeta(c.SourceType);
+              var sub = getCardViSubtitleV972(c);
+              return '<div class="v962-tag-art-row" data-rec-open="' + MOD_01_UTILS.esc(c.CardUUID) + '" style="cursor:pointer;">' +
+                '<div style="flex:1;min-width:180px;">' +
+                  '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px;">' +
+                    '<span class="pill" style="background:#0f172a;color:#fde68a;font-size:10px;">#' + (i + 1) + '</span>' +
+                    '<span class="src-tag-pill" style="background:' + sm.color + ';font-size:9.5px;padding:1px 6px;">' + MOD_01_UTILS.esc(sm.shortTag + ' • ' + getCardSourceFolderNameV104(c, sm).slice(0, 22)) + '</span>' +
+                    renderCardYearPillV96(c) +
+                  '</div>' +
+                  '<div style="font-weight:800;font-size:13.5px;line-height:1.35;">' + MOD_01_UTILS.esc(c.Title || '') + '</div>' +
+                  (sub ? ('<div style="font-size:11.5px;color:#0f766e;font-weight:700;">🇻🇳 ' + MOD_01_UTILS.esc(sub) + '</div>') : '') +
+                  '<div class="muted" style="font-size:11px;">🩺 ' + MOD_01_UTILS.esc(detectSpecialtyClient(c)) + (c.Icd10Code ? (' • ' + MOD_01_UTILS.esc(c.Icd10Code)) : '') + '</div>' +
                 '</div>' +
-                '<button type="button" class="btn btn-primary btn-sm" data-rec-open="' + MOD_01_UTILS.esc(c.CardUUID) + '">📖 Mở Đọc</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" data-rec-open="' + MOD_01_UTILS.esc(c.CardUUID) + '">📖 Đọc</button>' +
               '</div>';
             }).join('')
-          : '<div class="muted" style="padding:14px;text-align:center;">Chưa có lịch sử đọc bài nào.</div>';
-        MOD_01_UTILS.modal.open('🕒 10 Bài Phác Đồ Vừa Đọc Gần Đây', htmlR);
+          : '<div class="muted" style="padding:18px;text-align:center;">Chưa có lịch sử đọc phác đồ nào. Hãy chạm vào 1 bài bất kỳ để tự động lưu lịch sử!</div>';
+        MOD_01_UTILS.modal.open('🕒 15 Phác Đồ Đã Xem Gần Đây Nhất (' + cards.length + '/15)', htmlR);
         setTimeout(function () {
           Array.prototype.forEach.call(document.querySelectorAll('[data-rec-open]'), function (b) {
-            b.onclick = function () { MOD_01_UTILS.modal.close(); openExactCardInVaultV962(this.getAttribute('data-rec-open')); };
+            b.onclick = function (ev) {
+              if (ev) ev.stopPropagation();
+              var cid = this.getAttribute('data-rec-open');
+              if (typeof openCardStackedPopupV103 === 'function') {
+                openCardStackedPopupV103(cid, '← 15 Gần đây');
+              } else {
+                MOD_01_UTILS.modal.close();
+                openExactCardInVaultV962(cid);
+              }
+            };
           });
         }, 40);
       }
@@ -17631,7 +17731,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V10.3 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V10.4 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -17760,9 +17860,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V10.3 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V10.4 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V10.3</span> <strong>Giữ Chính Xác 100% Tên File Gốc + Ẩn Thẻ 100% Khỏi Vùng Chạy + Lưu Kho 3-Trong-1 + Tìm Kiếm Live Highlight &amp; Popup Chọn Nhóm Toàn Màn Hình:</strong> Mọi bài tạo từ file đều giữ <strong>đúng nguyên vẹn tên file đưa vào</strong> (không cắt số/gạch dưới, không chèn tiền tố <code>[Phác đồ]</code>); file chạy xong 100% <strong>tự ẩn khỏi khung tiến độ</strong> và chỉ hiện gọn trong mục <strong>📂 Bài Đã Tạo</strong>; bấm <strong>📥 Lưu Kho</strong> đồng bộ 3-trong-1 (<strong>Kho Phác Đồ + Super Brain + Google Drive</strong>); nâng cấp <strong>Tìm kiếm Live</strong> hiện nguồn chứa từ khóa kèm <strong>tô vàng nổi bật từ khóa (Highlight)</strong> + trích đoạn khớp; bấm <strong>Xem toàn bộ kết quả</strong> mở ngay <strong>Popup Toàn Màn Hình</strong> gom đủ bài khớp, có <strong>chọn nhóm nhiều bài (checkbox) + thanh nút xử lý đáy màn hình</strong>, chạm từng bài bung <strong>Popup Đọc xếp chồng có nút ✕ / Esc / Back Android</strong> quay về đúng danh sách kết quả!</li>' +
+                '<li><span class="v963-new-badge">NEW V10.4</span> <strong>Cô Lập Tab Xưởng Nạp + Popup Đọc Tức Thì (&lt;20ms) + Nguồn Riêng 📥 Xưởng Nạp Bài (2 Hồ Sơ) + Popup 15 Phác Đồ Gần Đây:</strong> File đang xử lý ở <strong>📂 Nạp File / Ảnh</strong> chỉ hiện trong tab Nạp File, bài ở <strong>✍️ Viết Chủ Đề</strong> chỉ hiện trong tab Viết Chủ Đề; <strong>ẩn sạch hộp <code>Bài Chủ Đề (0)</code> / danh sách cũ dư thừa</strong> dưới Xưởng Nạp — chỉ hiện gọn các <strong>✨ Bài Mới Tạo</strong> vừa chạy xong (và tự dọn sạch ngay sau khi bấm <strong>📥 Lưu Kho</strong>); mở Popup đọc bài mới tạo <strong>tức thì &lt;20ms</strong> nhờ bộ nhớ đệm cục bộ &amp; tự tải trước nền; tách riêng 1 nguồn mới <strong><code>📥 Xưởng Nạp Bài</code></strong> trong <strong>Tủ Hồ Sơ → Theo Nguồn</strong> gồm đúng 2 hồ sơ <strong><code>📂 Nạp File / Ảnh</code></strong> và <strong><code>✍️ Viết Chủ Đề</code></strong>; đồng thời nâng cấp mục <strong>🕒 Gần đây</strong> trên Mobile Home thêm nút bấm mở <strong>Popup 15 Phác Đồ Đã Xem Gần Đây Nhất</strong>!</li>' +
+                '<li><span class="v963-new-badge b-green">V10.3</span> <strong>Giữ Chính Xác 100% Tên File Gốc + Ẩn Thẻ 100% Khỏi Vùng Chạy + Lưu Kho 3-Trong-1 + Tìm Kiếm Live Highlight &amp; Popup Chọn Nhóm Toàn Màn Hình:</strong> Mọi bài tạo từ file đều giữ <strong>đúng nguyên vẹn tên file đưa vào</strong> (không cắt số/gạch dưới, không chèn tiền tố <code>[Phác đồ]</code>); file chạy xong 100% <strong>tự ẩn khỏi khung tiến độ</strong> và chỉ hiện gọn trong mục <strong>📂 Bài Đã Tạo</strong>; bấm <strong>📥 Lưu Kho</strong> đồng bộ 3-trong-1 (<strong>Kho Phác Đồ + Super Brain + Google Drive</strong>); nâng cấp <strong>Tìm kiếm Live</strong> hiện nguồn chứa từ khóa kèm <strong>tô vàng nổi bật từ khóa (Highlight)</strong> + trích đoạn khớp; bấm <strong>Xem toàn bộ kết quả</strong> mở ngay <strong>Popup Toàn Màn Hình</strong> gom đủ bài khớp, có <strong>chọn nhóm nhiều bài (checkbox) + thanh nút xử lý đáy màn hình</strong>, chạm từng bài bung <strong>Popup Đọc xếp chồng có nút ✕ / Esc / Back Android</strong> quay về đúng danh sách kết quả!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.2</span> <strong>Đại Tu Giao Diện Xưởng Nạp Bài Siêu Tinh Gọn (3 Chạm Là Xong — 0 Chữ Giải Thích Thừa — Chuẩn BS Lớn Tuổi):</strong> Thay 3 hộp tab dày cộp vỡ chữ thành <strong>1 thanh 3 ngăn gọn sắc nét</strong> (<code>📄 Tài Liệu</code> • <code>🎬 Video</code> • <code>📘 Facebook</code>); cắt bỏ 100% đoạn văn giải thích rườm rà; <strong>Tài Liệu</strong> chỉ còn <strong>2 nút lớn (📂 Chọn File / 📷 Chụp Sách) + 1 nút xanh lớn 🚀 TẠO BÀI NGAY</strong> (toàn bộ Loại tài liệu, Tag, Model, NotebookLM PC gom gọn vào ngăn <code>⚙️ Tùy chọn</code> đóng sẵn); <strong>Thẻ tiến độ nén còn 3 dòng sạch thoáng</strong> kèm menu <code>⋯</code> (ẩn nút kỹ thuật &amp; chạy lại L1–L5 gọn vào trong); <strong>chạm bất kỳ bài đã tạo trên Di động bung Popup Đọc Phẳng tràn 100% màn hình có nút ✕ / Back Android</strong>; đồng thời tinh gọn triệt để <strong>Tab Video &amp; Facebook</strong> chỉ còn ô dán link + 1 nút chạy lớn!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.1</span> <strong>Giai Đoạn 3 Hoàn Thiện — Best-First Model Router (Try 3 Lần Mới Hạ Bậc • 1 Tài Liệu 1 Key) + Đối Chiếu <code>[Tr.XX]</code> Bất Tử (Tô Vàng + Phóng To Ảnh) + Mobile Clinical Superpowers:</strong> Đại tu lõi AI luôn ưu tiên <strong>Model XỊN NHẤT đang sống trên dàn Key</strong> (<code>gemini-3.1-pro-preview</code> → <code>gemini-3-pro-preview</code> → <code>gemini-2.5-pro</code> → <code>gemini-3-flash-preview</code> → <code>gemini-2.5-flash</code> → <code>Lite</code>), <strong>cố định 1 tài liệu = 1 Key riêng</strong> (nhiều tài liệu tự chạy song song trên nhiều Key), <strong>thử 3 lần trên model xịn nhất rồi mới hạ bậc</strong>, lọc sạch thinking trace của dòng Pro &amp; hiển thị rõ <code>✨ Model (Key #X)</code>; <strong>bấm <code>[Tr.XX]</code> chạy được 100% cả khi Apps Script chưa kịp bấm Triển khai bản mới</strong> (tự fallback đọc <code>FULL_TEXT_OCR</code> từ Drive, <strong>tự tô vàng đoạn khớp</strong> &amp; chạm phóng to ảnh trang scan); bổ sung <strong>📷 Chụp Liên Hoàn Nhiều Trang Sách</strong>, <strong>⚡ Flashcard 1 Tay (3 Phút)</strong>, <strong>🎧 Podcast Media Session</strong> điều khiển màn hình khóa khi tắt màn hình, <strong>Sync Outbox chống mất Tag khi rớt 4G</strong> và <strong>PWA Web Share Target</strong> chia sẻ thẳng link YouTube/FB từ Android vào MedFlow!</li>' +
                 '<li><span class="v963-new-badge b-green">V10.0</span> <strong>Giai Đoạn 2 — Đại Tu Giao Diện Di Động 3 Tầng (Giữ Nguyên 100% Giao Diện PC):</strong> Xây dựng <strong>Tầng 1 Bệ Phóng Di Động</strong> siêu sạch với Topbar 1 hàng 42px (ẩn hoàn toàn Radar 6 ô, Cookie, API Key, nút kỹ thuật vào duy nhất <strong>1 chấm đèn <code>🟢 6/6</code> góc phải</strong> + nút <code>🌙</code> bật <strong>True OLED Dark Mode</strong> trực đêm), thanh tìm kiếm + Mic 🎙️, <strong>Tag Cloud xuất hiện ngay Tầng 1</strong> (ghim dải <strong><code>★ Tag Tự Thêm</code> màu vàng hổ phách</strong> + nút Mở Full Cloud), lối tắt <strong>🕒 Vừa đọc</strong> và <strong>6 Nút Bấm Lớn có mô tả</strong> (Kho Phác Đồ • Xưởng Nạp Bài • Công Cụ Trực • Trợ Lý AI • Luyện Thi • Mở Rộng &amp; Nhóm); <strong>Tầng 2 Đi Sâu Chức Năng</strong> có thanh <code>← Home</code> + <strong>Smart Auto-Hide Header</strong> khi cuộn đọc + <strong>Lưới 3×3 Công Cụ Trực</strong> kèm thanh <strong>⚖️ Cân nặng ca khám</strong> dùng chung + <strong>khóa bàn phím ảo mặc định (<code>✏️ Sửa / 🔒 Khóa Đọc</code>)</strong> trong Xưởng Nạp Bài; <strong>Tầng 3 Popup Full Màn Hình</strong> tích hợp <strong>Bottom Sheet <code>🧰</code></strong> trượt từ đáy chứa đủ công cụ bài đọc và <strong>Back Stack đồng nhất (<code>✕</code> / <code>Esc</code> / nút Back Android)</strong> lùi chính xác từng tầng về Tầng 1!</li>' +
@@ -19445,6 +19546,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (sp !== 'ALL' && detectSpecialtyClient(c) !== sp) return false;
             var smKey = getSourceMeta(c.SourceType).key;
             if (srcT === 'YOUTUBE' && smKey !== 'YOUTUBE') return false;
+            if (srcT === 'INGEST_STUDIO' && smKey !== 'INGEST_STUDIO') return false;
             if (srcT === 'DOC' && smKey !== 'DOC') return false;
             if (srcT === 'FB' && smKey !== 'FB_SAVED' && smKey !== 'FB_GROUP') return false;
             var fbLen = getCardSocialPostsV96(c).length;
@@ -20730,6 +20832,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         files: [], jobsIndex: {}, heartbeats: {}, serverNowMs: Date.now(),
         lastPingToken: '', activeJobKey: '', lastCreatedJobKey: '',
         rawMdMode: false, notifiedDone: {},
+        articleCache: {}, freshDoneJobKeys: {}, dismissedFreshIds: {},
         localOcrJobs: {}, ocrQueue: [], activeOcrWorkers: 0, cancelledTempIds: {}, hiddenDoneIds: {}
       };
 
@@ -21201,13 +21304,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       function nlmRenderMultiActiveBars() {
         var box = document.getElementById('nlmMultiActiveBox');
         if (!box) return;
+        var activeMode = (nlmSt.workMode === 'KEYWORD_CLOUD') ? 'KEYWORD_CLOUD' : 'DOCS_NLM';
         var rows = [];
-        // 1) Local OCR / queued jobs
+        // 1) Local OCR / queued jobs — V10.4: Chi hien dung tab dang mo (Nap File vs Viet Chu De)!
         Object.keys(nlmSt.localOcrJobs).forEach(function (tk) {
           var lj = nlmSt.localOcrJobs[tk];
+          if (!lj) return;
+          var ljMode = (lj.workMode === 'KEYWORD_CLOUD') ? 'KEYWORD_CLOUD' : 'DOCS_NLM';
+          if (ljMode !== activeMode) return;
           rows.push({ id: tk, kind: 'LOCAL', title: lj.keyword, pct: lj.pct, status: lj.statusText, sub: lj.subText, phase: 'PHASE_OCR' });
         });
-        // 2) Cloud active, paused, error, or recently done jobs — V9.9.5: HIEN RO DONG CO THAT + DEN LIVE/TREO!
+        // 2) Cloud active, paused, error jobs — V10.4: Co lap tuyet doi theo tab dang mo!
         var nowMsBar = nlmSt.serverNowMs || Date.now();
         var fmtAgeV995 = function (ms) {
           var s = Math.max(0, Math.round(ms / 1000));
@@ -21218,6 +21325,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         Object.keys(nlmSt.jobsIndex || {}).forEach(function (jk) {
           var j = nlmSt.jobsIndex[jk];
           if (!j || nlmSt.localOcrJobs[jk]) return;
+          if (nlmDetectJobModeV962(j) !== activeMode) return;
           var steps = Array.isArray(j.steps) ? j.steps : [{ key: 'full' }];
           var doneN = steps.filter(function (s) { return j.completedSections && j.completedSections[s.key] && j.completedSections[s.key].done; }).length;
           var isCloudEng = String(j.executionEngine || '').toUpperCase() === 'CLOUD_DEEP' || j.phaseStatus === 'PHASE_CLOUD_WRITING' || j.phaseStatus === 'PHASE_WAITING_CLOUD';
@@ -21483,8 +21591,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         nlmSt.localOcrJobs[taskSnap.tempId] = {
           keyword: taskSnap.keyword, pct: 4,
-          statusText: '⏳ Đã vào hàng chờ xử lý song song (' + taskSnap.files.length + ' file)...',
-          subText: 'Bạn có thể nhập tiếp từ khóa mới ngay bây giờ!'
+          workMode: taskSnap.workMode || 'DOCS_NLM',
+          statusText: '⏳ Đã vào hàng chờ xử lý (' + taskSnap.files.length + ' file)...',
+          subText: 'Đang chuẩn bị...'
         };
         nlmSt.ocrQueue.push(taskSnap);
         nlmRenderMultiActiveBars();
@@ -21503,7 +21612,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         nlmSt.activeOcrWorkers++;
         var trackKey = task.tempId;
         var updLocal = function (pct, stTxt, subTxt) {
-          if (!nlmSt.localOcrJobs[trackKey]) nlmSt.localOcrJobs[trackKey] = { keyword: task.keyword };
+          if (!nlmSt.localOcrJobs[trackKey]) nlmSt.localOcrJobs[trackKey] = { keyword: task.keyword, workMode: task.workMode || 'DOCS_NLM' };
           nlmSt.localOcrJobs[trackKey].pct = pct;
           nlmSt.localOcrJobs[trackKey].statusText = stTxt;
           if (subTxt !== undefined) nlmSt.localOcrJobs[trackKey].subText = subTxt;
@@ -22136,112 +22245,187 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         return 'DOCS_NLM';
       }
 
+      function nlmBuildLocalFallbackContentFromVaultV104(jobKey) {
+        if (!jobKey || !Array.isArray(st.cards)) return '';
+        var c = st.cards.find(function (x) { return x && x.SourceUid === jobKey; });
+        if (!c) return '';
+        if (c.SummaryPlain && String(c.SummaryPlain).length > 300) return String(c.SummaryPlain);
+        if (c.RawTranscript && String(c.RawTranscript).length > 300) return String(c.RawTranscript);
+        var parts = [];
+        [['KHỐI 1', c.Block01_TomTat], ['KHỐI 2', c.Block02_KichBan], ['KHỐI 3', c.Block03_10YTuong],
+         ['KHỐI 4', c.Block04_CoSoKhoaHoc], ['KHỐI 5', c.Block05_TrieuChung], ['KHỐI 6', c.Block06_PhacDo],
+         ['KHỐI 7', c.Block07_CamBayCoDo], ['KHỐI 8', c.Block08_Checklist], ['KHỐI 9', c.Block09_ThuatToan],
+         ['KHỐI 10', c.Block10_Flashcard], ['KHỐI 11', c.Block11_CaBenhOSCE]].forEach(function (pair) {
+          if (pair[1] && String(pair[1]).trim()) parts.push('## ' + pair[0] + '\n' + String(pair[1]).trim());
+        });
+        return parts.join('\n\n');
+      }
+
+      function nlmPrefetchArticleQuietlyV104(jobKey) {
+        if (!jobKey || nlmSt.articleCache[jobKey]) return;
+        var localTxt = nlmBuildLocalFallbackContentFromVaultV104(jobKey);
+        if (localTxt) {
+          nlmSt.articleCache[jobKey] = { content: localTxt, job: nlmSt.jobsIndex[jobKey] || {}, ts: Date.now() };
+          return;
+        }
+        MOD_03_STORAGE.callGas({ action: 'medNlmControlJob', subAction: 'loadArticle', jobKey: jobKey }, 25000).then(function (r) {
+          if (r && r.ok && r.content) {
+            nlmSt.articleCache[jobKey] = { content: r.content, job: r.job || nlmSt.jobsIndex[jobKey] || {}, ts: Date.now() };
+          }
+        }).catch(function () {});
+      }
+
       function nlmRenderMultiFileSwitcherV96() {
         var bar = document.getElementById('v96MultiFileSwitcher');
         if (!bar) return;
         var activeMode = (nlmSt.workMode === 'KEYWORD_CLOUD') ? 'KEYWORD_CLOUD' : 'DOCS_NLM';
-        var isKw = (activeMode === 'KEYWORD_CLOUD');
-        var qTxt = String(nlmSt._switcherSearch || '').trim().toLowerCase();
+        var nowMs = Date.now();
 
-        var keys = Object.keys(nlmSt.jobsIndex || {}).filter(function (k) {
+        // V10.4: KHONG hien thi danh sach cu / 'Bài Chủ Đề (0)' o Xuong Nap! Chi hien nhung bai MOI TAO trong phien (<=30p) chua bam Luu Kho/An!
+        var freshKeys = Object.keys(nlmSt.jobsIndex || {}).filter(function (k) {
           var j = nlmSt.jobsIndex[k];
-          if (!j) return false;
-          if (!(j.phaseStatus === 'PHASE_DONE_READY' || j.finalArticleFileId || Object.keys(j.completedSections || {}).length > 0)) return false;
+          if (!j || j.phaseStatus !== 'PHASE_DONE_READY') return false;
+          if (nlmSt.dismissedFreshIds && nlmSt.dismissedFreshIds[k]) return false;
           if (nlmDetectJobModeV962(j) !== activeMode) return false;
-          if (qTxt && String(j.keyword || k).toLowerCase().indexOf(qTxt) === -1) return false;
-          return true;
+          var isFresh = Boolean(nlmSt.freshDoneJobKeys && nlmSt.freshDoneJobKeys[k]) || (nowMs - Number(j.updatedAt || 0) < 1800000);
+          return isFresh;
         }).sort(function (a, b) {
           return Number((nlmSt.jobsIndex[b] && nlmSt.jobsIndex[b].updatedAt) || 0) - Number((nlmSt.jobsIndex[a] && nlmSt.jobsIndex[a].updatedAt) || 0);
         });
 
-        var hdrLbl = isKw
-          ? ('✍️ Bài Chủ Đề (' + keys.length + ')')
-          : ('📂 Bài Đã Tạo (' + keys.length + ')');
+        if (!freshKeys.length) {
+          bar.style.display = 'none';
+          bar.innerHTML = '';
+          return;
+        }
+
+        // Tu dong tai truoc ngam de bam vao mo popup tuc thi (<20ms)!
+        freshKeys.slice(0, 3).forEach(function (fk) { nlmPrefetchArticleQuietlyV104(fk); });
 
         bar.style.display = 'block';
-        var rowsHtml = keys.length
-          ? keys.map(function (k, idx) {
-              var j = nlmSt.jobsIndex[k];
-              var isAct = (nlmSt.activeJobKey === k) ? (' active' + (isKw ? ' mode-kw' : '')) : '';
-              var stIc = j.phaseStatus === 'PHASE_DONE_READY' ? '✅' : '⏳';
-              var chCnt = Number(j.finalArticleChars || 0);
-              var metaStr = (j.specialty || 'Y Khoa') + (chCnt > 0 ? (' • ' + Math.round(chCnt / 1000) + 'k') : '');
-              return '<button type="button" class="v962-srcbox-row' + isAct + '" data-v96-switchjob="' + MOD_01_UTILS.esc(k) + '">' +
-                '<span class="v962-srcbox-name">' + stIc + ' ' + MOD_01_UTILS.esc(j.keyword || k) + '</span>' +
-                '<span class="v962-srcbox-meta">' + MOD_01_UTILS.esc(metaStr) + '</span>' +
-              '</button>';
-            }).join('')
-          : '<div class="muted" style="padding:10px 12px;font-size:12px;">Chưa có bài nào.</div>';
-
         bar.innerHTML =
-          '<div class="v962-srcbox-head">' +
-            '<span>' + hdrLbl + '</span>' +
-            '<input type="search" id="v962SrcBoxSearch" class="input" value="' + MOD_01_UTILS.esc(nlmSt._switcherSearch || '') + '" placeholder="🔍 Lọc nhanh..." style="width:140px;padding:3px 7px;font-size:11.5px;">' +
-          '</div>' +
-          '<div class="v962-srcbox-list">' + rowsHtml + '</div>';
+          '<div class="v104-fresh-box">' +
+            '<div class="v104-fresh-hdr">' +
+              '<span>✨ Bài Mới Tạo (' + freshKeys.length + ')</span>' +
+              '<span style="font-size:11px;font-weight:600;opacity:0.8;">Chạm mở xem &amp; Lưu Kho</span>' +
+            '</div>' +
+            freshKeys.map(function (k) {
+              var j = nlmSt.jobsIndex[k];
+              var chCnt = Number(j.finalArticleChars || 0);
+              var mLbl = String(j.executionEngine || '').toUpperCase() === 'CLOUD_DEEP' ? getActiveGeminiModelLabelV996(j) : 'NotebookLM';
+              return '<div class="v104-fresh-row" data-v96-switchjob="' + MOD_01_UTILS.esc(k) + '">' +
+                '<div style="flex:1;min-width:0;">' +
+                  '<div style="font-weight:800;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">✅ ' + MOD_01_UTILS.esc(j.keyword || k) + '</div>' +
+                  '<div class="muted" style="font-size:11px;">✨ ' + MOD_01_UTILS.esc(mLbl) + (chCnt > 0 ? (' • ' + Math.round(chCnt / 1000) + 'k kt') : '') + '</div>' +
+                '</div>' +
+                '<div style="display:flex;gap:4px;align-items:center;flex-shrink:0;">' +
+                  '<button type="button" class="btn btn-sm btn-primary" data-v96-switchjob="' + MOD_01_UTILS.esc(k) + '">📖 Đọc</button>' +
+                  '<button type="button" class="btn btn-sm" data-v104-dismiss-fresh="' + MOD_01_UTILS.esc(k) + '" title="Ẩn khỏi danh sách mới tạo">✕</button>' +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
 
-        var sIn = document.getElementById('v962SrcBoxSearch');
-        if (sIn) {
-          sIn.oninput = function () {
-            nlmSt._switcherSearch = this.value;
-            var pos = this.selectionStart;
+        Array.prototype.forEach.call(bar.querySelectorAll('[data-v104-dismiss-fresh]'), function (xb) {
+          xb.onclick = function (ev) {
+            if (ev) ev.stopPropagation();
+            var k = this.getAttribute('data-v104-dismiss-fresh');
+            nlmSt.dismissedFreshIds[k] = true;
+            delete nlmSt.freshDoneJobKeys[k];
             nlmRenderMultiFileSwitcherV96();
-            var s2 = document.getElementById('v962SrcBoxSearch');
-            if (s2) { s2.focus(); try { s2.setSelectionRange(pos, pos); } catch (e) {} }
           };
-        }
-        Array.prototype.forEach.call(bar.querySelectorAll('[data-v96-switchjob]'), function (b) {
-          b.onclick = function () { nlmLoadJobArticle(this.getAttribute('data-v96-switchjob'), true); };
         });
+        Array.prototype.forEach.call(bar.querySelectorAll('[data-v96-switchjob]'), function (b) {
+          b.onclick = function (ev) {
+            if (ev && ev.target && ev.target.closest('[data-v104-dismiss-fresh]')) return;
+            nlmLoadJobArticle(this.getAttribute('data-v96-switchjob'), true);
+          };
+        });
+      }
+
+      function nlmPaintArticleIntoReaderV104(jobKey, j, content) {
+        var mDispArt = String((j && j.executionEngine) || '').toUpperCase() === 'CLOUD_DEEP' ? getActiveGeminiModelLabelV996(j) : 'NotebookLM Chrome';
+        document.getElementById('nlmReaderTitle').textContent = '📖 ' + ((j && j.keyword) || jobKey);
+        document.getElementById('nlmReaderMeta').innerHTML =
+          '<span class="pill pill-blue" style="font-size:10px;padding:1px 6px;">✨ ' + MOD_01_UTILS.esc(mDispArt) + '</span> ' +
+          (j && j.docProfileLabel ? ('<span class="pill pill-purple" style="font-size:10px;padding:1px 6px;">' + MOD_01_UTILS.esc(j.docProfileLabel) + '</span> ') : '') +
+          MOD_01_UTILS.esc(((j && j.folderPathDisplay) || jobKey) + ' | ' + String(content || '').length + ' ký tự' + (j && j.savedVaultCardUuid ? ' | ✅ Đã lưu vào Tủ Hồ Sơ' : ''));
+        var rrBar = document.getElementById('nlmReaderRerunBar');
+        if (rrBar) {
+          var stList = (j && Array.isArray(j.steps)) ? j.steps : [];
+          if (stList.length > 1) {
+            rrBar.style.display = 'flex';
+            rrBar.innerHTML = '<span class="muted" style="font-weight:800;white-space:nowrap;">🔄 Chạy đè riêng từng lượt (' + MOD_01_UTILS.esc(getActiveGeminiModelLabelV996(j)) + '):</span>' +
+              stList.map(function (stIt, si) {
+                var sec = j.completedSections && j.completedSections[stIt.key];
+                var ch = sec ? Number(sec.chars || 0) : 0;
+                var cls = sec && sec.done ? (ch < 600 ? ' is-weak' : ' is-done') : '';
+                var cStr = ch > 0 ? (' ' + (ch >= 1000 ? (Math.round(ch / 100) / 10 + 'k') : ch + 'kt')) : ' (chưa chạy)';
+                return '<button type="button" class="v996-pass-btn' + cls + '" data-rr-step="' + MOD_01_UTILS.esc(stIt.key) + '" data-rr-idx="' + (si + 1) + '">🔄 Lượt ' + (si + 1) + cStr + '</button>';
+              }).join('');
+            Array.prototype.forEach.call(rrBar.querySelectorAll('[data-rr-step]'), function (rb) {
+              rb.onclick = function () {
+                nlmRerunSinglePassV996(jobKey, this.getAttribute('data-rr-step'), Number(this.getAttribute('data-rr-idx') || 1), this);
+              };
+            });
+          } else {
+            rrBar.style.display = 'none';
+          }
+        }
+        document.getElementById('nlmArticleEditor').value = content || '';
+        document.getElementById('nlmBookEditable').innerHTML = nlmMdToBookHtml(content || '', { showDeepBtn: true });
+        bindNlmPerBlockDeepenButtonsV992();
+        nlmRenderWordLinks(j && j.wordExports, j && j.folderPathDisplay);
       }
 
       function nlmLoadJobArticle(jobKey, autoScroll) {
         nlmSt.activeJobKey = jobKey;
-        MOD_03_STORAGE.callGas({ action: 'medNlmControlJob', subAction: 'loadArticle', jobKey: jobKey }).then(function (r) {
+        var snapJob = (nlmSt.jobsIndex && nlmSt.jobsIndex[jobKey]) || {};
+        // V10.4: MO POPUP TUC THI (<10ms) truoc khi cho mang!
+        document.getElementById('nlmReaderTitle').textContent = '📖 ' + (snapJob.keyword || jobKey);
+        if (autoScroll) {
+          if (window.innerWidth <= 860) {
+            document.body.classList.add('v102-nlm-reader-open');
+            if (typeof window.__mfPushPopupState === 'function') window.__mfPushPopupState();
+          } else {
+            document.getElementById('nlmReaderCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        // 1. Kiem tra bo nho dem RAM -> hien thi NGAY LAP TUC (<10ms)!
+        var cached = nlmSt.articleCache && nlmSt.articleCache[jobKey];
+        if (cached && cached.content) {
+          nlmPaintArticleIntoReaderV104(jobKey, cached.job || snapJob, cached.content);
+          return;
+        }
+        // 2. Kiem tra ngay trong st.cards (da dong bo san o may!) -> hien thi TUC THI (<15ms)!
+        var localVaultTxt = nlmBuildLocalFallbackContentFromVaultV104(jobKey);
+        if (localVaultTxt) {
+          nlmSt.articleCache[jobKey] = { content: localVaultTxt, job: snapJob, ts: Date.now() };
+          nlmPaintArticleIntoReaderV104(jobKey, snapJob, localVaultTxt);
+          // Cap nhat ngam tu Drive de chac chan dung ban moi nhat ma khong bat cho!
+          MOD_03_STORAGE.callGas({ action: 'medNlmControlJob', subAction: 'loadArticle', jobKey: jobKey }, 25000).then(function (rBg) {
+            if (rBg && rBg.ok && rBg.content) {
+              nlmSt.articleCache[jobKey] = { content: rBg.content, job: rBg.job || snapJob, ts: Date.now() };
+              if (nlmSt.activeJobKey === jobKey && rBg.content.length > localVaultTxt.length + 120) {
+                nlmPaintArticleIntoReaderV104(jobKey, rBg.job || snapJob, rBg.content);
+              }
+            }
+          }).catch(function () {});
+          return;
+        }
+
+        // 3. Neu chua co cache -> hien skeleton muot ben trong Popup da mo san va tai ve!
+        document.getElementById('nlmBookEditable').innerHTML = '<div style="padding:28px 12px;text-align:center;" class="muted">⚡ Đang tải nội dung bài viết (lần sau mở tức thì &lt;20ms)...</div>';
+        MOD_03_STORAGE.callGas({ action: 'medNlmControlJob', subAction: 'loadArticle', jobKey: jobKey }, 30000).then(function (r) {
           if (!r || !r.ok) throw new Error((r && r.error) || 'Không tải được bài');
-          var j = r.job || {};
-          var mDispArt = String(j.executionEngine || '').toUpperCase() === 'CLOUD_DEEP' ? getActiveGeminiModelLabelV996(j) : 'NotebookLM Chrome';
-          document.getElementById('nlmReaderTitle').textContent = '📖 ' + (j.keyword || jobKey);
-          document.getElementById('nlmReaderMeta').innerHTML =
-            '<span class="pill pill-blue" style="font-size:10px;padding:1px 6px;">✨ ' + MOD_01_UTILS.esc(mDispArt) + '</span> ' +
-            (j.docProfileLabel ? ('<span class="pill pill-purple" style="font-size:10px;padding:1px 6px;">' + MOD_01_UTILS.esc(j.docProfileLabel) + '</span> ') : '') +
-            MOD_01_UTILS.esc((j.folderPathDisplay || jobKey) + ' | ' + String(r.content || '').length + ' ký tự' + (j.savedVaultCardUuid ? ' | ✅ Đã lưu vào Tab 3' : ''));
-          var rrBar = document.getElementById('nlmReaderRerunBar');
-          if (rrBar) {
-            var stList = Array.isArray(j.steps) ? j.steps : [];
-            if (stList.length > 1) {
-              rrBar.style.display = 'flex';
-              rrBar.innerHTML = '<span class="muted" style="font-weight:800;white-space:nowrap;">🔄 Chạy đè riêng từng lượt (' + MOD_01_UTILS.esc(getActiveGeminiModelLabelV996(j)) + '):</span>' +
-                stList.map(function (stIt, si) {
-                  var sec = j.completedSections && j.completedSections[stIt.key];
-                  var ch = sec ? Number(sec.chars || 0) : 0;
-                  var cls = sec && sec.done ? (ch < 600 ? ' is-weak' : ' is-done') : '';
-                  var cStr = ch > 0 ? (' ' + (ch >= 1000 ? (Math.round(ch / 100) / 10 + 'k') : ch + 'kt')) : ' (chưa chạy)';
-                  return '<button type="button" class="v996-pass-btn' + cls + '" data-rr-step="' + MOD_01_UTILS.esc(stIt.key) + '" data-rr-idx="' + (si + 1) + '" title="Chạy lại riêng Lượt ' + (si + 1) + ' — tự động ghép đè vào bài & Drive">🔄 Lượt ' + (si + 1) + cStr + '</button>';
-                }).join('');
-              Array.prototype.forEach.call(rrBar.querySelectorAll('[data-rr-step]'), function (rb) {
-                rb.onclick = function () {
-                  nlmRerunSinglePassV996(jobKey, this.getAttribute('data-rr-step'), Number(this.getAttribute('data-rr-idx') || 1), this);
-                };
-              });
-            } else {
-              rrBar.style.display = 'none';
-            }
-          }
-          document.getElementById('nlmArticleEditor').value = r.content || '';
-          document.getElementById('nlmBookEditable').innerHTML = nlmMdToBookHtml(r.content || '', { showDeepBtn: true });
-          bindNlmPerBlockDeepenButtonsV992();
-          nlmRenderWordLinks(j.wordExports, j.folderPathDisplay);
-          if (typeof nlmRenderMultiFileSwitcherV96 === 'function') nlmRenderMultiFileSwitcherV96();
-          if (autoScroll) {
-            if (window.innerWidth <= 860) {
-              document.body.classList.add('v102-nlm-reader-open');
-              if (typeof window.__mfPushPopupState === 'function') window.__mfPushPopupState();
-            } else {
-              document.getElementById('nlmReaderCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-          }
-        }).catch(function (e) { MOD_01_UTILS.toast('Lỗi tải bài: ' + e.message, 'err'); });
+          var j = r.job || snapJob;
+          nlmSt.articleCache[jobKey] = { content: r.content || '', job: j, ts: Date.now() };
+          nlmPaintArticleIntoReaderV104(jobKey, j, r.content || '');
+        }).catch(function (e) {
+          document.getElementById('nlmBookEditable').innerHTML = '<div class="safety-banner RED_FLAG_DANGEROUS_MYTH">❌ Lỗi tải bài: ' + MOD_01_UTILS.esc(e.message) + '</div>';
+          MOD_01_UTILS.toast('Lỗi tải bài: ' + e.message, 'err');
+        });
       }
 
       function nlmRenderJobsTable() {
@@ -22320,9 +22504,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var j = nlmSt.jobsIndex[k];
             if (j && j.phaseStatus === 'PHASE_DONE_READY' && !nlmSt.notifiedDone[k]) {
               nlmSt.notifiedDone[k] = true;
-              if (!nlmSt.activeJobKey || nlmSt.activeJobKey === k) {
-                nlmLoadJobArticle(k, false);
-                MOD_01_UTILS.toast('🎉 NotebookLM đã viết xong & bắn bài "' + (j.keyword || k) + '" về App!', 'ok');
+              if (Date.now() - Number(j.updatedAt || 0) < 900000 && !nlmSt.dismissedFreshIds[k]) {
+                nlmSt.freshDoneJobKeys[k] = true;
+                nlmPrefetchArticleQuietlyV104(k);
               }
             }
           });
@@ -22425,6 +22609,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           forceRestartPass: true
         }, 180000).then(function (r) {
           if (!r || !r.ok) throw new Error((r && r.error) || ('Lỗi chạy lại Lượt ' + stepNum));
+          delete nlmSt.articleCache[jobKey];
           MOD_01_UTILS.toast('✅ ' + (r.modelUsed || mLbl) + ' đã viết đè xong Lượt ' + stepNum + ' (' + (r.chars || 0) + ' ký tự)!', 'ok');
           return nlmFetchSnapshot().then(function () {
             nlmLoadJobArticle(jobKey, false);
@@ -22458,6 +22643,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             return nlmFetchSnapshot().then(function () {
               if (r.allDone) {
                 delete _activeCloud5PassJobs[jobKey];
+                nlmSt.freshDoneJobKeys[jobKey] = true;
+                delete nlmSt.dismissedFreshIds[jobKey];
+                delete nlmSt.articleCache[jobKey];
+                nlmRenderMultiFileSwitcherV96();
                 nlmLoadJobArticle(jobKey, true);
                 return MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).then(function () {
                   if (r.savedVaultCardUuid) {
@@ -22792,6 +22981,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
           nlmRenderSelectedFiles();
           nlmSyncTopicModeBadge();
+          if (typeof nlmRenderMultiActiveBars === 'function') nlmRenderMultiActiveBars();
           if (typeof nlmRenderMultiFileSwitcherV96 === 'function') nlmRenderMultiFileSwitcherV96();
         };
         // Đồng bộ danh sách 18 chuyên khoa vào dropdown tùy chỉnh nâng cao của Phân khu 1
@@ -22896,7 +23086,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             b.disabled = false; b.textContent = '📥 Lưu Vào Tủ Hồ Sơ (Tab 3)';
             if (!r || !r.ok || !r.card) throw new Error((r && r.error) || 'Lỗi lưu Tab 3');
             return MOD_03_STORAGE.put('knowledge_vault', r.card).then(function () {
-              MOD_01_UTILS.toast(r.driveExported ? '✅ Đã lưu đồng bộ: Kho Phác Đồ + Super Brain + Google Drive!' : '✅ Đã lưu vào Kho Phác Đồ & Super Brain (File đã có trên Drive)!', 'ok');
+              // V10.4: Da luu thanh phac do trong Tu Ho So -> don gon khoi Xuong Nap Bai!
+              nlmSt.dismissedFreshIds[nlmSt.activeJobKey] = true;
+              delete nlmSt.freshDoneJobKeys[nlmSt.activeJobKey];
+              document.body.classList.remove('v102-nlm-reader-open');
+              nlmRenderMultiFileSwitcherV96();
+              MOD_01_UTILS.toast('✅ Đã lưu vào Kho Phác Đồ (Theo Nguồn → 📥 Xưởng Nạp Bài) + Super Brain + Drive!', 'ok');
               return reloadAll();
             });
           }).catch(function (e) { b.disabled = false; b.textContent = '📥 Lưu Vào Tủ Hồ Sơ (Tab 3)'; MOD_01_UTILS.toast(e.message, 'err'); });
@@ -27202,7 +27397,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V10.3 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V10.4 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };
@@ -28972,31 +29167,29 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           });
         }
 
-        // 2. Render Recent Read Strip
+        // 2. Render Recent Read Strip + 1-Tap Popup Button for 15 Most Recently Viewed Protocols
         var recStrip = document.getElementById('v10MobRecentStrip');
         if (recStrip) {
           var recIds = (typeof getRecentCardIdsV971 === 'function') ? getRecentCardIdsV971() : [];
-          var recCards = recIds.map(function (id) { return cards.find(function (c) { return c && c.CardUUID === id; }); }).filter(Boolean).slice(0, 4);
-          if (!recCards.length && cards.length) {
-            recCards = cards.filter(function (c) { return c && (c.IsPinned === true || String(c.IsPinned || '').toUpperCase() === 'TRUE'); }).slice(0, 3);
-          }
-          if (recCards.length) {
-            recStrip.style.display = 'flex';
-            recStrip.innerHTML = '<span style="font-weight:800;color:#64748b;white-space:nowrap;flex-shrink:0;">🕒 Gần đây:</span>' +
-              recCards.map(function (c) {
-                var lbl = getCardViSubtitleV972(c) || c.Title || 'Phác đồ';
-                return '<button type="button" class="v10-rec-pill" data-v10-rec-cid="' + MOD_01_UTILS.esc(c.CardUUID) + '">' + MOD_01_UTILS.esc(lbl) + '</button>';
-              }).join('');
-            Array.prototype.forEach.call(recStrip.querySelectorAll('[data-v10-rec-cid]'), function (btn) {
-              btn.onclick = function () {
-                var cid = this.getAttribute('data-v10-rec-cid');
-                enterV10MobTier2('ws_vault');
-                openExactCardInVaultV962(cid);
-              };
-            });
-          } else {
-            recStrip.style.display = 'none';
-          }
+          var allRecCards = recIds.map(function (id) { return cards.find(function (c) { return c && c.CardUUID === id; }); }).filter(Boolean);
+          var quickRec = allRecCards.slice(0, 3);
+          recStrip.style.display = 'flex';
+          recStrip.innerHTML =
+            '<button type="button" class="v104-rec-open-btn" id="btnV104MobOpenRecent15">🕒 Gần đây (' + allRecCards.length + '/15) ▸</button>' +
+            (quickRec.length
+              ? quickRec.map(function (c) {
+                  var lbl = getCardViSubtitleV972(c) || c.Title || 'Phác đồ';
+                  return '<button type="button" class="v10-rec-pill" data-v10-rec-cid="' + MOD_01_UTILS.esc(c.CardUUID) + '">' + MOD_01_UTILS.esc(lbl) + '</button>';
+                }).join('')
+              : '<span class="muted" style="font-size:11.5px;white-space:nowrap;">Bấm xem 15 phác đồ đã mở gần nhất</span>');
+          var bRec15 = document.getElementById('btnV104MobOpenRecent15');
+          if (bRec15) bRec15.onclick = openRecentCardsModalV971;
+          Array.prototype.forEach.call(recStrip.querySelectorAll('[data-v10-rec-cid]'), function (btn) {
+            btn.onclick = function () {
+              var cid = this.getAttribute('data-v10-rec-cid');
+              openCardStackedPopupV103(cid, '← Home');
+            };
+          });
         }
       }
 
