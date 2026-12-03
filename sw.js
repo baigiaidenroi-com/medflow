@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v10-2-pro-clean-ingest-studio-3taps';
+const CACHE_NAME = 'medflow-full-v10-3-pro-exactname-searchpopup-save3in1';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
