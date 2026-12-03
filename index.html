@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V9.9.4 PRO — Fix Vision OCR Key AQ. + Lưu Full Drive Kiểm Định OCR + Diệt Lỗi Báo Ảo Keys DIE</title>
+  <title>MedFlow Studio V9.9.5 PRO — Bấm [Tr.XX] Xem Nguồn Gốc + Tách Bạch NotebookLM/Cloud Deep + Phát Hiện Treo Live</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -4418,6 +4418,163 @@
       #nlmBookEditable.book-editor { padding: 4px 1px 16px 1px !important; font-size: 14px !important; }
       #nlmBookEditable .v96-book-block-card { padding: 11px 0 5px 0 !important; margin: 11px 0 0 0 !important; }
     }
+
+    /* === V9.9.5 PRO: CLICKABLE [Tr.XX] SOURCE CITATION POPUP + LIVE ENGINE/HUNG INDICATORS === */
+    .v93-pg-badge {
+      cursor: pointer !important;
+      transition: background .12s, color .12s, transform .1s, box-shadow .12s;
+      user-select: none;
+    }
+    .v93-pg-badge:hover {
+      background: #6d28d9 !important;
+      color: #ffffff !important;
+      border-color: #5b21b6 !important;
+      box-shadow: 0 2px 6px rgba(109,40,217,0.28);
+      transform: translateY(-1px);
+    }
+    .v995-src-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .v995-src-overlay.open { display: flex; }
+    .v995-src-dialog {
+      width: 100%;
+      max-width: 920px;
+      max-height: 90dvh;
+      background: var(--bg-card, #ffffff);
+      color: var(--text-main, #0f172a);
+      border: 1.5px solid #8b5cf6;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .v995-src-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: linear-gradient(90deg, #4c1d95, #1e3a8a);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .v995-src-head-title {
+      font-weight: 800;
+      font-size: 13.5px;
+      line-height: 1.3;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .v995-src-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .v995-src-close {
+      background: #ef4444;
+      color: #fff;
+      border: 1px solid #fca5a5;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .v995-src-close:hover { background: #dc2626; }
+    .v995-src-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      flex: 1;
+      font-size: 14px;
+      line-height: 1.68;
+    }
+    .v995-src-page-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 10px;
+      background: #f5f3ff;
+      border-left: 4px solid #7c3aed;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 13px;
+      color: #4c1d95;
+      margin: 8px 0 6px;
+    }
+    body.theme-dark .v995-src-page-hdr { background: #2e1065; color: #ddd6fe; }
+    .v995-src-pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 13.8px;
+      line-height: 1.66;
+      background: var(--bg-soft, #f8fafc);
+      border: 1px solid var(--border, #e2e8f0);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 0 0 10px;
+    }
+    .v995-src-img-wrap {
+      margin: 8px 0 12px;
+      text-align: center;
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .v995-src-img-wrap img {
+      max-width: 100%;
+      max-height: 55vh;
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    }
+    .v995-src-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 7px 12px;
+      border-top: 1px solid var(--border, #e2e8f0);
+      background: var(--bg-soft, #f8fafc);
+      font-size: 11.5px;
+    }
+    .v995-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .v995-live-pill.eng-cloud { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .v995-live-pill.eng-nlm { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .v995-live-pill.st-run { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .v995-live-pill.st-wait { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .v995-live-pill.st-hung { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; animation: mfPulseMic 1.4s infinite; }
+    .v995-live-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .v995-live-pill.st-run .v995-live-dot { background: #16a34a; animation: mfPulseMic 1s infinite; }
+    .v995-live-pill.st-wait .v995-live-dot { background: #d97706; }
+    .v995-live-pill.st-hung .v995-live-dot { background: #dc2626; }
+    @media (max-width: 760px) {
+      .v995-src-overlay { padding: 6px; }
+      .v995-src-dialog { max-height: 94dvh; }
+    }
   </style>
 </head>
 <body>
@@ -4428,7 +4585,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.9.4 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V9.9.5 PRO</span></div>
         </div>
       </div>
     </div>
@@ -5950,7 +6107,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v8-sys-modal">
       <div class="v8-sys-head">
         <div>
-          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.9.4 PRO)</strong>
+          <strong style="font-size:16px;">⚙️ 🏛️ Trung Tâm Chỉ Huy Quản Trị — Admin Command Center (MedFlow V9.9.5 PRO)</strong>
           <div class="muted" style="font-size:12px;">Toàn bộ API Key, Radar 6 ô, PC Worker, Google Drive/Sheets, Nhật Ký 4 Luồng &amp; Sao Lưu được tách gọn tại đây.</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;"><button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">⛶ Toàn Màn Hình</button><button type="button" class="btn btn-sm" id="btnCloseSysCenter">✖ Đóng (Esc)</button></div>
@@ -6734,7 +6891,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.9.4 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V9.9.5 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -6781,7 +6938,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V9.9.4_PRO_VISION_AQ_AUDITDRIVE_KEYSYNC',
+      BUILD_ID: 'MEDFLOW_V9.9.5_PRO_SOURCE_PAGE_POPUP_ENGINE_LIVENESS',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -16241,7 +16398,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V9.9.4 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V9.9.5 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -16370,9 +16527,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V9.9.4 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V9.9.5 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V9.9.4</span> <strong>Fix Triệt Để Vision OCR Key <code>AQ.</code> + Lưu Đủ 100% File Gốc/Ảnh/OCR/Mẻ Cắt Trên Drive Để Double-Check + Diệt Hẳn Lỗi Báo Ảo <code>Keys DIE</code> Trên Acc User:</strong> Sửa lỗi <code>medNlmBuildVisionReq_</code> ép Key <code>AQ.</code> chạy cứng cổng <code>vertex</code> (giờ tự ưu tiên đúng Model &amp; Endpoint sống như <code>gemini-3-flash-preview / aistudio</code> và tự fallback xoay vòng 2 cổng + model dự phòng); <strong>bỏ đếm nhãn <code>=== [TRANG X] ===</code> làm nội dung OCR</strong> nên tuyệt đối không bao giờ đẩy bài OCR trống sang Bước 4 <strong>Xé Lẻ 5 Lượt</strong> sinh bài <code>[Tài liệu nguồn không đề cập]</code>; <strong>lưu giữ 100% không xóa</strong> toàn bộ file gốc (<code>01_Nguon_Goc</code>), ảnh từng trang scan (<code>01_Anh_Trang_Scan_JPEG</code>), log OCR thô từng lô (<code>02_OCR_Tho_Tung_Lo</code>), <strong><code>00_BAO_CAO_KIEM_DINH_OCR.txt</code></strong> từng trang và các mẻ cắt 15 trang <code>Me_01...txt</code> trên Drive; đồng thời sửa lỗi đánh dấu nhầm lỗi tạm thành <code>DIE</code> giúp mọi tài khoản User hiện đúng <code>🔑 Keys: 6/6 ✓</code>!</li>' +
+                '<li><span class="v963-new-badge">NEW V9.9.5</span> <strong>Bấm Trực Tiếp Thẻ <code>[Tr.XX]</code> Mở Popup Nguồn Gốc (Có <code>Esc</code> Quay Lại) + Phân Biệt Rõ Đang Chạy vs Treo + Nút Đổi Động Cơ 1-Click:</strong> Chạm vào bất kỳ thẻ trích dẫn <code>[Tr.11]</code>, <code>[Tr.12-14]</code>, <code>[Tr.23, 24]</code> nào trong Xưởng Nạp Bài hoặc Kho Phác Đồ sẽ <strong>bung ngay Popup Đối Chiếu Nguồn Gốc</strong> hiện đúng văn bản OCR trang đó + ảnh trang scan JPEG (nếu có) + nút lật <code>◀ Trang trước / Trang sau ▶</code> + phím <strong><code>Esc</code> / <code>✕</code></strong> đóng quay về đúng dòng đang đọc; <strong>sửa dứt điểm nhầm nhãn "nhịp NotebookLM" khi Cloud Deep chạy</strong>, chống xung đột khóa ghi 5 phút, hiển thị rõ <strong>đèn trạng thái Live</strong> (<code>🟢 ĐANG CHẠY THẬT • ⏱ Xs</code> / <code>🟡 ĐANG CHỜ</code> / <code>🔴 CÓ THỂ ĐÃ TREO &gt;3 phút</code>) kèm nút <strong><code>📓 Chuyển NotebookLM</code></strong> và <strong><code>☁️ Chạy Tiếp 5-Pass</code></strong> ngay trên thanh tiến độ!</li>' +
+                '<li><span class="v963-new-badge b-green">V9.9.4</span> <strong>Fix Triệt Để Vision OCR Key <code>AQ.</code> + Lưu Đủ 100% File Gốc/Ảnh/OCR/Mẻ Cắt Trên Drive Để Double-Check + Diệt Hẳn Lỗi Báo Ảo <code>Keys DIE</code> Trên Acc User:</strong> Sửa lỗi <code>medNlmBuildVisionReq_</code> ép Key <code>AQ.</code> chạy cứng cổng <code>vertex</code> (giờ tự ưu tiên đúng Model &amp; Endpoint sống như <code>gemini-3-flash-preview / aistudio</code> và tự fallback xoay vòng 2 cổng + model dự phòng); <strong>bỏ đếm nhãn <code>=== [TRANG X] ===</code> làm nội dung OCR</strong> nên tuyệt đối không bao giờ đẩy bài OCR trống sang Bước 4 <strong>Xé Lẻ 5 Lượt</strong> sinh bài <code>[Tài liệu nguồn không đề cập]</code>; <strong>lưu giữ 100% không xóa</strong> toàn bộ file gốc (<code>01_Nguon_Goc</code>), ảnh từng trang scan (<code>01_Anh_Trang_Scan_JPEG</code>), log OCR thô từng lô (<code>02_OCR_Tho_Tung_Lo</code>), <strong><code>00_BAO_CAO_KIEM_DINH_OCR.txt</code></strong> từng trang và các mẻ cắt 15 trang <code>Me_01...txt</code> trên Drive; đồng thời sửa lỗi đánh dấu nhầm lỗi tạm thành <code>DIE</code> giúp mọi tài khoản User hiện đúng <code>🔑 Keys: 6/6 ✓</code>!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.9.3</span> <strong>Đại Tu Quy Trình OCR Tài Liệu Lớn + Tag Tự Thêm Nổi Bật Tức Thì + Trình Đọc Xưởng Nạp Bài Phẳng Max Diện Tích + Topbar Siêu Mỏng 1 Hàng:</strong> Diệt vĩnh viễn lỗi <code>Argument too large: value</code> bằng cơ chế ghi Drive trước &amp; canh ngưỡng 90KB cho CacheService; <strong>khám mật độ chữ từng trang ngay tại trình duyệt</strong> (trang chữ rút text thuần không gửi Base64 PDF; trang scan/slide nền tối như Điện não đồ tự nén JPEG 1-Canvas gửi lô 2–3 ảnh chạy <strong>Gemini Vision OCR song song</strong>; sách &gt;15 trang chạy <strong>cuốn chiếu 10 trang/nhịp chống tràn RAM</strong> rồi mới ghép &amp; chia mẻ 15 trang gối đầu 1 trang); <strong>Tag bác sĩ tự thêm</strong> (như <code>#TOAN</code>) ghim ngay đỉnh Popup Tag Cloud với <strong>màu vàng hổ phách <code>★</code> nổi bật</strong>, hiện tức thì &amp; giữ 100% sau F5; gỡ bỏ 4 tầng khung box/border trong trình đọc Xưởng Nạp Bài để đạt <strong>max diện tích đọc</strong>, diệt triệt để lỗi lòi <code>&lt;br&gt;</code> &amp; dấu chấm <code>• KHỐI</code> thừa; đồng thời nén Topbar chính và thanh <strong>Sửa nhanh</strong> thành đúng <strong>1 hàng siêu mỏng không vỡ chữ</strong>!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.9.2</span> <strong>GĐ3 Hoàn Thiện Toàn Diện (Popup AI Tổng Hợp Full MH Icon Gọn + Mobile Pro + Viết Chủ Đề EBM + AI Làm Sâu Từng Khối):</strong> Đại tu <strong>Popup AI Tổng Hợp &amp; Sổ Tay tràn 100% màn hình</strong> với thanh công cụ <strong>1 dòng icon nhỏ gọn</strong> (<code>✏️</code> <code>☁️</code> <code>📥</code> <code>📘</code> <code>📋</code> <code>🖨️</code> <code>✕</code>), thanh nhảy nhanh từng mục, <strong>tách riêng từng Khối (So sánh / Phản biện / Khối 1–11) thành thẻ viền màu thoáng sạch</strong> và tự đổi bảng so sánh thành thẻ dọc dễ đọc trên điện thoại; sửa triệt để lỗi Di động báo ảo <code>Keys: 0 Key</code> &amp; thiếu bài (đồng bộ <code>pull</code> song song ngay khi mở App); gắn <strong>nút ✕ tròn đỏ trên mọi Popup + bắt nút Back Android</strong>; thu gọn Tag Cloud &amp; Toàn Màn Hình Di động; thêm <strong>Chuyên khoa gõ tay tự do</strong>, rẽ nhánh <strong>0 file = bỏ qua OCR chạy thẳng AI Cloud Deep 5-Pass EBM</strong>, gắn nút <strong>✨ AI Làm Sâu</strong> riêng cho từng Khối 1→12, cùng nút <strong>⚖️ Cân nặng ca khám</strong> &amp; <strong>📊 Cut-Off</strong> trên Popup Di động!</li>' +
                 '<li><span class="v963-new-badge b-green">V9.9.1</span> <strong>GĐ2 Hệ Sinh Thái Chọn Nhiều (Tag Cloud + Tìm Kiếm) → Sổ Tay Xem Ngay &amp; AI Gom Kiến Thức Phản Biện 11 Khối:</strong> Cả <strong>🏷️ Tag Cloud</strong> lẫn <strong>🔍 Ô Tìm Kiếm</strong> đều mở chung Hub <strong>Chọn Nhiều Nguồn</strong>; nút <strong>📘 Sổ Tay Bỏ Túi</strong> vừa tải <code>.HTML</code> về máy vừa <strong>tự bung Popup xem trực tiếp Full Màn Hình</strong> (sửa tên, In/PDF, 1-Click lưu Drive); nút <strong>🧠 AI Gom Kiến Thức &amp; Phản Biện</strong> hợp nhất 2–10 bài thành <strong>Bảng So Sánh Giống/Khác + Biện Luận Nguồn Uy Tín Hơn (kèm Google Search Grounding) + 11 Khối chuẩn gắn trích dẫn <code>[Nguồn #N]</code></strong>, lưu khoa học vào Drive nhánh <code>06_DOI_CHIEU_TONG_ON / 01_TONG_HOP_AI_11_KHOI | 02_SO_TAY_BO_TUI_HTML / [Chuyên Khoa] / [YYYY-MM]</code> + lưu đệm Offline trong <code>⚙️ Kho → 📚 Thư Viện AI Tổng Hợp</code>!</li>' +
@@ -19640,19 +19798,73 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var lj = nlmSt.localOcrJobs[tk];
           rows.push({ id: tk, kind: 'LOCAL', title: lj.keyword, pct: lj.pct, status: lj.statusText, sub: lj.subText, phase: 'PHASE_OCR' });
         });
-        // 2) Cloud active, paused, or recently done jobs
+        // 2) Cloud active, paused, error, or recently done jobs — V9.9.5: HIEN RO DONG CO THAT + DEN LIVE/TREO!
+        var nowMsBar = nlmSt.serverNowMs || Date.now();
+        var fmtAgeV995 = function (ms) {
+          var s = Math.max(0, Math.round(ms / 1000));
+          if (s < 60) return s + ' giây';
+          var m = Math.floor(s / 60), rs = s % 60;
+          return m + 'p ' + (rs < 10 ? '0' + rs : rs) + 's';
+        };
         Object.keys(nlmSt.jobsIndex || {}).forEach(function (jk) {
           var j = nlmSt.jobsIndex[jk];
           if (!j || nlmSt.localOcrJobs[jk]) return;
           var steps = Array.isArray(j.steps) ? j.steps : [{ key: 'full' }];
           var doneN = steps.filter(function (s) { return j.completedSections && j.completedSections[s.key] && j.completedSections[s.key].done; }).length;
-          if (j.phaseStatus === 'PHASE_WAITING_NLM' || j.phaseStatus === 'PHASE_NLM_WRITING' || j.phaseStatus === 'PHASE_WAITING_CLOUD' || j.phaseStatus === 'PHASE_CLOUD_WRITING') {
-            var p = (j.phaseStatus === 'PHASE_WAITING_NLM' || j.phaseStatus === 'PHASE_WAITING_CLOUD') ? (doneN > 0 ? Math.min(92, 48 + Math.round((doneN / Math.max(1, steps.length)) * 44)) : 46) : Math.min(96, 50 + Math.round((doneN / Math.max(1, steps.length)) * 44));
-            rows.push({ id: jk, kind: 'CLOUD', title: j.keyword, pct: p, status: j.checkpointDetail || 'NotebookLM đang xử lý...', sub: 'Nhịp ' + doneN + '/' + steps.length + (j.assignedAccSlot ? (' • Đang chạy trên ' + j.assignedAccSlot.replace(/^nb:/, 'Sổ ').slice(0, 10)) : ' • Chờ Tab NLM rảnh'), phase: j.phaseStatus });
+          var isCloudEng = String(j.executionEngine || '').toUpperCase() === 'CLOUD_DEEP' || j.phaseStatus === 'PHASE_CLOUD_WRITING' || j.phaseStatus === 'PHASE_WAITING_CLOUD';
+          var isLocalCloudLoop = Boolean(_activeCloud5PassJobs && _activeCloud5PassJobs[jk]);
+          var lastActTs = Number(j.cloudPassStartedAt || j.updatedAt || j.claimTimestamp || 0);
+          var ageMs = lastActTs ? Math.max(0, nowMsBar - lastActTs) : 0;
+
+          if (j.phaseStatus === 'PHASE_WAITING_NLM' || j.phaseStatus === 'PHASE_NLM_WRITING' || j.phaseStatus === 'PHASE_WAITING_CLOUD' || j.phaseStatus === 'PHASE_CLOUD_WRITING' || j.phaseStatus === 'PHASE_OCR_ERROR') {
+            var p = (j.phaseStatus === 'PHASE_OCR_ERROR') ? 35 : ((j.phaseStatus === 'PHASE_WAITING_NLM' || j.phaseStatus === 'PHASE_WAITING_CLOUD') ? (doneN > 0 ? Math.min(92, 48 + Math.round((doneN / Math.max(1, steps.length)) * 44)) : 46) : Math.min(96, 50 + Math.round((doneN / Math.max(1, steps.length)) * 44)));
+            var liveState = 'wait';
+            var liveText = '';
+            if (j.phaseStatus === 'PHASE_OCR_ERROR') {
+              liveState = 'hung';
+              liveText = '❌ DỪNG OCR (RỖNG)';
+            } else if (isCloudEng) {
+              if (isLocalCloudLoop || (j.phaseStatus === 'PHASE_CLOUD_WRITING' && ageMs < 180000)) {
+                liveState = 'run';
+                liveText = 'ĐANG CHẠY THẬT • ⏱ ' + fmtAgeV995(ageMs);
+              } else if (j.phaseStatus === 'PHASE_CLOUD_WRITING' && ageMs >= 180000) {
+                liveState = 'hung';
+                liveText = 'CÓ THỂ ĐÃ TREO (' + fmtAgeV995(ageMs) + ' không hồi âm!)';
+              } else if (j.cloudLastError) {
+                liveState = 'hung';
+                liveText = 'LỖI LƯỢT — CẦN CHẠY LẠI HOẶC ĐỔI NLM';
+              } else {
+                liveState = 'wait';
+                liveText = 'ĐANG CHỜ LƯỢT ' + (doneN + 1) + '/' + steps.length + ' (' + fmtAgeV995(ageMs) + ')';
+              }
+            } else {
+              if (j.phaseStatus === 'PHASE_NLM_WRITING' && j.assignedAccSlot && ageMs < 180000) {
+                liveState = 'run';
+                liveText = 'NLM ĐANG VIẾT • ⏱ ' + fmtAgeV995(ageMs);
+              } else if (j.phaseStatus === 'PHASE_NLM_WRITING' && ageMs >= 180000) {
+                liveState = 'hung';
+                liveText = 'TAB NLM ĐỨNG (' + fmtAgeV995(ageMs) + ') — BẤM ♻️ MỞ KHÓA';
+              } else {
+                liveState = 'wait';
+                liveText = 'CHỜ TAB NOTEBOOKLM NHẬN VIỆC (' + fmtAgeV995(ageMs) + ')';
+              }
+            }
+            var subParts = [
+              'Tiến độ: ' + doneN + '/' + steps.length + ' lượt',
+              isCloudEng
+                ? ('Nguồn AI: 6 Gemini API Keys (Apps Script)' + (j.sourceCoverageNote ? (' • ' + j.sourceCoverageNote) : ''))
+                : (j.assignedAccSlot ? ('Tab NLM: ' + j.assignedAccSlot.replace(/^nb:/, 'Sổ ').slice(0, 14)) : 'Mở tab notebook.google.com có Tampermonkey V9.3.4 (đèn LIVE) để tự nhận việc!')
+            ];
+            if (j.cloudLastError) subParts.push('Lỗi gần nhất: ' + j.cloudLastError);
+            rows.push({
+              id: jk, kind: 'CLOUD', isCloudEng: isCloudEng, liveState: liveState, liveText: liveText,
+              title: j.keyword, pct: p, status: j.checkpointDetail || 'Đang xử lý...',
+              sub: subParts.join(' | '), phase: j.phaseStatus
+            });
           } else if (j.phaseStatus === 'PHASE_PAUSED') {
-            rows.push({ id: jk, kind: 'CLOUD', title: j.keyword, pct: 52, status: '⏸ ĐÃ TẠM DỪNG — Bấm ▶ Resume để chạy tiếp từ nhịp ' + doneN + '/' + steps.length, sub: j.folderPathDisplay || jk, phase: 'PHASE_PAUSED' });
+            rows.push({ id: jk, kind: 'CLOUD', isCloudEng: isCloudEng, liveState: 'wait', liveText: 'TẠM DỪNG', title: j.keyword, pct: 52, status: '⏸ ĐÃ TẠM DỪNG — Bấm 📓 Chuyển NLM hoặc ☁️ Chạy 5-Pass để tiếp tục từ lượt ' + (doneN + 1) + '/' + steps.length, sub: j.folderPathDisplay || jk, phase: 'PHASE_PAUSED' });
           } else if (j.phaseStatus === 'PHASE_DONE_READY' && !nlmSt.hiddenDoneIds[jk] && (Date.now() - Number(j.updatedAt || 0) < 900000)) {
-            rows.push({ id: jk, kind: 'CLOUD', title: j.keyword, pct: 100, status: '✅ HOÀN TẤT 100% — Đã bắn bài về khung đọc bên dưới!', sub: j.folderPathDisplay || jk, phase: 'PHASE_DONE_READY' });
+            rows.push({ id: jk, kind: 'CLOUD', isCloudEng: isCloudEng, liveState: 'run', liveText: 'HOÀN TẤT 100%', title: j.keyword, pct: 100, status: '✅ HOÀN TẤT 100% — Đã bắn bài về khung đọc bên dưới!', sub: j.folderPathDisplay || jk, phase: 'PHASE_DONE_READY' });
           }
         });
 
@@ -19661,7 +19873,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         box.innerHTML = rows.map(function (r) {
           var isDone = r.phase === 'PHASE_DONE_READY';
           var isPaused = r.phase === 'PHASE_PAUSED';
-          var barColor = isPaused ? 'background:#d97706;' : '';
+          var isHung = r.liveState === 'hung';
+          var barColor = isHung ? 'background:#dc2626;' : (isPaused ? 'background:#d97706;' : (r.liveState === 'run' ? 'background:#059669;' : ''));
+          var rowStyle = isHung ? 'border:1.5px solid #ef4444;background:#fef2f2;' : (isPaused ? 'border-color:#f59e0b;background:#fffbeb;' : '');
+          var engBadgeHtml = (r.kind === 'CLOUD')
+            ? ('<span class="v995-live-pill ' + (r.isCloudEng ? 'eng-cloud' : 'eng-nlm') + '">' + (r.isCloudEng ? '☁️ Cloud Deep (6 API Keys)' : '📓 NotebookLM Chrome') + '</span> ' +
+               '<span class="v995-live-pill st-' + (r.liveState || 'wait') + '"><span class="v995-live-dot"></span>' + MOD_01_UTILS.esc(r.liveText || '') + '</span> ')
+            : '<span class="v995-live-pill st-run"><span class="v995-live-dot"></span>ĐANG KHÁM &amp; VISION OCR</span> ';
+
           var ctrlHtml = '';
           if (r.kind === 'LOCAL') {
             ctrlHtml = '<button type="button" class="btn btn-sm btn-red" style="padding:1px 7px;font-size:11px;" data-nlmlocalcancel="' + MOD_01_UTILS.esc(r.id) + '">❌ Hủy OCR</button>';
@@ -19669,14 +19888,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             ctrlHtml = '<button type="button" class="btn btn-sm btn-primary" style="padding:1px 7px;font-size:11px;" data-nlmopenbar="' + MOD_01_UTILS.esc(r.id) + '">📖 Mở Bài Này</button> ' +
                        '<button type="button" class="btn btn-sm" style="padding:1px 6px;font-size:11px;" data-nlmhidebar="' + MOD_01_UTILS.esc(r.id) + '">✖</button>';
           } else if (isPaused) {
-            ctrlHtml = '<button type="button" class="btn btn-sm btn-green" style="padding:1px 7px;font-size:11px;" data-nlmbaract="resumeJob" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">▶ Resume</button> ' +
+            ctrlHtml = '<button type="button" class="btn btn-sm btn-purple" style="padding:1px 7px;font-size:11px;" data-nlmbaract="switchToNlm" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '" title="Giao sang Tab NotebookLM Chrome tự nhận và RAG trọn sách">📓 Giao NotebookLM</button> ' +
+                       '<button type="button" class="btn btn-sm btn-green" style="padding:1px 7px;font-size:11px;" data-nlmcloud5p="' + MOD_01_UTILS.esc(r.id) + '">☁️ Chạy Tiếp 5-Pass</button> ' +
                        '<button type="button" class="btn btn-sm btn-red" style="padding:1px 7px;font-size:11px;" data-nlmbaract="cancelJob" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">❌ Hủy</button>';
           } else {
-            ctrlHtml = '<button type="button" class="btn btn-sm btn-amber" style="padding:1px 7px;font-size:11px;" data-nlmbaract="pauseJob" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">⏸ Tạm Dừng</button> ' +
-                       '<button type="button" class="btn btn-sm" style="padding:1px 7px;font-size:11px;" data-nlmbaract="releaseLease" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '" title="Mở khóa giao Tab NLM khác">♻️</button> ' +
-                       '<button type="button" class="btn btn-sm btn-red" style="padding:1px 7px;font-size:11px;" data-nlmbaract="cancelJob" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">❌ Hủy</button>';
+            ctrlHtml = (r.isCloudEng
+                ? ('<button type="button" class="btn btn-sm btn-purple" style="padding:1px 7px;font-size:11px;" data-nlmbaract="switchToNlm" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '" title="Đưa Job này về Động cơ 1 để Tab NotebookLM Chrome rảnh tự nhận và RAG trọn cuốn sách">📓 Chuyển NotebookLM</button> ')
+                : ('<button type="button" class="btn btn-sm" style="padding:1px 7px;font-size:11px;" data-nlmbaract="releaseLease" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '" title="Mở khóa giao Tab NotebookLM khác">♻️ Mở khóa NLM</button> ')) +
+              '<button type="button" class="btn btn-sm btn-amber" style="padding:1px 7px;font-size:11px;" data-nlmbaract="pauseJob" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">⏸ Tạm Dừng</button> ' +
+              '<button type="button" class="btn btn-sm btn-red" style="padding:1px 7px;font-size:11px;" data-nlmbaract="cancelJob" data-nlmbarid="' + MOD_01_UTILS.esc(r.id) + '">❌ Hủy</button>';
           }
-          var curPh = r.kind === 'LOCAL' ? (r.pct < 12 ? 1 : (r.pct < 46 ? 2 : 3)) : (isDone ? 5 : (r.phase === 'PHASE_WAITING_NLM' ? 3 : 4));
+          var curPh = r.kind === 'LOCAL' ? (r.pct < 12 ? 1 : (r.pct < 46 ? 2 : 3)) : (isDone ? 5 : (r.phase === 'PHASE_OCR_ERROR' ? 2 : ((r.phase === 'PHASE_WAITING_NLM' || r.phase === 'PHASE_WAITING_CLOUD') ? 3 : 4)));
           var phLabels = ['1. Nạp & Phân Loại', '2. Cắt 15tr & OCR', '3. Xuất Mẻ .TXT', '4. Xé Lẻ 5 Lượt', '5. Xong & Lưu Kho'];
           var stepperHtml = '<div class="v92-stepper">' + phLabels.map(function (lb, pi) {
             var pNo = pi + 1;
@@ -19684,18 +19906,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             return '<div class="v92-step ' + cls + '">' + (cls === 'done' ? '✓ ' : (cls === 'active' ? '▶ ' : '')) + lb + '</div>';
           }).join('') + '</div>';
           var txtBtnHtml = (r.kind === 'CLOUD')
-            ? ('<button type="button" class="btn btn-sm" style="padding:1px 7px;font-size:11px;" data-nlmviewtxt="' + MOD_01_UTILS.esc(r.id) + '">📂 Mẻ .TXT</button> ' +
-               (!isDone ? ('<button type="button" class="btn btn-sm btn-green" style="padding:1px 7px;font-size:11px;" data-nlmcloud5p="' + MOD_01_UTILS.esc(r.id) + '" title="Chạy ngay 5 Lượt Xé Lẻ trên Máy Chủ (không cần mở Tab NotebookLM)">☁️ Chạy 5-Pass</button> ' +
+            ? ('<button type="button" class="btn btn-sm" style="padding:1px 7px;font-size:11px;" data-nlmviewtxt="' + MOD_01_UTILS.esc(r.id) + '">📂 Mẻ .TXT &amp; Drive</button> ' +
+               (!isDone && r.phase !== 'PHASE_OCR_ERROR' ? ('<button type="button" class="btn btn-sm btn-green" style="padding:1px 7px;font-size:11px;" data-nlmcloud5p="' + MOD_01_UTILS.esc(r.id) + '" title="Chạy ngay / Chạy tiếp 5 Lượt Xé Lẻ bằng 6 API Key Gemini của App">' + (isHung ? '▶ Chạy Lại 5-Pass' : '☁️ Chạy 5-Pass') + '</button> ' +
                '<button type="button" class="btn btn-sm btn-primary" style="padding:1px 7px;font-size:11px;" data-nlmpreview="' + MOD_01_UTILS.esc(r.id) + '" title="Xem trước các lượt đã chạy xong">👁️ Nháp Live</button> ') : ''))
             : '';
-          return '<div class="nlm-multi-job-row" style="' + (isPaused ? 'border-color:#f59e0b;background:#fffbeb;' : '') + '">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700;flex-wrap:wrap;">' +
-              '<span style="color:#4c1d95;">📌 ' + MOD_01_UTILS.esc(r.title) + ' — <span style="font-weight:600;color:#0f172a;">' + MOD_01_UTILS.esc(r.status) + '</span></span>' +
+          return '<div class="nlm-multi-job-row" style="' + rowStyle + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;font-weight:700;flex-wrap:wrap;margin-bottom:4px;">' +
               '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">' +
-                '<span style="color:' + (isDone ? '#059669' : (isPaused ? '#d97706' : '#7c3aed')) + ';margin-right:3px;">' + Math.round(r.pct) + '%</span>' +
+                engBadgeHtml +
+                '<span style="color:#4c1d95;">📌 ' + MOD_01_UTILS.esc(r.title) + '</span>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">' +
+                '<span style="color:' + (isDone ? '#059669' : (isHung ? '#dc2626' : (isPaused ? '#d97706' : '#7c3aed'))) + ';margin-right:2px;">' + Math.round(r.pct) + '%</span>' +
                 txtBtnHtml + ctrlHtml +
               '</div>' +
             '</div>' +
+            '<div style="font-size:12px;font-weight:600;color:#0f172a;margin-bottom:3px;">' + MOD_01_UTILS.esc(r.status) + '</div>' +
             stepperHtml +
             '<div class="nlm-prog-bar"><div class="nlm-prog-fill" style="width:' + Math.max(0, Math.min(100, r.pct)) + '%;' + barColor + '"></div></div>' +
             '<div class="muted" style="font-size:11px;margin-top:3px;">' + MOD_01_UTILS.esc(r.sub || '') + '</div>' +
@@ -19738,7 +19964,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             this.disabled = true;
             MOD_03_STORAGE.callGas({ action: 'medNlmControlJob', subAction: act, jobKey: jk }).then(function (r) {
               if (r && r.jobsIndex) { nlmSt.jobsIndex = r.jobsIndex; nlmRenderJobsTable(); nlmRenderMultiActiveBars(); }
-              var msg = act === 'pauseJob' ? '⏸ Đã tạm dừng Job!' : (act === 'resumeJob' ? '▶ Đã Resume Job — Tab NLM đang nhận lại!' : (act === 'cancelJob' ? '❌ Đã hủy sạch Job!' : '♻️ Đã mở khóa Lease!'));
+              if (act === 'switchToNlm' || act === 'pauseJob' || act === 'cancelJob') { try { delete _activeCloud5PassJobs[jk]; } catch (eD) {} }
+              var msg = act === 'pauseJob' ? '⏸ Đã tạm dừng Job!' : (act === 'switchToNlm' ? '📓 Đã chuyển sang Động cơ NotebookLM Chrome — Tab NLM đang trực rảnh sẽ tự nhận trong vài giây!' : (act === 'resumeJob' ? '▶ Đã Resume Job — Tab NLM đang nhận lại!' : (act === 'cancelJob' ? '❌ Đã hủy sạch Job!' : '♻️ Đã mở khóa Lease!')));
               MOD_01_UTILS.toast(msg, act === 'cancelJob' ? 'info' : 'ok');
             }).catch(function (e) { MOD_01_UTILS.toast(e.message, 'err'); nlmFetchSnapshot(); });
           };
@@ -20689,6 +20916,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       var _activeCloud5PassJobs = {};
       function nlmOpenLivePreview(jobKey) {
         if (!jobKey) return;
+        nlmSt.activeJobKey = jobKey;
         MOD_03_STORAGE.callGas({ action: 'medNlmGetLivePreview', jobKey: jobKey }, 20000).then(function (r) {
           if (!r || !r.ok) throw new Error((r && r.error) || 'Chưa có nháp');
           if (!r.content) return MOD_01_UTILS.toast('Lượt 1 đang chạy — chưa có nội dung xem trước!', 'info');
@@ -20714,7 +20942,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             delete _activeCloud5PassJobs[jobKey];
             return Promise.resolve();
           }
-          return MOD_03_STORAGE.callGas({ action: 'medNlmRunCloudDeepPass', jobKey: jobKey }, 150000).then(function (r) {
+          nlmRenderMultiActiveBars();
+          return MOD_03_STORAGE.callGas({ action: 'medNlmRunCloudDeepPass', jobKey: jobKey, forceRestartPass: stepGuard === 1 }, 180000).then(function (r) {
             if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi chạy Cloud Deep 5-Pass');
             MOD_01_UTILS.toast(r.message || ('✅ Xong lượt ' + (r.stepIndex || '')), 'ok');
             return nlmFetchSnapshot().then(function () {
@@ -21263,7 +21492,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         s = s.replace(/\b(\d+(?:[.,–\-]\d+)?\s*(?:mg\/kg(?:\/(?:ngày|ngay|lần|lan|giờ|gio))?|mL\/kg(?:\/(?:giờ|gio|ngày|ngay))?|mg\/dL|mmol\/L|µmol\/L|micromol\/L|g\/dL|G\/L|lần\/phút|lan\/phut|mmHg|cm|mm|%))/gi, '<strong>$1</strong>');
         s = s.replace(/\(((?:VD|Ví dụ|Vi du|Lưu ý|Luu y|e\.g\.)[^)]{2,140})\)/gi, '<span class="rb-em">($1)</span>');
         s = s.replace(/(CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI|CHỐNG CHỈ ĐỊNH TƯƠNG ĐỐI|CHỐNG CHỈ ĐỊNH|Chống Chỉ Định Tuyệt Đối|Chống chỉ định tuyệt đối|Chống chỉ định|TIÊU CHUẨN CHUYỂN TUYẾN KHẨN|Tiêu Chuẩn Chuyển Tuyến Khẩn|CHUYỂN TUYẾN KHẨN|Chuyển tuyến khẩn|CHUYỂN TUYẾN NGAY|CẠM BẪY LÂM SÀNG|CẠM BẪY CHẨN ĐOÁN|CẠM BẪY|Cạm bẫy|LƯU Ý NGUY HIỂM ĐẶC BIỆT|LƯU Ý NGUY HIỂM|LƯU Ý ĐẶC BIỆT|LƯU Ý QUAN TRỌNG|CẢNH BÁO NGUY HIỂM|CẢNH BÁO ĐỎ|CẢNH BÁO|CỜ ĐỎ CHUYỂN TUYẾN|CỜ ĐỎ|NGUY KỊCH|NGỪNG THUỐC NGAY|NGỪNG NGAY|TUYỆT ĐỐI KHÔNG|KHÔNG ĐƯỢC DÙNG|KHÔNG DÙNG|NGUY CƠ TỬ VONG|TỬ VONG|SỐC PHẢN VỆ|SUY HÔ HẤP CẤP)/gi, '<span class="v96-danger-hl">$1</span>');
-        s = s.replace(/\[(Tr\.\s*\d+(?:\s*[-–]\s*\d+)?)\]/gi, '<span class="v93-pg-badge" data-pgref="$1">[$1]</span>');
+        s = s.replace(/\[(Tr\.\s*\d+(?:\s*(?:[-–,]|va|và)\s*\d+)*)\]/gi, '<span class="v93-pg-badge" contenteditable="false" data-pgref="$1" title="Bấm để xem đúng trang nguồn gốc OCR &amp; ảnh trang scan (Esc để quay lại)">[$1]</span>');
         if (typeof applyMedicalAcronymTooltipsV972 === 'function') s = applyMedicalAcronymTooltipsV972(s);
         return s;
       }
@@ -25442,7 +25671,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bTopVmap) bTopVmap.onclick = function () { openVisualKnowledgeMap(); };
         var bTopGuide = document.getElementById('btnOpenUserGuideTopBarV964');
         if (bTopGuide) bTopGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V9.9.4 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V9.9.5 PRO (Dành Cho Bác Sĩ)', '<div id="v964TopModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v964TopModalGuideHost')); }, 40);
         };
@@ -25891,7 +26120,193 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         document.getElementById('inpNightSearch').oninput = function () { renderNightShiftResults(this.value); };
         document.getElementById('btnOpenSymptomSearch').onclick = openSymptomSearchModal;
         document.getElementById('btnOpenSbarHelper').onclick = function () { openSbarScratchpadModal(null); };
-        document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && document.getElementById('nightShiftOverlay').classList.contains('open') && !document.getElementById('modalBg').classList.contains('open')) closeNightShiftOverlay(); });
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key !== 'Escape') return;
+          var srcOv = document.getElementById('v995SourcePageOverlay');
+          if (srcOv && srcOv.classList.contains('open')) {
+            ev.preventDefault();
+            closeSourcePageCitationModalV995();
+            return;
+          }
+          var mBg = document.getElementById('modalBg');
+          if (mBg && mBg.classList.contains('open')) {
+            closeModal();
+            return;
+          }
+          if (document.getElementById('nightShiftOverlay').classList.contains('open')) closeNightShiftOverlay();
+        });
+
+        /* ============================================================================
+         * V9.9.5 PRO: CLICKABLE [Tr.XX] SOURCE PAGE CITATION POPUP (ESC / ✕ TO RETURN!)
+         * ============================================================================ */
+        var _v995SrcPageCache = {};
+        var _v995SrcModalState = { jobKey: '', pageNo: 1, endPageNo: 1, totalPages: 1, keyword: '', lastFocused: null };
+
+        function ensureSourcePageOverlayV995() {
+          var ov = document.getElementById('v995SourcePageOverlay');
+          if (ov) return ov;
+          ov = document.createElement('div');
+          ov.id = 'v995SourcePageOverlay';
+          ov.className = 'v995-src-overlay';
+          ov.setAttribute('role', 'dialog');
+          ov.setAttribute('aria-modal', 'true');
+          ov.innerHTML =
+            '<div class="v995-src-dialog" id="v995SrcDialog">' +
+              '<div class="v995-src-head">' +
+                '<div class="v995-src-head-title" id="v995SrcTitle">📖 Nguồn Gốc Tài Liệu</div>' +
+                '<div class="v995-src-nav">' +
+                  '<button type="button" class="btn btn-sm" id="btnV995SrcPrev" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35);">◀ Trang trước</button>' +
+                  '<button type="button" class="btn btn-sm" id="btnV995SrcNext" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35);">Trang sau ▶</button>' +
+                  '<button type="button" class="v995-src-close" id="btnV995SrcClose" title="Đóng và quay về đúng chỗ đang đọc (Esc)">✕ Đóng (Esc)</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="v995-src-body" id="v995SrcBody"></div>' +
+              '<div class="v995-src-foot" id="v995SrcFoot"></div>' +
+            '</div>';
+          document.body.appendChild(ov);
+          ov.addEventListener('click', function (ev) {
+            if (ev.target === ov) closeSourcePageCitationModalV995();
+          });
+          document.getElementById('btnV995SrcClose').onclick = closeSourcePageCitationModalV995;
+          document.getElementById('btnV995SrcPrev').onclick = function () {
+            if (_v995SrcModalState.pageNo > 1) {
+              loadSourcePageIntoModalV995(_v995SrcModalState.jobKey, _v995SrcModalState.pageNo - 1, _v995SrcModalState.pageNo - 1);
+            }
+          };
+          document.getElementById('btnV995SrcNext').onclick = function () {
+            if (_v995SrcModalState.pageNo < _v995SrcModalState.totalPages) {
+              loadSourcePageIntoModalV995(_v995SrcModalState.jobKey, _v995SrcModalState.pageNo + 1, _v995SrcModalState.pageNo + 1);
+            }
+          };
+          return ov;
+        }
+
+        function closeSourcePageCitationModalV995() {
+          var ov = document.getElementById('v995SourcePageOverlay');
+          if (ov) ov.classList.remove('open');
+          try {
+            if (_v995SrcModalState.lastFocused && typeof _v995SrcModalState.lastFocused.scrollIntoView === 'function') {
+              _v995SrcModalState.lastFocused.style.boxShadow = '0 0 0 3px #f59e0b';
+              setTimeout(function (el) { if (el) el.style.boxShadow = ''; }, 1400, _v995SrcModalState.lastFocused);
+            }
+          } catch (eF) {}
+        }
+
+        function resolveJobKeyForCitationBadgeV995(badgeEl) {
+          if (!badgeEl) return '';
+          if (badgeEl.closest('#nlmReaderCard') || badgeEl.closest('#nlmBookEditable')) {
+            if (nlmSt && nlmSt.activeJobKey) return nlmSt.activeJobKey;
+            var rTitle = (document.getElementById('nlmReaderTitle') && document.getElementById('nlmReaderTitle').textContent) || '';
+            var mJk = rTitle.match(/(MED_[A-Z0-9_]+)/);
+            if (mJk) return mJk[1];
+          }
+          if (st && st.selectedCardId && Array.isArray(st.cards)) {
+            var curC = st.cards.find(function (c) { return c && c.CardUUID === st.selectedCardId; });
+            if (curC && curC.SourceUid && String(curC.SourceUid).indexOf('MED_') === 0) return String(curC.SourceUid);
+            if (curC && curC.Title && nlmSt && nlmSt.jobsIndex) {
+              var tLow = String(curC.Title || '').toLowerCase();
+              var jks = Object.keys(nlmSt.jobsIndex);
+              for (var i = 0; i < jks.length; i++) {
+                var jb = nlmSt.jobsIndex[jks[i]];
+                if (jb && jb.keyword && tLow.indexOf(String(jb.keyword).toLowerCase().slice(0, 18)) !== -1) return jks[i];
+              }
+            }
+          }
+          if (nlmSt && nlmSt.activeJobKey) return nlmSt.activeJobKey;
+          return '';
+        }
+
+        function renderSourcePageDataV995(r) {
+          var tEl = document.getElementById('v995SrcTitle');
+          var bEl = document.getElementById('v995SrcBody');
+          var fEl = document.getElementById('v995SrcFoot');
+          var bPrev = document.getElementById('btnV995SrcPrev');
+          var bNext = document.getElementById('btnV995SrcNext');
+          _v995SrcModalState.pageNo = Number(r.pageNo || 1);
+          _v995SrcModalState.endPageNo = Number(r.endPageNo || r.pageNo || 1);
+          _v995SrcModalState.totalPages = Math.max(1, Number(r.totalPages || 1));
+          _v995SrcModalState.keyword = r.keyword || r.jobKey || '';
+          var pLbl = r.endPageNo && r.endPageNo > r.pageNo ? ('Trang ' + r.pageNo + '–' + r.endPageNo) : ('Trang ' + r.pageNo);
+          if (tEl) tEl.textContent = '📖 Nguồn Gốc ' + pLbl + '/' + _v995SrcModalState.totalPages + ' — ' + _v995SrcModalState.keyword;
+          if (bPrev) bPrev.disabled = (_v995SrcModalState.pageNo <= 1);
+          if (bNext) bNext.disabled = (_v995SrcModalState.pageNo >= _v995SrcModalState.totalPages);
+
+          var pagesHtml = (Array.isArray(r.pages) && r.pages.length)
+            ? r.pages.map(function (pg) {
+                return '<div class="v995-src-page-hdr">' +
+                  '<span>📄 TRANG GỐC ' + pg.pageNo + (pg.approxMatch ? ' (gần nhất với trang trích dẫn)' : '') + '</span>' +
+                  '<span style="font-weight:600;font-size:11.5px;">' + String(pg.text || '').length + ' ký tự OCR</span>' +
+                '</div>' +
+                '<pre class="v995-src-pre">' + MOD_01_UTILS.esc(pg.text || '(Trang này không có nội dung văn bản OCR)') + '</pre>';
+              }).join('')
+            : '<div class="muted" style="padding:14px;">Không tìm thấy đoạn văn bản tương ứng cho trang ' + r.pageNo + ' trong file FULL_TEXT_OCR.</div>';
+
+          var imgHtml = '';
+          if (r.scanImgDataUrl) {
+            imgHtml = '<div class="v995-src-img-wrap">' +
+              '<div style="color:#cbd5e1;font-size:11.5px;margin-bottom:5px;font-weight:700;">🖼️ Ảnh Trang Scan Gốc (Trang ' + r.pageNo + '):</div>' +
+              '<img src="' + r.scanImgDataUrl + '" alt="Trang gốc ' + r.pageNo + '">' +
+            '</div>';
+          } else if (r.scanImgDriveUrl) {
+            imgHtml = '<div style="margin:6px 0 10px;"><a class="btn btn-sm btn-primary" href="' + MOD_01_UTILS.esc(r.scanImgDriveUrl) + '" target="_blank" rel="noopener">🖼️ Mở Ảnh Trang Scan Gốc Trên Drive ↗</a></div>';
+          }
+
+          if (bEl) bEl.innerHTML = imgHtml + pagesHtml;
+          if (fEl) {
+            fEl.innerHTML =
+              '<span class="muted">💡 Bấm phím <strong>Esc</strong> hoặc nút <strong>✕ Đóng</strong> để quay lại đúng dòng bạn đang đọc.</span>' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+                (r.fullTextFileUrl ? ('<a class="btn btn-sm btn-primary" href="' + MOD_01_UTILS.esc(r.fullTextFileUrl) + '" target="_blank" rel="noopener">📄 Mở FULL_TEXT_OCR.txt ↗</a>') : '') +
+                (r.jobFolderUrl ? ('<a class="btn btn-sm btn-green" href="' + MOD_01_UTILS.esc(r.jobFolderUrl) + '" target="_blank" rel="noopener">📂 Thư Mục Drive Gốc ↗</a>') : '') +
+              '</div>';
+          }
+        }
+
+        function loadSourcePageIntoModalV995(jobKey, startP, endP) {
+          var ov = ensureSourcePageOverlayV995();
+          ov.classList.add('open');
+          _v995SrcModalState.jobKey = jobKey;
+          var cKey = jobKey + ':' + startP + '-' + endP;
+          if (_v995SrcPageCache[cKey]) {
+            renderSourcePageDataV995(_v995SrcPageCache[cKey]);
+            return;
+          }
+          var tEl = document.getElementById('v995SrcTitle');
+          var bEl = document.getElementById('v995SrcBody');
+          if (tEl) tEl.textContent = '⏳ Đang tải Nguồn Gốc Trang ' + startP + (endP > startP ? ('–' + endP) : '') + '...';
+          if (bEl) bEl.innerHTML = '<div class="muted" style="padding:20px;text-align:center;">⏳ Đang kéo đúng nội dung OCR &amp; ảnh trang gốc từ Google Drive (lần sau mở tức thì)...</div>';
+          MOD_03_STORAGE.callGas({
+            action: 'medNlmReadSourcePage',
+            jobKey: jobKey,
+            pageNo: startP,
+            endPageNo: endP
+          }, 30000).then(function (r) {
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Không tải được trang gốc.');
+            _v995SrcPageCache[cKey] = r;
+            renderSourcePageDataV995(r);
+          }).catch(function (e) {
+            if (bEl) bEl.innerHTML = '<div class="safety-banner RED_FLAG_DANGEROUS_MYTH">❌ ' + MOD_01_UTILS.esc(e.message) + '</div>';
+          });
+        }
+
+        document.addEventListener('click', function (ev) {
+          var badge = ev.target && ev.target.closest ? ev.target.closest('.v93-pg-badge') : null;
+          if (!badge) return;
+          ev.preventDefault();
+          ev.stopPropagation();
+          var ref = String(badge.getAttribute('data-pgref') || badge.textContent || '');
+          var nums = (ref.match(/\d+/g) || []).map(function (n) { return parseInt(n, 10); }).filter(function (n) { return n > 0; });
+          if (!nums.length) return;
+          var startP = nums[0];
+          var endP = nums.length > 1 ? Math.min(startP + 3, Math.max.apply(null, nums)) : startP;
+          var jk = resolveJobKeyForCitationBadgeV995(badge);
+          if (!jk) {
+            MOD_01_UTILS.toast('⚠️ Không xác định được mã tài liệu nguồn gốc cho trích dẫn [' + ref + '] (bài này không tạo từ Xưởng Tài Liệu).', 'warn');
+            return;
+          }
+          _v995SrcModalState.lastFocused = badge;
+          loadSourcePageIntoModalV995(jk, startP, endP);
+        });
         document.getElementById('btnReclassifyAllSpec').onclick = function () { runReclassifyAllCards(this); };
         document.getElementById('btnBackfillYtMeta').onclick = function () {
           var b = this; b.disabled = true; b.textContent = '⏳ Đang lấy thời lượng & ngày đăng...';

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v994-pro-vision-aq-auditdrive-keysync';
+const CACHE_NAME = 'medflow-full-v995-pro-source-page-popup-engine-liveness';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
