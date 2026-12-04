@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V15.1 PRO — Thêm Playlist Siêu Tốc &amp; AI 11 Khối Bền Bỉ</title>
+  <title>MedFlow Studio V15.2 PRO — FIX ALL Tuần Tự Thực Chiến &amp; Xoay 100% Key</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8012,7 +8012,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V15.1</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V15.2</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8229,7 +8229,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V15.1 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V15.2 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9650,7 +9650,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V15.1 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V15.2 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -10521,7 +10521,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V15.1 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V15.2 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10568,7 +10568,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V15.1_PRO_FAST_ENQUEUE_FAST_AI_AGE_FIX',
+      BUILD_ID: 'MEDFLOW_V15.2_PRO_DEEP_FIX_AI_ZERO_SKIP_LIVE_FIXALL',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -12282,30 +12282,81 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function runGlobalFixAllV148(triggerBtn) {
+        if (window._v152FixAllRunning) {
+          MOD_01_UTILS.toast('FIX ALL đang chạy tuần tự từng mục — vui lòng chờ hoàn tất!', 'info');
+          return;
+        }
+        window._v152FixAllRunning = true;
         var info = collectGlobalAppIssuesV148();
-        var oldTxt = triggerBtn ? triggerBtn.textContent : '';
-        if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = 'Đang xử lý...'; }
+        var oldTxt = triggerBtn ? triggerBtn.textContent : 'FIX ALL';
+        var setBtnLbl = function (txt) {
+          if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = txt; }
+          var bG = document.getElementById('btnV148GlobalFixAll');
+          if (bG && bG !== triggerBtn) { bG.disabled = true; bG.textContent = txt; }
+        };
+        setBtnLbl('Đang xả khóa Key...');
 
-        var prs = [];
+        // BUOC 1: Xoa sach cooldown 429 & khoa AUTO_AI_BUSY_UNTIL bi ket tren may chu
+        var chain = MOD_03_STORAGE.callGas({ action: 'clearAiKeyCooldowns' }, 20000).catch(function () {});
+
+        // BUOC 2: Kich hoat lai Video loi / cho (neu co)
         if (info.vidErrCnt > 0 || (st.videoQueue || []).some(function (q) { return q && !q.IsDeleted && q.Status !== 'DONE'; })) {
-          prs.push(MOD_03_STORAGE.callGas({ action: 'auditAndResumeAll', forceResume: true }, 60000).catch(function () {}));
+          chain = chain.then(function () {
+            setBtnLbl('Đánh thức Video...');
+            return MOD_03_STORAGE.callGas({ action: 'auditAndResumeAll', forceResume: true }, 45000).catch(function () {});
+          });
         }
-        if (info.waitAiCards.length > 0) {
-          prs.push(MOD_03_STORAGE.callGas({ action: 'runAutoAiBatchNow', maxCards: 6 }, 65000).catch(function () {}));
-        }
-        info.errOcrDocs.concat(info.errTopics).forEach(function (t, i) {
-          if (t && typeof t.retryFn === 'function') {
-            setTimeout(function () { try { t.retryFn(); } catch (eR) {} }, i * 1600);
-          }
+
+        // BUOC 3: Chay AI 11 Khoi TUAN TU TUNG BAI MOT cho cac bai cho AI (hien tien do that & cap nhat ngay sau moi bai!)
+        var doneAiOk = 0, doneAiFail = 0;
+        var cardsToRun = (info.waitAiCards || []).slice(0, 12);
+        cardsToRun.forEach(function (cardObj, idxC) {
+          chain = chain.then(function () {
+            setBtnLbl('AI ' + (idxC + 1) + '/' + cardsToRun.length + '...');
+            MOD_01_UTILS.toast('Đang viết 11 Khối (' + (idxC + 1) + '/' + cardsToRun.length + '): ' + String(cardObj.Title || '').slice(0, 38), 'info');
+            return MOD_03_STORAGE.callGas({ action: 'runAutoAiForSingleCard', cardUuid: cardObj.CardUUID }, 90000).then(function (r) {
+              if (r && r.ok) {
+                doneAiOk++;
+                MOD_01_UTILS.toast('Xong 11 Khối (' + doneAiOk + '/' + cardsToRun.length + '): ' + String(cardObj.Title || '').slice(0, 35), 'ok');
+                return MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {});
+              } else {
+                doneAiFail++;
+              }
+            }).catch(function () { doneAiFail++; }).then(function () {
+              return new Promise(function (res) { setTimeout(res, 1500); });
+            });
+          });
         });
 
-        Promise.all(prs).then(function () {
-          MOD_01_UTILS.toast('Đã kích hoạt FIX ALL cho toàn bộ Video lỗi, bài chờ AI, OCR và Viết chủ đề!', 'ok');
-          return MOD_03_STORAGE.syncAllWithSheets().then(reloadAll);
+        // BUOC 4: Sau khi chay xong cac bai video cho AI -> chay tiep PDF / Viet Chu De dang do (0 tranh chap Key!)
+        var bgToResume = info.errOcrDocs.concat(info.errTopics);
+        if (bgToResume.length) {
+          chain = chain.then(function () {
+            setBtnLbl('Chạy OCR/PDF...');
+            return MOD_03_STORAGE.callGas({ action: 'clearAiKeyCooldowns' }, 15000).catch(function () {}).then(function () {
+              bgToResume.forEach(function (t, iB) {
+                if (t && typeof t.retryFn === 'function') {
+                  setTimeout(function () { try { t.retryFn(); } catch (eR) {} }, iB * 2000);
+                }
+              });
+            });
+          });
+        }
+
+        chain.then(function () {
+          return MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {});
+        }).then(function () {
+          var summaryParts = [];
+          if (cardsToRun.length) summaryParts.push('AI 11 Khối xong ' + doneAiOk + '/' + cardsToRun.length);
+          if (bgToResume.length) summaryParts.push('đã kích hoạt ' + bgToResume.length + ' tài liệu PDF/Chủ đề');
+          MOD_01_UTILS.toast('FIX ALL hoàn tất: ' + (summaryParts.length ? summaryParts.join(' • ') : 'đã kiểm tra toàn bộ hệ thống!'), doneAiFail > 0 ? 'warn' : 'ok');
         }).catch(function (e) {
           MOD_01_UTILS.toast(humanizeErrorV137(e), 'err');
         }).then(function () {
+          window._v152FixAllRunning = false;
           if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.textContent = oldTxt || 'FIX ALL'; }
+          var bG2 = document.getElementById('btnV148GlobalFixAll');
+          if (bG2) { bG2.disabled = false; bG2.textContent = 'FIX ALL'; }
           renderGlobalStatusStripV148();
         });
       }
@@ -12580,8 +12631,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             a.plItems.forEach(function (it, vIdx) {
               var lc = (it.cardUuid && cardById[it.cardUuid]) || (it.id && cardByUid[it.id]) || null;
               var liveInfo = (it.id && liveByVid[String(it.id)]) || null;
-              var isD = !liveInfo && ((it.status === 'DONE' || it.status === 'SKIPPED') || (lc && lc.Status === 'COMPLETED'));
-              var isWaitAi = !isD && !liveInfo && ((lc && (lc.Status === 'READY_FOR_AI' || lc.Status === 'RETRY_AI')) || it.status === 'AI_WAIT');
+              var cardStillWaitingAi = Boolean(lc && (lc.Status === 'READY_FOR_AI' || lc.Status === 'RETRY_AI'));
+              var isD = !liveInfo && !cardStillWaitingAi && ((lc && lc.Status === 'COMPLETED') || it.status === 'SKIPPED' || (it.status === 'DONE' && !lc));
+              var isWaitAi = !isD && !liveInfo && (cardStillWaitingAi || it.status === 'AI_WAIT');
               var isAiRun = !isD && !liveInfo && it.status === 'AI_RUNNING';
               var isErrIt = !isD && !liveInfo && !isWaitAi && !isAiRun && (it.status === 'ERROR' || it.status === 'MEMBERS_ONLY');
               var cUid = (lc && lc.CardUUID) || '';
@@ -12724,7 +12776,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           btn.onclick = function () {
             var cid = this.getAttribute('data-v147-run-card-ai');
             this.disabled = true; this.textContent = 'Đang chạy...';
-            MOD_03_STORAGE.callGas({ action: 'runAutoAiForSingleCard', cardUuid: cid }, 85000).then(function (r) {
+            MOD_03_STORAGE.callGas({ action: 'clearAiKeyCooldowns' }, 12000).catch(function () {}).then(function () {
+              return MOD_03_STORAGE.callGas({ action: 'runAutoAiForSingleCard', cardUuid: cid }, 90000);
+            }).then(function (r) {
               MOD_01_UTILS.toast((r && r.ok) ? 'Đã tạo xong 11 Khối cho bài này!' : ((r && r.error) || 'AI tạm bận, thử lại.'), (r && r.ok) ? 'ok' : 'warn');
               return MOD_03_STORAGE.syncAllWithSheets().then(reloadAll);
             }).catch(function (e) { MOD_01_UTILS.toast(humanizeErrorV137(e), 'err'); reloadAll(); });
@@ -12737,7 +12791,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var t = window._v115BgTasks && window._v115BgTasks[tid];
             if (t && typeof t.retryFn === 'function') {
               this.disabled = true; this.textContent = 'Đang chạy...';
-              t.retryFn();
+              MOD_03_STORAGE.callGas({ action: 'clearAiKeyCooldowns' }, 12000).catch(function () {}).then(function () { t.retryFn(); });
             }
           };
         });
@@ -29773,7 +29827,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V15.1 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V15.2 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');

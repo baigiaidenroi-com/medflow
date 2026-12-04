@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v15-1-pro-fast-enqueue-step4';
+const CACHE_NAME = 'medflow-full-v15-2-pro-deep-fix-ai-engine';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
