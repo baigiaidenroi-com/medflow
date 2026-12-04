@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V14.3 PRO — Đọc Tràn Viền 100%, 15 Trang/Mẻ &amp; Chia Làn API Key</title>
+  <title>MedFlow Studio V14.4 PRO — Trợ Lý AI Tràn Viền, Đọc Tối Đa &amp; Chia Làn API Key</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -7712,6 +7712,115 @@
       .v143-meta-det:not([open]) > .v143-meta-body { display: block; }
     }
 
+
+    /* === V14.4 PRO: TRO LY AI (#tab5) FULL TRAN VIEN 100%, ZERO MAT CHU PHAI, TOI DA NOI DUNG TEXT === */
+    body:has(#tab5.active) #v115BgDock { display: none !important; }
+
+    #tab5, #tab5 .chat-shell, #tab5 .chat-main, #tab5 .chat-side,
+    #tab5 .chat-head, #tab5 #chatQuickPromptsBar, #tab5 .chat-stream, #tab5 .chat-input-bar {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    #tab5 .chat-main { width: 100% !important; overflow-x: hidden !important; }
+    #tab5 .chat-stream { width: 100% !important; overflow-x: hidden !important; }
+    #tab5 .chat-msg { word-break: break-word !important; overflow-wrap: anywhere !important; box-sizing: border-box !important; }
+    #tab5 .chat-msg pre, #tab5 .chat-msg table { max-width: 100% !important; overflow-x: auto !important; }
+
+    @media (max-width: 860px) {
+      body:not(.v10-mob-home) .v8-main:has(#tab5.active) {
+        padding: 0 0 calc(60px + env(safe-area-inset-bottom, 0px)) 0 !important;
+      }
+      #tab5 { padding: 0 !important; margin: 0 !important; width: 100% !important; }
+      #tab5 .chat-shell {
+        display: flex !important; flex-direction: column !important; gap: 0 !important;
+        width: 100% !important; max-width: 100vw !important; overflow: hidden !important;
+      }
+      #tab5 .chat-main {
+        width: 100% !important; max-width: 100vw !important;
+        height: calc(100dvh - 104px - env(safe-area-inset-bottom, 0px)) !important;
+        min-height: 380px !important;
+        border: none !important; border-radius: 0 !important; box-shadow: none !important;
+        background: var(--bg-card, #ffffff) !important;
+      }
+      #tab5 .chat-side {
+        width: 100% !important; max-width: 100vw !important;
+        border: none !important; border-radius: 0 !important;
+        border-bottom: 2px solid var(--border-strong, #cbd5e1) !important;
+        padding: 8px 9px !important; max-height: 55dvh !important;
+      }
+      #tab5 .chat-head-title-block { display: none !important; }
+      #tab5 .chat-head {
+        padding: 6px 8px !important; background: var(--bg-soft, #f8fafc) !important;
+        border-bottom: 1px solid var(--border, #e2e8f0) !important;
+        flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none;
+      }
+      #tab5 .chat-head::-webkit-scrollbar { display: none; }
+      #tab5 .chat-head-acts {
+        display: flex !important; align-items: center !important; gap: 5px !important;
+        flex-wrap: nowrap !important; width: 100% !important;
+      }
+      #tab5 .chat-head-acts .btn {
+        flex: 0 0 auto !important; height: 28px !important; min-height: 28px !important;
+        padding: 0 9px !important; font-size: 11.5px !important; font-weight: 800 !important; white-space: nowrap !important;
+      }
+      #chatQuickPromptsBar {
+        width: 100% !important; max-width: 100vw !important;
+        padding: 5px 8px !important; gap: 5px !important;
+        flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch !important;
+        background: var(--bg-card, #ffffff) !important;
+      }
+      #chatQuickPromptsBar::-webkit-scrollbar { display: none; }
+      #chatQuickPromptsBar .chat-quick-chip {
+        flex: 0 0 auto !important; white-space: nowrap !important;
+        padding: 4px 9px !important; font-size: 11.5px !important;
+      }
+      #tab5 .chat-stream {
+        padding: 8px 8px 14px !important; gap: 10px !important;
+        background: var(--bg-card, #ffffff) !important;
+      }
+      #tab5 .chat-msg.user {
+        max-width: 88% !important; padding: 8px 11px !important; font-size: 14px !important;
+      }
+      #tab5 .chat-msg.assistant {
+        max-width: 100% !important; width: 100% !important;
+        padding: 8px 2px !important; margin: 0 !important;
+        border: none !important; border-top: 1px solid var(--border, #e2e8f0) !important;
+        border-radius: 0 !important; box-shadow: none !important;
+        background: transparent !important; font-size: 14.5px !important; line-height: 1.62 !important;
+      }
+      #tab5 .sb-zone-in, #tab5 .sb-zone-ext, #tab5 .sb-zone-miss {
+        border: none !important; border-left: 3px solid #16a34a !important;
+        border-radius: 0 !important; padding: 5px 0 5px 8px !important;
+        margin: 4px 0 !important; background: transparent !important;
+      }
+      #tab5 .sb-zone-ext { border-left-color: #d97706 !important; }
+      #tab5 .sb-zone-miss { border-left-color: #dc2626 !important; font-size: 12.5px !important; }
+
+      #tab5 .chat-input-bar {
+        width: 100% !important; max-width: 100vw !important;
+        padding: 6px 7px !important; gap: 5px !important;
+        align-items: flex-end !important;
+        background: var(--bg-card, #ffffff) !important;
+        border-top: 1px solid var(--border-strong, #cbd5e1) !important;
+      }
+      #tab5 #btnChatVoiceMic {
+        flex: 0 0 auto !important; width: 38px !important; min-width: 38px !important;
+        height: 38px !important; padding: 0 !important; justify-content: center !important;
+      }
+      #tab5 #inpChatMessage {
+        flex: 1 1 0% !important; min-width: 0 !important; width: 0 !important;
+        min-height: 38px !important; max-height: 110px !important;
+        padding: 7px 9px !important; font-size: 15px !important; line-height: 1.35 !important;
+      }
+      #tab5 #btnChatSend {
+        flex: 0 0 auto !important; height: 38px !important;
+        padding: 0 13px !important; font-size: 13px !important; font-weight: 800 !important;
+        white-space: nowrap !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -7720,7 +7829,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V14.3</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V14.4</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -7921,7 +8030,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V14.3 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V14.4 PRO</span></div>
         </div>
       </div>
     </div>
@@ -8424,36 +8533,36 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                   </div>
         </aside>
 
-        <!-- CỘT PHẢI: KHUNG CHAT HỘI THOẠI THÔNG MINH -->
+        <!-- CỘT PHẢI: KHUNG CHAT HỘI THOẠI THÔNG MINH (V14.4 FULL TRÀN VIỀN, 0 MẤT CHỮ) -->
         <div class="chat-main">
           <div class="chat-head">
-            <div>
-              <strong style="font-size:15px;color:#0f172a;">🩺 Trợ Lý AI Lâm Sàng Hội Thoại (RAG + Đa Mô Hình 0đ)</strong>
-              <div class="muted" style="font-size:11.5px;">Hỏi tự nhiên bằng chữ hoặc <strong>🎙️ Giọng nói Tiếng Việt</strong> • Tự đối chiếu kho bài giảng + trích dẫn link mở bài gốc. <em>(Chỉ hỗ trợ tham khảo CDS, không thay bác sĩ ra y lệnh)</em>.</div>
+            <div class="chat-head-title-block" style="min-width:0;flex:1;">
+              <strong style="font-size:14.5px;color:#0f172a;">Trợ Lý AI Lâm Sàng (Kho Phác Đồ + Y Văn)</strong>
             </div>
-            <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm" id="btnToggleChatSide" title="Thu gọn/mở cột trái để khung hội chẩn rộng 100%">◀ Cột Trái</button>
-              <button type="button" class="btn btn-sm" id="btnChatStopTts" style="display:none;background:#fee2e2;color:#991b1b;border-color:#fca5a5;">⏹ Dừng Đọc</button>
-              <button type="button" class="btn btn-sm btn-gov-drive" id="btnChatSaveDriveV951" title="Lưu toàn bộ phiên hội chẩn này vào Google Drive (08_HOI_CHAN_AI_CHAT / YYYY-MM)">☁️ Lưu Drive</button>
-              <button type="button" class="btn btn-sm" id="btnChatExportTxt">📋 Copy Phiên Chat</button>
-              <button type="button" class="btn btn-sm btn-red" id="btnChatClearCurrent">🗑 Xóa Chat Này</button>
+            <div class="chat-head-acts" style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="btnToggleChatSide" title="Mở lịch sử phiên &amp; chọn nguồn AI">Lịch sử &amp; Nguồn</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btnV144ChatNewQuick" title="Tạo cuộc hỏi mới">+ Mới</button>
+              <button type="button" class="btn btn-sm" id="btnChatStopTts" style="display:none;background:#fee2e2;color:#991b1b;border-color:#fca5a5;">Dừng đọc</button>
+              <button type="button" class="btn btn-sm btn-gov-drive" id="btnChatSaveDriveV951" title="Lưu phiên chat lên Google Drive">Lưu Drive</button>
+              <button type="button" class="btn btn-sm" id="btnChatExportTxt">Copy</button>
+              <button type="button" class="btn btn-sm btn-red" id="btnChatClearCurrent">Xóa</button>
             </div>
           </div>
 
-          <div style="padding:7px 12px;border-bottom:1px solid var(--border);background:#fff;display:flex;gap:5px;flex-wrap:wrap;" id="chatQuickPromptsBar">
-            <button type="button" class="chat-quick-chip" data-qprompt="Bé 12kg sốt cao 3 ngày, thở nhanh 46 lần/phút: theo kho giáo trình của tôi nên đánh giá phân độ gì, dùng kháng sinh gì, liều mg/kg cụ thể và cờ đỏ nhập viện?">👶 Tính liều &amp; phân độ Nhi</button>
-            <button type="button" class="chat-quick-chip" data-qprompt="Lập nhanh bảng chẩn đoán phân biệt và cận lâm sàng chốt cho ca trẻ sơ sinh sốt, bú kém, thở nhanh dựa trên các bài trong kho của tôi.">⚖️ CĐPB nhanh từ kho</button>
-            <button type="button" class="chat-quick-chip" data-qprompt="Tóm tắt các chống chỉ định tuyệt đối và cạm bẫy lâm sàng hay mắc nhất trong các bài Nhiễm khuẩn sơ sinh và Viêm phổi của tôi.">🚨 Rà soát bẫy &amp; CCĐ</button>
-            <button type="button" class="chat-quick-chip" data-qprompt="Soạn lời giải thích 60 giây dễ hiểu theo phương pháp Feynman để tư vấn cho phụ huynh có con bị sốt xuất huyết Dengue cần theo dõi dấu hiệu cảnh báo tại nhà.">🗣️ Tư vấn người nhà 60s</button>
-            <button type="button" class="chat-quick-chip" data-qprompt="Tạo 3 câu hỏi tình huống trực đêm (kèm đáp án &amp; giải thích) kiểm tra nhanh kiến thức xử trí cấp cứu trong kho của tôi.">🧠 Đố nhanh trực đêm</button>
+          <div style="padding:6px 10px;border-bottom:1px solid var(--border);background:#fff;display:flex;gap:5px;flex-wrap:wrap;" id="chatQuickPromptsBar">
+            <button type="button" class="chat-quick-chip" data-qprompt="Bé 12kg sốt cao 3 ngày, thở nhanh 46 lần/phút: theo kho giáo trình của tôi nên đánh giá phân độ gì, dùng kháng sinh gì, liều mg/kg cụ thể và cờ đỏ nhập viện?">Tính liều Nhi</button>
+            <button type="button" class="chat-quick-chip" data-qprompt="Lập nhanh bảng chẩn đoán phân biệt và cận lâm sàng chốt cho ca trẻ sơ sinh sốt, bú kém, thở nhanh dựa trên các bài trong kho của tôi.">CĐPB nhanh</button>
+            <button type="button" class="chat-quick-chip" data-qprompt="Tóm tắt các chống chỉ định tuyệt đối và cạm bẫy lâm sàng hay mắc nhất trong các bài Nhiễm khuẩn sơ sinh và Viêm phổi của tôi.">Bẫy &amp; CCĐ</button>
+            <button type="button" class="chat-quick-chip" data-qprompt="Soạn lời giải thích 60 giây dễ hiểu theo phương pháp Feynman để tư vấn cho phụ huynh có con bị sốt xuất huyết Dengue cần theo dõi dấu hiệu cảnh báo tại nhà.">Tư vấn 60s</button>
+            <button type="button" class="chat-quick-chip" data-qprompt="Tạo 3 câu hỏi tình huống trực đêm (kèm đáp án &amp; giải thích) kiểm tra nhanh kiến thức xử trí cấp cứu trong kho của tôi.">Đố trực đêm</button>
           </div>
 
           <div id="chatMessagesStream" class="chat-stream"></div>
 
           <div class="chat-input-bar">
-            <button type="button" class="btn" id="btnChatVoiceMic" style="height:42px;padding:0 12px;" data-tip-title="🎙️ Nói Câu Hỏi Lâm Sàng (Tiếng Việt 0đ)" data-tip-what="Bấm để nói bằng giọng nói tiếng Việt — trình duyệt tự nhận diện thành chữ ngay vào ô chat.">🎙️ Nói</button>
-            <textarea id="inpChatMessage" class="textarea" rows="2" style="flex:1;resize:none;min-height:42px;max-height:120px;" placeholder="Hỏi bất kỳ tình huống lâm sàng, liều thuốc mg/kg, chẩn đoán phân biệt... (Enter để gửi, Shift+Enter xuống dòng)"></textarea>
-            <button type="button" class="btn btn-primary" id="btnChatSend" style="height:42px;padding:0 16px;">🚀 Gửi</button>
+            <button type="button" class="btn" id="btnChatVoiceMic" style="height:40px;padding:0 10px;" title="Nói câu hỏi bằng giọng nói Tiếng Việt">🎙️</button>
+            <textarea id="inpChatMessage" class="textarea" rows="1" style="flex:1;min-width:0;resize:none;min-height:40px;max-height:110px;" placeholder="Nhập câu hỏi lâm sàng, liều thuốc, CĐPB..."></textarea>
+            <button type="button" class="btn btn-primary" id="btnChatSend" style="height:40px;padding:0 14px;font-weight:800;">Gửi</button>
           </div>
         </div>
       </div>
@@ -9344,7 +9453,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V14.3 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V14.4 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -10199,7 +10308,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V14.3 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V14.4 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10246,7 +10355,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V14.3_PRO_CONTENT_MAX_KEY_LANES_15P',
+      BUILD_ID: 'MEDFLOW_V14.4_PRO_AI_CHAT_FULLBLEED_CLEAN',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -29189,7 +29298,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V14.3 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V14.4 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -31056,9 +31165,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var sess = getActiveChatSession();
         if (!sess.messages || !sess.messages.length) {
           box.innerHTML =
-            '<div class="empty-state" style="margin:auto;max-width:580px;background:#fff;">' +
-              '<h3 style="margin-top:0;color:#1e3a8a;">🧠 Trợ Lý AI Lâm Sàng SUPER BRAIN V7.2 Đã Sẵn Sàng</h3>' +
-              '<p style="font-size:13px;">Mọi câu trả lời đều <strong>tìm sâu theo từng đoạn phụ đề &amp; phác đồ (BM25)</strong>, tách bạch rõ <strong>🧠 Dữ liệu từ Super Brain (kèm mốc giờ &amp; link kiểm chứng)</strong> với <strong>⚠️ Bổ sung từ Internet (kèm Model AI &amp; Link nguồn thật)</strong>!</p>' +
+            '<div style="margin:auto;padding:14px 10px;text-align:center;max-width:100%;">' +
+              '<div style="font-size:15px;font-weight:800;color:#1e3a8a;margin-bottom:5px;">Trợ Lý AI Lâm Sàng sẵn sàng</div>' +
+              '<div class="muted" style="font-size:12.5px;line-height:1.5;">Gõ câu hỏi hoặc bấm 🎙️ để hỏi trực tiếp từ Kho Phác Đồ và đối chiếu Y văn.</div>' +
             '</div>';
           return;
         }
@@ -31078,13 +31187,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (m.sbText || m.extText) {
             var extLinksInline = Array.isArray(m.externalLinks) ? m.externalLinks : [];
             if (stCode === 'NOT_IN_SUPER_BRAIN') {
-              bodyBlock += '<div class="sb-zone-miss">⚠️ THÔNG BÁO MINH BẠCH: Dữ liệu trả lời câu hỏi này KHÔNG CÓ TRONG SUPER BRAIN của bạn. Dưới đây là đề xuất tham khảo được AI tổng hợp từ Internet / Y văn (kèm Model &amp; Link nguồn đối chiếu ngay bên dưới):</div>';
+              bodyBlock += '<div class="sb-zone-miss">Chưa có trong Kho Phác Đồ — Dưới đây là tổng hợp tham khảo từ Y văn:</div>';
             } else {
-              bodyBlock += '<div class="sb-zone-in"><strong style="color:#166534;font-size:12px;display:block;margin-bottom:4px;">🧠 TRÍCH XUẤT CHÍNH XÁC TỪ SUPER BRAIN CỦA BÁC SĨ (Bấm vào tên Video/Nguồn màu tím để mở đối chiếu ngay):</strong>' + formatChatBodyHtml(m.sbText, m.sbChunks) + '</div>';
+              bodyBlock += '<div class="sb-zone-in"><strong style="color:#166534;font-size:12px;display:block;margin-bottom:4px;">Từ Kho Phác Đồ của bạn:</strong>' + formatChatBodyHtml(m.sbText, m.sbChunks) + '</div>';
             }
             if (m.extText) {
               var inlineExtLinksBar = renderClaimVerificationCardHtml(m.claimVerification, extLinksInline, idx);
-              bodyBlock += '<div class="sb-zone-ext"><strong style="color:#92400e;font-size:12px;display:block;margin-bottom:4px;">🌐 BỔ SUNG THAM KHẢO TỪ INTERNET &amp; Y HỌC CHỨNG CỨ (Ngoài Super Brain — Model: ' + MOD_01_UTILS.esc(m.modelVersion || m.provider || '') + '):</strong>' + formatChatBodyHtml(m.extText, m.sbChunks) + inlineExtLinksBar + '</div>';
+              bodyBlock += '<div class="sb-zone-ext"><strong style="color:#92400e;font-size:12px;display:block;margin-bottom:4px;">Bổ sung Y văn (' + MOD_01_UTILS.esc(m.modelVersion || m.provider || 'AI') + '):</strong>' + formatChatBodyHtml(m.extText, m.sbChunks) + inlineExtLinksBar + '</div>';
             }
           } else {
             bodyBlock = '<div>' + formatChatBodyHtml(m.content) + '</div>';
@@ -31707,6 +31816,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           bCsH.onclick = function () { bCsH.classList.add('active'); bCsB.classList.remove('active'); pCsH.classList.add('active'); pCsB.classList.remove('active'); };
           bCsB.onclick = function () { bCsB.classList.add('active'); bCsH.classList.remove('active'); pCsB.classList.add('active'); pCsH.classList.remove('active'); };
         }
+        var bNewChatQ = document.getElementById('btnV144ChatNewQuick');
+        if (bNewChatQ) bNewChatQ.onclick = function () { var origN = document.getElementById('btnChatNewSession'); if (origN) origN.click(); };
         var bTogCs = document.getElementById('btnToggleChatSide');
         if (bTogCs) {
           if (window.innerWidth <= 860) {
