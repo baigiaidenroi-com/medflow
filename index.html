@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V14.6 PRO — Ma Trận Xoay 2 Chiều (6 Key × 5 Model = 30 Hồ Quota)</title>
+  <title>MedFlow Studio V14.7 PRO — Chia Key Độc Quyền, Video 4 Vùng Gọn &amp; Auto-Save</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -7857,6 +7857,81 @@
     body.theme-dark .v145-bg-ftab { background: #1e293b; color: #cbd5e1; }
     body.theme-dark .v145-bg-ftab.active { background: #2563eb; color: #ffffff; }
 
+
+    /* === V14.7 PRO: TAB 1 VIDEO 4 VUNG THONG MINH + BANG GIAM SAT 6 API KEY TRUC QUAN === */
+    .v147-master-bar {
+      display: flex; align-items: center; gap: 6px; padding: 8px 8px;
+      background: var(--bg-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0);
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    }
+    .v147-master-bar::-webkit-scrollbar { display: none; }
+    .v147-resume-all-btn {
+      flex: 1 1 auto; min-width: 130px; height: 36px; border: none; border-radius: 9px;
+      background: linear-gradient(135deg, #059669, #0d9488); color: #ffffff;
+      font-size: 13px; font-weight: 900; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28); padding: 0 12px;
+    }
+    .v147-resume-all-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    .v147-zone {
+      margin: 0; border-bottom: 6px solid var(--bg-page, #f1f5f9);
+      background: var(--bg-card, #ffffff);
+    }
+    body.theme-dark .v147-zone { border-bottom-color: #020617; background: #0f172a; }
+    .v147-zone-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; font-size: 12px; font-weight: 900; letter-spacing: 0.3px;
+      border-left: 4px solid #2563eb; background: #eff6ff; color: #1e3a8a;
+    }
+    .v147-zone-hdr.z-err { border-left-color: #dc2626; background: #fef2f2; color: #991b1b; }
+    .v147-zone-hdr.z-fifo { border-left-color: #d97706; background: #fffbeb; color: #92400e; }
+    .v147-zone-hdr.z-done { border-left-color: #059669; background: #ecfdf5; color: #065f46; cursor: pointer; }
+    body.theme-dark .v147-zone-hdr { background: #172554; color: #93c5fd; }
+    body.theme-dark .v147-zone-hdr.z-err { background: #450a0a; color: #fca5a5; }
+    body.theme-dark .v147-zone-hdr.z-fifo { background: #451a03; color: #fde68a; }
+    body.theme-dark .v147-zone-hdr.z-done { background: #064e3b; color: #6ee7b7; }
+
+    .v147-subhdr {
+      padding: 6px 10px 4px; font-size: 11px; font-weight: 800; color: var(--text-sub, #475569);
+      background: var(--bg-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0);
+      text-transform: uppercase;
+    }
+    .v147-triage-row {
+      padding: 8px 10px; border-bottom: 1px solid var(--border, #e2e8f0);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .v147-triage-row:last-child { border-bottom: none; }
+    .v147-fifo-row {
+      padding: 10px 10px; border-bottom: 1px solid var(--border, #e2e8f0);
+    }
+    .v147-fifo-row:last-child { border-bottom: none; }
+    .v147-fifo-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 5px;
+    }
+    .v147-fifo-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 22px; padding: 0 6px; border-radius: 6px;
+      background: #0f172a; color: #fde68a; font-size: 11px; font-weight: 900; flex-shrink: 0;
+    }
+    .v147-fifo-acts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+    .v147-fifo-acts .btn { padding: 4px 10px !important; font-size: 11.5px !important; font-weight: 800 !important; }
+
+    .v147-key-grid { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .v147-key-row {
+      padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--border, #e2e8f0);
+      background: var(--bg-card, #ffffff); display: flex; flex-direction: column; gap: 5px;
+    }
+    .v147-key-row.st-live { border-left: 4px solid #10b981; }
+    .v147-key-row.st-lease { border-left: 4px solid #2563eb; background: #eff6ff; }
+    .v147-key-row.st-cd { border-left: 4px solid #f59e0b; background: #fffbeb; }
+    .v147-key-row.st-die { border-left: 4px solid #dc2626; background: #fef2f2; }
+    body.theme-dark .v147-key-row { background: #0f172a; border-color: #334155; }
+    .v147-key-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .v147-key-lbl-inp {
+      flex: 1 1 130px; min-width: 110px; padding: 3px 7px !important; font-size: 12px !important;
+      font-weight: 700; height: 28px;
+    }
+
   </style>
 </head>
 <body>
@@ -7865,7 +7940,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V14.6</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V14.7</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8076,7 +8151,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V14.6 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V14.7 PRO</span></div>
         </div>
       </div>
     </div>
@@ -8496,9 +8571,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;padding:6px 8px;margin-bottom:8px;font-size:11px;color:#4c1d95;">
               📄 <strong>Ưu tiên #1:</strong> Tài liệu Word / PDF / Phác đồ chuẩn nguồn → mới đến Video YT.
             </div>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong style="font-size:13.5px;color:#1e3a8a;">💬 Phiên Hội Chẩn AI</strong>
-            <button type="button" class="btn btn-primary btn-sm" id="btnChatNewSession">+ Ca / Chat Mới</button>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:8px;flex-wrap:wrap;">
+            <strong style="font-size:13px;color:#1e3a8a;">Phiên chat cũ</strong>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnChatNewSession">+ Mới</button>
+              <button type="button" class="btn btn-red btn-sm" id="btnV147ClearAllChatHist" title="Xóa toàn bộ lịch sử chat cũ">Xóa hết</button>
+            </div>
           </div>
           <div id="chatSessionsList" style="max-height:calc(100vh - 255px);overflow-y:auto;margin-bottom:10px;"></div>
 
@@ -8592,7 +8670,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               <button type="button" class="btn btn-sm" id="btnChatStopTts" style="display:none;background:#fee2e2;color:#991b1b;border-color:#fca5a5;">Dừng đọc</button>
               <button type="button" class="btn btn-sm btn-gov-drive" id="btnChatSaveDriveV951" title="Lưu phiên chat lên Google Drive">Lưu Drive</button>
               <button type="button" class="btn btn-sm" id="btnChatExportTxt">Copy</button>
-              <button type="button" class="btn btn-sm btn-red" id="btnChatClearCurrent">Xóa</button>
+              <button type="button" class="btn btn-sm" id="btnChatClearCurrent" title="Xóa tin trong phiên hiện tại">Làm trống</button>
+              <button type="button" class="btn btn-sm btn-red" id="btnV147ChatClearAllTop" title="Xóa toàn bộ lịch sử các phiên chat cũ">Xóa lịch sử</button>
             </div>
           </div>
 
@@ -9056,17 +9135,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             </div>
 
             <div class="v102-studio-card v136-q-wrap">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 8px 6px;">
-                <strong style="font-size:14px;">Hàng Đợi Video &amp; Playlist</strong>
-                <div style="display:flex;gap:5px;align-items:center;">
-                  <button type="button" class="btn btn-sm" id="btnToggleHideDoneQueues">👁️ 0 xong</button>
-                  <select id="fltQueueStream" class="select" style="width:auto;font-size:11.5px;padding:3px 6px;">
-                    <option value="ALL">Tất cả</option>
-                    <option value="STREAM_1_AI">Luồng 1</option>
-                    <option value="STREAM_2_ARCHIVE">Luồng 2</option>
-                  </select>
-                  <button type="button" class="btn btn-sm" id="btnRefreshQueue">🔄</button>
-                </div>
+              <div style="display:none;">
+                <button type="button" id="btnToggleHideDoneQueues"></button>
+                <select id="fltQueueStream"><option value="ALL">ALL</option></select>
+                <button type="button" id="btnRefreshQueue"></button>
               </div>
               <div id="v941LiveTransferBox" class="v941-live-dl-box" style="display:none;"></div>
               <div id="v985TopErrorsPanel" class="v985-top-err-panel"></div>
@@ -9500,7 +9572,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V14.6 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V14.7 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -9776,6 +9848,16 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             data-tip-outcome="Hiện rõ [PASS] từng Key để bạn yên tâm chạy xuyên đêm.">Test &amp; Dò Model Sống</button>
         </div>
         <div id="probeResultBox" class="code-diag" style="display:none;"></div>
+        <div id="v147VisualKeyPoolBox" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-strong);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <strong style="font-size:13px;color:#1e3a8a;">Bảng Giám Sát 6 API Key (Theo Từng Gmail — 0 Báo DIE Ảo)</strong>
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="btn btn-sm btn-primary" id="btnV147RefreshKeyVisual">Quét trạng thái</button>
+              <button type="button" class="btn btn-sm btn-green" id="btnV147SaveKeyLabels">Lưu tên Gmail</button>
+            </div>
+          </div>
+          <div id="v147KeyVisualRows" class="v147-key-grid"><div class="muted" style="font-size:12px;">Bấm "Quét trạng thái" hoặc "Test &amp; Dò Model Sống" để xem chính xác từng Key đang LIVE / Chờ 429 / Đang chạy Task nào / DIE thật.</div></div>
+        </div>
       </div>
 
       
@@ -10355,7 +10437,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V14.6 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V14.7 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10402,7 +10484,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V14.6_PRO_2D_KEY_MODEL_MATRIX_30_BUCKETS',
+      BUILD_ID: 'MEDFLOW_V14.7_PRO_EXCLUSIVE_KEY_LEASE_CLEAN_VIDEO_AUTO_SAVE',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -12066,24 +12148,6 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var wrap = document.getElementById('videoQueueTableWrap');
         if (!wrap) return;
         if (st.hideDoneQueues === undefined) st.hideDoneQueues = true;
-        if (!st.hideDoneSubMap) st.hideDoneSubMap = {};
-
-        var qSearch = String(st.queueSearchQ || '').trim().toLowerCase();
-        var allFiltered = (st.videoQueue || []).filter(function (q) {
-          if (st.queueFilter === 'STREAM_1_AI' && String(q.StreamType || '').indexOf('STREAM_1') !== 0) return false;
-          if (st.queueFilter !== 'ALL' && st.queueFilter !== 'STREAM_1_AI' && q.StreamType !== st.queueFilter) return false;
-          var qKind = st.queueKindFilter || 'ALL';
-          if (qKind !== 'ALL') {
-            var isPlRow = String(q.Url || '').indexOf('list=') !== -1 || Number(q.TotalVideos || 0) > 1 || (MOD_01_UTILS.safeJson(q.PlaylistItemsJson, []).length > 1);
-            if (qKind === 'PLAYLIST' && !isPlRow) return false;
-            if (qKind === 'SINGLE' && isPlRow) return false;
-          }
-          if (qSearch) {
-            var hay = (String(q.PlaylistTitle || '') + ' ' + String(q.Url || '')).toLowerCase();
-            if (hay.indexOf(qSearch) === -1) return false;
-          }
-          return true;
-        });
 
         var cardByUid = {}, cardById = {};
         (st.cards || []).forEach(function (c) {
@@ -12103,320 +12167,284 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
 
         var hasCookieErrGlobal = false;
-        var globalRetryableErrs = 0, globalPermErrs = 0;
-        var analyzed = allFiltered.map(function (q) {
+        var flatErrVideos = [];
+        var analyzed = (st.videoQueue || []).filter(function (q) { return q && !q.IsDeleted; }).map(function (q) {
           var qLiveArr = liveByQ[q.QueueUUID] || [];
           var isLiveMatch = Boolean(qLiveArr.length > 0 || (st.pcWorker && st.pcWorker.online && st.pcWorker.isBusy && st.pcWorker.activeQueueUuid && st.pcWorker.activeQueueUuid === q.QueueUUID));
           var plItems = MOD_01_UTILS.safeJson(q.PlaylistItemsJson, []);
-          var doneV = 0, errV = 0, memV = 0, deadV = 0, waitV = 0, runV = 0;
-          var firstErrReason = '';
+          var doneV = 0, errV = 0, memV = 0, waitV = 0, runV = 0;
           if (Array.isArray(plItems) && plItems.length) {
-            plItems.forEach(function (it) {
+            plItems.forEach(function (it, idx0) {
+              if (!it) return;
               var lc = (it.cardUuid && cardById[it.cardUuid]) || (it.id && cardByUid[it.id]) || null;
               var liveInfo = (it.id && liveByVid[String(it.id)]) || null;
               var isD = !liveInfo && ((it.status === 'DONE' || it.status === 'SKIPPED') || (lc && lc.Status === 'COMPLETED'));
               var noteS = String(it.note || '');
-              var isMem = !isD && (it.status === 'MEMBERS_ONLY' || /hội viên|members[- ]only|join this channel/i.test(noteS));
-              var isDead = !isD && !isMem && it.status === 'ERROR' && /private video|video unavailable|has been removed|copyright|terminated|không còn tồn tại/i.test(noteS);
-              if (!isD && /cookie|18\+|sign in to confirm|age-restricted|authentication/i.test(noteS)) hasCookieErrGlobal = true;
-              if (isD) doneV++;
-              else if (liveInfo || it.status === 'DOWNLOADING' || it.status === 'TRANSCRIBING' || it.status === 'AI_RUNNING') runV++;
-              else if (isMem) { memV++; globalPermErrs++; if (!firstErrReason) firstErrReason = 'Chỉ Hội viên'; }
-              else if (isDead) { deadV++; globalPermErrs++; if (!firstErrReason) firstErrReason = 'Link chết / Đã xóa'; }
-              else if (it.status === 'ERROR') {
-                errV++; globalRetryableErrs++;
-                if (!firstErrReason) firstErrReason = /cookie|18\+|age-restricted|authentication/i.test(noteS) ? 'Lỗi Cookie / 18+' : (noteS.slice(0, 60) || 'Lỗi tải');
-              } else waitV++;
+              var isResumeOldNote = /resume thông minh|bỏ qua link chết|đang xếp lịch tải lại/i.test(noteS);
+              var isMem = !isD && !isResumeOldNote && (it.status === 'MEMBERS_ONLY' || /(?:members[- ]only|join this channel|available to this channel'?s members|chỉ dành cho hội viên)/i.test(noteS));
+              var isAgeCookie = !isD && !isMem && /cookie|18\+|sign in to confirm|age-restricted|authentication/i.test(noteS);
+              if (isAgeCookie) hasCookieErrGlobal = true;
+              if (isD) {
+                doneV++;
+              } else if (liveInfo || it.status === 'DOWNLOADING' || it.status === 'TRANSCRIBING' || it.status === 'AI_RUNNING') {
+                runV++;
+              } else if (isMem) {
+                memV++;
+                flatErrVideos.push({ q: q, it: it, ord: idx0 + 1, kind: 'MEMBER', reason: 'Chỉ dành cho Hội viên kênh' });
+              } else if (it.status === 'ERROR') {
+                errV++;
+                var humanWhy = isAgeCookie ? 'Video giới hạn 18+ (cần Cookie)' : (isResumeOldNote ? 'Cần tải lại (bấm RESUME ALL)' : (noteS.slice(0, 95) || 'Lỗi tải tạm thời'));
+                flatErrVideos.push({ q: q, it: it, ord: idx0 + 1, kind: isAgeCookie ? 'COOKIE' : 'ERR', reason: humanWhy });
+              } else {
+                waitV++;
+              }
             });
           } else if (qLiveArr.length) {
             runV = qLiveArr.length;
           }
-          var totalErr = errV + memV + deadV;
+          var totalErr = errV + memV;
           var qst = String(q.Status || '').toUpperCase();
           var bucket = 'PENDING';
           if (isLiveMatch || qst === 'PROCESSING' || runV > 0) bucket = 'ACTIVE';
+          else if (qst === 'DONE' && totalErr === 0) bucket = 'DONE_100';
           else if (qst === 'ERROR' || qst === 'PARTIAL_ERROR' || totalErr > 0) bucket = 'HAS_ERROR';
-          else if (qst === 'DONE') bucket = 'DONE_100';
           return {
             q: q, plItems: Array.isArray(plItems) ? plItems : [],
             isLiveMatch: isLiveMatch, qLiveArr: qLiveArr, bucket: bucket,
-            doneV: doneV, errV: errV, memV: memV, totalErr: totalErr, waitV: waitV, runV: runV,
-            firstErrReason: firstErrReason
+            doneV: doneV, errV: errV, memV: memV, totalErr: totalErr, waitV: waitV, runV: runV
           };
         });
 
-        var cntAct = analyzed.filter(function (a) { return a.bucket === 'ACTIVE'; }).length;
-        var cntErr = analyzed.filter(function (a) { return a.bucket === 'HAS_ERROR'; }).length;
-        var cntPend = analyzed.filter(function (a) { return a.bucket === 'PENDING'; }).length;
-        var cntDone = analyzed.filter(function (a) { return a.bucket === 'DONE_100'; }).length;
-        var cntUnfinished = cntAct + cntErr + cntPend;
+        var waitAiCards = (st.cards || []).filter(function (c) { return c && !c.IsDeleted && (c.Status === 'READY_FOR_AI' || c.Status === 'RETRY_AI'); });
+        var unfinishedBgDocs = Object.keys(window._v115BgTasks || {}).map(function (k) { return window._v115BgTasks[k]; })
+          .filter(function (t) { return t && !t.dismissed && t.status === 'error'; });
 
-        var togBtn = document.getElementById('btnToggleHideDoneQueues');
-        if (togBtn) {
-          togBtn.textContent = st.hideDoneQueues ? ('Hiện ' + cntDone + ' xong') : ('Ẩn ' + cntDone + ' xong');
-          togBtn.className = st.hideDoneQueues ? 'btn btn-sm' : 'btn btn-sm btn-green';
-        }
+        var fifoList = analyzed.filter(function (a) { return a.bucket !== 'DONE_100'; })
+          .sort(function (a, b) {
+            var ra = a.bucket === 'ACTIVE' ? 0 : 1, rb = b.bucket === 'ACTIVE' ? 0 : 1;
+            if (ra !== rb) return ra - rb;
+            return Number(a.q.QueueOrder || 999999) - Number(b.q.QueueOrder || 999999);
+          });
+        var doneList = analyzed.filter(function (a) { return a.bucket === 'DONE_100'; })
+          .sort(function (a, b) { return String(b.q.UpdatedAt || '').localeCompare(String(a.q.UpdatedAt || '')); });
 
-        var sf = st.queueStatusFilter || 'ALL';
-        var toolbarHtml =
-          '<div class="v136-q-toolbar">' +
-            '<div class="v136-q-tabs">' +
-              '<button type="button" class="v136-q-tab ' + (sf === 'ALL' ? 'active' : '') + '" data-qsf="ALL">Chưa xong (' + cntUnfinished + ')</button>' +
-              '<button type="button" class="v136-q-tab ' + (sf === 'ACTIVE' ? 'active' : '') + '" data-qsf="ACTIVE">Đang làm (' + cntAct + ')</button>' +
-              '<button type="button" class="v136-q-tab t-err ' + (sf === 'HAS_ERROR' ? 'active' : '') + '" data-qsf="HAS_ERROR">Bị lỗi (' + cntErr + ')</button>' +
-              '<button type="button" class="v136-q-tab ' + (sf === 'PENDING' ? 'active' : '') + '" data-qsf="PENDING">Chờ lượt (' + cntPend + ')</button>' +
-              '<button type="button" class="v136-q-tab t-done ' + (sf === 'DONE_100' ? 'active' : '') + '" data-qsf="DONE_100">Đã xong (' + cntDone + ')</button>' +
-            '</div>' +
-            '<div class="v136-q-controls">' +
-              '<input type="search" id="inpQueueSearchV944" class="input" value="' + MOD_01_UTILS.esc(st.queueSearchQ || '') + '" placeholder="Tìm playlist / video...">' +
-              '<button type="button" class="btn btn-sm btn-green" id="btnT1ResumeAllVisible">Chạy tiếp</button>' +
-              (hasCookieErrGlobal ? '<button type="button" class="btn btn-sm btn-amber" id="btnV136QuickCookieFix">Cookie</button>' : '') +
-              (cntDone > 0 ? '<button type="button" class="btn btn-sm" id="btnV139ClearDoneQueues" title="Chỉ dọn dòng hàng đợi đã xong 100%, giữ nguyên bài 11 Khối trong Kho">Dọn xong (' + cntDone + ')</button>' : '') +
-              '<button type="button" class="btn btn-sm" id="btnT1CollapseAll">Gọn</button>' +
-            '</div>' +
+        var totalIssues = flatErrVideos.length + waitAiCards.length + unfinishedBgDocs.length;
+
+        var masterBarHtml =
+          '<div class="v147-master-bar">' +
+            '<button type="button" class="v147-resume-all-btn" id="btnV147MasterResumeAll">▶ RESUME ALL' + (totalIssues > 0 ? (' (' + totalIssues + ' cần chạy)') : '') + '</button>' +
+            (hasCookieErrGlobal ? '<button type="button" class="btn btn-sm btn-amber" id="btnV136QuickCookieFix" style="height:36px;font-weight:800;">Cookie</button>' : '') +
+            (doneList.length > 0 ? '<button type="button" class="btn btn-sm" id="btnV139ClearDoneQueues" style="height:36px;font-weight:800;">Dọn xong (' + doneList.length + ')</button>' : '') +
+            '<button type="button" class="btn btn-sm" id="btnV147RefreshTab1" style="height:36px;" title="Cập nhật trạng thái">🔄</button>' +
           '</div>';
 
-        var liveSecHtml = '';
-        if (actVidsList.length > 0 && sf !== 'DONE_100') {
-          var liveRows = actVidsList.map(function (v) {
-            var pct = Math.max(2, Math.min(100, Number(v.pct || 0)));
-            var mbTxt = Number(v.totalMb || 0) > 0
-              ? (Number(v.downloadedMb || 0).toFixed(1) + '/' + Number(v.totalMb || 0).toFixed(1) + ' MB')
-              : (pct + '%');
-            var spdTxt = v.speed ? (' • ' + v.speed) : '';
-            var etaTxt = v.eta ? (' • còn ' + v.eta) : '';
-            var plMatch = (st.videoQueue || []).find(function (x) { return x.QueueUUID === v.queueUuid; });
-            var plLbl = plMatch ? String(plMatch.PlaylistTitle || '').slice(0, 34) : '';
-            return '<div class="v136-live-row">' +
-              '<div class="v136-live-title">#' + (v.orderIdx || '?') + '/' + (v.totalCnt || '?') + ' — ' + MOD_01_UTILS.esc(v.title || 'Đang tải video...') +
-                (plLbl ? (' <span class="muted" style="font-size:11px;font-weight:600;">(' + MOD_01_UTILS.esc(plLbl) + ')</span>') : '') +
-              '</div>' +
-              '<div class="v136-live-meta">' +
-                '<span>' + MOD_01_UTILS.esc(v.phase || 'Đang xử lý') + '</span>' +
-                '<span>' + MOD_01_UTILS.esc(mbTxt + ' (' + pct + '%)' + spdTxt + etaTxt) + '</span>' +
-              '</div>' +
-              '<div class="v136-prog-track"><div class="v136-prog-fill" style="width:' + pct + '%;"></div></div>' +
-            '</div>';
-          }).join('');
-          liveSecHtml =
-            '<div class="v136-sec-hdr">' +
-              '<span>Đang làm ngay bây giờ (' + actVidsList.length + ' video)</span>' +
-              '<span style="font-size:11px;font-weight:700;">Cập nhật trực tiếp</span>' +
-            '</div>' + liveRows;
+        var z1Html = '';
+        if (actVidsList.length > 0) {
+          z1Html = '<div class="v147-zone">' +
+            '<div class="v147-zone-hdr"><span>ĐANG TẢI TRỰC TIẾP (' + actVidsList.length + ' video)</span><span>Live</span></div>' +
+            actVidsList.map(function (v) {
+              var pct = Math.max(2, Math.min(100, Number(v.pct || 0)));
+              var mbTxt = Number(v.totalMb || 0) > 0 ? (Number(v.downloadedMb || 0).toFixed(1) + '/' + Number(v.totalMb || 0).toFixed(1) + ' MB') : (pct + '%');
+              var spTxt = (v.speed ? (' • ' + v.speed) : '') + (v.eta ? (' • còn ' + v.eta) : '');
+              return '<div class="v136-live-row">' +
+                '<div class="v136-live-title">#' + (v.orderIdx || '?') + '/' + (v.totalCnt || '?') + ' — ' + MOD_01_UTILS.esc(v.title || 'Đang tải...') + '</div>' +
+                '<div class="v136-live-meta"><span>' + MOD_01_UTILS.esc(v.phase || 'Đang xử lý') + '</span><span>' + MOD_01_UTILS.esc(mbTxt + ' (' + pct + '%)' + spTxt) + '</span></div>' +
+                '<div class="v136-prog-track"><div class="v136-prog-fill" style="width:' + pct + '%;"></div></div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
         }
 
-        var buildPlaylistRowHtml = function (a) {
+        var z2Html = '';
+        if (totalIssues > 0) {
+          var z2Parts = '';
+          if (flatErrVideos.length) {
+            z2Parts += '<div class="v147-subhdr">Video chưa tải được (' + flatErrVideos.length + ')</div>' +
+              flatErrVideos.map(function (ev) {
+                var it = ev.it, q = ev.q;
+                var origU = it.url || (it.id && /^[A-Za-z0-9_-]{11}$/.test(String(it.id)) ? ('https://www.youtube.com/watch?v=' + it.id) : '');
+                return '<div class="v147-triage-row">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">' +
+                    '<div style="font-size:13px;font-weight:800;line-height:1.3;flex:1;min-width:0;">#' + (ev.ord < 10 ? ('0' + ev.ord) : ev.ord) + ' ' + MOD_01_UTILS.esc(it.title || it.id) +
+                      ' <span class="muted" style="font-weight:600;font-size:11px;">(' + MOD_01_UTILS.esc(String(q.PlaylistTitle || '').slice(0, 26)) + ')</span></div>' +
+                    '<span class="v136-st-badge ' + (ev.kind === 'MEMBER' ? 'b-wait' : 'b-err') + '">' + (ev.kind === 'MEMBER' ? 'Hội viên' : (ev.kind === 'COOKIE' ? 'Cần Cookie' : 'Lỗi tải')) + '</span>' +
+                  '</div>' +
+                  '<div class="muted" style="font-size:11.5px;color:#b91c1c;">' + MOD_01_UTILS.esc(ev.reason) + '</div>' +
+                  '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+                    '<button type="button" class="btn btn-sm btn-green" data-retry-plitem="' + MOD_01_UTILS.esc(q.QueueUUID) + '::' + MOD_01_UTILS.esc(it.id) + '">Tải lại</button>' +
+                    '<button type="button" class="btn btn-sm btn-red" data-cancel-plitem="' + MOD_01_UTILS.esc(q.QueueUUID) + '::' + MOD_01_UTILS.esc(it.id) + '">Bỏ qua</button>' +
+                    (origU ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(origU) + '" target="_blank" rel="noopener">Mở YT ↗</a>') : '') +
+                  '</div>' +
+                '</div>';
+              }).join('');
+          }
+          if (waitAiCards.length) {
+            z2Parts += '<div class="v147-subhdr">Đã tải xong — Chờ AI viết 11 Khối (' + waitAiCards.length + ')</div>' +
+              waitAiCards.slice(0, 10).map(function (c) {
+                return '<div class="v147-triage-row" style="flex-direction:row;align-items:center;justify-content:space-between;">' +
+                  '<div style="font-size:12.5px;font-weight:700;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + MOD_01_UTILS.esc(c.Title || 'Bài chờ AI') + '</div>' +
+                  '<button type="button" class="btn btn-sm btn-purple" data-v147-run-card-ai="' + MOD_01_UTILS.esc(c.CardUUID) + '" style="flex-shrink:0;">Chạy AI</button>' +
+                '</div>';
+              }).join('') + (waitAiCards.length > 10 ? ('<div class="muted" style="padding:5px 10px;font-size:11.5px;">+ còn ' + (waitAiCards.length - 10) + ' bài chờ AI khác (bấm RESUME ALL để chạy lần lượt).</div>') : '');
+          }
+          if (unfinishedBgDocs.length) {
+            z2Parts += '<div class="v147-subhdr">Tài liệu PDF / Viết Chủ Đề đang dở (' + unfinishedBgDocs.length + ')</div>' +
+              unfinishedBgDocs.map(function (t) {
+                return '<div class="v147-triage-row" style="flex-direction:row;align-items:center;justify-content:space-between;gap:8px;">' +
+                  '<div style="min-width:0;flex:1;">' +
+                    '<div style="font-size:12.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + MOD_01_UTILS.esc(t.title) + ' (' + Math.round(t.pct || 0) + '%)</div>' +
+                    '<div class="muted" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + MOD_01_UTILS.esc(t.stepText || 'Đang chờ làm tiếp') + '</div>' +
+                  '</div>' +
+                  '<button type="button" class="btn btn-sm btn-green" data-v147-resume-bg="' + MOD_01_UTILS.esc(t.id) + '" style="flex-shrink:0;">Làm tiếp</button>' +
+                '</div>';
+              }).join('');
+          }
+          z2Html = '<div class="v147-zone">' +
+            '<div class="v147-zone-hdr z-err"><span>CẦN XỬ LÝ / BỊ LỖI (' + totalIssues + ')</span><span>Bấm RESUME ALL để chạy hết</span></div>' +
+            z2Parts +
+          '</div>';
+        }
+
+        var buildFifoCardHtml = function (a, fifoIdx, isDoneZone) {
           var q = a.q;
-          var isS2 = q.StreamType === 'STREAM_2_ARCHIVE';
           var totalPl = a.plItems.length;
-          var avgLivePct = 0;
-          if (a.qLiveArr.length) {
-            var sumP = 0;
-            a.qLiveArr.forEach(function (lv) { sumP += Number(lv.pct || 0); });
-            avgLivePct = Math.round(sumP / a.qLiveArr.length);
-          }
-          var pct = a.bucket === 'DONE_100'
-            ? 100
-            : (totalPl > 0
-                ? Math.max(4, Math.min(99, Math.round(((a.doneV + (a.qLiveArr.length * (avgLivePct / 100))) / totalPl) * 100)))
-                : (a.isLiveMatch ? Math.max(10, avgLivePct) : Number(q.ProgressPercent || (a.bucket === 'ACTIVE' ? 20 : 5))));
-
-          var rowCls = a.bucket === 'ACTIVE' ? ' st-live' : (a.bucket === 'HAS_ERROR' ? ' st-err' : '');
-          var fillCls = a.bucket === 'DONE_100' ? ' is-done' : (a.bucket === 'HAS_ERROR' ? ' is-err' : (a.bucket === 'PENDING' ? ' is-wait' : ''));
-          var stBadge = a.bucket === 'ACTIVE'
-            ? '<span class="v136-st-badge b-live">Đang làm (' + pct + '%)</span>'
-            : (a.bucket === 'HAS_ERROR'
-                ? '<span class="v136-st-badge b-err">Bị lỗi (' + (a.totalErr || 1) + ')</span>'
-                : (a.bucket === 'PENDING'
-                    ? '<span class="v136-st-badge b-wait">Chờ lượt</span>'
-                    : '<span class="v136-st-badge b-done">Xong 100%</span>'));
-
-          var countParts = [];
-          if (totalPl > 0) {
-            countParts.push('Xong ' + a.doneV + '/' + totalPl);
-            if (a.runV > 0) countParts.push('Đang làm ' + a.runV);
-            if (a.totalErr > 0) countParts.push('Lỗi ' + a.totalErr + (a.firstErrReason ? (' — ' + a.firstErrReason) : ''));
-            if (a.waitV > 0) countParts.push('Chờ ' + a.waitV);
-          } else {
-            countParts.push(String(q.CurrentStep || (a.bucket === 'DONE_100' ? 'Đã hoàn tất' : 'Chờ xử lý')));
-          }
-
+          var pct = isDoneZone ? 100 : (totalPl > 0 ? Math.max(4, Math.min(99, Math.round((a.doneV / totalPl) * 100))) : Number(q.ProgressPercent || 5));
+          var fillCls = isDoneZone ? ' is-done' : (a.totalErr > 0 ? ' is-err' : (a.bucket === 'ACTIVE' ? '' : ' is-wait'));
           var isExp = Boolean(st.expandedQueues[q.QueueUUID]);
-          var hideDoneSub = st.hideDoneSubMap[q.QueueUUID] !== false;
-          var subFlt = st.queueSubFilters[q.QueueUUID] || (a.totalErr > 0 ? 'UNFINISHED' : (a.bucket === 'DONE_100' ? 'ALL' : 'UNFINISHED'));
 
           var subHtml = '';
           if (totalPl > 0 && isExp) {
-            var visItems = [];
-            var ghostCnt = 0;
+            var pendRows = [], doneRows = [];
             a.plItems.forEach(function (it, vIdx) {
               var lc = (it.cardUuid && cardById[it.cardUuid]) || (it.id && cardByUid[it.id]) || null;
               var liveInfo = (it.id && liveByVid[String(it.id)]) || null;
-              var isNoSpeech = /không lời thoại|khong loi thoai|đã hủy bỏ qua/i.test(String(it.note || ''));
-              var isGhost = !liveInfo && !isNoSpeech && (it.status === 'DONE' || it.status === 'SKIPPED') && !lc && !isS2;
-              if (isGhost) ghostCnt++;
-              var isD = !liveInfo && !isGhost && ((it.status === 'DONE' || it.status === 'SKIPPED') || (lc && lc.Status === 'COMPLETED'));
-              var isMem = !isD && !isGhost && (it.status === 'MEMBERS_ONLY' || /hội viên|members[- ]only|join this channel/i.test(String(it.note || '')));
-              var isErr = !isD && !isGhost && (it.status === 'ERROR' || isMem);
-              var isActNow = Boolean(liveInfo || it.status === 'DOWNLOADING' || it.status === 'TRANSCRIBING' || it.status === 'AI_RUNNING');
-
-              if (subFlt === 'UNFINISHED' && isD) return;
-              if (subFlt === 'ERR' && !isErr && !isGhost) return;
-              if (subFlt === 'DONE' && !isD) return;
-              if (subFlt === 'ALL' && hideDoneSub && isD) return;
-
-              var prioRank = isActNow ? 0 : ((isErr || isGhost) ? 1 : (!isD ? 2 : 3));
-              visItems.push({ it: it, vIdx: vIdx, lc: lc, liveInfo: liveInfo, isD: isD, isNoSpeech: isNoSpeech, isGhost: isGhost, isMem: isMem, isErr: isErr, isActNow: isActNow, prioRank: prioRank });
-            });
-            visItems.sort(function (x, y) { return (x.prioRank !== y.prioRank) ? (x.prioRank - y.prioRank) : (x.vIdx - y.vIdx); });
-
-            var subRows = visItems.length ? visItems.map(function (o) {
-              var it = o.it, vIdx = o.vIdx, liveCard = o.lc, lv = o.liveInfo;
-              var cUid = (liveCard && liveCard.CardUUID) || '';
-              var origUrl = (liveCard && liveCard.SourceUrl) || it.url || (it.id && /^[A-Za-z0-9_-]{11}$/.test(String(it.id)) ? ('https://www.youtube.com/watch?v=' + it.id) : '');
+              var isD = !liveInfo && ((it.status === 'DONE' || it.status === 'SKIPPED') || (lc && lc.Status === 'COMPLETED'));
+              var cUid = (lc && lc.CardUUID) || '';
               var ordTxt = '#' + (vIdx + 1 < 10 ? ('0' + (vIdx + 1)) : (vIdx + 1));
-
-              var stTag = o.isD
-                ? '<span class="v136-st-badge b-done">Đã xong</span>'
-                : (o.isActNow
-                    ? '<span class="v136-st-badge b-live">Đang làm</span>'
-                    : (o.isErr
-                        ? '<span class="v136-st-badge b-err">' + (o.isMem ? 'Hội viên' : 'Bị lỗi') + '</span>'
-                        : (o.isGhost ? '<span class="v136-st-badge b-wait">Thiếu Kho</span>' : '<span class="v136-st-badge b-wait">Chờ tải</span>')));
-
-              var progHtml = '';
-              if (lv) {
-                var pV = Math.max(3, Math.min(100, Number(lv.pct || 5)));
-                var mbP = Number(lv.totalMb || 0) > 0 ? (Number(lv.downloadedMb || 0).toFixed(1) + '/' + Number(lv.totalMb || 0).toFixed(1) + ' MB') : (pV + '%');
-                var spP = (lv.speed ? (' • ' + lv.speed) : '') + (lv.eta ? (' • còn ' + lv.eta) : '');
-                progHtml =
-                  '<div class="v136-live-meta" style="margin:2px 0;">' +
-                    '<span>' + MOD_01_UTILS.esc(lv.phase || 'Đang tải') + '</span>' +
-                    '<span>' + MOD_01_UTILS.esc(mbP + ' (' + pV + '%)' + spP) + '</span>' +
-                  '</div>' +
-                  '<div class="v136-prog-track"><div class="v136-prog-fill" style="width:' + pV + '%;"></div></div>';
-              } else if (o.isActNow) {
-                var wTxt = it.status === 'AI_RUNNING' ? 'AI đang tạo 11 Khối...' : (it.status === 'TRANSCRIBING' ? 'Đang bóc băng Whisper...' : 'Worker đang kết nối tải...');
-                var wPct = it.status === 'AI_RUNNING' ? 78 : (it.status === 'TRANSCRIBING' ? 52 : 24);
-                progHtml =
-                  '<div class="v136-live-meta" style="margin:2px 0;"><span>' + wTxt + '</span><span>' + wPct + '%</span></div>' +
-                  '<div class="v136-prog-track"><div class="v136-prog-fill" style="width:' + wPct + '%;"></div></div>';
-              }
-
-              var errHtml = (o.isErr && it.note)
-                ? ('<div class="v136-sub-err">Lý do: ' + MOD_01_UTILS.esc(String(it.note).slice(0, 180)) + '</div>')
-                : '';
-
-              return '<div class="v136-sub-row">' +
-                '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;">' +
-                  '<div style="font-size:13px;font-weight:700;line-height:1.35;flex:1;min-width:0;word-break:break-word;">' +
-                    '<span class="muted" style="font-weight:800;margin-right:4px;">' + ordTxt + '</span>' + MOD_01_UTILS.esc(it.title || it.id) +
-                  '</div>' +
-                  stTag +
+              var rowHtml = '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12.5px;">' +
+                '<div style="min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
+                  '<span class="muted" style="font-weight:800;margin-right:4px;">' + ordTxt + '</span>' + MOD_01_UTILS.esc(it.title || it.id) +
                 '</div>' +
-                progHtml +
-                errHtml +
-                '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
-                  (cUid ? ('<button type="button" class="btn btn-primary btn-sm" data-open-plcard="' + MOD_01_UTILS.esc(cUid) + '">Đọc 11 Khối</button>') : '') +
-                  (!o.isD && !o.isGhost && !lv ? ('<button type="button" class="btn btn-green btn-sm" data-retry-plitem="' + MOD_01_UTILS.esc(q.QueueUUID) + '::' + MOD_01_UTILS.esc(it.id) + '">Tải lại</button><button type="button" class="btn btn-red btn-sm" data-cancel-plitem="' + MOD_01_UTILS.esc(q.QueueUUID) + '::' + MOD_01_UTILS.esc(it.id) + '">Bỏ qua</button>') : '') +
-                  (o.isGhost ? ('<button type="button" class="btn btn-amber btn-sm" data-repair-ghostq="' + MOD_01_UTILS.esc(q.QueueUUID) + '">Nạp bù Kho</button>') : '') +
-                  (origUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(origUrl) + '" target="_blank" rel="noopener">Link gốc</a>') : '') +
-                  (cUid ? ('<button type="button" class="btn btn-sm" data-open-pldrive="' + MOD_01_UTILS.esc(cUid) + '">Drive</button>') : '') +
+                '<div style="display:flex;gap:4px;flex-shrink:0;">' +
+                  (cUid ? ('<button type="button" class="btn btn-sm btn-primary" data-open-plcard="' + MOD_01_UTILS.esc(cUid) + '" style="padding:2px 7px;font-size:11px;">Đọc</button>') : '') +
+                  (!isD && !liveInfo ? ('<button type="button" class="btn btn-sm btn-green" data-retry-plitem="' + MOD_01_UTILS.esc(q.QueueUUID) + '::' + MOD_01_UTILS.esc(it.id) + '" style="padding:2px 7px;font-size:11px;">Tải</button>') : '') +
                 '</div>' +
               '</div>';
-            }).join('') : '<div class="muted" style="padding:8px 0;font-size:12px;">Không có video nào trong mục lọc này.</div>';
-
-            subHtml =
-              '<div class="v136-sub-wrap">' +
-                '<div class="v136-q-tabs" style="margin-bottom:6px;">' +
-                  '<button type="button" class="v136-q-tab ' + (subFlt === 'UNFINISHED' ? 'active' : '') + '" data-plsf="' + MOD_01_UTILS.esc(q.QueueUUID) + '::UNFINISHED">Chưa xong (' + (a.runV + a.totalErr + a.waitV) + ')</button>' +
-                  '<button type="button" class="v136-q-tab t-err ' + (subFlt === 'ERR' ? 'active' : '') + '" data-plsf="' + MOD_01_UTILS.esc(q.QueueUUID) + '::ERR">Bị lỗi (' + a.totalErr + ')</button>' +
-                  '<button type="button" class="v136-q-tab t-done ' + (subFlt === 'DONE' ? 'active' : '') + '" data-plsf="' + MOD_01_UTILS.esc(q.QueueUUID) + '::DONE">Đã xong (' + a.doneV + ')</button>' +
-                  '<button type="button" class="v136-q-tab ' + (subFlt === 'ALL' ? 'active' : '') + '" data-plsf="' + MOD_01_UTILS.esc(q.QueueUUID) + '::ALL">Tất cả (' + totalPl + ')</button>' +
-                '</div>' +
-                (ghostCnt > 0 ? ('<div style="margin-bottom:6px;"><button type="button" class="btn btn-amber btn-sm" data-repair-ghostq="' + MOD_01_UTILS.esc(q.QueueUUID) + '">Nạp bù ngay ' + ghostCnt + ' video thiếu vào Kho</button></div>') : '') +
-                subRows +
-              '</div>';
+              if (isD) doneRows.push(rowHtml);
+              else pendRows.push(rowHtml);
+            });
+            subHtml = '<div style="margin-top:7px;padding-top:5px;border-top:1px dashed var(--border-strong);">' +
+              (pendRows.length ? pendRows.join('') : '') +
+              (doneRows.length ? ('<details style="margin-top:5px;"><summary style="font-size:11.5px;font-weight:800;color:#059669;cursor:pointer;">Đã xong ' + doneRows.length + ' video ▾</summary>' + doneRows.join('') + '</details>') : '') +
+            '</div>';
           }
 
-          return '<div class="v136-pl-row' + rowCls + '" data-plcard-qid="' + MOD_01_UTILS.esc(q.QueueUUID) + '">' +
-            '<div class="v136-pl-head-line">' +
-              '<div class="v136-pl-title">' + MOD_01_UTILS.esc(q.PlaylistTitle || q.Url) + '</div>' +
-              stBadge +
-            '</div>' +
-            '<div class="v136-pl-counts">' +
-              '<span>' + MOD_01_UTILS.esc(countParts.join(' • ')) + '</span>' +
-              '<strong>' + pct + '%</strong>' +
+          var countTxt = totalPl > 0
+            ? ('Xong ' + a.doneV + '/' + totalPl + (a.waitV > 0 ? (' • Chờ ' + a.waitV) : '') + (a.totalErr > 0 ? (' • Lỗi ' + a.totalErr) : ''))
+            : (isDoneZone ? 'Hoàn tất 100%' : 'Đang chờ tải theo thứ tự');
+
+          return '<div class="v147-fifo-row" data-plcard-qid="' + MOD_01_UTILS.esc(q.QueueUUID) + '">' +
+            '<div class="v147-fifo-top">' +
+              '<div style="display:flex;align-items:flex-start;gap:7px;min-width:0;flex:1;">' +
+                (!isDoneZone ? ('<span class="v147-fifo-num">#' + (fifoIdx + 1) + '</span>') : '') +
+                '<div style="min-width:0;flex:1;">' +
+                  '<div style="font-size:13.5px;font-weight:800;line-height:1.3;word-break:break-word;">' + MOD_01_UTILS.esc(q.PlaylistTitle || q.Url) + '</div>' +
+                  '<div class="muted" style="font-size:11.5px;margin-top:2px;">' + MOD_01_UTILS.esc(countTxt) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<strong style="font-size:12.5px;flex-shrink:0;">' + pct + '%</strong>' +
             '</div>' +
             '<div class="v136-prog-track"><div class="v136-prog-fill' + fillCls + '" style="width:' + pct + '%;"></div></div>' +
-            '<div class="v136-pl-acts">' +
-              (totalPl > 0 ? ('<button type="button" class="btn btn-sm ' + (isExp ? 'btn-primary' : '') + '" data-toggle-pl="' + MOD_01_UTILS.esc(q.QueueUUID) + '">' + (isExp ? 'Thu gọn' : ('Xem chi tiết (' + totalPl + ')')) + '</button>') : '') +
-              (q.ResultCardUUID ? ('<button type="button" class="btn btn-primary btn-sm" data-open-plcard="' + MOD_01_UTILS.esc(q.ResultCardUUID) + '">Đọc 11 Khối</button>') : '') +
-              (a.bucket !== 'DONE_100' ? ('<button type="button" class="btn btn-green btn-sm" data-retryq="' + MOD_01_UTILS.esc(q.QueueUUID) + '">Resume</button>') : '') +
-              '<button type="button" class="btn btn-red btn-sm" data-delq="' + MOD_01_UTILS.esc(q.QueueUUID) + '">Hủy</button>' +
+            '<div class="v147-fifo-acts">' +
+              (totalPl > 0 ? ('<button type="button" class="btn btn-sm ' + (isExp ? 'btn-primary' : '') + '" data-toggle-pl="' + MOD_01_UTILS.esc(q.QueueUUID) + '">' + (isExp ? 'Thu gọn' : ('Xem (' + totalPl + ')')) + '</button>') : '') +
+              (q.ResultCardUUID ? ('<button type="button" class="btn btn-sm btn-primary" data-open-plcard="' + MOD_01_UTILS.esc(q.ResultCardUUID) + '">Đọc bài</button>') : '') +
+              (!isDoneZone && fifoIdx > 0 ? ('<button type="button" class="btn btn-sm btn-amber" data-retryq="' + MOD_01_UTILS.esc(q.QueueUUID) + '" title="Đưa danh sách này lên vị trí #1 để Worker tải trước">Ưu tiên #1</button>') : '') +
+              '<button type="button" class="btn btn-sm btn-red" data-delq="' + MOD_01_UTILS.esc(q.QueueUUID) + '">Xóa</button>' +
             '</div>' +
             subHtml +
           '</div>';
         };
 
-        var rankOf = function (b) { return b === 'ACTIVE' ? 0 : (b === 'HAS_ERROR' ? 1 : (b === 'PENDING' ? 2 : 3)); };
-        var unfinishedList = analyzed.filter(function (a) {
-          if (sf === 'ALL') return a.bucket !== 'DONE_100';
-          if (sf === 'DONE_100') return false;
-          return a.bucket === sf;
-        }).sort(function (a, b) {
-          var ra = rankOf(a.bucket), rb = rankOf(b.bucket);
-          if (ra !== rb) return ra - rb;
-          return Number(a.q.QueueOrder || 999999) - Number(b.q.QueueOrder || 999999);
-        });
-        var doneList = analyzed.filter(function (a) { return a.bucket === 'DONE_100'; })
-          .sort(function (a, b) { return String(b.q.UpdatedAt || '').localeCompare(String(a.q.UpdatedAt || '')); });
+        var z3Html = '<div class="v147-zone">' +
+          '<div class="v147-zone-hdr z-fifo"><span>HÀNG ĐỢI FIFO — VÀO TRƯỚC CHẠY TRƯỚC (' + fifoList.length + ')</span><span>Tự chạy 24/7</span></div>' +
+          (fifoList.length
+            ? fifoList.map(function (a, i) { return buildFifoCardHtml(a, i, false); }).join('')
+            : '<div class="muted" style="padding:14px 10px;text-align:center;font-size:13px;">Hàng đợi đang trống — dán link Playlist/Video ở trên để thêm mới.</div>') +
+        '</div>';
 
-        var errSplitHtml = (globalRetryableErrs > 0 || globalPermErrs > 0) && (sf === 'ALL' || sf === 'HAS_ERROR')
-          ? ('<div class="v139-err-split-strip">' +
-              (globalRetryableErrs > 0 ? ('<span class="pill pill-red" style="font-weight:800;">Cookie/Tạm (tải lại được): ' + globalRetryableErrs + '</span>') : '') +
-              (globalPermErrs > 0 ? ('<span class="pill pill-purple" style="font-weight:800;">Hội viên / Link chết (tự bỏ qua khi chạy tiếp): ' + globalPermErrs + '</span>') : '') +
-            '</div>')
-          : '';
-        var bodyHtml = errSplitHtml;
-        if (sf !== 'DONE_100') {
-          if (unfinishedList.length) {
-            bodyHtml += '<div class="v136-sec-hdr' + (sf === 'HAS_ERROR' ? ' is-err' : '') + '">' +
-              '<span>' + (sf === 'HAS_ERROR' ? 'Danh sách đang bị lỗi' : (sf === 'ACTIVE' ? 'Playlist đang làm' : (sf === 'PENDING' ? 'Playlist chờ lượt' : 'Playlist & Video chưa xong'))) + ' (' + unfinishedList.length + ')</span>' +
-              '<span>Ưu tiên lỗi &amp; đang làm lên đầu</span>' +
-            '</div>' + unfinishedList.map(buildPlaylistRowHtml).join('');
-          } else {
-            bodyHtml += '<div style="padding:14px 8px;text-align:center;color:var(--text-sub);font-size:13px;border-bottom:1px solid var(--border);">Không còn video/playlist nào chưa xong trong mục này.</div>';
-          }
-        }
-
-        if (cntDone > 0 && (sf === 'ALL' || sf === 'DONE_100')) {
-          var showDoneNow = (sf === 'DONE_100') || !st.hideDoneQueues;
-          bodyHtml +=
-            '<div class="v136-sec-hdr is-done" id="btnV136ToggleDoneSection">' +
-              '<span>Đã xong 100% (' + cntDone + ' playlist/video)</span>' +
-              '<span>' + (showDoneNow ? 'Bấm để Ẩn' : 'Bấm để Hiện') + '</span>' +
+        var z4Html = '';
+        if (doneList.length > 0) {
+          var showDone = !st.hideDoneQueues;
+          z4Html = '<div class="v147-zone" style="border-bottom:none;">' +
+            '<div class="v147-zone-hdr z-done" id="btnV136ToggleDoneSection">' +
+              '<span>ĐÃ XONG 100% (' + doneList.length + ' playlist/video)</span>' +
+              '<span>' + (showDone ? 'Ẩn bớt ▴' : 'Bấm xem ▾') + '</span>' +
             '</div>' +
-            (showDoneNow ? doneList.map(buildPlaylistRowHtml).join('') : '');
+            (showDone ? doneList.map(function (a, i) { return buildFifoCardHtml(a, i, true); }).join('') : '') +
+          '</div>';
         }
 
-        wrap.innerHTML = toolbarHtml + liveSecHtml + bodyHtml;
+        wrap.innerHTML = masterBarHtml + z1Html + z2Html + z3Html + z4Html;
         bindTab1QueueFilterEvents(wrap);
 
-        var bTogDone = document.getElementById('btnV136ToggleDoneSection');
-        if (bTogDone && sf !== 'DONE_100') {
-          bTogDone.onclick = function () {
-            st.hideDoneQueues = !st.hideDoneQueues;
-            renderTab1Queue();
+        var bMasterRes = document.getElementById('btnV147MasterResumeAll');
+        if (bMasterRes) {
+          bMasterRes.onclick = function () {
+            var btn = this;
+            btn.disabled = true; btn.textContent = 'Đang kích hoạt toàn bộ...';
+            var p1 = MOD_03_STORAGE.callGas({ action: 'auditAndResumeAll', forceResume: true }, 60000).catch(function () {});
+            var p2 = waitAiCards.length ? MOD_03_STORAGE.callGas({ action: 'runAutoAiBatchNow', maxCards: 6 }, 60000).catch(function () {}) : Promise.resolve();
+            unfinishedBgDocs.forEach(function (t, idxD) {
+              if (t && typeof t.retryFn === 'function') {
+                setTimeout(function () { try { t.retryFn(); } catch (eR) {} }, idxD * 1500);
+              }
+            });
+            Promise.all([p1, p2]).then(function () {
+              MOD_01_UTILS.toast('Đã kích hoạt RESUME ALL cho toàn bộ Video lỗi, Bài chờ AI và Tài liệu đang dở!', 'ok');
+              return MOD_03_STORAGE.syncAllWithSheets().then(reloadAll);
+            }).catch(function (e) {
+              MOD_01_UTILS.toast(humanizeErrorV137(e), 'err');
+            }).then(function () {
+              btn.disabled = false; btn.textContent = '▶ RESUME ALL';
+            });
           };
         }
-        var bCkFix = document.getElementById('btnV136QuickCookieFix');
-        if (bCkFix) bCkFix.onclick = function () {
-          if (typeof openAdminCookieVaultModal === 'function') openAdminCookieVaultModal();
+
+        var bRef1 = document.getElementById('btnV147RefreshTab1');
+        if (bRef1) bRef1.onclick = function () {
+          var b = this; b.disabled = true;
+          MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {}).then(function () { b.disabled = false; });
         };
+
+        Array.prototype.forEach.call(wrap.querySelectorAll('[data-v147-run-card-ai]'), function (btn) {
+          btn.onclick = function () {
+            var cid = this.getAttribute('data-v147-run-card-ai');
+            this.disabled = true; this.textContent = 'Đang chạy...';
+            MOD_03_STORAGE.callGas({ action: 'runAutoAiForSingleCard', cardUuid: cid }, 85000).then(function (r) {
+              MOD_01_UTILS.toast((r && r.ok) ? 'Đã tạo xong 11 Khối cho bài này!' : ((r && r.error) || 'AI tạm bận, thử lại.'), (r && r.ok) ? 'ok' : 'warn');
+              return MOD_03_STORAGE.syncAllWithSheets().then(reloadAll);
+            }).catch(function (e) { MOD_01_UTILS.toast(humanizeErrorV137(e), 'err'); reloadAll(); });
+          };
+        });
+
+        Array.prototype.forEach.call(wrap.querySelectorAll('[data-v147-resume-bg]'), function (btn) {
+          btn.onclick = function () {
+            var tid = this.getAttribute('data-v147-resume-bg');
+            var t = window._v115BgTasks && window._v115BgTasks[tid];
+            if (t && typeof t.retryFn === 'function') {
+              this.disabled = true; this.textContent = 'Đang chạy...';
+              t.retryFn();
+            }
+          };
+        });
+
+        var bTogDone = document.getElementById('btnV136ToggleDoneSection');
+        if (bTogDone) bTogDone.onclick = function () { st.hideDoneQueues = !st.hideDoneQueues; renderTab1Queue(); };
+        var bCkFix = document.getElementById('btnV136QuickCookieFix');
+        if (bCkFix) bCkFix.onclick = function () { if (typeof openAdminCookieVaultModal === 'function') openAdminCookieVaultModal(); };
         var bClrDone = document.getElementById('btnV139ClearDoneQueues');
         if (bClrDone) bClrDone.onclick = function () {
-          if (!confirm('Dọn ' + cntDone + ' playlist/video đã xong 100% khỏi bảng Hàng Đợi?\n\nLưu ý: Chỉ xóa dòng khỏi danh sách chờ tải, TOÀN BỘ bài 11 Khối trong Tủ Hồ Sơ và Google Drive vẫn được giữ nguyên 100%.')) return;
+          if (!confirm('Dọn ' + doneList.length + ' playlist/video đã xong 100% khỏi bảng Hàng Đợi?\n(Toàn bộ bài 11 Khối trong Tủ Hồ Sơ & Google Drive vẫn giữ nguyên 100%.)')) return;
           var btn = this; btn.disabled = true; btn.textContent = 'Đang dọn...';
           var doneQs = doneList.map(function (a) { return a.q; });
           Promise.all(doneQs.map(function (qItem) {
@@ -12425,10 +12453,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           })).then(function () {
             return MOD_03_STORAGE.callGas({ action: 'clearDoneVideoQueues' }, 30000);
           }).then(function (r) {
-            MOD_01_UTILS.toast((r && r.message) || ('Đã dọn ' + doneQs.length + ' mục hoàn tất khỏi hàng đợi.'), 'ok');
+            MOD_01_UTILS.toast((r && r.message) || ('Đã dọn ' + doneQs.length + ' mục hoàn tất.'), 'ok');
             return reloadAll();
           }).catch(function (e) {
-            btn.disabled = false; btn.textContent = 'Dọn xong (' + cntDone + ')';
+            btn.disabled = false; btn.textContent = 'Dọn xong (' + doneList.length + ')';
             MOD_01_UTILS.toast(humanizeErrorV137(e), 'err');
           });
         };
@@ -27801,6 +27829,53 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (v8St.activeSysTab === 'users') loadAndRenderAdminUsersUI();
         if (v8St.activeSysTab === 'backup') renderBackupStatsUI();
         if (v8St.activeSysTab === 'radar') renderMissionControlRadar();
+        if (v8St.activeSysTab === 'keys' && typeof loadAndRenderVisualKeyPoolV147 === 'function') loadAndRenderVisualKeyPoolV147();
+      }
+
+      function renderVisualKeyRowsV147(rows) {
+        var host = document.getElementById('v147KeyVisualRows');
+        if (!host) return;
+        if (!Array.isArray(rows) || !rows.length) {
+          host.innerHTML = '<div class="muted" style="font-size:12px;">Chưa có API Key nào trên máy chủ. Dán 6 Key của 6 Gmail ở trên rồi bấm Lưu Dàn Key.</div>';
+          return;
+        }
+        host.innerHTML = rows.map(function (r) {
+          var st = String(r.visualState || 'LIVE');
+          var rowCls = st === 'DIE' ? 'st-die' : (st === 'LEASING' ? 'st-lease' : ((st === 'COOLDOWN' || st === 'BUSY_429') ? 'st-cd' : 'st-live'));
+          var badge = st === 'DIE'
+            ? '<span class="pill pill-red" style="font-weight:900;">🔴 DIE THẬT</span>'
+            : (st === 'LEASING'
+                ? '<span class="pill pill-blue" style="font-weight:900;">🔵 Đang chạy: ' + MOD_01_UTILS.esc(r.leaseTask || 'AI') + '</span>'
+                : ((st === 'COOLDOWN' || st === 'BUSY_429')
+                    ? '<span class="pill pill-amber" style="font-weight:900;">🟡 Chạm trần 429 (không DIE)</span>'
+                    : '<span class="pill pill-green" style="font-weight:900;">🟢 LIVE</span>'));
+          var mPills = Array.isArray(r.modelStates)
+            ? r.modelStates.map(function (ms) {
+                var shortM = String(ms.model || '').replace('gemini-', '').replace('-preview', '');
+                return ms.cooldownSec > 0
+                  ? ('<span class="pill pill-amber" style="font-size:10px;padding:1px 5px;">' + MOD_01_UTILS.esc(shortM) + ': nghỉ ' + ms.cooldownSec + 's</span>')
+                  : ('<span class="pill pill-green" style="font-size:10px;padding:1px 5px;">' + MOD_01_UTILS.esc(shortM) + ' ✓</span>');
+              }).join('')
+            : (r.bestModel ? ('<span class="pill pill-green" style="font-size:10.5px;">' + MOD_01_UTILS.esc(r.bestModel) + ' (' + (r.ms || 0) + 'ms)</span>') : '');
+          return '<div class="v147-key-row ' + rowCls + '">' +
+            '<div class="v147-key-top">' +
+              '<span class="v147-fifo-num">#' + r.index + '</span>' +
+              '<input type="text" class="input v147-key-lbl-inp" data-v147-klabel="' + (r.index - 1) + '" value="' + MOD_01_UTILS.esc(r.label || ('Gmail #' + r.index)) + '" placeholder="Ghi chú Gmail #' + r.index + '...">' +
+              '<code style="font-size:11px;color:var(--text-sub);">' + MOD_01_UTILS.esc(r.keyMask || '') + '</code>' +
+              badge +
+            '</div>' +
+            '<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">' + mPills + '</div>' +
+            (r.lastMsg || r.detail ? ('<div class="muted" style="font-size:11px;">' + MOD_01_UTILS.esc(r.detail || r.lastMsg) + '</div>') : '') +
+          '</div>';
+        }).join('');
+      }
+
+      function loadAndRenderVisualKeyPoolV147() {
+        var host = document.getElementById('v147KeyVisualRows');
+        if (host) host.innerHTML = '<div class="muted" style="font-size:12px;">Đang đọc trạng thái trực tiếp từ máy chủ...</div>';
+        MOD_03_STORAGE.callGas({ action: 'adminGetKeyPoolVisual' }, 20000).then(function (r) {
+          if (r && r.ok) renderVisualKeyRowsV147(r.rows || []);
+        }).catch(function () {});
       }
 
       function updateAdminIncidentBadges(openCnt) {
@@ -29345,7 +29420,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V14.6 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V14.7 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -31893,6 +31968,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           renderChatSessionsList();
           renderChatMessages();
         };
+        var clearAllChatHistFnV147 = function () {
+          if (!confirm('Xóa toàn bộ lịch sử các phiên Chat AI cũ trên tài khoản này?\n(Các bài đã lưu lên Google Drive vẫn giữ nguyên an toàn.)')) return;
+          chatSt.sessions = [{ id: 'cs_' + Date.now(), title: 'Hội chẩn lâm sàng mới', updatedAt: Date.now(), messages: [] }];
+          chatSt.activeId = chatSt.sessions[0].id;
+          saveChatState();
+          renderChatSessionsList();
+          renderChatMessages();
+          MOD_01_UTILS.toast('Đã xóa sạch toàn bộ lịch sử chat cũ.', 'ok');
+        };
+        var bClrAllH1 = document.getElementById('btnV147ClearAllChatHist');
+        var bClrAllH2 = document.getElementById('btnV147ChatClearAllTop');
+        if (bClrAllH1) bClrAllH1.onclick = clearAllChatHistFnV147;
+        if (bClrAllH2) bClrAllH2.onclick = clearAllChatHistFnV147;
         var bTopDrvHub = document.getElementById('btnOpenUnifiedDriveHubTop');
         if (bTopDrvHub) bTopDrvHub.onclick = function () { openUnifiedDriveHubModalV951(false); };
         var bTopVmap = document.getElementById('btnOpenVisualMapTopBarV962');
@@ -32153,8 +32241,21 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             box.textContent = txtOut;
             if (rep && rep.model) document.getElementById('inpModelName').value = rep.model;
             MOD_03_STORAGE.callGas({ action: 'listVerifiedGeminiModels', keys: getActiveClientApiKeysList() }).then(function (vm) { if (vm && vm.ok && vm.models && vm.models.length) { MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.VERIFIED_MODELS, JSON.stringify(vm.models)); var exM = document.getElementById('selExamModel'); if (exM) exM.innerHTML = buildVerifiedModelOptionsHtml(''); renderTab3Vault(); } }).catch(function () {});
-            MOD_01_UTILS.toast('Kiểm tra dàn API Key thành công (' + (rep.passCount || 0) + '/' + (rep.totalKeys || 0) + ' Key khỏe)!', 'ok');
+            if (rep && Array.isArray(rep.keyResults)) renderVisualKeyRowsV147(rep.keyResults);
+            MOD_01_UTILS.toast('Kiểm tra dàn API Key xong: ' + (rep.passCount || 0) + '/' + (rep.totalKeys || 0) + ' Key LIVE!', 'ok');
           }).catch(function (e) { box.textContent = 'LỖI:\n' + e.message; MOD_01_UTILS.toast('Kiểm tra Key gặp lỗi.', 'err'); });
+        };
+        var bRefKV = document.getElementById('btnV147RefreshKeyVisual');
+        if (bRefKV) bRefKV.onclick = loadAndRenderVisualKeyPoolV147;
+        var bSavKL = document.getElementById('btnV147SaveKeyLabels');
+        if (bSavKL) bSavKL.onclick = function () {
+          var inps = document.querySelectorAll('[data-v147-klabel]');
+          var lbls = [];
+          Array.prototype.forEach.call(inps, function (el) { lbls[Number(el.getAttribute('data-v147-klabel') || 0)] = String(el.value || '').trim(); });
+          MOD_03_STORAGE.callGas({ action: 'adminSaveKeyLabels', labels: lbls }, 20000).then(function (r) {
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi lưu nhãn');
+            MOD_01_UTILS.toast(r.message || 'Đã lưu tên Gmail cho dàn API Key.', 'ok');
+          }).catch(function (e) { MOD_01_UTILS.toast(humanizeErrorV137(e), 'err'); });
         };
 
         document.getElementById('btnSaveGas').onclick = function () {
@@ -38404,7 +38505,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             throw new Error('Nội dung AI trả về không hợp lệ (trống/thiếu) — đã giữ nguyên 100% Checkpoint OCR, bấm ▶ Làm tiếp!');
           }
 
-          var entry = {
+          var lightEntryForStorage = {
             id: 'DOC_' + Date.now() + '_' + seq,
             kind: 'SYNTHESIS',
             title: task.keyword,
@@ -38413,25 +38514,26 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             sourcesMeta: [],
             groundingLinks: [],
             reportMarkdown: r.reportMarkdown,
-            rawOcrText: tObj.rawOcrText || (cpState && cpState.fullOcrText) || '',
             ocrReport: tObj.ocrReport || (cpState && cpState.ocrReport) || '',
             driveUrl: tObj.masterOcrUrl || tObj.driveFolderUrl || '',
             modelUsed: r.modelUsed || activeMod,
             savedAt: MOD_01_UTILS.nowIso()
           };
+          var entry = Object.assign({}, lightEntryForStorage, {
+            rawOcrText: tObj.rawOcrText || (cpState && cpState.fullOcrText) || ''
+          });
           tObj.status = 'done';
           tObj.pct = 100;
           tObj.stages = makeStages(5, -1);
           tObj.model = entry.modelUsed;
-          tObj.stepText = '✅ Hoàn tất 5/5 bước • Đang lưu Kho & Drive...';
+          tObj.stepText = 'Xong 11 Khối • Đang tự lưu vào Kho & Google Drive...';
           tObj.finishedAt = Date.now();
           tObj.resultEntry = entry;
           if (cpState) {
             cpState.completedAll = true;
             cpState.stages = tObj.stages;
-            cpState.resultEntry = entry;
+            cpState.resultEntry = lightEntryForStorage;
             cpState.updatedAt = Date.now();
-            // V12.4 F5-PROOF: Chi giai phong file PDF goc nang ky, VAN GIU the ket qua + lich su me qua F5!
             v123IdbSaveCheckpoint(cpState);
             v124IdbPurgeRawSourceOnly(cpState.cpId);
           }
@@ -38442,20 +38544,20 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               MOD_01_UTILS.ls.set('mf139_done_file_sigs', JSON.stringify(dsMap), true);
             }
           } catch (eSig) {}
-          saveRecentSynthesisCacheV991(entry);
+          saveRecentSynthesisCacheV991(lightEntryForStorage);
           renderV115AllBgUi();
 
           var syOvF = document.getElementById('v991SynthesisOverlay');
           var cardPopF = document.body.classList.contains('v99-mob-reader-open') || document.body.classList.contains('v103-stacked-reader');
           if (!(syOvF && syOvF.classList.contains('open')) && !cardPopF) {
             openAiSynthesisFullscreenViewerV991(entry);
-            MOD_01_UTILS.toast('✅ Xong 5/5 bước "' + task.keyword + '" (' + entry.modelUsed + ')!', 'ok');
+            MOD_01_UTILS.toast('Đã viết xong 11 Khối "' + task.keyword + '" — đang tự động lưu Kho & Drive!', 'ok');
           } else {
-            MOD_01_UTILS.toast('✅ Xong 5/5 bước "' + task.keyword + '" — bấm 📖 Đọc!', 'ok');
+            MOD_01_UTILS.toast('Đã viết xong 11 Khối "' + task.keyword + '" — đang tự động lưu Kho & Drive!', 'ok');
           }
 
           var autoHtml = buildStandaloneHtmlDocumentV991(task.keyword, nlmMdToBookHtml(entry.reportMarkdown, { isSynthesis: true }), true);
-          MOD_03_STORAGE.callGas({
+          var savePayloadV147 = {
             action: 'saveSynthesisOrHandbookToDrive',
             kind: task.workMode === 'KEYWORD_CLOUD' ? 'TOPIC_EBM' : 'SYNTHESIS',
             title: task.keyword,
@@ -38465,17 +38567,61 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             markdownContent: entry.reportMarkdown,
             groundingLinks: [],
             saveToVault: true
-          }, 60000).then(function (sr) {
-            if (sr && sr.ok) {
-              entry.driveUrl = sr.htmlUrl || sr.txtUrl || entry.driveUrl;
-              tObj.driveUrl = entry.driveUrl;
-              tObj.stepText = '✅ Đã lưu đủ 5/5 bước lên Kho & Google Drive ✓';
-              if (cpState) { cpState.resultEntry = entry; v123IdbSaveCheckpoint(cpState); }
-              saveRecentSynthesisCacheV991(entry);
+          };
+          var persistDriveAutoV147 = function (tryNo) {
+            return MOD_03_STORAGE.callGas(savePayloadV147, 70000).then(function (sr) {
+              if (sr && sr.ok) {
+                lightEntryForStorage.driveUrl = sr.htmlUrl || sr.txtUrl || lightEntryForStorage.driveUrl;
+                entry.driveUrl = lightEntryForStorage.driveUrl;
+                tObj.driveUrl = entry.driveUrl;
+                tObj.stepText = 'Đã tự động lưu 100% vào Kho & Google Drive ✓';
+                if (cpState) {
+                  cpState.resultEntry = lightEntryForStorage;
+                  cpState.completedAll = true;
+                  v123IdbSaveCheckpoint(cpState);
+                  if (cpState.drive && cpState.drive.masterDirId) {
+                    MOD_03_STORAGE.callGas({
+                      action: 'medNlmBatchSaveMaster',
+                      driveSlotId: cpState.drive.driveSlotId || '',
+                      jobFolderId: cpState.drive.jobFolderId || '',
+                      masterDirId: cpState.drive.masterDirId,
+                      title: task.keyword,
+                      fullOcrText: (cpState.fullOcrText || '').slice(0, 600000),
+                      checkpointMetaJson: buildV124DriveCheckpointMeta(cpState)
+                    }, 45000).catch(function () {});
+                  }
+                }
+                saveRecentSynthesisCacheV991(lightEntryForStorage);
+                renderV115AllBgUi();
+                MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {});
+                MOD_01_UTILS.toast('Đã tự lưu "' + task.keyword + '" vào Kho Phác Đồ & Google Drive!', 'ok');
+                return sr;
+              }
+              throw new Error((sr && sr.error) || 'Lưu Drive chưa phản hồi');
+            }).catch(function () {
+              if (tryNo < 2) {
+                tObj.stepText = 'Đang tự thử lưu lại vào Kho & Drive (' + (tryNo + 2) + '/3)...';
+                updateV121BgTaskInPlace(cpFingerprint);
+                return sleepMs(2500).then(function () { return persistDriveAutoV147(tryNo + 1); });
+              }
+              if (typeof enqueueV101SyncOutbox === 'function') {
+                enqueueV101SyncOutbox({
+                  action: 'saveSynthesisOrHandbookToDrive',
+                  kind: savePayloadV147.kind,
+                  title: savePayloadV147.title,
+                  specialty: savePayloadV147.specialty,
+                  sourceCount: savePayloadV147.sourceCount,
+                  htmlContent: '',
+                  markdownContent: savePayloadV147.markdownContent,
+                  groundingLinks: [],
+                  saveToVault: true
+                });
+              }
+              tObj.stepText = 'Đã lưu an toàn trên máy (chờ có mạng sẽ tự đẩy Drive ✓)';
               renderV115AllBgUi();
-              MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {});
-            }
-          }).catch(function () {});
+            });
+          };
+          persistDriveAutoV147(0);
         }).catch(function (e) {
           if (tObj.timerId) { clearInterval(tObj.timerId); tObj.timerId = null; }
           if (tObj.cancelled) return;

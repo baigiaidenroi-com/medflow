@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v14-6-pro-2d-key-model-matrix';
+const CACHE_NAME = 'medflow-full-v14-7-pro-exclusive-key-clean-video';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
