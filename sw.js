@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v13-5-phase2-multi-drive-15gb';
+const CACHE_NAME = 'medflow-full-v13-5-pro-final-multidrive-stable';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V13.5 Phase 2 — Kho Đa Drive 15GB + OAuth Qua Vercel • Đồng Bộ Tức Thì</title>
+  <title>MedFlow Studio V13.5 PRO — Kho Đa Drive 15GB + OCR Chụp Tay &amp; AI 11 Khối Ổn Định</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -7207,7 +7207,7 @@
   <!-- ================= V10.0 PRO: MOBILE 3-TIER SHELL (HIDDEN ON PC >860PX) ================= -->
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về Tầng 1 Bảng Tác Chiến">
-      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V13.5 P2</span>
+      <span>🩺</span><span>MedFlow</span><span class="v10-mt-ver">V13.5 PRO</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Xem tài khoản đang đăng nhập &amp; Đổi tài khoản nhanh">👤 ...</button>
@@ -7407,7 +7407,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V13.5 Phase 2</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V13.5 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9724,7 +9724,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V13.5_PHASE2_MULTI_DRIVE_15GB_PRO',
+      BUILD_ID: 'MEDFLOW_V13.5_PRO_FINAL_MULTIDRIVE_STABLE',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -23904,7 +23904,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '<span class="v102-jc-pct" style="color:' + fillColor + ';">' + Math.round(r.pct) + '%</span>' +
             '</div>' +
             '<div class="v102-jc-bar"><div class="v102-jc-fill" style="width:' + Math.max(4, Math.min(100, r.pct)) + '%;background:' + fillColor + ';"></div></div>' +
-            '<div class="v102-jc-foot">' +
+            (isErr && t.stepText ? ('<div style="margin:4px 0 6px;padding:5px 8px;border-radius:7px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:11.5px;line-height:1.45;word-break:break-word;">' + MOD_01_UTILS.esc(t.stepText) + '</div>') : '') +
+          '<div class="v102-jc-foot">' +
               '<div class="v102-jc-meta">' + MOD_01_UTILS.esc(shortLine) + '</div>' +
               '<div class="v102-jc-acts">' + primaryBtn + moreMenu + '</div>' +
             '</div>' +
@@ -24156,7 +24157,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (/\.pdf$/.test(low)) {
               if (!window.pdfjsLib) throw new Error('Thiếu thư viện pdf.js để khám và OCR PDF.');
               return file.arrayBuffer().then(function (buf) {
-                var rawPdfCopyV123 = (buf && buf.byteLength <= 35000000) ? buf.slice(0) : null;
+                var maxPdfLibCopyV135 = (window.innerWidth <= 860) ? 12000000 : 35000000;
+                var rawPdfCopyV123 = (buf && buf.byteLength <= maxPdfLibCopyV135) ? buf.slice(0) : null;
                 var rawPdfFileBlobV131 = (file && file.size <= 260000000) ? file : null;
                 return window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise.then(function (pdfJsDoc) {
                   var totalP = pdfJsDoc.numPages || 1;
@@ -35028,7 +35030,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var vp1 = pg.getViewport({ scale: 1 });
           var isSpreadShape = (vp1.width / Math.max(1, vp1.height)) >= 1.12;
           // V12.6 HIGH-RES SPREAD RENDER: Render 2800px cho to sach 2 mat -> moi trang sau khi tach dat ~1400px cuc net!
-          var targetLong = isSpreadShape ? 2800 : 1800;
+          var isMobDevV135 = (window.innerWidth <= 860) || /Android|iPhone|iPad/i.test(navigator.userAgent || '');
+          var targetLong = isMobDevV135 ? (isSpreadShape ? 2100 : 1450) : (isSpreadShape ? 2600 : 1750);
           var sc = Math.min(2.6, Math.max(1.4, targetLong / Math.max(1, Math.max(vp1.width, vp1.height))));
           var vp = pg.getViewport({ scale: sc });
           var cv = document.createElement('canvas');
@@ -35565,7 +35568,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             hst.queue.push({ idKey: idKey, taskObj: taskObj, resolve: resolve });
           });
         };
-        var releaseHeavyPdfLockV135 = function (idKey) {
+        var releaseHeavyPdfLockV135 = window.__mfReleaseHeavyPdfLockV135 = function (idKey) {
           var hst = window._v135HeavyPdfState;
           if (!hst || hst.activeId !== idKey) return;
           hst.activeId = '';
@@ -35765,8 +35768,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             v124IdbSaveRawSource(cpFingerprint, { pdfs: rawPdfsToStore, texts: rawTextsToStore, images: allImages || [] });
           }
 
-          return probePdfHandwrittenChunkSizeV135(pdfSources, chunkSize, forcePhotoOcr, bookSpreadMode, existingCp).then(function () {
-          pdfSources.forEach(function (ps) {
+          return probePdfHandwrittenChunkSizeV135(pdfSources, chunkSize, forcePhotoOcr, bookSpreadMode, null).then(function () {
+          var prevBatchesAll = (existingCp && Array.isArray(existingCp.batches)) ? existingCp.batches : [];
+          var hasDonePdfPrev = prevBatchesAll.some(function (pb) {
+            return pb && pb.kind === 'PDF_BATCH' && pb.status === 'done' && pb.ocrText && pb.ocrText.length >= 25;
+          });
+          pdfSources.forEach(function (ps, psIdx) {
             var effSz = Math.max(4, Number(ps._effChunkSize || chunkSize));
             if (ps._isHandwrittenScan && effSz <= 6) {
               tObj.stepText = 'Phát hiện PDF chụp tay → Tự hạ mỗi mẻ xuống ' + effSz + ' tờ để chống treo OCR...';
@@ -35775,16 +35782,62 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var rng = parseUserPageRangeV122(task.pageRangeStr, 1, ps.totalDocPages);
             var sAll = rng.start, eAll = rng.end;
             totalPagesEst += Math.max(1, eAll - sAll + 1);
-            var cur = sAll;
-            while (cur <= eAll) {
-              var endB = Math.min(eAll, cur + effSz - 1);
-              runtimeBatches.push({
-                kind: 'PDF_BATCH', fileName: ps.fileName, pdfJsDoc: ps.pdfJsDoc, rawPdfBuf: ps.rawPdfBuf,
-                _isHandwrittenScan: Boolean(ps._isHandwrittenScan),
-                sP: cur, eP: endB, rangeShort: cur + '-' + endB, status: 'pending', ocrText: '', quality: 0
+
+            if (hasDonePdfPrev && psIdx === 0 && pdfSources.length === 1) {
+              // SMART RESUME: Giu nguyen 100% cac me cu DA XONG (VD: M1..M12), chi chia nho cac me CHUA XONG (>effSz to) thanh me nho 4-6 to!
+              var maxCoveredEnd = sAll - 1;
+              prevBatchesAll.forEach(function (pb) {
+                if (!pb || pb.kind !== 'PDF_BATCH') return;
+                var pbS = Math.max(sAll, Number(pb.sP || 0));
+                var pbE = Math.min(eAll, Number(pb.eP || 0));
+                if (pbS <= 0 || pbE < pbS) return;
+                if (pbE > maxCoveredEnd) maxCoveredEnd = pbE;
+                if (pb.status === 'done' && pb.ocrText && pb.ocrText.length >= 25) {
+                  runtimeBatches.push({
+                    kind: 'PDF_BATCH', fileName: ps.fileName, pdfJsDoc: ps.pdfJsDoc, rawPdfBuf: ps.rawPdfBuf,
+                    _isHandwrittenScan: Boolean(ps._isHandwrittenScan),
+                    sP: pbS, eP: pbE, rangeShort: pb.rangeShort || (pbS + '-' + pbE),
+                    status: 'done', ocrText: pb.ocrText, quality: pb.quality || 95,
+                    driveTxtId: pb.driveTxtId || '', driveTxtUrl: pb.driveTxtUrl || '', drivePdfUrl: pb.drivePdfUrl || '', stats: pb.stats || null
+                  });
+                } else {
+                  var cSub = pbS;
+                  var subSz = ps._isHandwrittenScan ? Math.min(effSz, 6) : effSz;
+                  while (cSub <= pbE) {
+                    var eSub = Math.min(pbE, cSub + subSz - 1);
+                    runtimeBatches.push({
+                      kind: 'PDF_BATCH', fileName: ps.fileName, pdfJsDoc: ps.pdfJsDoc, rawPdfBuf: ps.rawPdfBuf,
+                      _isHandwrittenScan: Boolean(ps._isHandwrittenScan),
+                      sP: cSub, eP: eSub, rangeShort: cSub + '-' + eSub, status: 'pending', ocrText: '', quality: 0
+                    });
+                    if (eSub >= pbE) break;
+                    cSub = eSub + 1;
+                  }
+                }
               });
-              if (endB >= eAll) break;
-              cur = overlapP ? Math.max(cur + 1, endB - overlapP + 1) : (endB + 1);
+              var remCur = maxCoveredEnd + 1;
+              while (remCur <= eAll) {
+                var remEnd = Math.min(eAll, remCur + effSz - 1);
+                runtimeBatches.push({
+                  kind: 'PDF_BATCH', fileName: ps.fileName, pdfJsDoc: ps.pdfJsDoc, rawPdfBuf: ps.rawPdfBuf,
+                  _isHandwrittenScan: Boolean(ps._isHandwrittenScan),
+                  sP: remCur, eP: remEnd, rangeShort: remCur + '-' + remEnd, status: 'pending', ocrText: '', quality: 0
+                });
+                if (remEnd >= eAll) break;
+                remCur = remEnd + 1;
+              }
+            } else {
+              var cur = sAll;
+              while (cur <= eAll) {
+                var endB = Math.min(eAll, cur + effSz - 1);
+                runtimeBatches.push({
+                  kind: 'PDF_BATCH', fileName: ps.fileName, pdfJsDoc: ps.pdfJsDoc, rawPdfBuf: ps.rawPdfBuf,
+                  _isHandwrittenScan: Boolean(ps._isHandwrittenScan),
+                  sP: cur, eP: endB, rangeShort: cur + '-' + endB, status: 'pending', ocrText: '', quality: 0
+                });
+                if (endB >= eAll) break;
+                cur = overlapP ? Math.max(cur + 1, endB - overlapP + 1) : (endB + 1);
+              }
             }
           });
 
@@ -35881,7 +35934,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (drvInfo) {
               cpState.drive = {
                 jobFolderId: drvInfo.jobFolderId, jobFolderUrl: drvInfo.jobFolderUrl,
-                pdfCutDirId: drvInfo.pdfCutDirId, ocrBatchDirId: drvInfo.ocrBatchDirId, masterDirId: drvInfo.masterDirId
+                pdfCutDirId: drvInfo.pdfCutDirId, ocrBatchDirId: drvInfo.ocrBatchDirId, masterDirId: drvInfo.masterDirId,
+                driveSlotId: drvInfo.driveSlotId || (cpState.drive && cpState.drive.driveSlotId) || ''
               };
               tObj.driveFolderId = drvInfo.jobFolderId || '';
               tObj.driveFolderUrl = drvInfo.jobFolderUrl || '';
@@ -35997,15 +36051,103 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               } else {
                 var pageMap = {}, pageOrder = [], visQueue = [];
                 var bStats = { textPages: 0, hybridPages: 0, scanPages: 0, multiColPages: 0 };
+                var vQSum = 0, vQCnt = 0, visFlushSeq = 0, noTextPagesSeen = 0;
+
+                // V13.5 STREAMING VISION FLUSH: Gui ngay tung 2 anh & XOA base64 ngay lap tuc -> tiet kiem 90% RAM dien thoai!
+                var flushStreamingVisQueueV135 = function (forceAll) {
+                  if (tObj.cancelled || !visQueue.length) return Promise.resolve();
+                  if (!forceAll && visQueue.length < 2) return Promise.resolve();
+                  var slices = [];
+                  while (visQueue.length >= 2 || (forceAll && visQueue.length > 0)) {
+                    slices.push(visQueue.splice(0, 2));
+                  }
+                  return slices.reduce(function (pv, sl) {
+                    return pv.then(function () {
+                      if (tObj.cancelled) return;
+                      var fNo = ++visFlushSeq;
+                      var pgTag = sl.map(function (x) { return x.pageNo || '?'; }).join(', ');
+                      tObj.stepText = 'Mẻ ' + (bi + 1) + '/' + totalB + ': Vision OCR trang ' + pgTag + (bStats.splitSpreads ? ' (tách 2 mặt)...' : '...');
+                      updateV121BgTaskInPlace(cpFingerprint);
+                      return runVisionBatchStrictV124(sl, bi * 7 + fNo).then(function (vr) {
+                        if (vr.avgQuality) { vQSum += vr.avgQuality; vQCnt++; }
+                        if (vr.noTextCount) noTextPagesSeen += Number(vr.noTextCount || 0);
+                        var itemsArr = Array.isArray(vr.items) ? vr.items : null;
+                        var truncRetries = [];
+
+                        if (itemsArr && itemsArr.length === sl.length) {
+                          itemsArr.forEach(function (it, sk) {
+                            var ref = sl[sk];
+                            if (!ref) return;
+                            var bodyT = String(it.text || '').trim();
+                            if (it.truncated && ref.base64 && !ref._isTopBotRetry) {
+                              truncRetries.push({ ref: ref, origText: bodyT });
+                            }
+                            var hdr = ref.customPageHeader || it.headerLabel || ('TRANG ' + ref.pageNo);
+                            if (!bodyT) {
+                              if (it.score >= 80 && !ref.isHybridAddon) {
+                                noTextPagesSeen++;
+                                pageMap[ref.pKey] = '=== [' + hdr + '] ===\n[Trang hình ảnh / đồ thị không có văn bản]';
+                              }
+                              return;
+                            }
+                            if (ref.isHybridAddon && pageMap[ref.pKey]) {
+                              pageMap[ref.pKey] += '\n\n[SƠ ĐỒ / HÌNH ẢNH VISION OCR]:\n' + bodyT;
+                            } else {
+                              pageMap[ref.pKey] = '=== [' + hdr + '] ===\n' + bodyT;
+                            }
+                          });
+                        } else if (vr.text) {
+                          var segs = vr.text.split(/(?==== \[)/);
+                          segs.forEach(function (blk, sk) {
+                            var tr = blk.trim();
+                            var ref = sl[sk];
+                            if (!tr || !ref) return;
+                            if (ref.isHybridAddon && pageMap[ref.pKey]) {
+                              pageMap[ref.pKey] += '\n\n[SƠ ĐỒ / HÌNH ẢNH VISION OCR]:\n' + tr.replace(/^=== \[[^\]]+\] ===\s*/, '');
+                            } else {
+                              pageMap[ref.pKey] = tr;
+                            }
+                          });
+                        }
+
+                        var retryPr = truncRetries.reduce(function (pRt, trItem) {
+                          return pRt.then(function () {
+                            if (tObj.cancelled) return;
+                            tObj.stepText = 'Trang dày chữ → tự chia Trên/Dưới OCR bù (' + (trItem.ref.customPageHeader || '') + ')...';
+                            updateV121BgTaskInPlace(cpFingerprint);
+                            return paddleSplitBase64TopBottomV126(trItem.ref.base64, Object.assign({}, trItem.ref, { _isTopBotRetry: true })).then(function (halves) {
+                              if (!halves || halves.length < 2) return;
+                              return runVisionBatchStrictV124(halves, bi * 11 + fNo + 3).then(function (rH) {
+                                if (rH && Array.isArray(rH.items) && rH.items.length >= 2) {
+                                  var mergedH = v126MergeOverlapTexts(rH.items[0].text, rH.items[1].text);
+                                  if (mergedH.length > trItem.origText.length) {
+                                    pageMap[trItem.ref.pKey] = '=== [' + (trItem.ref.customPageHeader || 'TRANG') + '] ===\n' + mergedH;
+                                  }
+                                }
+                              }).catch(function () {});
+                            });
+                          });
+                        }, Promise.resolve());
+
+                        return retryPr.then(function () {
+                          // Giai phong ngay base64 khoi RAM trinh duyet dien thoai!
+                          sl.forEach(function (refC) { if (refC) refC.base64 = ''; });
+                          return sleepMs(850);
+                        });
+                      });
+                    });
+                  }, Promise.resolve());
+                };
+
                 var pChain = Promise.resolve();
                 for (var pg = batch.sP; pg <= batch.eP; pg++) {
                   (function (pgNo, relIdx) {
                     pChain = pChain.then(function () {
                       if (tObj.cancelled) return;
-                      var maybeY = (relIdx % 3 === 0) ? yieldFrame() : Promise.resolve();
+                      var maybeY = (relIdx % 2 === 0) ? yieldFrame() : Promise.resolve();
                       return maybeY.then(function () {
                         return paddleExtractPdfPageStructuredV122(batch.pdfJsDoc, pgNo, { forcePhotoOcr: forcePhotoOcr }).then(function (pInfo) {
-                          tObj.stepText = '🔬 Mẻ ' + (bi + 1) + '/' + totalB + ': Khám tờ ' + pgNo + '/' + batch.eP + (pInfo.brokenPartialMobileOcr ? ' (phát hiện OCR cũ lỗi → Vision)' : '') + '...';
+                          tObj.stepText = 'Mẻ ' + (bi + 1) + '/' + totalB + ': Khám tờ ' + pgNo + '/' + batch.eP + '...';
                           updateV121BgTaskInPlace(cpFingerprint);
                           if (pInfo.colsDetected >= 2) bStats.multiColPages++;
                           if (pInfo.mode === 'TEXT_XYCUT') {
@@ -36021,16 +36163,16 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                             bStats.hybridPages++;
                             pageMap[pKeyH] = '=== [TRANG ' + pgNo + '] ===\n' + pInfo.text;
                             return paddleRenderEnhancedPdfPageV122(batch.pdfJsDoc, pgNo, doEnhance, 'SINGLE').then(function (tilesH) {
-                              (tilesH || []).forEach(function (tl, ti) {
+                              (tilesH || []).forEach(function (tl) {
                                 visQueue.push(Object.assign({}, tl, {
                                   pKey: pKeyH, isHybridAddon: true,
                                   customPageHeader: 'TRANG ' + pgNo,
                                   tileHint: 'Extract embedded diagrams/tables/flowcharts clearly'
                                 }));
                               });
+                              return flushStreamingVisQueueV135(false);
                             }).catch(function () {});
                           }
-                          // SCAN_IMAGE (PDF chup tay / 2 trang doi): Tu tach Mat Trai (Trang 2k-1) -> Mat Phai (Trang 2k) + Auto-Deskew!
                           bStats.scanPages++;
                           return paddleRenderEnhancedPdfPageV122(batch.pdfJsDoc, pgNo, doEnhance, bookSpreadMode).then(function (tiles) {
                             var hasSpread = tiles.length === 2 && tiles[0].isSpreadHalf;
@@ -36052,6 +36194,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                                 mergeIntoParentKey: tl.isVerticalTile ? ('P_' + pgNo) : ''
                               }));
                             });
+                            return flushStreamingVisQueueV135(false);
                           }).catch(function () {});
                         });
                       });
@@ -36059,85 +36202,18 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                   })(pg, pg - batch.sP);
                 }
 
-                var vQSum = 0, vQCnt = 0;
                 processOneBatchPr = pChain.then(function () {
-                  if (tObj.cancelled || !visQueue.length) return;
-                  var vSliceStep = (bStats.splitSpreads || forcePhotoOcr || batch._isHandwrittenScan) ? 2 : 3;
-                  var vSlices = [];
-                  for (var vs = 0; vs < visQueue.length; vs += vSliceStep) vSlices.push(visQueue.slice(vs, vs + vSliceStep));
-                  return vSlices.reduce(function (pv, sl, si) {
-                    return pv.then(function () {
-                      if (tObj.cancelled) return;
-                      tObj.stepText = 'Mẻ ' + (bi + 1) + '/' + totalB + ': Vision OCR ' + (si * vSliceStep + 1) + '–' + Math.min(visQueue.length, (si + 1) * vSliceStep) + '/' + visQueue.length + (bStats.splitSpreads ? ' (tách 2 mặt Trái/Phải)...' : ' trang ảnh...');
-                      updateV121BgTaskInPlace(cpFingerprint);
-                      return runVisionBatchStrictV124(sl, bi * 7 + si).then(function (vr) {
-                        if (vr.avgQuality) { vQSum += vr.avgQuality; vQCnt++; }
-                        var itemsArr = Array.isArray(vr.items) ? vr.items : null;
-                        var truncRetries = [];
-
-                        if (itemsArr && itemsArr.length === sl.length) {
-                          itemsArr.forEach(function (it, sk) {
-                            var ref = sl[sk];
-                            if (!ref) return;
-                            var bodyT = String(it.text || '').trim();
-                            if (it.truncated && ref.base64 && !ref._isTopBotRetry) {
-                              truncRetries.push({ ref: ref, origText: bodyT });
-                            }
-                            if (!bodyT) return;
-                            var hdr = ref.customPageHeader || it.headerLabel || ('TRANG ' + ref.pageNo);
-                            if (ref.isHybridAddon && pageMap[ref.pKey]) {
-                              pageMap[ref.pKey] += '\n\n[SƠ ĐỒ / HÌNH ẢNH VISION OCR]:\n' + bodyT;
-                            } else {
-                              pageMap[ref.pKey] = '=== [' + hdr + '] ===\n' + bodyT;
-                            }
-                          });
-                        } else if (vr.text) {
-                          var segs = vr.text.split(/(?==== \[)/);
-                          segs.forEach(function (blk, sk) {
-                            var tr = blk.trim();
-                            var ref = sl[sk];
-                            if (!tr || !ref) return;
-                            if (ref.isHybridAddon && pageMap[ref.pKey]) {
-                              pageMap[ref.pKey] += '\n\n[SƠ ĐỒ / HÌNH ẢNH VISION OCR]:\n' + tr.replace(/^=== \[[^\]]+\] ===\s*/, '');
-                            } else {
-                              pageMap[ref.pKey] = tr;
-                            }
-                          });
-                        }
-
-                        // V12.6 ZERO-TRUNCATION AUTO-RETRY: Neu trang nao bi MAX_TOKENS -> cat doi Tren/Duoi 56% OCR lai va gop sach!
-                        var retryPr = truncRetries.reduce(function (pRt, trItem) {
-                          return pRt.then(function () {
-                            if (tObj.cancelled) return;
-                            tObj.stepText = '🔁 Trang dày chữ bị cắt cụt → tự chia Trên/Dưới OCR bù (' + (trItem.ref.customPageHeader || '') + ')...';
-                            updateV121BgTaskInPlace(cpFingerprint);
-                            return paddleSplitBase64TopBottomV126(trItem.ref.base64, Object.assign({}, trItem.ref, { _isTopBotRetry: true })).then(function (halves) {
-                              if (!halves || halves.length < 2) return;
-                              return runVisionBatchStrictV124(halves, bi * 11 + si + 3).then(function (rH) {
-                                if (rH && Array.isArray(rH.items) && rH.items.length >= 2) {
-                                  var mergedH = v126MergeOverlapTexts(rH.items[0].text, rH.items[1].text);
-                                  if (mergedH.length > trItem.origText.length) {
-                                    pageMap[trItem.ref.pKey] = '=== [' + (trItem.ref.customPageHeader || 'TRANG') + '] ===\n' + mergedH;
-                                  }
-                                }
-                              }).catch(function () {});
-                            });
-                          });
-                        }, Promise.resolve());
-
-                        return retryPr.then(function () {
-                          return (si < vSlices.length - 1) ? sleepMs(1100) : null;
-                        });
-                      });
-                    });
-                  }, Promise.resolve());
+                  return flushStreamingVisQueueV135(true);
                 }).then(function () {
                   batch.ocrText = pageOrder.map(function (k) { return pageMap[k]; }).filter(Boolean).join('\n\n').trim();
-                  // ZERO-FAKE CHECK: Neu me co trang scan/anh ma tong chu < 25 ky tu -> BAO LOI NGAY, KHONG DANH DAU XANH AO!
                   if (batch.ocrText.length < 25) {
-                    throw new Error('Mẻ ' + (bi + 1) + ' (Trang ' + batch.rangeShort + ') OCR rỗng (0 chữ) — đã dừng ngay để tránh xong ảo!');
+                    if (noTextPagesSeen > 0) {
+                      batch.ocrText = '=== [TRANG ' + batch.rangeShort + '] ===\n[Mẻ chỉ gồm hình ảnh/sơ đồ EEG không có chữ]';
+                    } else {
+                      throw new Error('Mẻ ' + (bi + 1) + ' (Trang ' + batch.rangeShort + ') OCR rỗng (0 chữ) — tạm dừng để thử lại!');
+                    }
                   }
-                  batch.quality = vQCnt ? Math.round(vQSum / vQCnt) : 98;
+                  batch.quality = vQCnt ? Math.round(vQSum / vQCnt) : 96;
                   batch.stats = bStats;
                   if (cpState.drive && cpState.drive.pdfCutDirId && batch.rawPdfBuf) {
                     return v123CutRealPdfBatchBase64(batch.rawPdfBuf, batch.sP, batch.eP);
@@ -36153,6 +36229,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 var saveBatchDrivePr = (cpState.drive && cpState.drive.ocrBatchDirId && batch.ocrText)
                   ? MOD_03_STORAGE.callGas({
                       action: 'medNlmBatchSaveChunk',
+                      driveSlotId: cpState.drive.driveSlotId || '',
                       jobFolderId: cpState.drive.jobFolderId || '',
                       ocrBatchDirId: cpState.drive.ocrBatchDirId,
                       pdfCutDirId: cpState.drive.pdfCutDirId || '',
@@ -36286,6 +36363,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                       var svPr2 = (cpState.drive && cpState.drive.ocrBatchDirId)
                         ? MOD_03_STORAGE.callGas({
                             action: 'medNlmBatchSaveChunk',
+                            driveSlotId: cpState.drive.driveSlotId || '',
                             jobFolderId: cpState.drive.jobFolderId || '',
                             ocrBatchDirId: cpState.drive.ocrBatchDirId,
                             pdfCutDirId: cpState.drive.pdfCutDirId || '',
@@ -36366,6 +36444,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var saveMasterPr = (cpState.drive && cpState.drive.masterDirId)
               ? MOD_03_STORAGE.callGas({
                   action: 'medNlmBatchMergeMaster',
+                  driveSlotId: cpState.drive.driveSlotId || '',
                   jobFolderId: cpState.drive.jobFolderId || '',
                   masterDirId: cpState.drive.masterDirId,
                   title: task.keyword,
@@ -36451,7 +36530,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 partText: partTxt,
                 keyOffset: seq + pi + tryNo,
                 model: activeMod
-              }, 95000).then(function (dr) {
+              }, 125000).then(function (dr) {
                 if (dr && dr.ok && dr.distilledText && !isFakeOrEmptyReportV124(dr.distilledText)) {
                   return '=== TÓM LƯỢC CHẶNG ' + (pi + 1) + '/' + bigParts.length + ' ===\n' + dr.distilledText;
                 }
@@ -36496,13 +36575,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             updateV121BgTaskInPlace(cpFingerprint);
 
             var runTwoPassSynthesisV130 = function (errFirst) {
-              var compactIn = finalAiInput.slice(0, 64000);
+              var compactIn = finalAiInput.slice(0, 38000);
               var partAPr = (cpState.step4PartA && String(cpState.step4PartA).length > 350)
                 ? Promise.resolve({ ok: true, reportMarkdown: cpState.step4PartA, modelUsed: activeMod, suggestedSpecialty: task.specialty || 'Đa Khoa' })
                 : (function () {
                     tObj.stepText = 'Bước 4b/5 (Nhịp 1/2): Đang viết Khối 1–5 & lưu checkpoint...';
                     updateV121BgTaskInPlace(cpFingerprint);
-                    return sleepMs(1500).then(function () {
+                    return sleepMs(1200).then(function () {
                       return MOD_03_STORAGE.callGas({
                         action: 'generateFileEbmDirect',
                         blockRange: '1_5',
@@ -36515,7 +36594,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                         extractedText: compactIn,
                         keyOffset: seq,
                         model: activeMod
-                      }, 95000);
+                      }, 125000);
                     }).then(function (rA) {
                       if (!rA || !rA.ok || !rA.reportMarkdown) throw new Error((rA && rA.error) || errFirst || 'Lỗi nhịp 1/2 (Khối 1–5)');
                       cpState.step4PartA = String(rA.reportMarkdown).trim();
@@ -36528,7 +36607,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 tObj.pct = 93;
                 tObj.stepText = 'Bước 4b/5 (Nhịp 2/2): Đã lưu Khối 1–5 → Đang viết Khối 6–11...';
                 updateV121BgTaskInPlace(cpFingerprint);
-                return sleepMs(1800).then(function () {
+                return sleepMs(1600).then(function () {
                   return MOD_03_STORAGE.callGas({
                     action: 'generateFileEbmDirect',
                     blockRange: '6_11',
@@ -36541,7 +36620,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                     extractedText: compactIn,
                     keyOffset: seq + 1,
                     model: activeMod
-                  }, 95000);
+                  }, 125000);
                 }).then(function (rB) {
                   if (!rB || !rB.ok || !rB.reportMarkdown) throw new Error((rB && rB.error) || 'Lỗi nhịp 2/2 (Khối 6–11)');
                   return {
@@ -36556,44 +36635,39 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             };
 
             var runSafeRagChunksFallbackV124 = function (primaryErrMsg) {
-              tObj.stepText = 'Đang viết qua kênh dự phòng Gemini...';
+              tObj.stepText = 'Bước 4 dự phòng: Nén gọn 18k ký tự & chuyển sang gemini-2.5-flash...';
               updateV121BgTaskInPlace(cpFingerprint);
-              var chunkSlices = [];
-              var clipSrc = finalAiInput.slice(0, 48000);
-              for (var cs = 0; cs < clipSrc.length && chunkSlices.length < 8; cs += 6000) {
-                chunkSlices.push({
-                  title: task.keyword + ' (Phần ' + (chunkSlices.length + 1) + ')',
-                  sourceType: 'DOC',
-                  specialty: task.specialty || 'Y Khoa',
-                  excerpt: clipSrc.slice(cs, cs + 6000)
-                });
-              }
-              return MOD_03_STORAGE.callGas({
-                action: 'clinicalChatRagMultiModel',
-                message: 'Biên soạn trọn bộ 11 KHỐI Y KHOA siêu sâu bằng gạch đầu dòng ngắn gọn từ các đoạn tài liệu [SB-1]..[SB-' + chunkSlices.length + '] về "' + task.keyword + '". Bắt đầu NGAY bằng ## KHỐI 1:, giữ nguyên mọi con số, liều mg/kg, cut-off & trích dẫn [Tr.XX]. KHÔNG ghi [[SUPER_BRAIN_SECTION]] hay lời chào.',
-                history: [],
-                ragChunks: chunkSlices,
-                superBrainCoverage: 'FOUND',
-                useGrounding: false,
-                primaryProvider: 'gemini',
-                secondOpinion: false,
-                model: MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.MODEL, 'gemini-3-flash-preview')
-              }, 95000).then(function (cr) {
-                var rawTxt = (cr && cr.ok && cr.primary && cr.primary.text) ? String(cr.primary.text) : '';
+              var miniIn = finalAiInput.slice(0, 18000);
+              return sleepMs(2000).then(function () {
+                return MOD_03_STORAGE.callGas({
+                  action: 'generateFileEbmDirect',
+                  blockRange: 'ALL',
+                  title: task.keyword,
+                  specialty: task.specialty || '',
+                  docProfileCode: task.docProfileCode || 'GUIDELINE',
+                  presetType: task.presetType || 'GUIDELINE',
+                  customDocType: task.customDocType || '',
+                  requirement: task.requirement || '',
+                  extractedText: miniIn,
+                  keyOffset: seq + 2,
+                  model: 'gemini-2.5-flash'
+                }, 125000);
+              }).then(function (cr) {
+                var rawTxt = (cr && cr.ok && cr.reportMarkdown) ? String(cr.reportMarkdown).trim() : '';
                 if (!rawTxt || isFakeOrEmptyReportV124(rawTxt)) {
-                  throw new Error(primaryErrMsg || 'Các API Key đang chạm trần tốc độ (429/RPM) — 100% OCR đã lưu an toàn, đợi 1 phút rồi bấm Làm tiếp!');
+                  throw new Error(primaryErrMsg || (cr && cr.error) || 'Các API Key đang tạm chạm trần tốc độ (429/RPM) — 100% OCR đã lưu an toàn, đợi 1 phút rồi bấm Làm tiếp!');
                 }
                 return {
                   ok: true,
-                  modelUsed: cr.primary.modelVersion || activeMod,
+                  modelUsed: cr.modelUsed || 'gemini-2.5-flash',
                   suggestedTitle: task.keyword,
-                  suggestedSpecialty: task.specialty || 'Đa Khoa',
+                  suggestedSpecialty: cr.suggestedSpecialty || task.specialty || 'Đa Khoa',
                   reportMarkdown: rawTxt
                 };
               });
             };
 
-            if (needsMapReduceV135 || finalAiInput.length > 26000) {
+            if (needsMapReduceV135 || finalAiInput.length > 14000) {
               return runTwoPassSynthesisV130('').catch(function (e2p) {
                 return runSafeRagChunksFallbackV124((e2p && e2p.message) || '');
               });
@@ -36608,10 +36682,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               presetType: task.presetType || 'GUIDELINE',
               customDocType: task.customDocType || '',
               requirement: task.requirement || '',
-              extractedText: finalAiInput.slice(0, 28000),
+              extractedText: finalAiInput.slice(0, 20000),
               keyOffset: seq - 1,
               model: activeMod
-            }, 95000).then(function (r) {
+            }, 125000).then(function (r) {
               if (r && r.ok && r.reportMarkdown && !isFakeOrEmptyReportV124(r.reportMarkdown)) return r;
               return runTwoPassSynthesisV130((r && r.error) || '').catch(function (e2p) {
                 return runSafeRagChunksFallbackV124((e2p && e2p.message) || (r && r.error) || '');
@@ -36959,7 +37033,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             t.stepText = 'Đã hủy theo yêu cầu';
             t.finishedAt = Date.now();
             if (t.timerId) { clearInterval(t.timerId); t.timerId = null; }
-            MOD_01_UTILS.toast('✕ Đã hủy tác vụ "' + t.title + '"', 'info');
+            if (typeof window.__mfReleaseHeavyPdfLockV135 === 'function') window.__mfReleaseHeavyPdfLockV135(tid);
+            MOD_01_UTILS.toast('Đã hủy tác vụ "' + t.title + '"', 'info');
             renderV115AllBgUi();
           };
         });

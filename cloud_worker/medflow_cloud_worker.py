@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V13.0 PRO"
+WORKER_VERSION = "V13.5 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -1779,7 +1779,7 @@ def cleanup_stale_temp_dirs(max_age_hours: float = 6.0) -> int:
 
 
 def main() -> None:
-    global STOP_HEARTBEAT, CANCEL_REQUESTED, SYSTEM_PAUSED
+    global STOP_HEARTBEAT, CANCEL_REQUESTED, SYSTEM_PAUSED, GAS_URL
     if IS_HOME_WORKER:
         wait_for_internet(180)
         cleanup_stale_temp_dirs(6.0)
