@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V14.0 PRO — Ổn Định Toàn Diện, Đa Drive Tuần Tự &amp; Kiểm Tra 4 Đèn</title>
+  <title>MedFlow Studio V14.3 PRO — Đọc Tràn Viền 100%, 15 Trang/Mẻ &amp; Chia Làn API Key</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -7528,6 +7528,190 @@
     }
     body.theme-dark .v140-qguide-pane { background: #0f172a; border-color: #334155; }
 
+
+    /* === V14.1 PRO: PODCAST Y KHOA SIEU TINH GON (TOI DA DIEN TICH DANH SACH BAI) === */
+    .v141-pod-top {
+      flex: 0 0 auto; position: sticky; top: 0; z-index: 12;
+      background: var(--bg-card, #ffffff);
+      border-bottom: 1px solid var(--border-strong, #cbd5e1);
+      padding: 6px 8px 6px;
+    }
+    .v141-pod-now {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 9px; border-radius: 8px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #ffffff;
+      margin-bottom: 5px;
+    }
+    .v141-pod-now-title {
+      font-size: 13px; font-weight: 800; line-height: 1.25;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0;
+    }
+    .v141-pod-cap {
+      display: none; padding: 4px 8px; margin-bottom: 5px; border-radius: 6px;
+      background: var(--bg-soft, #f8fafc); border-left: 3px solid #2563eb;
+      font-size: 12px; line-height: 1.38; color: var(--text-main, #0f172a);
+      max-height: 44px; overflow-y: auto;
+    }
+    .v141-pod-cap.active { display: block; }
+    .v141-pod-ctrl {
+      display: grid; grid-template-columns: 38px 1.25fr 46px 46px 38px; gap: 4px; margin-bottom: 5px;
+    }
+    .v141-pod-ctrl .btn {
+      padding: 0 4px !important; height: 32px; min-height: 32px; font-size: 12px !important;
+      font-weight: 800 !important; justify-content: center;
+    }
+    .v141-pod-strip {
+      display: flex; align-items: center; gap: 4px; flex-wrap: nowrap;
+      overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .v141-pod-strip::-webkit-scrollbar { display: none; }
+    .v141-pod-pill {
+      flex: 0 0 auto; height: 26px; padding: 0 9px; border-radius: 999px;
+      border: 1px solid var(--border-strong, #cbd5e1); background: var(--bg-soft, #f8fafc);
+      color: var(--text-main, #334155); font-size: 11.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px;
+    }
+    .v141-pod-pill.active, .v141-pod-pill.on {
+      background: #2563eb; border-color: #2563eb; color: #ffffff;
+    }
+    .v141-pod-pill.is-purple.on { background: #7c3aed; border-color: #7c3aed; color: #ffffff; }
+    body.theme-dark .v141-pod-pill { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+
+    .v141-pod-drawer {
+      display: none; margin-top: 6px; padding: 7px 8px; border-radius: 8px;
+      background: var(--bg-soft, #f8fafc); border: 1px solid var(--border, #e2e8f0);
+    }
+    .v141-pod-drawer.open { display: block; }
+    body.theme-dark .v141-pod-drawer { background: #0f172a; border-color: #334155; }
+
+    .v141-pod-picker {
+      flex: 1 1 auto; min-height: 220px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 6px 8px 14px; background: var(--bg-page, #f4f7fb);
+    }
+    .v141-pod-search-bar {
+      display: flex; align-items: center; gap: 5px; margin-bottom: 5px;
+    }
+    .v141-pod-search-bar input {
+      flex: 1 1 auto; min-width: 0; height: 32px; padding: 4px 8px !important; font-size: 12.5px !important;
+    }
+    .v141-pod-filter-box {
+      display: none; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px;
+    }
+    .v141-pod-filter-box.open { display: grid; }
+    .v141-pod-meta-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 5px;
+      margin-bottom: 5px; font-size: 11.5px;
+    }
+    .v141-pod-picker .v982-pod-list {
+      max-height: none !important; overflow: visible !important; background: transparent; border: none; padding: 0;
+    }
+    .v141-pod-picker .v982-pod-item {
+      border-radius: 0 !important; border: none !important;
+      border-bottom: 1px solid var(--border, #e2e8f0) !important;
+      margin-bottom: 0 !important; padding: 8px 4px !important; background: var(--bg-card, #ffffff);
+    }
+    .v141-pod-picker .v982-pod-item.playing { background: #eff6ff !important; }
+    body.theme-dark .v141-pod-picker .v982-pod-item { background: #0b1120; border-bottom-color: #1e293b !important; }
+    @media (max-width: 860px) {
+      .v135-pod-shell { height: calc(92dvh - 46px) !important; max-height: calc(92dvh - 46px) !important; }
+      body:has(.v135-pod-modal-body) .modal-foot { padding: 6px 10px !important; }
+    }
+
+
+    /* === V14.3 PRO: TOI UU 100% DIEN TICH HIEN NOI DUNG KHI DOC BAI TREN DI DONG === */
+    body.v99-mob-reader-open #v115BgDock,
+    body.v103-stacked-reader #v115BgDock,
+    body.v102-nlm-reader-open #v115BgDock {
+      display: none !important;
+    }
+    .v143-mob-compact-bar {
+      display: none;
+    }
+    .v143-meta-det > summary {
+      list-style: none; cursor: pointer;
+    }
+    .v143-meta-det > summary::-webkit-details-marker { display: none; }
+
+    @media (max-width: 860px) {
+      /* An cac thanh cong cu trung lap tren mobile reader (da co 🧰 o thanh dinh & 3 Khoi o thanh ngon cai!) */
+      body.v99-mob-reader-open .v95-gov-bar,
+      body.v103-stacked-reader .v95-gov-bar,
+      body.v99-mob-reader-open .v138-art-nav-bar,
+      body.v103-stacked-reader .v138-art-nav-bar,
+      body.v99-mob-reader-open .v138-quick-copy-row,
+      body.v103-stacked-reader .v138-quick-copy-row {
+        display: none !important;
+      }
+
+      /* Hien thanh 1 hang sieu gon (Truoc | X/Y | Sau | Copy K6 | Copy K8) */
+      body.v99-mob-reader-open .v143-mob-compact-bar,
+      body.v103-stacked-reader .v143-mob-compact-bar {
+        display: flex !important; align-items: center; gap: 4px; flex-wrap: nowrap;
+        overflow-x: auto; scrollbar-width: none; padding: 4px 8px;
+        background: var(--bg-soft, #f8fafc); border-bottom: 1px solid var(--border, #e2e8f0);
+      }
+      .v143-mob-compact-bar::-webkit-scrollbar { display: none; }
+      .v143-mob-compact-bar .btn {
+        height: 26px !important; min-height: 26px !important; padding: 0 8px !important;
+        font-size: 11px !important; font-weight: 800 !important; white-space: nowrap; flex-shrink: 0;
+      }
+
+      /* Full tran vien 100% man hinh doc bai: xoa sach le du thua, khung vien day, bo goc */
+      body.v99-mob-reader-open #tab3Detail,
+      body.v103-stacked-reader #tab3Detail {
+        padding: 46px 0 68px 0 !important;
+      }
+      body.v99-mob-reader-open .v95-detail-head,
+      body.v103-stacked-reader .v95-detail-head {
+        padding: 6px 8px 4px !important; margin: 0 !important;
+        border: none !important; border-radius: 0 !important; box-shadow: none !important;
+        border-bottom: 1px solid var(--border, #e2e8f0) !important;
+      }
+      body.v99-mob-reader-open .v95-detail-title,
+      body.v103-stacked-reader .v95-detail-title {
+        font-size: 16px !important; line-height: 1.25 !important; margin: 0 0 3px !important;
+      }
+      body.v99-mob-reader-open .q15-card,
+      body.v103-stacked-reader .q15-card {
+        border: none !important; border-radius: 0 !important; box-shadow: none !important;
+        border-bottom: 2px solid #bfdbfe !important; margin: 0 !important; padding: 7px 8px !important;
+      }
+      body.v99-mob-reader-open .q15-head,
+      body.v103-stacked-reader .q15-head {
+        margin-bottom: 5px !important; gap: 4px !important;
+      }
+      body.v99-mob-reader-open .sec-block,
+      body.v103-stacked-reader .sec-block {
+        border: none !important; border-radius: 0 !important; box-shadow: none !important;
+        border-bottom: 1px solid var(--border, #e2e8f0) !important;
+        margin: 0 !important; padding: 9px 8px !important;
+      }
+      body.v99-mob-reader-open .sec-head-row,
+      body.v103-stacked-reader .sec-head-row {
+        margin-bottom: 5px !important; gap: 4px !important;
+      }
+      body.v99-mob-reader-open .sec-head-row .btn,
+      body.v103-stacked-reader .sec-head-row .btn {
+        padding: 2px 6px !important; font-size: 10.5px !important;
+      }
+      body.v99-mob-reader-open .v11-pearl-box,
+      body.v103-stacked-reader .v11-pearl-box,
+      body.v99-mob-reader-open .v112-drift-banner,
+      body.v103-stacked-reader .v112-drift-banner {
+        margin: 4px 0 !important; padding: 5px 8px !important; border-radius: 6px !important; font-size: 11.5px !important;
+      }
+      /* Gom meta + tags vao details dong san tren mobile */
+      body.v99-mob-reader-open .v143-meta-sum,
+      body.v103-stacked-reader .v143-meta-sum {
+        display: flex !important; align-items: center; justify-content: space-between; gap: 6px;
+        font-size: 11.5px; color: var(--text-sub, #475569); padding: 2px 0;
+      }
+    }
+    @media (min-width: 861px) {
+      .v143-meta-sum { display: none; }
+      .v143-meta-det:not([open]) > .v143-meta-body { display: block; }
+    }
+
   </style>
 </head>
 <body>
@@ -7536,7 +7720,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V14.0</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V14.3</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -7737,7 +7921,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V14.0 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V14.3 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9160,7 +9344,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V14.0 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V14.3 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -10015,7 +10199,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V14.0 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V14.3 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10062,7 +10246,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V14.0_PRO_GD4_OPS_HEALTH_COMPLETE',
+      BUILD_ID: 'MEDFLOW_V14.3_PRO_CONTENT_MAX_KEY_LANES_15P',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -16312,6 +16496,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div class="v95-detail-title-row">' +
               '<div style="flex:1;min-width:0;"><h2 class="v95-detail-title">' + MOD_01_UTILS.esc(card.Title) + '</h2>' + renderCardViSubtitleHtmlV972(card, true) + '</div>' +
             '</div>' +
+            '<details class="v143-meta-det"' + (window.innerWidth > 860 ? ' open' : '') + '>' +
+              '<summary class="v143-meta-sum">' +
+                '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
+                  MOD_01_UTILS.esc(getSourceMeta(card.SourceType).shortTag) +
+                  (getCardYearV96(card) ? (' • ' + MOD_01_UTILS.esc(getCardYearV96(card))) : '') +
+                  ' • ' + MOD_01_UTILS.esc(detectSpecialtyClient(card)) +
+                  (card.Icd10Code ? (' • ' + MOD_01_UTILS.esc(card.Icd10Code)) : '') +
+                '</span>' +
+                '<span style="color:var(--primary);font-weight:800;white-space:nowrap;">Chi tiết &amp; Tag ▾</span>' +
+              '</summary>' +
+              '<div class="v143-meta-body">' +
             '<div class="v95-meta-line">' +
               '<span class="src-tag-pill" style="background:' + getSourceMeta(card.SourceType).color + ';">' + MOD_01_UTILS.esc(getSourceMeta(card.SourceType).label) + '</span>' +
               renderCardYearPillV96(card) +
@@ -16339,9 +16534,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               return '<div class="v96-mini-tags" id="v96DetailTagsBar" style="margin:0 0 8px 0;align-items:center;">' +
                 '<span class="muted" style="font-size:11px;font-weight:700;margin-right:2px;">🏷️ Tags:</span>' +
                 customChips + viChips + enChips +
-                '<button type="button" class="btn btn-sm" id="btnDetailAddTag" style="padding:1px 7px;font-size:10.5px;">+ Thêm Tag</button>' +
-              '</div>';
+                '<button type="button" class="btn btn-sm" id="btnDetailAddTag" style="padding:1px 7px;font-size:10.5px;">+ Tag</button>' +
+              '</div></div></details>';
             })() +
+            '<div class="v143-mob-compact-bar">' +
+              (adjIds.length > 1 && adjPos !== -1
+                ? ('<button type="button" class="btn btn-sm" id="btnV143MobPrev"' + (hasPrevC ? '' : ' disabled') + '>‹ Trước</button>' +
+                   '<span class="muted" style="font-size:11px;font-weight:800;white-space:nowrap;">' + (adjPos + 1) + '/' + adjIds.length + '</span>' +
+                   '<button type="button" class="btn btn-sm" id="btnV143MobNext"' + (hasNextC ? '' : ' disabled') + '>Sau ›</button>')
+                : '') +
+              (card.Block06_PhacDo ? '<button type="button" class="btn btn-sm btn-green" id="btnV143MobCpK6">Copy K6</button>' : '') +
+              (card.Block08_Checklist ? '<button type="button" class="btn btn-sm btn-primary" id="btnV143MobCpK8">Copy K8</button>' : '') +
+              (card.SourceUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(card.SourceUrl) + '" target="_blank" rel="noopener" style="text-decoration:none;">Gốc ↗</a>') : '') +
+            '</div>' +
             '<div class="v95-gov-bar" style="justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;">' +
               '<div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">' +
                 '<details class="v8-drop-menu" id="v98ArticleToolsMenu">' +
@@ -16754,8 +16959,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         attachCardScrollMemoryV138(detEl, card.CardUUID);
         var bPrevC = document.getElementById('btnV138PrevCard');
         var bNextC = document.getElementById('btnV138NextCard');
+        var bPrevM = document.getElementById('btnV143MobPrev');
+        var bNextM = document.getElementById('btnV143MobNext');
         if (bPrevC) bPrevC.onclick = function () { navigateAdjacentCardV138(-1); };
         if (bNextC) bNextC.onclick = function () { navigateAdjacentCardV138(1); };
+        if (bPrevM) bPrevM.onclick = function () { navigateAdjacentCardV138(-1); };
+        if (bNextM) bNextM.onclick = function () { navigateAdjacentCardV138(1); };
         var toggle3CoreFn = function () {
           st.speedRoundMode = !st.speedRoundMode;
           renderCardDetail(detEl, card);
@@ -16766,16 +16975,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var b3CoreThumb = document.getElementById('btnV138MobThumb3Core');
         if (b3CoreTop) b3CoreTop.onclick = toggle3CoreFn;
         if (b3CoreThumb) b3CoreThumb.onclick = toggle3CoreFn;
-        var bCpK6 = document.getElementById('btnV138CopyK6');
-        if (bCpK6) bCpK6.onclick = function () {
+        var copyK6FnV143 = function () {
           var txt6 = (card.Title || '') + '\n\nPHÁC ĐỒ & LIỀU THUỐC (KHỐI 6):\n' + String(card.Block06_PhacDo || '').trim();
           MOD_01_UTILS.copyText(txt6, 'Đã sao chép nhanh Khối 6 (Phác đồ & Liều thuốc).');
         };
-        var bCpK8 = document.getElementById('btnV138CopyK8');
-        if (bCpK8) bCpK8.onclick = function () {
+        var copyK8FnV143 = function () {
           var txt8 = (card.Title || '') + '\n\nCHECKLIST HÀNH ĐỘNG (KHỐI 8):\n' + String(card.Block08_Checklist || '').trim();
           MOD_01_UTILS.copyText(txt8, 'Đã sao chép nhanh Khối 8 (Checklist giường bệnh).');
         };
+        var bCpK6 = document.getElementById('btnV138CopyK6');
+        var bCpK6M = document.getElementById('btnV143MobCpK6');
+        if (bCpK6) bCpK6.onclick = copyK6FnV143;
+        if (bCpK6M) bCpK6M.onclick = copyK6FnV143;
+        var bCpK8 = document.getElementById('btnV138CopyK8');
+        var bCpK8M = document.getElementById('btnV143MobCpK8');
+        if (bCpK8) bCpK8.onclick = copyK8FnV143;
+        if (bCpK8M) bCpK8M.onclick = copyK8FnV143;
         attachSmartReaderToolbarV93(detEl, card, cPlus);
         if (st.searchQ) applyKeywordHighlightToArticle(detEl, card, st.searchQ);
       }
@@ -16815,13 +17030,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="q15-card">' +
             '<div class="q15-head">' +
               '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
-                '<strong style="color:#1e3a8a;font-size:13.5px;">⚡ THẺ TÁC CHIẾN 15 GIÂY (BEDSIDE QUICK-CARD)</strong>' +
-                (card.Icd10Code ? ('<span class="pill" style="background:#0f172a;color:#fde68a;cursor:help;" data-tip-title="🏷️ Mã Bệnh ICD-10: ' + MOD_01_UTILS.esc(card.Icd10Code) + '" data-tip-what="' + MOD_01_UTILS.esc(getIcd10MeaningClient(card.Icd10Code, card.Icd10Meaning, card.Title)) + '" data-tip-task="Mã phân loại bệnh quốc tế WHO / Bộ Y tế Việt Nam.">ICD-10: ' + MOD_01_UTILS.esc(card.Icd10Code) + '</span>') : '') +
+                '<strong style="color:#1e3a8a;font-size:13px;">Tóm tắt 15s</strong>' +
+                (card.Icd10Code ? ('<span class="pill" style="background:#0f172a;color:#fde68a;font-size:10px;padding:1px 6px;">' + MOD_01_UTILS.esc(card.Icd10Code) + '</span>') : '') +
               '</div>' +
-              '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
-                '<button type="button" class="btn btn-sm btn-primary" id="btnSpeakQ15" data-tip-title="🔊 Nghe Thẻ Tác Chiến Rảnh Mắt (TTS 0đ)" data-tip-what="Đọc thành tiếng Chẩn đoán, Phác đồ &amp; Cờ đỏ của bài này bằng giọng nói Tiếng Việt (bấm lại để dừng).">🔊 Nghe 60s</button>' +
-                '<button type="button" class="btn btn-sm btn-green" id="btnLogCaseToday">📌 Gặp Ca Này Hôm Nay</button>' +
-                '<button type="button" class="btn btn-sm" id="btnToggleQ15">' + (st.q15Collapsed ? '▸ Mở Thẻ 15 Giây' : '▾ Thu Gọn') + '</button>' +
+              '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-sm btn-primary" id="btnSpeakQ15" style="padding:2px 7px;font-size:11px;">Nghe</button>' +
+                '<button type="button" class="btn btn-sm btn-green" id="btnLogCaseToday" style="padding:2px 7px;font-size:11px;">Gặp ca</button>' +
+                '<button type="button" class="btn btn-sm" id="btnToggleQ15" style="padding:2px 7px;font-size:11px;">' + (st.q15Collapsed ? 'Mở ▾' : 'Ẩn ▴') + '</button>' +
               '</div>' +
             '</div>' +
             '<div id="q15BodyWrap" style="display:' + bodyDisp + ';">' +
@@ -18154,80 +18369,93 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         var h =
           '<div class="v135-pod-shell">' +
-            '<div class="v135-pod-sticky-top">' +
-              '<div class="v135-pod-now-bar">' +
-                '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-                  '<span style="font-size:10.5px;color:#93c5fd;font-weight:800;">PODCAST Y KHOA HD (GHIM ĐỈNH)</span>' +
-                  '<span class="pill" id="v982PodProgressPill" style="background:rgba(255,255,255,0.18);color:#fff;font-size:10px;">Sẵn sàng</span>' +
-                '</div>' +
-                '<div id="v982PodNowTitle" style="font-size:13.5px;font-weight:900;margin:3px 0 1px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Chọn bài bên dưới rồi bấm Phát</div>' +
-                '<div id="v982PodNowSub" style="font-size:11px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Giọng đọc Tiếng Việt chuẩn HD • Tốc độ 1 chạm 1.0x đến 2.5x</div>' +
+            '<div class="v141-pod-top">' +
+              '<div class="v141-pod-now">' +
+                '<div id="v982PodNowTitle" class="v141-pod-now-title">Chọn bài bên dưới rồi bấm Phát</div>' +
+                '<span class="pill" id="v982PodProgressPill" style="background:rgba(255,255,255,0.2);color:#fff;font-size:10px;flex-shrink:0;">Sẵn sàng</span>' +
+                '<span id="v982PodNowSub" style="display:none;"></span>' +
               '</div>' +
-              '<div id="v982PodCaption" class="v135-pod-caption-mini">Phụ đề câu đang đọc sẽ chạy trực tiếp tại đây...</div>' +
-              '<div class="v135-pod-ctrl-row">' +
-                '<button type="button" class="btn btn-sm" id="btnV982PodPrev">Bài trước</button>' +
-                '<button type="button" class="btn btn-green btn-sm" id="btnV982PodPlay">Phát</button>' +
-                '<button type="button" class="btn btn-amber btn-sm" id="btnV982PodPause">Tạm dừng</button>' +
-                '<button type="button" class="btn btn-red btn-sm" id="btnV982PodStop">Dừng</button>' +
-                '<button type="button" class="btn btn-sm" id="btnV982PodNext">Bài kế</button>' +
-              '</div>' +
+              '<div id="v982PodCaption" class="v141-pod-cap"></div>' +
               '<div id="v139PodResumeHost"></div>' +
-              '<div class="v135-pod-rate-bar" id="v135PodRateBar" role="group" aria-label="Tốc độ phát 1 chạm">' +
-                rateBtnsHtml +
+              '<div class="v141-pod-ctrl">' +
+                '<button type="button" class="btn btn-sm" id="btnV982PodPrev" title="Bài trước">⏮</button>' +
+                '<button type="button" class="btn btn-green btn-sm" id="btnV982PodPlay">▶ Phát</button>' +
+                '<button type="button" class="btn btn-amber btn-sm" id="btnV982PodPause" title="Tạm dừng">⏸</button>' +
+                '<button type="button" class="btn btn-red btn-sm" id="btnV982PodStop" title="Dừng">⏹</button>' +
+                '<button type="button" class="btn btn-sm" id="btnV982PodNext" title="Bài kế">⏭</button>' +
               '</div>' +
-              '<div class="v139-pod-timer-row" id="v139PodTimerBar" role="group" aria-label="Hẹn giờ tắt Podcast">' +
-                '<span class="muted" style="font-size:11px;font-weight:800;white-space:nowrap;">Hẹn tắt:</span>' +
-                '<button type="button" class="v139-pod-timer-btn active" data-pod-timer="OFF">Tắt</button>' +
-                '<button type="button" class="v139-pod-timer-btn" data-pod-timer="15">15p</button>' +
-                '<button type="button" class="v139-pod-timer-btn" data-pod-timer="30">30p</button>' +
-                '<button type="button" class="v139-pod-timer-btn" data-pod-timer="END_TRACK">Hết bài</button>' +
+              '<div class="v141-pod-strip">' +
+                '<button type="button" class="v141-pod-pill" id="btnV141PodTogRate" data-pod-drawer="rate">Tốc độ: <span id="v141PodRateLbl">1.0x</span> ▾</button>' +
+                '<button type="button" class="v141-pod-pill is-purple" id="btnV141PodTogTimer" data-pod-drawer="timer">Hẹn tắt: <span id="v141PodTimerLbl">Tắt</span></button>' +
+                '<button type="button" class="v141-pod-pill" id="btnV141PodTogMp3" data-pod-drawer="mp3">Tải MP3</button>' +
+                '<button type="button" class="v141-pod-pill" id="btnV141PodTogOpts" data-pod-drawer="opts">Tùy chọn</button>' +
                 '<span id="v139PodTimerCountdown" style="font-size:11px;font-weight:800;color:#7c3aed;margin-left:auto;white-space:nowrap;"></span>' +
               '</div>' +
-              '<div class="v135-pod-dl-row">' +
-                '<input type="text" id="v135PodMp3Name" class="input" value="' + MOD_01_UTILS.esc(defaultMp3Slug) + '" placeholder="Đặt tên file âm thanh MP3...">' +
-                '<button type="button" class="btn btn-primary btn-sm" id="btnV135PodDownloadMp3" style="height:32px;font-weight:800;white-space:nowrap;">Tải MP3</button>' +
+
+              '<div class="v141-pod-drawer" id="v141PodDrw_rate">' +
+                '<div class="v135-pod-rate-bar" id="v135PodRateBar" style="margin:0;" role="group" aria-label="Tốc độ phát 1 chạm">' + rateBtnsHtml + '</div>' +
               '</div>' +
-              '<details class="v135-pod-opts-det">' +
-                '<summary>Tùy chọn khối nội dung đọc &amp; nguồn giọng đọc</summary>' +
-                '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;">' +
-                  '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB1" checked> Khối 1</label>' +
-                  '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB5"> Khối 5</label>' +
-                  '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB6"> Khối 6</label>' +
-                  '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB7" checked> Khối 7</label>' +
-                  '<label style="cursor:pointer;color:#b45309;font-weight:800;"><input type="checkbox" id="chkV112Pod60s"> Nhanh 60s/bài</label>' +
+
+              '<div class="v141-pod-drawer" id="v141PodDrw_timer">' +
+                '<div class="v139-pod-timer-row" id="v139PodTimerBar" style="margin:0;" role="group" aria-label="Hẹn giờ tắt Podcast">' +
+                  '<button type="button" class="v139-pod-timer-btn active" data-pod-timer="OFF">Tắt</button>' +
+                  '<button type="button" class="v139-pod-timer-btn" data-pod-timer="15">15 phút</button>' +
+                  '<button type="button" class="v139-pod-timer-btn" data-pod-timer="30">30 phút</button>' +
+                  '<button type="button" class="v139-pod-timer-btn" data-pod-timer="END_TRACK">Hết bài này</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="v141-pod-drawer" id="v141PodDrw_mp3">' +
+                '<div class="v135-pod-dl-row" style="margin:0;">' +
+                  '<input type="text" id="v135PodMp3Name" class="input" value="' + MOD_01_UTILS.esc(defaultMp3Slug) + '" placeholder="Tên file MP3...">' +
+                  '<button type="button" class="btn btn-primary btn-sm" id="btnV135PodDownloadMp3" style="height:32px;font-weight:800;white-space:nowrap;">Tải MP3</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="v141-pod-drawer" id="v141PodDrw_opts">' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:12px;">' +
+                  '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB1" checked> K1 Tóm tắt</label>' +
+                  '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB5"> K5 Chẩn đoán</label>' +
+                  '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB6"> K6 Liều</label>' +
+                  '<label style="cursor:pointer;"><input type="checkbox" id="chkV982PodB7" checked> K7 Cờ đỏ</label>' +
+                  '<label style="cursor:pointer;color:#b45309;font-weight:800;"><input type="checkbox" id="chkV112Pod60s"> Nhanh 60s</label>' +
                 '</div>' +
                 '<select id="v982PodEngine" class="select" style="width:100%;font-size:11.5px;padding:4px 7px;font-weight:700;">' +
-                  '<option value="SERVER_VI_HD" selected>Giọng Tiếng Việt Chuẩn HD (Server — Mọi máy chuẩn 100%)</option>' +
-                  '<option value="BROWSER_TTS">Giọng Thiết Bị (Offline — Chỉ dùng nếu máy có gói vi-VN)</option>' +
+                  '<option value="SERVER_VI_HD" selected>Giọng Việt Chuẩn HD (Server)</option>' +
+                  '<option value="BROWSER_TTS">Giọng Thiết Bị (Offline)</option>' +
                 '</select>' +
-              '</details>' +
+              '</div>' +
             '</div>' +
-            '<div class="v135-pod-picker-scroll">' +
-              '<div style="font-weight:900;font-size:12.5px;color:#1e3a8a;margin-bottom:6px;">Danh Sách Chọn Bài Nghe (<span id="v982PodPickedCnt">0</span> bài đã chọn)</div>' +
-              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px;">' +
+
+            '<div class="v141-pod-picker">' +
+              '<div class="v141-pod-search-bar">' +
+                '<input type="search" id="v982PodSearch" class="input" placeholder="Tìm tên bài, ICD-10...">' +
+                '<button type="button" class="btn btn-sm" id="btnV141PodTogFilter" style="height:32px;font-weight:800;white-space:nowrap;">Lọc ▾</button>' +
+              '</div>' +
+              '<div class="v141-pod-filter-box" id="v141PodFilterBox">' +
                 '<select id="v982PodSpec" class="select" style="font-size:11.5px;padding:4px 6px;"><option value="ALL">Mọi chuyên khoa</option>' +
                   Object.keys(specsMap).sort().map(function (s) { return '<option value="' + MOD_01_UTILS.esc(s) + '">' + MOD_01_UTILS.esc(s) + ' (' + specsMap[s] + ')</option>'; }).join('') +
                 '</select>' +
-                '<select id="v982PodChan" class="select" style="font-size:11.5px;padding:4px 6px;"><option value="ALL">Mọi Kênh / Nguồn</option>' +
-                  Object.keys(chansMap).sort().map(function (ch) { return '<option value="' + MOD_01_UTILS.esc(ch) + '">' + MOD_01_UTILS.esc(ch.slice(0, 30)) + ' (' + chansMap[ch] + ')</option>'; }).join('') +
+                '<select id="v982PodChan" class="select" style="font-size:11.5px;padding:4px 6px;"><option value="ALL">Mọi nguồn</option>' +
+                  Object.keys(chansMap).sort().map(function (ch) { return '<option value="' + MOD_01_UTILS.esc(ch) + '">' + MOD_01_UTILS.esc(ch.slice(0, 26)) + ' (' + chansMap[ch] + ')</option>'; }).join('') +
                 '</select>' +
-              '</div>' +
-              '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">' +
-                '<select id="v982PodCol" class="select" style="width:auto;font-size:11.5px;padding:4px 6px;"><option value="ALL">Mọi nhóm</option><option value="PINNED">Chỉ bài Đã Ghim</option>' +
+                '<select id="v982PodCol" class="select" style="grid-column:1 / -1;font-size:11.5px;padding:4px 6px;"><option value="ALL">Mọi nhóm</option><option value="PINNED">Chỉ bài Đã Ghim</option>' +
                   colsList.map(function (col) { return '<option value="COL::' + MOD_01_UTILS.esc(col.id) + '">Bộ: ' + MOD_01_UTILS.esc(col.name) + '</option>'; }).join('') +
                 '</select>' +
-                '<input type="search" id="v982PodSearch" class="input" style="flex:1;min-width:120px;padding:4px 7px;font-size:12px;" placeholder="Tìm tên bài, ICD-10...">' +
               '</div>' +
-              '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px;">' +
-                '<button type="button" class="btn btn-sm btn-primary" id="btnV982PodSelAll" style="padding:3px 8px;font-size:11px;">Chọn tất cả lọc</button>' +
-                '<button type="button" class="btn btn-sm" id="btnV982PodSel5" style="padding:3px 8px;font-size:11px;">Chọn 5 bài đầu</button>' +
-                '<button type="button" class="btn btn-sm" id="btnV982PodClear" style="padding:3px 8px;font-size:11px;">Bỏ chọn hết</button>' +
+              '<div class="v141-pod-meta-row">' +
+                '<strong style="color:#1e3a8a;">Đã chọn: <span id="v982PodPickedCnt">0</span> bài</strong>' +
+                '<div style="display:flex;gap:4px;">' +
+                  '<button type="button" class="btn btn-sm btn-primary" id="btnV982PodSelAll" style="padding:2px 7px;font-size:11px;">Chọn hết</button>' +
+                  '<button type="button" class="btn btn-sm" id="btnV982PodSel5" style="padding:2px 7px;font-size:11px;">5 đầu</button>' +
+                  '<button type="button" class="btn btn-sm" id="btnV982PodClear" style="padding:2px 7px;font-size:11px;">Bỏ chọn</button>' +
+                '</div>' +
               '</div>' +
               '<div id="v982PodPickerList" class="v982-pod-list"></div>' +
             '</div>' +
           '</div>';
 
-        MOD_01_UTILS.modal.open('Podcast Y Khoa Tiếng Việt Chuẩn HD', h);
+        MOD_01_UTILS.modal.open('Podcast Y Khoa', h);
         var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
         var mBodyEl = document.getElementById('modalBody');
         if (mBodyEl) mBodyEl.classList.add('v135-pod-modal-body');
@@ -18423,7 +18651,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               var pPill = document.getElementById('v982PodProgressPill');
               var capEl = document.getElementById('v982PodCaption');
               if (pPill) pPill.textContent = 'Bài ' + (tIdx + 1) + '/' + activeQueue.length + ' • Câu ' + (sIdx + 1) + '/' + chunks.length;
-              if (capEl) capEl.innerHTML = '🔊 <strong>' + MOD_01_UTILS.esc(txt) + '</strong>';
+              if (capEl) { capEl.classList.add('active'); capEl.innerHTML = '<strong>' + MOD_01_UTILS.esc(txt) + '</strong>'; }
               var rate = currentPodRate || 1;
 
               if (eng === 'BROWSER_TTS' && window.speechSynthesis) {
@@ -18461,6 +18689,28 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             playSentence(safeStartS);
           };
 
+          Array.prototype.forEach.call(document.querySelectorAll('[data-pod-drawer]'), function (pBtn) {
+            pBtn.onclick = function () {
+              var key = this.getAttribute('data-pod-drawer');
+              var targetD = document.getElementById('v141PodDrw_' + key);
+              var willOpen = targetD && !targetD.classList.contains('open');
+              Array.prototype.forEach.call(document.querySelectorAll('.v141-pod-drawer'), function (d) { d.classList.remove('open'); });
+              Array.prototype.forEach.call(document.querySelectorAll('[data-pod-drawer]'), function (b) { b.classList.remove('active'); });
+              if (willOpen && targetD) {
+                targetD.classList.add('open');
+                this.classList.add('active');
+              }
+            };
+          });
+          var bPodFlt = document.getElementById('btnV141PodTogFilter');
+          var podFltBox = document.getElementById('v141PodFilterBox');
+          if (bPodFlt && podFltBox) {
+            bPodFlt.onclick = function () {
+              var isOp = podFltBox.classList.toggle('open');
+              this.classList.toggle('btn-primary', isOp);
+              this.textContent = isOp ? 'Lọc ▴' : 'Lọc ▾';
+            };
+          }
           renderPicker();
           ['v982PodSpec', 'v982PodChan', 'v982PodCol'].forEach(function (id) { document.getElementById(id).onchange = renderPicker; });
           document.getElementById('v982PodSearch').oninput = renderPicker;
@@ -18479,7 +18729,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             else if (_v982PodAudio && _v982PodAudio.paused && _v982PodAudio.src) _v982PodAudio.play();
             else if (window.speechSynthesis) window.speechSynthesis.pause();
           };
-          document.getElementById('btnV982PodStop').onclick = function () { stopAllAudio(); renderPicker(); document.getElementById('v982PodProgressPill').textContent = '⏹ Đã dừng'; };
+          document.getElementById('btnV982PodStop').onclick = function () { stopAllAudio(); renderPicker(); document.getElementById('v982PodProgressPill').textContent = 'Đã dừng'; var cE = document.getElementById('v982PodCaption'); if (cE) { cE.classList.remove('active'); cE.innerHTML = ''; } };
           document.getElementById('btnV982PodNext').onclick = function () { if (activeQueue.length) playTrackAt(activeTrackIdx + 1); };
           document.getElementById('btnV982PodPrev').onclick = function () { if (activeQueue.length) playTrackAt(activeTrackIdx - 1); };
           var mp3NameEl = document.getElementById('v135PodMp3Name');
@@ -18502,6 +18752,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               btn.onclick = function () {
                 var rv = parseFloat(this.getAttribute('data-pod-rate') || '1') || 1;
                 currentPodRate = rv;
+                var rlEl = document.getElementById('v141PodRateLbl');
+                if (rlEl) rlEl.textContent = btn.textContent;
+                var drwR = document.getElementById('v141PodDrw_rate');
+                if (drwR) drwR.classList.remove('open');
+                var bTr = document.getElementById('btnV141PodTogRate');
+                if (bTr) bTr.classList.remove('active');
                 Array.prototype.forEach.call(rateBarEl.querySelectorAll('[data-pod-rate]'), function (b) {
                   b.classList.toggle('active', b === btn);
                 });
@@ -18518,6 +18774,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               btn.onclick = function () {
                 var val = this.getAttribute('data-pod-timer') || 'OFF';
                 podSleepMode = val;
+                var tlEl = document.getElementById('v141PodTimerLbl');
+                if (tlEl) tlEl.textContent = val === 'OFF' ? 'Tắt' : (val === 'END_TRACK' ? 'Hết bài' : (val + 'p'));
+                var bTt = document.getElementById('btnV141PodTogTimer');
+                if (bTt) { bTt.classList.toggle('on', val !== 'OFF'); bTt.classList.remove('active'); }
+                var drwT = document.getElementById('v141PodDrw_timer');
+                if (drwT) drwT.classList.remove('open');
                 Array.prototype.forEach.call(timerBarEl.querySelectorAll('[data-pod-timer]'), function (b) {
                   b.classList.toggle('active', b === btn);
                 });
@@ -20655,125 +20917,96 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
       function buildHiddenUserGuideHtmlV963() {
         return (
-          /* ===================== PHẦN 1 (TRÊN CÙNG): HƯỚNG DẪN END-USER / BÁC SĨ LỚN TUỔI ===================== */
+          /* ===================== PHẦN 1 (CHUẨN HÓA V14.1 PRO): HƯỚNG DẪN SỬ DỤNG CHO BÁC SĨ ===================== */
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
-              '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V14.0 PRO</span>' +
+              '<strong style="font-size:16px;color:#065f46;">HƯỚNG DẪN SỬ DỤNG MEDFLOW STUDIO (CHUẨN HÓA V14.1 PRO)</strong>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V14.1 PRO</span>' +
             '</div>' +
-            '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
+            '<div style="font-size:13px;">Tài liệu này tóm lược đúng toàn bộ giao diện &amp; tính năng mới nhất (từ Giai đoạn 1 đến V14.1 PRO) để bác sĩ dùng thành thạo trên cả điện thoại và máy tính.</div>' +
             '<div class="v964-senior-tips">' +
-              '<div class="v964-senior-tip-card"><strong>1. Chữ nhỏ khó đọc?</strong><br>Bấm nút <strong>👓 BS Lớn Tuổi</strong> ở góc trên phải → Chữ tự phóng to lên 19px, nền màu giấy kem dịu mắt ngay lập tức.</div>' +
-              '<div class="v964-senior-tip-card"><strong>2. Ngại gõ bàn phím?</strong><br>Bấm biểu tượng Micro <strong>🎙️</strong> ở ô Tìm kiếm hoặc Trợ Lý AI rồi <strong>nói bằng tiếng Việt</strong> (VD: "Sốc phản vệ") → Máy tự tìm bài.</div>' +
-              '<div class="v964-senior-tip-card"><strong>3. Mỏi mắt hoặc đang đi buồng gấp?</strong><br>Bấm <strong>🔊 Nghe 60s</strong> để máy đọc to phác đồ, hoặc bấm <strong>⚡ Speed Round</strong> để chỉ xem đúng Chẩn đoán – Liều – Cờ đỏ.</div>' +
+              '<div class="v964-senior-tip-card"><strong>1. Chỉnh cỡ chữ &amp; Nền tối?</strong><br>Trên điện thoại chạm <strong>Tên tài khoản</strong> ở thanh đỉnh → chọn chữ <strong>Chuẩn / To / Lớn</strong> hoặc bật <strong>Nền tối</strong> trực đêm.</div>' +
+              '<div class="v964-senior-tip-card"><strong>2. Tìm bệnh siêu tốc?</strong><br>Gõ thẳng <strong>từ viết tắt y khoa</strong> (SXH, THA, NKQ, NMCT, TBMMN...), chạm chip lịch sử 8 từ khóa gần nhất, hoặc bấm <strong>Dán</strong> / Micro <strong>🎙️</strong>.</div>' +
+              '<div class="v964-senior-tip-card"><strong>3. Đi buồng gấp trong 10 giây?</strong><br>Trong bài đọc bấm <strong>3 Khối</strong> để chỉ xem Chẩn đoán (K5), Phác đồ Liều (K6) và Cờ đỏ (K7); bấm <strong>Copy K6</strong> / <strong>Copy K8</strong> dán nhanh vào ghi chú.</div>' +
             '</div>' +
           '</div>' +
 
-          '<div style="margin-bottom:10px;"><input type="search" id="v963GuideSearchInp" class="input" style="font-size:14px;padding:9px 12px;" placeholder="🔍 Bác sĩ muốn tìm nút nào? Gõ vào đây (VD: tìm bệnh, lưu Drive, viết bài FB, tính liều, tải video)..."></div>' +
+          '<div style="margin-bottom:10px;"><input type="search" id="v963GuideSearchInp" class="input" style="font-size:14px;padding:9px 12px;" placeholder="Tìm nhanh trong hướng dẫn (VD: đa drive, podcast, ocr, 4 đèn, mới nhất, video)..."></div>' +
 
-          /* --- MỤC 0: THANH TRÊN CÙNG --- */
+          /* --- MỤC 1: THANH TRÊN CÙNG & ĐỒNG BỘ TỰ ĐỘNG --- */
           '<details class="v963-guide-sec" open>' +
-            '<summary><span>🧭 1. THANH ĐIỀU KHIỂN TRÊN CÙNG (LUÔN HIỆN Ở MỌI TRANG)</span><span class="pill pill-blue">8 nút hay dùng nhất</span></summary>' +
+            '<summary><span>1. THANH ĐIỀU KHIỂN TRÊN CÙNG, ĐỒNG BỘ TỰ ĐỘNG &amp; CÀI ĐẶT 4 KHỐI</span><span class="pill pill-blue">V13.7 – V14.0</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:20%;">Tên Nút</th><th style="width:24%;">Công Dụng</th><th style="width:28%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:28%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>☰ (Góc trên trái)</strong></td><td>Mở hoặc đóng thanh danh mục 6 ngăn bên trái.</td><td>Cột menu bên trái thu gọn lại giúp phần chữ đọc phác đồ rộng rãi hơn; bấm lại sẽ hiện ra.</td><td>Đang đọc bảng liều thuốc dài trên laptop → bấm <strong>☰</strong> để bảng giãn rộng dễ nhìn.</td></tr>' +
-                '<tr><td><strong>Ô Tìm Kiếm (🔍 + 🎙️)</strong></td><td>Tìm cực nhanh mọi bài bệnh học, tên thuốc, triệu chứng hoặc mã bệnh ICD-10.</td><td>Vừa gõ (hoặc bấm 🎙️ nói) là danh sách bài liên quan thả xuống ngay bên dưới; bấm vào 1 dòng là mở thẳng bài đó.</td><td>Gặp bé sốt cao co giật → bấm <strong>🎙️</strong> nói "sốt xuất huyết" hoặc gõ <code>A97</code> → chọn bài đầu tiên để mở trong 1 giây.</td></tr>' +
-                '<tr><td><strong>☀️ Chuẩn / 🌙 Tối / 👓 BS Lớn Tuổi</strong></td><td>Đổi màu nền và cỡ chữ toàn ứng dụng.</td><td><strong>Chuẩn:</strong> nền sáng ban ngày; <strong>Tối:</strong> nền đen trực đêm không chói mắt; <strong>BS Lớn Tuổi:</strong> chữ to 19px, nền kem chống mỏi mắt.</td><td>2 giờ sáng trực cấp cứu → bấm <strong>🌙 Tối</strong>; cần đọc bài dài mà ngại đeo kính → bấm <strong>👓 BS Lớn Tuổi</strong>.</td></tr>' +
-                '<tr><td><strong>📘 Hướng Dẫn</strong> <span class="v963-new-badge">NEW</span></td><td>Mở ngay cuốn cẩm nang hướng dẫn chi tiết này bất kỳ lúc nào.</td><td>Hiện cửa sổ hướng dẫn chữ to có ô tìm kiếm và ví dụ cho từng nút.</td><td>Quên cách gửi bài Facebook hoặc cách tính liều Nhi → bấm <strong>📘 Hướng Dẫn</strong> tra lại trong 5 giây.</td></tr>' +
-                '<tr><td><strong>🗺️ Bản Đồ Kho</strong> <span class="v963-new-badge">NEW</span></td><td>Xem toàn cảnh tất cả bài giảng hiện có, chia gọn theo từng Kênh/Nguồn.</td><td>Hiện bảng tổng hợp có ô tìm kiếm; mỗi bài có nút <strong>Đọc 11 Khối</strong>, <strong>In Word Drive</strong> và <strong>Ôn 5p</strong>.</td><td>Muốn xem kênh "Dr Nguyễn Thanh Duy" đã tải được bao nhiêu bài → bấm <strong>🗺️ Bản Đồ Kho</strong>, bấm <strong>Đọc 11 Khối</strong> ở bài muốn xem.</td></tr>' +
-                '<tr><td><strong>📂 Drive</strong></td><td>Mở trực tiếp kho Google Drive lưu toàn bộ tệp Word, PDF, Audio, Excel của riêng bác sĩ.</td><td>Hiện 11 ngăn thư mục đánh số từ <code>00</code> đến <code>10</code>, báo tỷ lệ đã lưu Drive (%) và nút <strong>Mở Drive ↗</strong> từng ngăn.</td><td>Cần lấy file Word in giấy mang đi giao ban → bấm <strong>📂 Drive</strong> → bấm <strong>Mở Drive ↗</strong> ở ngăn <code>01</code> hoặc <code>05</code>.</td></tr>' +
-                '<tr><td><strong>📡 Radar &amp; Thanh Tiến Độ Mảnh</strong></td><td>Xem máy có đang tải video hay chạy AI không (hiện số danh sách &amp; số video còn lại).</td><td>Hiện 6 ô đèn trạng thái (Tải Video, Bóc Băng, Video Lỗi, Chờ AI, Drive, FB) kèm nút <strong>▶ Resume</strong> (chạy tiếp) và <strong>✕ Hủy</strong>.</td><td>Thấy ô <strong>3. Video Lỗi</strong> báo màu đỏ → bấm thẳng vào ô đó là nhảy ngay tới danh sách video lỗi để bấm tải lại.</td></tr>' +
-                '<tr><td><strong>👤 Tên Tài Khoản &amp; ⚙️ Hệ Thống</strong></td><td>Đổi mật khẩu, đăng xuất, báo lỗi cho Quản trị viên hoặc mở phần cài đặt.</td><td>Bấm tên tài khoản để đổi mật khẩu/đăng xuất; bấm <strong>⚙️</strong> để xem trạng thái hệ thống hoặc gửi tin báo lỗi cho Admin.</td><td>Dùng máy tính bệnh viện xong → bấm <strong>👤 Tên tài khoản → Đăng xuất</strong> để bảo mật kho tài liệu cá nhân.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Vị trí / Nút</th><th style="width:28%;">Chức năng</th><th style="width:50%;">Cách dùng thực tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>Đồng bộ tự động &amp; Kéo xuống làm mới</strong></td><td>Tự cập nhật phiên bản máy chủ (Code.gs) &amp; dữ liệu mới nhất.</td><td>Mỗi khi đăng nhập, mở lại ứng dụng (hoặc quay lại tab sau hơn 5 phút), app tự đồng bộ ngầm. Trên điện thoại có thể <strong>kéo màn hình xuống</strong> (Home, Tủ Hồ Sơ, Tab Video) hoặc bấm nút <strong>Cập nhật</strong> ở thanh đỉnh.</td></tr>' +
+                '<tr><td><strong>Tên Tài Khoản (Thanh đỉnh)</strong></td><td>Đổi tài khoản nhanh &amp; chỉnh giao diện hiển thị.</td><td>Chạm vào tên tài khoản để chuyển nhanh giữa các Acc trên máy, đổi cỡ chữ <strong>Chuẩn / To / Lớn</strong>, bật/tắt <strong>Nền tối</strong> hoặc vào Cài đặt.</td></tr>' +
+                '<tr><td><strong>Cài đặt (4 khối tinh gọn)</strong></td><td>Quản lý Lưu trữ Đa Drive, Hỗ trợ, Phản hồi &amp; Đổi mật khẩu.</td><td>Không còn nút trùng lặp. Có sẵn <strong>Kiểm tra hệ thống (4 đèn)</strong>, <strong>Hướng dẫn 60s</strong>, <strong>Sao lưu JSON</strong> (cũng tự chạy ngầm 1 lần/ngày) và <strong>Xuất gọn</strong> mang sang máy mới trong 2 giây.</td></tr>' +
+                '<tr><td><strong>Hàng đợi ngoại tuyến</strong></td><td>Chống mất ghi chú, ghim bài, tag khi rớt sóng 4G/Wi-Fi.</td><td>Khi mất mạng, thay đổi được giữ tạm và báo ngay trên màn hình Home kèm nút <strong>Đẩy ngay</strong>; có mạng lại hệ thống tự đẩy bù lên Google Sheets.</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
-          /* --- MỤC 2: NGĂN 1 — KHO PHÁC ĐỒ --- */
+          /* --- MỤC 2: KHO PHÁC ĐỒ & ĐỌC NHANH GIƯỜNG BỆNH --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>📖 2. NGĂN 1: KHO PHÁC ĐỒ (THƯ VIỆN BÀI GIẢNG 11–12 KHỐI &amp; XUẤT BẢN POST FB)</span><span class="pill pill-purple">7 Thẻ đọc • Tag Cloud • 15 Khuôn FB</span></summary>' +
+            '<summary><span>2. KHO PHÁC ĐỒ, TỦ HỒ SƠ &amp; ĐỌC NHANH GIƯỜNG BỆNH</span><span class="pill pill-purple">Chuyên khoa • Mới nhất 5 nguồn • 3 Khối</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<p style="margin:0 0 6px;">Đây là <strong>ngăn chính để đọc, học và tra cứu bệnh học</strong>. Màn hình chia 2 cột: <strong>Cột trái là Tủ Hồ Sơ chọn bài</strong>, <strong>Cột phải là Nội dung chi tiết bài đang mở</strong>.</p>' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:20%;">Nút / Tab</th><th style="width:24%;">Công Dụng</th><th style="width:28%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:28%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>Theo Nguồn / Chuyên Khoa / 📢 Đã Có Post FB / ★ Ghim</strong></td><td>Chuyển cách phân nhóm danh sách bài ở cột trái.</td><td>Danh sách cột trái đổi theo Kênh YouTube/Tài liệu, hoặc theo 18 Chuyên khoa, hoặc chỉ hiện bài đã viết Post FB (tô nền xanh ngọc), hoặc bài đã ghim sao.</td><td>Muốn đọc riêng các bài Tim Mạch → bấm <strong>Chuyên Khoa → Nội Tim Mạch</strong>; cây thư mục tự gập gọn để hiện rõ hàng loạt bài bên dưới.</td></tr>' +
-                '<tr><td><strong>🏷️ Tag Cloud (VN/EN)</strong> <span class="v963-new-badge">NEW</span></td><td>Tra cứu chéo mọi bài theo từ khóa chủ đề song ngữ (Tiếng Việt chuẩn &amp; Tiếng Anh Y khoa).</td><td>Mở bảng 2 thẻ (<strong>🇻🇳 Tiếng Việt</strong> và <strong>🇬🇧 English</strong>). Bấm bất kỳ Tag nào → <strong>bật ngay cửa sổ liệt kê toàn bộ bài cùng chủ đề đó</strong> để bấm đọc.</td><td>Đang tìm mọi tài liệu liên quan đến Van Hai Lá → bấm <strong>🏷️ Tag Cloud → #Hở Van Hai Lá</strong> (hoặc <code>#Mitral Regurgitation</code>) → hiện đủ tất cả bài liên quan.</td></tr>' +
-                '<tr><td><strong>⊞ Toàn MH</strong> <span class="v963-new-badge">NEW</span></td><td>Mở lưới toàn màn hình khi kho có hàng trăm/hàng nghìn bài.</td><td>Phóng to toàn bộ bài dạng lưới có sẵn ô tìm, lọc theo Loại nguồn, Năm khuyến cáo mới nhất (<code>📅 2025/2026</code>), Điểm Y khoa; bấm 1 ô mở thẳng bài.</td><td>Kho đã lên 500 bài, muốn tìm nhanh phác đồ năm 2026 → bấm <strong>⊞ Toàn MH → chọn "📅 Mới nhất (2025–2026)"</strong>.</td></tr>' +
-                '<tr><td><strong>🎛️ Lọc • ◀ Ẩn • Mẫu</strong></td><td>Lọc sâu, ẩn cột trái cho rộng, hoặc tạo 1 ca mẫu xem thử.</td><td><strong>🎛️ Lọc:</strong> lọc Cờ đỏ / Đối tượng Nhi–Sơ sinh–Thai phụ / Chưa duyệt Super Brain; <strong>◀ Ẩn:</strong> ẩn hẳn cột trái đọc tràn 100%; <strong>Mẫu:</strong> nạp ca Sốc phản vệ.</td><td>Mới dùng App lần đầu chưa có dữ liệu → bấm nút xanh <strong>Mẫu</strong> để xem ngay 1 bài Sốc phản vệ chuẩn đủ 11 khối.</td></tr>' +
-                '<tr><td><strong>📢 Xuất Bản Post FB</strong> <span class="v963-new-badge">NEW</span></td><td>Dùng AI biến kiến thức bài đang đọc thành bài đăng Facebook / LinkedIn giáo dục sức khỏe chuẩn thương hiệu bác sĩ.</td><td>Mở Studio chọn <strong>1 trong 15 khuôn bài độc đáo</strong> (Kể chuyện, Tình huống, Phá giải hiểu lầm, Cờ đỏ, Đố vui...), 4 giọng văn, ô dán phong cách mẫu, sinh sẵn 3 câu mở đầu (Hook A/B/C), sửa tay rồi bấm <strong>Lưu &amp; Đẩy Drive</strong>.</td><td>Vừa đọc xong bài <em>Hẹp van 2 lá</em> → bấm <strong>📢 Xuất Bản Post FB</strong> → chọn khuôn <em>Phá giải hiểu lầm</em> + giọng <em>Vui tươi thông minh</em> → bấm <strong>Tạo Bài</strong> → copy đăng Facebook trong 1 phút.</td></tr>' +
-                '<tr><td><strong>🧠 Duyệt Super Brain</strong></td><td>Phê duyệt đưa bài chuẩn này vào bộ nhớ Trợ Lý AI.</td><td>Nút đổi sang màu xanh <strong>✅ Đã Duyệt Super Brain</strong>; từ lúc này Trợ Lý AI sẽ lấy bài này làm nguồn trả lời chính.</td><td>Đọc kiểm tra thấy phác đồ <em>Sốt xuất huyết Bộ Y Tế</em> rất chuẩn → bấm <strong>🧠 Duyệt Vào Super Brain</strong> để AI ghi nhớ lâu dài.</td></tr>' +
-                '<tr><td><strong>📂 Vị Trí Drive</strong></td><td>Xem bài đang lưu ở thư mục nào trên Google Drive và mở file gốc.</td><td>Hiện sơ đồ cây đường dẫn thật kèm các nút bấm mở thẳng <strong>Thư mục chứa bài</strong>, <strong>Bản in 11 Khối</strong>, <strong>Audio/Video</strong>, <strong>Excel Kênh</strong>.</td><td>Muốn tải file Excel tổng hợp của cả kênh YouTube về máy tính → bấm <strong>📂 Vị Trí Drive → 📊 Mở Excel Kênh ↗</strong>.</td></tr>' +
-                '<tr><td><strong>🗑️ Xóa Sạch</strong></td><td>Xóa vĩnh viễn bài không cần dùng nữa (không để lại rác).</td><td>Hỏi xác nhận 1 lần rồi xóa sạch khỏi App, Google Sheets, Google Drive, Excel &amp; Super Brain.</td><td>Lỡ tải nhầm 1 video quảng cáo không liên quan y khoa → bấm <strong>🗑️ Xóa Sạch → OK</strong>.</td></tr>' +
-                '<tr><td><strong>⚡ Speed Round</strong> <span class="v963-new-badge">NEW</span></td><td>Chế độ đi buồng 10 giây — chỉ hiện 3 khối quan trọng nhất.</td><td>Ẩn hết phần lý thuyết dài, chỉ hiển thị đúng <strong>Khối 5 (Chẩn đoán)</strong>, <strong>Khối 6 (Phác đồ &amp; Liều)</strong> và <strong>Khối 7 (Chống chỉ định &amp; Cờ đỏ tô chữ đỏ đậm)</strong>.</td><td>Đang đứng cạnh giường bệnh cần kiểm tra nhanh liều thuốc &amp; chống chỉ định → bấm <strong>⚡ Speed Round</strong> xem gọn trong 10 giây.</td></tr>' +
-                '<tr><td><strong>7 Thẻ Nội Dung (1→11) + 📋 Copy + ✨ AI Làm Sâu</strong></td><td>Đọc trọn bộ giáo trình theo mạch logic chuẩn Y khoa.</td><td>Gồm: <strong>Khối 1–3</strong> (Tóm tắt &amp; Kịch bản từng mốc 3 phút), <strong>Khối 4–7</strong> (Cơ sở, Chẩn đoán, Phác đồ, Cờ đỏ), <strong>Khối 8–9</strong> (Checklist, Thuật toán NẾU–THÌ, giải thích người nhà), <strong>Khối 10–11</strong> (Ca OSCE &amp; Flashcard), <strong>🎓 Feynman</strong> (tập giảng AI chấm điểm), <strong>🔬 15 Nguồn</strong> (đối chiếu BYT/WHO/PubMed), <strong>📄 Word/Anki</strong>. Mỗi khối có nút <strong>📋 Copy</strong> riêng.</td><td>Muốn gửi nhanh bảng Checklist giờ đầu cho điều dưỡng qua Zalo → vào <strong>Khối 8–9</strong> bấm nút <strong>📋 Copy</strong> trên đầu Khối 8 rồi dán sang Zalo.</td></tr>' +
-                '<tr><td><strong>⋯ Công Cụ &amp; ⋯ Bảo Trì Kho</strong></td><td>In phiếu A4/A5, chạy lại AI 1 bài hoặc nâng cấp hàng loạt, sao lưu Drive.</td><td><strong>⋯ Công cụ:</strong> In A4/A5, Ôn 5p, Sửa Chuyên khoa/ICD-10, Chia sẻ nhóm. <strong>⋯ Bảo Trì Kho:</strong> <strong>🚀 Nâng Cấp Full 11 Khối &amp; Ghi Đè Drive Hàng Loạt</strong> <span class="v963-new-badge">NEW</span>, <strong>💾 Sao Lưu Snapshot Toàn Kho</strong> <span class="v963-new-badge">NEW</span>, Đồng bộ Drive, Chuẩn hóa 18 khoa.</td><td>Thấy 10 bài cũ Khối 2 còn ngắn → mở <strong>⋯ Bảo Trì Kho → 🚀 Nâng Cấp Full 11 Khối &amp; Ghi Đè Drive</strong> → máy tự bóc sâu lại và tự ghi đè sạch lên Drive.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Chế độ / Nút</th><th style="width:28%;">Chức năng</th><th style="width:50%;">Cách dùng thực tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>Chuyên khoa (Mặc định)</strong></td><td>Duyệt toàn kho theo 18 Chuyên khoa &amp; Phân khoa.</td><td>Luôn là chế độ mở mặc định của Tủ Hồ Sơ. Chạm Chuyên khoa để mở danh sách bài (tự cuộn nạp thêm từng 25 bài nhẹ RAM).</td></tr>' +
+                '<tr><td><strong>Mới nhất (5 loại nguồn cố định)</strong></td><td>Xem bài mới nhất đến cũ nhất tách riêng từng loại nguồn.</td><td>Bấm <strong>Mới nhất</strong> cạnh Chuyên khoa → chọn riêng 1 trong 5 nguồn (<em>Tài liệu PDF/OCR &amp; Word</em>, <em>Video YouTube</em>, <em>Video TikTok</em>, <em>Facebook &amp; FB Saved</em>, <em>Viết Chủ Đề &amp; Sổ Tay AI</em>) để xem đủ bài của nguồn đó theo ngày giờ mới nhất.</td></tr>' +
+                '<tr><td><strong>Chấm xanh bài mới &amp; Tìm viết tắt</strong></td><td>Nhận biết bài mới về &amp; tìm nhanh bằng từ viết tắt VN.</td><td>Bài mới tạo trong 7 ngày chưa mở xem có <strong>chấm xanh nhỏ</strong> ở đầu tên (tự tắt khi mở). Ô tìm kiếm hiểu hơn 30 viết tắt (SXH, THA, DTD, DTN, NKQ, NKH, NMCT, SPV, TBMMN...) và nhớ 8 từ khóa tìm gần nhất.</td></tr>' +
+                '<tr><td><strong>3 Khối • Copy K6/K8 • Bài trước/sau</strong></td><td>Tra cứu nhanh 10 giây và đọc liên mạch nhiều bài.</td><td>Trong bài đọc: bấm <strong>3 Khối</strong> để ẩn phần dài, chỉ giữ K5–K6–K7; bấm <strong>Copy K6 Liều</strong> hoặc <strong>Copy K8 Checklist</strong> để dán nhanh; dùng <strong>← Bài trước / Bài sau →</strong> để chuyển bài liền kề; ứng dụng tự nhớ vị trí đang cuộn dở.</td></tr>' +
+                '<tr><td><strong>Tag Cloud • AI Gom • Post FB</strong></td><td>Gộp nhiều bài thành Sổ tay / Đối chiếu &amp; viết bài chia sẻ.</td><td>Chọn nhiều bài trong <strong>Toàn MH</strong> hoặc <strong>Tag</strong> để tạo Sổ tay HTML, AI Gom phản biện 11 Khối, hoặc mở <strong>Công cụ → Xuất bản Post FB</strong>.</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
-          /* --- MỤC 3: NGĂN 2 — TRỢ LÝ AI SUPER BRAIN --- */
+          /* --- MỤC 3: XƯỞNG NẠP TRÀN VIỀN (TÀI LIỆU, VIDEO, FACEBOOK) --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>🧠 3. NGĂN 2: TRỢ LÝ AI SUPER BRAIN (HỎI ĐÁP LÂM SÀNG TỪ CHÍNH KHO CỦA BÁC SĨ)</span><span class="pill pill-purple">Ưu tiên Word/PDF #1 • Lưu Drive</span></summary>' +
+            '<summary><span>3. XƯỞNG NẠP TRÀN VIỀN (PDF/OCR CHỤP SÁCH, VIẾT CHỦ ĐỀ, VIDEO &amp; FB)</span><span class="pill pill-green">Wake Lock • Tạm dừng • Dọn xong</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Nút / Mục</th><th style="width:24%;">Công Dụng</th><th style="width:27%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:27%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>Khung Chat + Nút Micro 🎙️ + Nút Gợi Ý Nhanh</strong></td><td>Đặt câu hỏi lâm sàng bằng chữ hoặc giọng nói tiếng Việt.</td><td>AI quét kho tài liệu của bác sĩ (ưu tiên tài liệu Word/PDF trước rồi tới Video), trả lời kèm <strong>link mở thẳng bài gốc</strong>; nếu kho chưa có sẽ báo rõ rồi mới tham khảo thêm Y văn.</td><td>Bấm <strong>🎙️</strong> nói: <em>"Trẻ 12kg viêm phổi cộng đồng dị ứng Penicillin thì đổi kháng sinh gì theo phác đồ trong kho?"</em> → AI trích đúng phác đồ kèm số trang.</td></tr>' +
-                '<tr><td><strong>Tab 💬 Hội Chẩn &amp; + Ca / Chat Mới</strong></td><td>Tách riêng lịch sử từng ca bệnh / chủ đề hỏi đáp.</td><td>Cột trái liệt kê các phiên hỏi đáp cũ; bấm <strong>+ Ca / Chat Mới</strong> để mở trang chat trắng cho ca bệnh mới (trên điện thoại bấm <code>▸ Lịch Sử &amp; Nguồn</code> để mở cột này).</td><td>Mỗi khi hội chẩn 1 bệnh nhân khó → tạo 1 phiên chat mới đặt theo chẩn đoán để dễ xem lại.</td></tr>' +
-                '<tr><td><strong>Tab 🧠 Nguồn &amp; AI (Khóa CK / Đối tượng / Hội Chẩn 2 AI)</strong></td><td>Thu hẹp phạm vi tra cứu cho chuẩn xác tuyệt đối và bật chế độ 2 AI phản biện nhau.</td><td>Chọn <code>Nhi Khoa</code> + <code>Sơ sinh</code> để loại 100% nhiễu phác đồ người lớn; tick <strong>🤝 Hội Chẩn 2 AI</strong> để xem 2 câu trả lời đặt cạnh nhau soi sót chống chỉ định.</td><td>Đang hỏi liều thuốc trẻ sơ sinh → khóa đối tượng <strong>👶 Sơ sinh</strong> + tick <strong>🤝 Hội Chẩn 2 AI</strong> để kiểm tra chéo an toàn tối đa.</td></tr>' +
-                '<tr><td><strong>☁️ Lưu Drive • 📋 Copy Phiên Chat</strong></td><td>Lưu lại toàn bộ cuộc hội chẩn vào Google Drive.</td><td>Bấm <strong>☁️ Lưu Drive</strong> → hệ thống lưu file vào <code>08_HOI_CHAN_AI_CHAT / YYYY-MM</code> và hiện ngay nút mở file trên Drive.</td><td>Hỏi AI lập bảng so sánh phác đồ cực hay → bấm <strong>☁️ Lưu Drive</strong> cất làm tài liệu tham khảo lâu dài.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Phân khu</th><th style="width:28%;">Tính năng nổi bật</th><th style="width:50%;">Cách dùng thực tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>Nạp File / Ảnh &amp; Chụp Sách</strong></td><td>OCR tuần tự 1 PDF nặng, giữ sáng màn hình &amp; lưu 2 lớp.</td><td>Chọn PDF/Word/Ảnh hoặc bấm <strong>Chụp ảnh</strong> (tự nén 1600px nhẹ RAM). Màn hình điện thoại tự giữ sáng (Wake Lock), hiện ước tính thời gian còn lại (ETA), có nút <strong>Tạm dừng</strong> an toàn giữa 2 mẻ và <strong>Thử lại mẻ lỗi</strong> 1 chạm. Có cảnh báo chống nạp trùng PDF đã xử lý và tự dọn checkpoint đã xong quá 7 ngày.</td></tr>' +
+                '<tr><td><strong>Viết Chủ Đề (0 file)</strong></td><td>Biên soạn 11 Khối Y khoa tốc độ cao (~15 giây).</td><td>Chuyển sang tab <strong>Viết Chủ Đề</strong>, gõ tên bệnh/chủ đề rồi bấm <strong>Viết bài</strong> — hệ thống chạy thẳng luồng Flash tốc độ cao và tự lưu vào Kho + Drive.</td></tr>' +
+                '<tr><td><strong>Tab Video (YouTube / TikTok)</strong></td><td>Giao diện phẳng tràn viền, Dán link &amp; Resume thông minh.</td><td>Bấm <strong>Dán link</strong> → <strong>Tải ngay</strong>. Theo dõi 3 khu rõ ràng: <em>Đang làm</em> (%, MB, tốc độ, ETA), <em>Chưa xong / Bị lỗi</em> (tách rõ lỗi Cookie tải lại được với Hội viên/Link chết), và <em>Đã xong 100%</em> (1 chạm Ẩn/Hiện). Bấm <strong>Dọn xong</strong> để làm sạch bảng hàng đợi mà vẫn giữ 100% bài 11 Khối trong Kho.</td></tr>' +
+                '<tr><td><strong>Tab Facebook</strong></td><td>Gom bài Y khoa hay và tách riêng tin rác.</td><td>Tự đồng bộ hoặc dán bài thủ công → bấm <strong>Lưu kho</strong> để phân loại Bài hay, Tài liệu và Rác.</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
-          /* --- MỤC 4: NGĂN 3 — CÔNG CỤ TRỰC --- */
+          /* --- MỤC 4: PODCAST Y KHOA TINH GỌN (V14.1 PRO) --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>🩺 4. NGĂN 3: CÔNG CỤ TRỰC (10 CÔNG CỤ LÂM SÀNG TÍNH TOÁN &amp; HỖ TRỢ GIƯỜNG BỆNH)</span><span class="pill pill-green">10 công cụ miễn phí 0đ</span></summary>' +
+            '<summary><span>4. PODCAST Y KHOA TIẾNG VIỆT HD (GIAO DIỆN SIÊU TINH GỌN V14.1)</span><span class="pill pill-purple">Hẹn giờ • Nghe tiếp • Tải MP3</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Tên Công Cụ</th><th style="width:25%;">Công Dụng</th><th style="width:26%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:27%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>1. 🌙 Trực Đêm Offline (&lt;50ms)</strong></td><td>Tra cứu nhanh phác đồ cấp cứu kể cả khi Wi-Fi yếu.</td><td>Mở giao diện nền tối chữ to, gõ tên bệnh hiện ngay Chẩn đoán – Liều – Cờ đỏ tức thì.</td><td>Đang trực đêm ở khoa cấp cứu mạng chập chờn → mở <strong>Trực Đêm</strong> tra ngay phác đồ Sốc phản vệ.</td></tr>' +
-                '<tr><td><strong>2. 🩺 Máy Tính Lâm Sàng (11+ Công Cụ)</strong></td><td>Tính liều Nhi mg/kg, IMCI, dịch Sốt xuất huyết, GCS, MAP/qSOFA, CURB-65, eGFR, Na chỉnh...</td><td>Chọn công thức → nhập cân nặng/chỉ số → hiện ngay liều chính xác từng lần uống/truyền.</td><td>Nhập bé <code>14 kg</code>, chọn Amoxicillin 80 mg/kg/ngày chia 2 → ra ngay <strong>560 mg/lần × 2 lần/ngày</strong>.</td></tr>' +
-                '<tr><td><strong>3. 💊 Tủ Thuốc 7 Nhóm</strong></td><td>Xem toàn bộ thuốc đã có trong kho bài giảng.</td><td>Thẻ thuốc phân 7 nhóm rõ ràng: <strong>Liều dùng màu xanh</strong>, <strong>Chống chỉ định màu đỏ</strong>.</td><td>Cần xem nhanh lại các thuốc tim mạch đã học tuần qua → mở <strong>Tủ Thuốc → nhóm Tim mạch</strong>.</td></tr>' +
-                '<tr><td><strong>4. 🧪 Khí Máu ABG Winter &amp; XN</strong></td><td>Đọc nhanh rối loạn toan kiềm &amp; ngưỡng Bilirubin sơ sinh.</td><td>Nhập pH, pCO₂, HCO₃⁻ → đọc kết luận toan/kiềm, công thức Winter và Anion Gap ngay.</td><td>Nhập pH 7.26, pCO₂ 27, HCO₃⁻ 12 → báo ngay <strong>Toan chuyển hóa còn bù hô hấp</strong>.</td></tr>' +
-                '<tr><td><strong>5. 🔎 Tra Triệu Chứng Ngược &amp; CĐPB</strong></td><td>Từ triệu chứng suy ra danh sách Chẩn đoán phân biệt.</td><td>Nhập tổ hợp triệu chứng → hiện bảng CĐPB ưu tiên từ nguy kịch đến thường gặp.</td><td>Gõ <em>"sốt cao, khó thở, ran ẩm, SpO2 91%"</em> → hiện bảng CĐPB Viêm phổi nặng, Viêm tiểu phế quản, Suy tim...</td></tr>' +
-                '<tr><td><strong>6. ⚠️ Tương Tác Thuốc, Thai Kỳ &amp; eGFR</strong></td><td>Kiểm tra an toàn khi kê phối hợp 2–6 thuốc.</td><td>Cảnh báo cặp thuốc tương tác nguy hiểm, mức an toàn thai kỳ &amp; gợi ý chỉnh liều suy thận.</td><td>Nhập <code>Warfarin + Aspirin + Clarithromycin</code> → báo đỏ nguy cơ xuất huyết tăng mạnh.</td></tr>' +
-                '<tr><td><strong>7. 🩻 Đọc Ảnh Y Khoa (Vision)</strong></td><td>Hỗ trợ tập đọc X-quang (ABCDE), ECG, CT/MRI, Phiếu XN.</td><td>Tải ảnh (đã che tên bệnh nhân) → AI hướng dẫn phân tích từng bước có hệ thống để học tập.</td><td>Chụp 1 tờ điện tim ECG mẫu → tải lên để đối chiếu phân tích nhịp, trục, đoạn ST.</td></tr>' +
-                '<tr><td><strong>8. 📋 Giao Ban SBAR / SOAP</strong></td><td>Soạn nhanh mẫu bàn giao ca trực chuẩn quốc tế.</td><td>Nhập gạch đầu dòng diễn biến → tạo văn bản SBAR/SOAP mạch lạc có nút Copy ngay.</td><td>Hết tua trực 7h sáng → nhập 4 dòng tình trạng bệnh nhân nặng → sinh bản SBAR giao ban trong 15 giây.</td></tr>' +
-                '<tr><td><strong>9. 🔬 Đối Chiếu 15 Nguồn &amp; 10. ⚖️ So Sánh 2 Phác Đồ</strong></td><td>Kiểm chứng quốc tế (BYT/WHO/PubMed/Pháp) &amp; soi khác biệt giữa 2 bài.</td><td>Đặt 2 bài cạnh nhau tô sáng chỗ khác nhau về liều thuốc, ngưỡng chẩn đoán và cập nhật mới.</td><td>So sánh <em>Video bài giảng 2022</em> với <em>Phác đồ Bộ Y Tế 2025</em> để thấy ngay điểm thay đổi mới nhất.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Cụm điều khiển</th><th style="width:28%;">Chức năng</th><th style="width:50%;">Cách dùng thực tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>Thanh phát ghim đỉnh 3 dòng</strong></td><td>Tối giản tối đa để danh sách bài bên dưới rộng gấp 3 lần.</td><td>Gồm tên bài + trạng thái, 5 nút gọn (⏮ | ▶ Phát | ⏸ | ⏹ | ⏭) và 4 nút ngăn kéo 1 chạm (<strong>Tốc độ</strong>, <strong>Hẹn tắt</strong>, <strong>Tải MP3</strong>, <strong>Tùy chọn</strong>). Phụ đề chỉ tự hiện khi đang phát.</td></tr>' +
+                '<tr><td><strong>Tốc độ 1 chạm &amp; Hẹn giờ tắt</strong></td><td>Chỉnh 7 mức 1.0x–2.5x và tự tắt khi ngủ.</td><td>Chạm <strong>Tốc độ</strong> để chọn 1.0x đến 2.5x; chạm <strong>Hẹn tắt</strong> để chọn 15 phút, 30 phút hoặc Hết bài hiện tại (có đếm ngược trực tiếp).</td></tr>' +
+                '<tr><td><strong>Tự nhớ vị trí nghe dở &amp; Tải MP3</strong></td><td>Mở lại nghe tiếp đúng câu cũ hoặc tải tệp âm thanh.</td><td>Lần sau mở Podcast sẽ hiện thanh <strong>Nghe tiếp (Câu X) → Tiếp tục</strong>. Chạm <strong>Tải MP3</strong> để đặt tên và ghép tệp âm thanh tải về máy nghe ngoại tuyến.</td></tr>' +
+                '<tr><td><strong>Tìm &amp; Lọc danh sách bài</strong></td><td>Chọn nhanh nhiều bài nghe liên tiếp.</td><td>Gõ tìm bài ngay trên thanh tìm kiếm, bấm <strong>Lọc ▾</strong> khi cần lọc theo Chuyên khoa/Nguồn/Bộ sưu tập; chạm <strong>Chọn hết / 5 đầu / Bỏ chọn</strong> rồi bấm <strong>▶ Phát</strong>.</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
-          /* --- MỤC 5: NGĂN 4 — LUYỆN THI & ANKI --- */
+          /* --- MỤC 5: KHO ĐA DRIVE TUẦN TỰ #1 -> #N --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>🎓 5. NGĂN 4: LUYỆN THI &amp; ANKI PRO (ÔN NHỚ LÂU KHÔNG QUÊN)</span><span class="pill pill-amber">Ôn 5p • Thi AI • Sổ Bẫy • Anki</span></summary>' +
+            '<summary><span>5. KHO ĐA DRIVE TUẦN TỰ (#1 → #N) &amp; SAO LƯU AN TOÀN</span><span class="pill pill-green">Tuần tự • Thư mục lười • 0 tốn Admin</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Tab / Nút</th><th style="width:24%;">Công Dụng</th><th style="width:27%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:27%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>🧠 Ôn Nhanh 5 Phút</strong></td><td>Nhắc ôn đúng những bài sắp quên theo lịch 1–3–7–30 ngày.</td><td>Hiện thẻ lật nhanh câu hỏi cốt lõi của những bài đến hạn hôm nay.</td><td>Mỗi sáng uống cà phê bấm <strong>Ôn Nhanh 5 Phút</strong> lướt 5 bài cũ là nhớ bền cả năm.</td></tr>' +
-                '<tr><td><strong>1. 📝 Phòng Thi Nội Trú / USMLE AI</strong></td><td>Tạo đề trắc nghiệm tình huống lâm sàng bám sát kho của bác sĩ.</td><td>Chọn chuyên khoa &amp; số câu → bấm <strong>Tạo Đề Thi AI</strong> → làm xong bấm <strong>Nộp Bài</strong> xem giải thích chi tiết cả 4 đáp án A/B/C/D.</td><td>Ôn thi CKI Tim mạch → tạo đề 10 câu tình huống Siêu âm tim để tự kiểm tra trình độ.</td></tr>' +
-                '<tr><td><strong>2. 🚨 Sổ Tay Bẫy Hay Sai</strong></td><td>Tự động gom mọi câu bác sĩ từng làm sai vào 1 sổ riêng.</td><td>Hiện danh sách bẫy từng vấp; bấm <strong>⚔️ Luyện Giải Án Ngay</strong> để làm lại cho tới khi thuộc hẳn.</td><td>Từng chọn nhầm chống chỉ định NOACs ở van cơ học → hệ thống lưu lại để tuần sau hỏi lại.</td></tr>' +
-                '<tr><td><strong>3. 📊 Bản Đồ Nhiệt 18 Khoa &amp; 4. 🃏 Xưởng Anki Pro</strong></td><td>Xem chuyên khoa nào còn yếu &amp; xuất thẻ học Anki ra điện thoại.</td><td>Hiện màu xanh/vàng/đỏ theo độ phủ 18 khoa; bấm <strong>⬇️ Tải Anki Pro (.TSV)</strong> để nạp vào app Anki điện thoại.</td><td>Xuất 100 thẻ điền khuyết liều thuốc <code>.TSV</code> nạp vào Anki điện thoại ôn lúc rảnh.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Cơ chế / Nút</th><th style="width:28%;">Cách hoạt động</th><th style="width:50%;">Hướng dẫn thao tác</th></tr></thead><tbody>' +
+                '<tr><td><strong>Xếp hàng tuần tự #1 → #N</strong></td><td>Luôn ghi vào kho #1 trên cùng trước, đầy mới sang #2.</td><td>Vào <strong>Cài đặt → Quản lý</strong> (Kho Đa Drive), bấm <strong>+ Drive</strong> để gắn thêm Gmail. Kho mới tự xếp cuối hàng dự phòng, không cướp quyền kho #1. Dùng nút <strong>Lên / Xuống / Đặt #1</strong> để đảo thứ tự và nút <strong>Tên</strong> để đặt tên gợi nhớ.</td></tr>' +
+                '<tr><td><strong>Khởi tạo thư mục lười</strong></td><td>Không tạo thư mục thừa trên kho dự phòng chưa dùng tới.</td><td>Chỉ khi kho #1 còn dưới 500 MB (hoặc lỗi token), hệ thống mới tự tạo thư mục <code>MedFlow_Cua_Toi</code> và 10 nhánh con trên kho #2 rồi ghi tiếp; tương tự cho #3 đến #N. Dữ liệu cũ ở kho #1 vẫn mở đọc bình thường.</td></tr>' +
+                '<tr><td><strong>Kiểm tra kết nối &amp; Cảnh báo &lt;2 GB</strong></td><td>Phát hiện sớm Drive hết hạn quyền hoặc sắp hết chỗ.</td><td>Bấm <strong>Kiểm tra kết nối</strong> trong Quản lý Kho Đa Drive (hoặc <strong>Kiểm tra hệ thống 4 đèn</strong>) để rà soát đồng loạt toàn bộ tài khoản Drive.</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
-          /* --- MỤC 6: NGĂN 5 — XƯỞNG NẠP BÀI (3 TAB LỚN) --- */
+          /* --- MỤC 6: CÔNG CỤ TRỰC, AI SUPER BRAIN, LUYỆN THI & QUẢN TRỊ --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>📥 6. NGĂN 5: XƯỞNG NẠP BÀI (ĐƯA VIDEO YOUTUBE, FACEBOOK &amp; TÀI LIỆU PDF/WORD VÀO KHO)</span><span class="pill pill-blue">3 Tab lớn • Tự chạy qua đêm</span></summary>' +
+            '<summary><span>6. CÔNG CỤ TRỰC, TRỢ LÝ AI, LUYỆN THI &amp; TIỆN ÍCH ADMIN</span><span class="pill pill-amber">Siêu âm • Tính liều • Kiểm tra 4 đèn</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Tab &amp; Nút Chính</th><th style="width:24%;">Công Dụng</th><th style="width:27%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:27%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>Tab 1: 🎬 Video YouTube / TikTok</strong></td><td>Tải tự động cả video lẻ hoặc nguyên Playlist 100+ video và biến thành giáo trình 11 Khối.</td><td>Dán link vào <strong>Luồng 1</strong> (nên chọn <em>Chỉ Audio + Phụ đề</em> cho siêu nhanh) → bấm <strong>+ Đưa Vào Hàng Đợi</strong>. Hiện khung <strong>⚡ ĐANG TẢI TRỰC TIẾP</strong> báo rõ MB/% từng video, nút <strong>▶ Resume</strong>, <strong>✕ Hủy</strong>, <strong>📂 Nguồn Drive</strong> và <strong>📅 Chuỗi 7 Ngày FB</strong>. Tắt máy tính đi ngủ sáng dậy tự xong hết (khi điện thoại chạy Termux nền).</td><td>Tối trước khi ngủ dán link Playlist 15 bài <em>"Siêu âm tim thai BV Nhi Đồng 1"</em> → bấm đưa vào hàng đợi rồi tắt laptop đi ngủ → sáng mở Kho Phác Đồ có đủ 15 bài.</td></tr>' +
-                '<tr><td><strong>Tab 2: 📘 Facebook &amp; FB Saved</strong></td><td>Gom bài chia sẻ Y khoa hay trên Facebook và tự lọc bỏ bài rác/quảng cáo.</td><td>Tự đồng bộ hoặc bấm <strong>Dán Thủ Công → Lọc Thông Minh</strong> → tự tách rõ <em>Bài Y Khoa Hay</em>, <em>Ngăn A (Có tài liệu PDF/Drive)</em> và <em>Ngăn B (Tin rác)</em>.</td><td>Thấy 1 bài bình bệnh án cực hay trên Group Bác sĩ → copy dán vào Tab 2 bấm lọc để cất vào Kho Phác Đồ.</td></tr>' +
-                '<tr><td><strong>Tab 3: ✨ Tài Liệu &amp; NotebookLM — Phân Khu 1 (Hộp Tím: Xử Lý File)</strong></td><td>Đưa file PDF / Word / Ảnh sách chụp vào để cắt gọn 15 trang/mẻ → đọc chữ OCR → viết thành 12 Khối chuẩn 100% tài liệu nguồn.</td><td><strong>Chỉ 2 bước:</strong> Thả 1 hoặc nhiều file (máy tự lấy tên bài &amp; chuyên khoa, không cần gõ!) → chọn 1 trong 12 Loại tài liệu → bấm nút xanh chạy 1-Click. Xong chọn từng file trong <strong>Hộp cuộn dọc Danh sách File đã xử lý</strong> để xem, sửa, lưu Drive &amp; tải Word.</td><td>Thả file PDF <em>"Phác đồ Sốt xuất huyết Bộ Y Tế 60 trang"</em> → chọn loại <em>1. Phác đồ / Guideline</em> → bấm 1-Click → máy tự chia 4 mẻ 15 trang và xuất đủ 12 Khối + file Word in sẵn.</td></tr>' +
-                '<tr><td><strong>Tab 3 — Phân Khu 2 (Hộp Xanh Ngọc: Viết Theo Chủ Đề &amp; Nguồn Data)</strong></td><td>Viết 1 bài chuyên đề theo đúng yêu cầu riêng của bác sĩ, bám sát các file nguồn đính kèm (hoặc để Cloud Deep tự viết EBM khi không đính file).</td><td>Nhập Chủ đề + yêu cầu riêng → thả các file nguồn đối chiếu → bấm chạy → bài viết tách riêng vào danh sách Phân khu 2 không lẫn với Phân khu 1.</td><td>Nhập chủ đề <em>"Xử trí sốc sốt xuất huyết có suy gan"</em> + thả 2 bài báo PDF → AI tổng hợp đúng phần suy gan theo 2 bài báo đó.</td></tr>' +
-              '</tbody></table></div>' +
-            '</div>' +
-          '</details>' +
-
-          /* --- MỤC 7: NGĂN 6 — NHÓM & CÀI APP ĐIỆN THOẠI --- */
-          '<details class="v963-guide-sec">' +
-            '<summary><span>🤝 7. NGĂN 6: NHÓM ĐỒNG NGHIỆP &amp; CÀI APP RA MÀN HÌNH ĐIỆN THOẠI</span><span class="pill pill-green">3 Tab tiện ích</span></summary>' +
-            '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Tab / Nút</th><th style="width:24%;">Công Dụng</th><th style="width:27%;">Khi Bấm Vào Sẽ Thấy Gì?</th><th style="width:27%;">Ví Dụ Minh Họa Thực Tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>1. 🤝 Bảng Hội Chẩn Nhóm</strong></td><td>Đăng ca bệnh ẩn danh trao đổi chuyên môn với đồng nghiệp cùng hệ thống.</td><td>Hiện bảng các ca bệnh đồng nghiệp chia sẻ; bấm <strong>➕ Đăng Ca Bệnh Ẩn Danh Mới</strong> → lưu lên bảng chung và tự sao lưu vào Drive nhánh <code>09</code>.</td><td>Gặp 1 ca ECG khó muốn hỏi ý kiến anh em trong khoa → đăng ca ẩn danh (đã xóa tên BN) để mọi người cùng bình luận.</td></tr>' +
-                '<tr><td><strong>2. 📦 Chia Sẻ / Nhập Gói .medflow.json</strong></td><td>Tặng hoặc nhận trọn bộ nhiều bài phác đồ qua Zalo chỉ bằng 1 file nhỏ.</td><td>Bấm Xuất để tải 1 file <code>.medflow.json</code>; người nhận bấm Nhập là toàn bộ bài chạy thẳng vào kho của họ.</td><td>Bác sĩ trưởng khoa xuất gói 20 phác đồ Nhi khoa gửi cho bác sĩ nội trú mới về khoa nhập dùng ngay.</td></tr>' +
-                '<tr><td><strong>3. 📱 Cài App Điện Thoại (PWA 0đ)</strong></td><td>Đưa biểu tượng MedFlow ra màn hình chính iPhone / Android để bấm mở như Zalo.</td><td>Android: bấm <code>⋮ → Cài đặt ứng dụng</code>; iPhone Safari: bấm nút <code>Chia sẻ ↑ → Thêm vào MH chính</code>.</td><td>Cài xong ra màn hình chính iPhone → mỗi lần đi buồng chỉ chạm 1 lần biểu tượng MedFlow là vào đọc ngay.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Phân khu</th><th style="width:28%;">Tính năng chính</th><th style="width:50%;">Cách dùng thực tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>Công cụ Trực &amp; Siêu âm Pro</strong></td><td>100% ngoại tuyến: TI/BI/O-RADS, Doppler, Sản, Z-Score, Tính liều Nhi, Sổ trực 24h.</td><td>Nhập <strong>Hồ sơ ca khám</strong> (Tuổi, kg, eGFR) 1 lần trên Home để tự tính liều toàn app. Dùng <strong>Sổ trực 24h</strong> để theo dõi giường bệnh ẩn danh có hẹn giờ và xuất SBAR.</td></tr>' +
+                '<tr><td><strong>Trợ Lý AI Super Brain</strong></td><td>Hỏi đáp bám sát chính kho phác đồ đã duyệt &amp; Hội chẩn 2 AI.</td><td>Gõ hoặc nói câu hỏi lâm sàng, khóa đúng Chuyên khoa/Đối tượng để loại nhiễu và lưu phiên hội chẩn lên Google Drive.</td></tr>' +
+                '<tr><td><strong>Luyện thi, FSRS &amp; Anki Pro</strong></td><td>Flashcard 1 tay 3 mức (Quên/Khó/Nhớ), Đề AI &amp; Sổ bẫy.</td><td>Mở trong <strong>Mở rộng</strong> để ôn thi 3 phút mỗi ngày, xem Bản đồ nhiệt 18 khoa và xuất thẻ <code>.TSV</code> sang Anki.</td></tr>' +
+                '<tr><td><strong>Quản trị (Admin)</strong></td><td>Kiểm tra 4 đèn, Link mời 1 chạm &amp; Khóa AI tự nghỉ 30 phút.</td><td>Trong <strong>Quản lý tài khoản</strong>, bấm <strong>Link mời</strong> để gửi User mới link tự điền máy chủ và tên đăng nhập. Khóa Gemini API bị lỗi tự động nghỉ 30 phút xuống cuối hàng để không làm chậm hệ thống.</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
@@ -20781,15 +21014,21 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           /* ===================== PHẦN 2 (MẶC ĐỊNH ẨN — UNHIDE ĐỂ XEM): KỸ THUẬT & NHẬT KÝ PHIÊN BẢN ===================== */
           '<div class="v964-tech-toggle-bar">' +
             '<div>' +
-              '<strong style="font-size:13.5px;color:#334155;">🛠️ Phần Hướng Dẫn Kỹ Thuật, Kiến Trúc &amp; Nhật Ký Cập Nhật (Dành cho Quản Trị / Tech)</strong>' +
-              '<div class="muted" style="font-size:12px;">Đang được ẩn gọn để bác sĩ tập trung 100% vào phần hướng dẫn sử dụng phía trên.</div>' +
+              '<strong style="font-size:13.5px;color:#334155;">Nhật Ký Cập Nhật Phiên Bản &amp; Kiến Trúc Kỹ Thuật (V14.1 PRO)</strong>' +
+              '<div class="muted" style="font-size:12px;">Đang ẩn gọn để tập trung vào hướng dẫn sử dụng phía trên.</div>' +
             '</div>' +
-            '<button type="button" class="btn btn-sm btn-purple" id="btnV964ToggleTechGuide" style="font-weight:800;">👁️ Hiện Phần Kỹ Thuật &amp; Tính Năng Mới <span class="v963-new-badge">NEW</span></button>' +
+            '<button type="button" class="btn btn-sm btn-purple" id="btnV964ToggleTechGuide" style="font-weight:800;">Hiện Nhật Ký &amp; Kỹ Thuật</button>' +
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">🆕 NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (V13.5 Phase 2 — Kho Đa Drive 15GB)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (CẬP NHẬT ĐẾN V14.1 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
+                '<li><span class="v963-new-badge">NEW V14.1</span> <strong>Podcast Y Khoa Siêu Tinh Gọn &amp; Chuẩn Hóa Toàn Bộ Hướng Dẫn:</strong> Nén thanh phát Podcast ghim đỉnh còn 3 dòng gọn (~130px), gom Tốc độ 7 mức / Hẹn tắt / Tải MP3 / Tùy chọn vào 4 nút ngăn kéo 1 chạm, ẩn phụ đề khi chưa phát và thu gọn bộ lọc bài vào nút <code>Lọc ▾</code> giúp khung danh sách bài rộng gấp 3 lần; đồng thời viết lại toàn bộ Cẩm nang Hướng dẫn trong app chuẩn hóa đến V14.1 PRO.</li>' +
+                '<li><span class="v963-new-badge b-green">V14.0 (GĐ4)</span> <strong>Bảng Kiểm Tra 4 Đèn, Khóa AI Nghỉ 30 Phút, Hàng Đợi Ngoại Tuyến &amp; Link Mời 1 Chạm:</strong> Kiểm tra nhanh Máy chủ, Khóa AI, Toàn bộ Kho Đa Drive và Worker bằng 4 đèn Xanh/Vàng/Đỏ; khóa Gemini API lỗi tự nghỉ 30 phút xuống cuối hàng; hiện thanh Hàng đợi ngoại tuyến trên Home; thêm nút Xuất sao lưu gọn cho máy mới, Link mời cấu hình sẵn cho Admin, xác nhận xóa 2 phạm vi rõ ràng, Hướng dẫn nhanh 60s và thông báo Có gì mới 1 lần.</li>' +
+                '<li><span class="v963-new-badge b-green">V13.9 (GĐ3)</span> <strong>OCR Wake Lock / Tạm Dừng / ETA, Nén Ảnh Camera 1600px, Tab Video Dọn Xong &amp; Podcast Hẹn Giờ:</strong> Giữ sáng màn hình khi chạy OCR PDF, thêm Tạm dừng an toàn giữa 2 mẻ, tính ETA thực tế, Thử lại riêng mẻ lỗi, chống nạp trùng PDF, tự dọn checkpoint 7 ngày; nén ảnh chụp sách về 1600px; thêm nút Dọn xong (giữ 100% bài trong Kho) và Resume thông minh bỏ qua link chết/Hội viên ở Tab Video; thêm hẹn giờ tắt (15p/30p/Hết bài) và nhớ câu nghe dở ở Podcast.</li>' +
+                '<li><span class="v963-new-badge b-green">V13.8 (GĐ2)</span> <strong>Đọc &amp; Tra Cứu Nhanh Giường Bệnh:</strong> Kéo xuống làm mới (Pull-to-Refresh), cuộn phân trang tự động 25 bài (IntersectionObserver), nhớ vị trí cuộn dở từng bài, thanh Bài trước/Bài sau, nút 1 chạm 3 Khối sống còn, Copy K6/K8, từ điển 30+ viết tắt y khoa Việt Nam (SXH, THA, NKQ...), lịch sử 8 từ khóa, chấm xanh bài mới chưa đọc và nút Dán nhanh.</li>' +
+                '<li><span class="v963-new-badge b-green">V13.7 (GĐ1)</span> <strong>Di Động Tinh Gọn, Đồng Bộ Tự Động &amp; Kho Đa Drive Tuần Tự #1→#N:</strong> Tự động đồng bộ máy chủ &amp; dữ liệu khi đăng nhập/quay lại tab sau 5p, chỉ giữ 1 nút Cập nhật trên thanh đỉnh (4 nút gọn), tự sao lưu JSON ngầm mỗi ngày; Kho Đa Drive chạy tuần tự từ trên xuống (#1 đầy dưới 500MB mới tạo thư mục lười trên #2→#N), thêm nút Lên/Xuống/Đặt #1/Đổi tên và cảnh báo &lt;2 GB; tinh gọn Cài đặt 4 khối; Tủ Hồ Sơ mặc định Chuyên khoa kèm mục Mới nhất chia cố định 5 loại nguồn.</li>' +
+                '<li><span class="v963-new-badge b-green">V13.6</span> <strong>Xưởng Nạp Tràn Viền 100% &amp; Sửa Dứt Điểm Tab Tài Liệu / Viết Chủ Đề:</strong> Xóa toàn bộ viền khung lồng nhau trên Xưởng Nạp, hợp nhất Tab Video thành 1 giao diện sạch không trùng lặp; sửa dứt điểm lỗi biến trong <code>nlmRenderMultiActiveBars</code> và tăng tốc Viết Chủ Đề bằng dòng Flash.</li>' +
                 '<li><span class="v963-new-badge">NEW V13.5 P2</span> <strong>Kho Đa Drive 15GB (Multi-Drive Pool): Gộp nhiều tài khoản Google Drive 15GB miễn phí thành một kho lưu trữ thống nhất, tự đo dung lượng thực qua Drive API v3, tự động xoay vòng sang Drive kế tiếp khi đầy (ngưỡng 500MB), đọc và khôi phục xuyên kho, thêm/chuyển/gỡ từng Drive ngay trên giao diện.</strong></li>' +
           '<li><span class="v963-new-badge b-green">V13.5 P1</span> <strong>Nút Đồng Bộ &amp; Sao Lưu JSON lên Drive Chính Chủ gọn góc trên phải (cảnh báo nhẹ không chặn luồng nếu đang có OCR chạy dở) + Podcast Y Khoa ghim đỉnh di động (Phát/Tạm dừng/Dừng/Bài trước/Bài kế, 7 tốc độ 1 chạm 1.0x–2.5x, Đặt tên &amp; Tải MP3, danh sách cuộn độc lập bên dưới) + Khóa hàng đợi tuần tự tối đa 1 PDF nặng, tự hạ 4–6 tờ/mẻ cho PDF chụp tay 2 trang &amp; Bước 4 AI 11 Khối Map-Reduce có checkpoint khi vượt 28.000 ký tự.</strong></li>' +
           '<li><span class="v963-new-badge b-green">V13.3</span> <strong>Chuyển OAuth Callback Sang Vercel (<code>https://medflow-studio.vercel.app/</code>) — Diệt 100% Lỗi <em>"Rất tiếc, không thể mở tệp"</em> Khi Có Nhiều Gmail Trên Điện Thoại + Đồng Bộ Máy Chủ Siêu Tốc <code>fastPing</code> (&lt;1 Giây):</strong> (1) Khi User bấm <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong>, Google trả thẳng về <code>https://medflow-studio.vercel.app/</code> thay vì <code>script.google.com/accounts/...</code> nên không bao giờ bị Google chặn đa tài khoản trên Brave/Chrome/iOS, đồng thời sau này đổi link Apps Script cũng không phải sửa lại Google Cloud; (2) Thay toàn bộ 4 link mặc định <code>9.3.3</code> cũ bằng link chuẩn <code>...XBfvQ/exec</code>, thêm dự phòng GitHub Raw cho <code>gas_config.json</code>, bật <code>fastPing</code> trả lời dưới 1 giây (hết hẳn lỗi quá thời gian 22s khi Termux đang bận) và nhận diện chuẩn bản <code>V13.x</code>!</li>' +
@@ -28950,7 +29189,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V14.0 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V14.3 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -33759,7 +33998,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           {
             tab: '4. Podcast',
             title: 'Nghe Podcast rảnh mắt & Đồng bộ tự động',
-            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Trong <strong>Podcast Y Khoa</strong>: chọn tốc độ 1 chạm (1.0x đến 2.5x), hẹn giờ tắt (15p / 30p / Hết bài) hoặc tải MP3.</li><li>Lần sau mở lại Podcast, bấm <strong>Tiếp tục</strong> để nghe tiếp đúng bài và đúng câu cũ.</li><li>Mỗi lần đăng nhập hoặc kéo màn hình xuống, ứng dụng tự đồng bộ máy chủ và dữ liệu mới nhất; bản sao lưu JSON tự chạy ngầm mỗi ngày 1 lần.</li></ul>'
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Trong <strong>Podcast Y Khoa (V14.1)</strong>: thanh phát gọn 3 dòng trên đỉnh nhường chỗ cho danh sách bài; chạm 4 nút ngăn kéo để chỉnh <strong>Tốc độ</strong>, <strong>Hẹn tắt</strong>, <strong>Tải MP3</strong> hoặc <strong>Tùy chọn</strong>.</li><li>Lần sau mở lại Podcast, bấm <strong>Tiếp tục</strong> để nghe tiếp đúng bài và đúng câu cũ.</li><li>Mỗi lần đăng nhập hoặc kéo màn hình xuống, ứng dụng tự đồng bộ máy chủ và dữ liệu mới nhất; bản sao lưu JSON tự chạy ngầm mỗi ngày 1 lần.</li></ul>'
           }
         ];
         var activeIdx = 0;
@@ -33798,20 +34037,20 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function maybeShowWhatsNewOnceV140() {
-        var verKey = 'V14.0';
+        var verKey = 'V14.1';
         try {
           if (MOD_01_UTILS.ls.get('mf_whats_new_seen_ver', '') === verKey) return;
           MOD_01_UTILS.ls.set('mf_whats_new_seen_ver', verKey, true);
           var h =
             '<div style="font-size:13px;line-height:1.6;">' +
-              '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản <strong>MedFlow V14.0 PRO</strong> với các nâng cấp mới:</p>' +
+              '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản <strong>MedFlow V14.1 PRO</strong> (tích hợp trọn bộ 4 giai đoạn):</p>' +
               '<ul style="margin:0 0 10px 18px;padding:0;">' +
-                '<li><strong>Kiểm tra hệ thống 4 đèn &amp; Xuất gọn:</strong> Vào <em>Cài đặt</em> để kiểm tra nhanh Máy chủ, Khóa AI, Kho Đa Drive, Worker và xuất bản sao lưu gọn mang sang máy mới.</li>' +
-                '<li><strong>Khóa AI thông minh:</strong> Khóa lỗi tự nghỉ 30 phút xuống cuối hàng giúp chạy AI nhanh và ổn định hơn.</li>' +
-                '<li><strong>Hướng dẫn nhanh 60 giây &amp; Hàng đợi ngoại tuyến:</strong> Tự lưu thay đổi khi rớt mạng và đẩy bù ngay khi có sóng.</li>' +
+                '<li><strong>Podcast Y Khoa siêu tinh gọn:</strong> Giảm 65% chiều cao cụm điều khiển, gom Tốc độ / Hẹn tắt / Tải MP3 / Lọc bài thành nút mở gọn giúp danh sách bài rộng gấp 3 lần.</li>' +
+                '<li><strong>Chuẩn hóa toàn bộ Hướng dẫn trong app:</strong> Cập nhật đầy đủ Cẩm nang chi tiết và Hướng dẫn nhanh 60 giây đến bản V14.1 PRO.</li>' +
+                '<li><strong>Đầy đủ 4 giai đoạn nâng cấp:</strong> Kho Đa Drive tuần tự #1→#N, Kiểm tra 4 đèn, Mới nhất 5 nguồn cố định, OCR Wake Lock/Tạm dừng, 3 Khối sống còn &amp; Tìm viết tắt y khoa.</li>' +
               '</ul>' +
             '</div>';
-          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V14.0 PRO', h, '<button type="button" class="btn btn-sm btn-purple" id="btnV140WnGuide">Xem Hướng dẫn 60s</button>');
+          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V14.1 PRO', h, '<button type="button" class="btn btn-sm btn-purple" id="btnV140WnGuide">Xem Hướng dẫn 60s</button>');
           setTimeout(function () {
             var bg = document.getElementById('btnV140WnGuide');
             if (bg) bg.onclick = openQuick60sGuideModalV140;
@@ -36861,44 +37100,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           return (pdfSourcesArr || []).reduce(function (pr, ps) {
             return pr.then(function () {
               if (!ps || !ps.pdfJsDoc) return;
-              if (spreadMode === 'SPLIT_2') {
-                ps._effChunkSize = Math.min(baseChunk, 4);
+              // V14.3 FIX: Ton trong dung tieu chuan 15 trang/me (baseChunk) cho moi sach/PDF thong thuong!
+              // Chi ha xuong 10 trang/me khi bac si chon chu dong che do sach chup doi 2 mat (FORCE_2PAGE/SPLIT_2) de tranh cat thanh 215 me 3 trang!
+              if (spreadMode === 'FORCE_2PAGE' || spreadMode === 'SPLIT_2') {
+                ps._effChunkSize = Math.min(baseChunk, 10);
                 ps._isHandwrittenScan = true;
                 return;
               }
-              var samplePages = Math.min(3, ps.totalDocPages || 1);
-              var scanHits = 0, spreadHits = 0;
-              var spChain = Promise.resolve();
-              for (var sp = 1; sp <= samplePages; sp++) {
-                (function (pNo) {
-                  spChain = spChain.then(function () {
-                    return ps.pdfJsDoc.getPage(pNo).then(function (pg) {
-                      var vp = pg.getViewport({ scale: 1 });
-                      if (vp && vp.height > 0 && (vp.width / vp.height) >= 1.15) spreadHits++;
-                      return pg.getTextContent().then(function (tc) {
-                        var rawT = (tc.items || []).map(function (x) { return String(x.str || ''); }).join(' ').trim();
-                        var compactL = rawT.replace(/\s+/g, '').length;
-                        var badVi = (typeof nlmDetectCorruptedViFont === 'function') ? nlmDetectCorruptedViFont(rawT) : false;
-                        if (compactL < 120 || badVi) scanHits++;
-                        try { if (typeof pg.cleanup === 'function') pg.cleanup(); } catch (eCl) {}
-                      });
-                    }).catch(function () { scanHits++; });
-                  });
-                })(sp);
-              }
-              return spChain.then(function () {
-                var isScanDoc = forcePhoto || (scanHits >= Math.ceil(samplePages / 2));
-                var isTwoPageSpread = spreadHits >= Math.ceil(samplePages / 2);
-                if (isScanDoc && isTwoPageSpread) {
-                  ps._effChunkSize = Math.min(baseChunk, 4);
-                  ps._isHandwrittenScan = true;
-                } else if (isScanDoc) {
-                  ps._effChunkSize = Math.min(baseChunk, 6);
-                  ps._isHandwrittenScan = true;
-                } else {
-                  ps._effChunkSize = baseChunk;
-                }
-              });
+              ps._effChunkSize = Math.max(8, baseChunk || 15);
+              ps._isHandwrittenScan = Boolean(forcePhoto);
             });
           }, Promise.resolve());
         };
@@ -38273,19 +38483,40 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }
         var batchChipsHtml = '';
         if (Array.isArray(t.batches) && t.batches.length > 0) {
-          batchChipsHtml = '<div class="v123-batch-grid" data-v123-bgrid="' + MOD_01_UTILS.esc(t.id) + '">' +
-            t.batches.map(function (b, bi) {
-              var bCls = b.status === 'done' ? ' st-done' : (b.status === 'running' ? ' st-run' : (b.status === 'error' ? ' st-err' : ''));
-              var bIc = b.status === 'done' ? '✅' : (b.status === 'running' ? '🔵' : (b.status === 'error' ? '🔴' : '⬜'));
-              var qTag = (b.status === 'done' && b.quality) ? (' ' + b.quality + 'đ') : '';
-              var drvIc = b.driveTxtUrl ? '☁️' : '';
-              return '<button type="button" class="v123-bchip' + bCls + '" data-v123-view-batch="' + MOD_01_UTILS.esc(t.id) + '::' + bi + '" title="Bấm xem OCR Mẻ ' + (bi + 1) + '">' +
-                bIc + ' M' + (bi + 1) + ' (' + MOD_01_UTILS.esc(b.rangeShort || '') + ')' + qTag + drvIc +
-              '</button>';
-            }).join('') +
-            (t.masterOcrUrl ? ('<a class="v123-bchip st-done" href="' + MOD_01_UTILS.esc(t.masterOcrUrl) + '" target="_blank" rel="noopener" style="text-decoration:none;">📄 OCR Tổng Drive ↗</a>') : '') +
-            (t.driveFolderUrl ? ('<a class="v123-bchip" href="' + MOD_01_UTILS.esc(t.driveFolderUrl) + '" target="_blank" rel="noopener" style="text-decoration:none;">📂 Thư Mục Drive ↗</a>') : '') +
-          '</div>';
+          var makeBatchChipV143 = function (b, bi) {
+            var bCls = b.status === 'done' ? ' st-done' : (b.status === 'running' ? ' st-run' : (b.status === 'error' ? ' st-err' : ''));
+            var bIc = b.status === 'done' ? '✅' : (b.status === 'running' ? '🔵' : (b.status === 'error' ? '🔴' : '⬜'));
+            var qTag = (b.status === 'done' && b.quality) ? (' ' + b.quality + 'đ') : '';
+            var drvIc = b.driveTxtUrl ? '☁️' : '';
+            return '<button type="button" class="v123-bchip' + bCls + '" data-v123-view-batch="' + MOD_01_UTILS.esc(t.id) + '::' + bi + '" title="Bấm xem OCR Mẻ ' + (bi + 1) + '">' +
+              bIc + ' M' + (bi + 1) + ' (' + MOD_01_UTILS.esc(b.rangeShort || '') + ')' + qTag + drvIc +
+            '</button>';
+          };
+          var linksTail =
+            (t.masterOcrUrl ? ('<a class="v123-bchip st-done" href="' + MOD_01_UTILS.esc(t.masterOcrUrl) + '" target="_blank" rel="noopener" style="text-decoration:none;">OCR Tổng Drive ↗</a>') : '') +
+            (t.driveFolderUrl ? ('<a class="v123-bchip" href="' + MOD_01_UTILS.esc(t.driveFolderUrl) + '" target="_blank" rel="noopener" style="text-decoration:none;">Thư mục Drive ↗</a>') : '');
+          if (t.batches.length <= 12) {
+            batchChipsHtml = '<div class="v123-batch-grid" data-v123-bgrid="' + MOD_01_UTILS.esc(t.id) + '">' +
+              t.batches.map(makeBatchChipV143).join('') + linksTail + '</div>';
+          } else {
+            var doneC = t.batches.filter(function (x) { return x.status === 'done'; }).length;
+            var errC = t.batches.filter(function (x) { return x.status === 'error'; }).length;
+            var hotIdxs = [];
+            t.batches.forEach(function (x, i) { if (x.status === 'running' || x.status === 'error') hotIdxs.push(i); });
+            if (!hotIdxs.length) {
+              var firstPend = t.batches.findIndex(function (x) { return x.status !== 'done'; });
+              if (firstPend >= 0) hotIdxs.push(firstPend);
+            }
+            var hotChips = hotIdxs.slice(0, 4).map(function (idx) { return makeBatchChipV143(t.batches[idx], idx); }).join('');
+            batchChipsHtml =
+              '<div class="v123-batch-grid" data-v123-bgrid="' + MOD_01_UTILS.esc(t.id) + '">' +
+                '<span class="v123-bchip st-done">Xong ' + doneC + '/' + t.batches.length + ' mẻ' + (errC ? (' • Lỗi ' + errC) : '') + '</span>' +
+                hotChips + linksTail +
+              '</div>' +
+              '<details style="margin:3px 0 5px;"><summary style="font-size:11.5px;font-weight:800;color:var(--primary);cursor:pointer;">Xem đủ ' + t.batches.length + ' mẻ ▾</summary>' +
+                '<div class="v123-batch-grid" style="margin-top:4px;max-height:170px;overflow-y:auto;">' + t.batches.map(makeBatchChipV143).join('') + '</div>' +
+              '</details>';
+          }
         }
         return '<div class="' + cardCls + '" data-v121-card="' + MOD_01_UTILS.esc(t.id) + '">' +
           '<div class="v102-jc-top">' +
@@ -38566,7 +38797,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             history: [],
             ragChunks: [],
             superBrainCoverage: 'Viết Chủ Đề EBM',
-            useGrounding: true,
+            useGrounding: false,
             primaryProvider: 'gemini',
             secondOpinion: false,
             keys: getActiveClientApiKeysList(),

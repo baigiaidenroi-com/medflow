@@ -736,7 +736,7 @@ def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -
     elif client_profile == "fallback_ios":
         flags += ["--extractor-args", "youtube:player_client=ios,web_safari"]
     elif client_profile == "fallback_age_cookie":
-        flags += ["--extractor-args", "youtube:player_client=web,tv_simply,web_safari"]
+        flags += ["--extractor-args", "youtube:player_client=tv,web,mweb,web_safari"]
     elif client_profile == "fallback_tv":
         flags += ["--extractor-args", "youtube:player_client=tv,web_embedded"]
     elif client_profile == "fallback_mobile":
@@ -1097,6 +1097,12 @@ def process_single_video(
             if not cands_try1 and rc != 0 and not CANCEL_REQUESTED and not SYSTEM_PAUSED:
                 tail_args = cmd_dl[len(base_ytdlp_flags()):]
                 is_age_err = bool(re.search(r"confirm your age|age-restricted|inappropriate for some users", str(err_msg or ""), re.I))
+                if is_age_err:
+                    # V14.2 FIX: Keo lai Cookie moi nhat tu Web App Cookie Vault truoc khi thu lai video 18+!
+                    try:
+                        prepare_cookies()
+                    except Exception:
+                        pass
                 fb_chain = (
                     [("fallback_age_cookie", True), ("fallback_tv", True), ("fallback_android_vr", False)]
                     if is_age_err

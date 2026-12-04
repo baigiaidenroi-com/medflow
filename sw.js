@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v14-0-pro-gd4-ops-health-complete';
+const CACHE_NAME = 'medflow-full-v14-3-pro-content-max-key-lanes';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
