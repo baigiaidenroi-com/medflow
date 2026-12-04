@@ -736,7 +736,7 @@ def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -
     elif client_profile == "fallback_ios":
         flags += ["--extractor-args", "youtube:player_client=ios,web_safari"]
     elif client_profile == "fallback_age_cookie":
-        flags += ["--extractor-args", "youtube:player_client=tv,web,mweb,web_safari"]
+        flags += ["--extractor-args", "youtube:player_client=web_creator,tv,web,mweb"]
     elif client_profile == "fallback_tv":
         flags += ["--extractor-args", "youtube:player_client=tv,web_embedded"]
     elif client_profile == "fallback_mobile":
@@ -1463,7 +1463,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
         pct=12,
         downloadedMb=0.0,
         totalMb=0.0,
-        speed="Termux 24/7",
+        speed=("Android Worker" if IS_TERMUX else ("Home PC Worker" if IS_HOME_WORKER else "Cloud Worker 24/7")),
         eta="~5s",
     )
     try:
@@ -1471,6 +1471,10 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
     except Exception:
         pass
 
+    try:
+        prepare_cookies()
+    except Exception:
+        pass
     comp_res = call_gas({"action": "getCompletedVideoIds", "workerRole": "MEDFLOW_WORKER", "ownerUserId": owner_uid}, timeout=45)
     completed_map = comp_res.get("completedMap") or {}
 

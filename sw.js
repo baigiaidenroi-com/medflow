@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v14-7-pro-exclusive-key-clean-video';
+const CACHE_NAME = 'medflow-full-v14-8-pro-fixall-statusbar-newbadge';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
