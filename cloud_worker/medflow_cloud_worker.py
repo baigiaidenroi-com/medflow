@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ===============================================================================
-MEDFLOW STUDIO V15.9 PRO — GITHUB CLOUD WORKER 24/7 (CHIA LO CONG BANG 5 VID + LIVE PLAYLIST)
+MEDFLOW STUDIO V16.0 PRO — GITHUB CLOUD WORKER 24/7 (LIVE HEARTBEAT 4S + PLAYLIST/VID/%/MB)
 - Chay 100% tren may ao GitHub Actions (KHONG CAN CAI DAT LEN PC HAY DIEN THOAI)
 - Tu dong nhan hang doi FIFO tu Google Sheets (Code.gs)
 - Tai phu de YouTube/TikTok -> Neu KHONG CO phu de: tu dong cat audio & boc bang
@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V15.9 PRO"
+WORKER_VERSION = "V16.0 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -289,7 +289,7 @@ def heartbeat_loop() -> None:
             send_heartbeat()
         except Exception:
             pass
-        for _ in range(5 if IS_HOME_WORKER else 12):
+        for _ in range(4 if IS_HOME_WORKER else 5):
             if STOP_HEARTBEAT:
                 break
             time.sleep(1)
@@ -930,6 +930,7 @@ def process_single_video(
     order_idx: int,
     total_cnt: int,
     owner_uid: str = "admin",
+    playlist_title: str = "",
 ) -> Dict[str, Any]:
     vurl = entry["url"]
     vid = entry.get("id") or ""
@@ -947,17 +948,22 @@ def process_single_video(
         track_vkey,
         id=vid,
         queueUuid=queue_uuid,
+        playlistTitle=(playlist_title or channel or "")[:70],
         orderIdx=order_idx,
         totalCnt=total_cnt,
-        title=vtitle[:70],
+        title=vtitle[:75],
         ownerUid=owner_uid,
-        phase="Đang lấy phụ đề",
-        pct=5,
+        phase="Đang lấy phụ đề / kiểm tra định dạng...",
+        pct=8,
         downloadedMb=0.0,
         totalMb=0.0,
         speed="",
         eta="",
     )
+    try:
+        send_heartbeat()
+    except Exception:
+        pass
     try:
         out_tmpl = os.path.join(work_dir, "media.%(ext)s")
         info_json_path = os.path.join(work_dir, "media.info.json")
@@ -1614,7 +1620,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             pl_items[idx_slot]["status"] = "DOWNLOADING"
             pl_items[idx_slot]["step"] = 2
             pl_items[idx_slot]["note"] = f"Turbo Worker ({batch_sz} luong) dang tai & boc bang..."
-        r_one = process_single_video(qid, stream_type, ent, o_idx, total, owner_uid=owner_uid)
+        r_one = process_single_video(qid, stream_type, ent, o_idx, total, owner_uid=owner_uid, playlist_title=pl_title)
         return idx_slot, r_one
 
     ptr = 0
@@ -1998,6 +2004,11 @@ def main() -> None:
 
         # GitHub Actions: kich them 1 luot Auto-AI truoc khi ket thuc phien
         if not IS_HOME_WORKER and not CANCEL_REQUESTED and not SYSTEM_PAUSED:
+            set_hb(isBusy=True, activePhase="Đang chạy Auto-AI 11 Khối cho các video vừa tải xong...", activePercent=92)
+            try:
+                send_heartbeat()
+            except Exception:
+                pass
             log_cmd("[HE THONG] Kiem tra kich hoat 1 luot Auto-AI Server cho cac bai dang cho...")
             ai_tick = call_gas({"action": "runAutoAiBatchNow"}, timeout=180, retries=1)
             if ai_tick.get("ok"):
