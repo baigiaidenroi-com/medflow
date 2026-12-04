@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v15-8-pro-fast-dl-fast-ocr-unified-ai';
+const CACHE_NAME = 'medflow-full-v15-9-pro-strict-ocr-live-video-ver';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

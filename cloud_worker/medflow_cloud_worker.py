@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ===============================================================================
-MEDFLOW STUDIO V15.7 PRO — GITHUB CLOUD WORKER 24/7 (AUTO SELF-CHAIN + 3 LUONG AI + AUTO-COOKIE)
+MEDFLOW STUDIO V15.9 PRO — GITHUB CLOUD WORKER 24/7 (CHIA LO CONG BANG 5 VID + LIVE PLAYLIST)
 - Chay 100% tren may ao GitHub Actions (KHONG CAN CAI DAT LEN PC HAY DIEN THOAI)
 - Tu dong nhan hang doi FIFO tu Google Sheets (Code.gs)
 - Tai phu de YouTube/TikTok -> Neu KHONG CO phu de: tu dong cat audio & boc bang
@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V15.7 PRO"
+WORKER_VERSION = "V15.9 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -1605,7 +1605,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             pending_indices.append(i)
 
     batch_sz = HOME_PARALLEL_DL if IS_HOME_WORKER else 1
-    slice_cap = 6 if (IS_HOME_WORKER and total > 8) else len(pending_indices)
+    slice_cap = (6 if IS_HOME_WORKER else 5) if total > 6 else len(pending_indices)
 
     def _run_one_slot(idx_slot: int) -> Tuple[int, Dict[str, Any]]:
         ent = entries[idx_slot]
@@ -1622,8 +1622,8 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
         if CANCEL_REQUESTED or SYSTEM_PAUSED:
             log_cmd("[HE THONG] Nhan lenh Tam Dung / Huy tu Web App -> Dung an toan!")
             break
-        if IS_HOME_WORKER and total > 8 and processed_this_slice >= slice_cap:
-            log_cmd(f"[FAIR-QUEUE] Da xu ly nhanh lo {processed_this_slice} video cua playlist lon -> Nhuong luot cho User khac (se tu quay lai)...")
+        if total > 6 and processed_this_slice >= slice_cap:
+            log_cmd(f"[FAIR-QUEUE] Da xong lo {processed_this_slice} video cua playlist lon -> Chuyen luot cong bang sang playlist/User khac (tu quay lai)...")
             timed_out_gracefully = True
             break
         if (not IS_HOME_WORKER) and remaining_runtime_sec() < 300:
@@ -1631,7 +1631,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             timed_out_gracefully = True
             break
 
-        remain_slice = slice_cap - processed_this_slice if (IS_HOME_WORKER and total > 8) else batch_sz
+        remain_slice = slice_cap - processed_this_slice if total > 6 else batch_sz
         take_n = max(1, min(batch_sz, remain_slice, len(pending_indices) - ptr))
         cur_batch = pending_indices[ptr : ptr + take_n]
         ptr += take_n
@@ -1644,7 +1644,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
         set_hb(
             isBusy=True,
             activeQueueUuid=qid,
-            activePhase=f"Dang tai {take_n} vid ({lbl_range}/{total} • con {rem_cnt} vid)...",
+            activePhase=f"Đang tải [{pl_title[:36]}] {lbl_range}/{total} (còn {rem_cnt} vid)...",
             activeStepNum=2,
             activePercent=min(95, base_pct),
             activeEta=f"Con {rem_cnt} vid",
@@ -1990,8 +1990,11 @@ def main() -> None:
                 except Exception:
                     pass
             if hit_limit and not IS_HOME_WORKER:
+                if remaining_runtime_sec() < 340:
+                    need_chain = True
+                    break
+                # Con nhieu thoi gian trong phien Cloud -> tiep tuc nhan luon playlist/User ke tiep trong cung phien!
                 need_chain = True
-                break
 
         # GitHub Actions: kich them 1 luot Auto-AI truoc khi ket thuc phien
         if not IS_HOME_WORKER and not CANCEL_REQUESTED and not SYSTEM_PAUSED:

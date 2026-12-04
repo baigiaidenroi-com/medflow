@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V15.8 PRO — Tải Ngay Siêu Tốc, OCR 0 Đơ &amp; AI Thống Nhất</title>
+  <title>MedFlow Studio V15.9 PRO — OCR Đủ 100% Mẻ, Live Video Trực Quan &amp; Luôn Hiện Ver</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8096,8 +8096,10 @@
       }
     }
     @media (max-width: 410px) {
-      .v10-mt-ver { display: none !important; }
-      .v10-mt-brand { font-size: 13px !important; }
+      .v10-mt-brand { font-size: 12.5px !important; gap: 3px !important; }
+      .v10-mt-ver { display: inline-flex !important; font-size: 9px !important; padding: 1px 4px !important; }
+      .v128-mob-top-acc { max-width: 50px !important; padding: 0 5px !important; font-size: 10.5px !important; }
+      .v137-upd-btn, .v10-mt-syspill, .v145-top-task-pill { padding: 0 5px !important; font-size: 10px !important; }
     }
 
 
@@ -8221,7 +8223,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V15.8</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V15.9</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8438,7 +8440,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V15.8 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V15.9 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9859,7 +9861,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V15.8 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V15.9 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -10727,7 +10729,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V15.8 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V15.9 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10774,7 +10776,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V15.8_PRO_INSTANT_ENQUEUE_FAST_OCR_UNIFIED_AI_LADDER',
+      BUILD_ID: 'MEDFLOW_V15.9_PRO_STRICT_100PCT_OCR_LIVE_VIDEO_FAIR_CLOUD',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -12727,6 +12729,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           Object.keys(st.expandedDoneSubs || {}).filter(function (k) { return st.expandedDoneSubs[k]; }).sort().join(','),
           String((st.cards || []).length),
           actV0.map(function (v) { return [v.id, v.pct, v.downloadedMb, v.phase].join(':'); }).join('|'),
+          String((st.pcWorker && st.pcWorker.isBusy) ? ('1:' + (st.pcWorker.activePhase || '') + ':' + (st.pcWorker.activePercent || 0)) : '0'),
           (st.videoQueue || []).filter(function (q) { return q && !q.IsDeleted; }).map(function (q) { return [q.QueueUUID, q.Status, q.ProgressPercent, String(q.UpdatedAt || '').slice(0, 19), String(q.PlaylistItemsJson || '').length].join(':'); }).join('|')
         ];
         var nextSigV149 = sigParts.join('##');
@@ -12825,6 +12828,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<button type="button" class="btn btn-sm" id="btnV147RefreshTab1" style="height:36px;" title="Cập nhật trạng thái">🔄</button>' +
           '</div>';
 
+        var qTitleById = {};
+        (st.videoQueue || []).forEach(function (qq) { if (qq && qq.QueueUUID) qTitleById[qq.QueueUUID] = qq.PlaylistTitle || qq.Url || ''; });
+        var isWorkerLiveBusy = Boolean(st.pcWorker && st.pcWorker.online && st.pcWorker.isBusy);
         var z1Html = '';
         if (actVidsList.length > 0) {
           z1Html = '<div class="v147-zone">' +
@@ -12833,12 +12839,25 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               var pct = Math.max(2, Math.min(100, Number(v.pct || 0)));
               var mbTxt = Number(v.totalMb || 0) > 0 ? (Number(v.downloadedMb || 0).toFixed(1) + '/' + Number(v.totalMb || 0).toFixed(1) + ' MB') : (pct + '%');
               var spTxt = (v.speed ? (' • ' + v.speed) : '') + (v.eta ? (' • còn ' + v.eta) : '');
+              var plNm = (v.queueUuid && qTitleById[v.queueUuid]) ? qTitleById[v.queueUuid] : '';
               return '<div class="v136-live-row">' +
-                '<div class="v136-live-title">#' + (v.orderIdx || '?') + '/' + (v.totalCnt || '?') + ' — ' + MOD_01_UTILS.esc(v.title || 'Đang tải...') + '</div>' +
+                (plNm ? ('<div class="muted" style="font-size:11px;font-weight:800;color:#1d4ed8;margin-bottom:2px;">📂 Playlist: ' + MOD_01_UTILS.esc(plNm) + '</div>') : '') +
+                '<div class="v136-live-title" style="white-space:normal;word-break:break-word;">#' + (v.orderIdx || '?') + '/' + (v.totalCnt || '?') + ' — ' + MOD_01_UTILS.esc(v.title || 'Đang tải...') + '</div>' +
                 '<div class="v136-live-meta"><span>' + MOD_01_UTILS.esc(v.phase || 'Đang xử lý') + '</span><span>' + MOD_01_UTILS.esc(mbTxt + ' (' + pct + '%)' + spTxt) + '</span></div>' +
                 '<div class="v136-prog-track"><div class="v136-prog-fill" style="width:' + pct + '%;"></div></div>' +
               '</div>';
             }).join('') +
+          '</div>';
+        } else if (isWorkerLiveBusy) {
+          var livePctFallback = Math.max(8, Math.min(98, Number(st.pcWorker.activePercent || 15)));
+          var livePhaseTxt = String(st.pcWorker.activePhase || 'Cloud Worker đang chạy — chờ cập nhật chi tiết video...');
+          var ageTxt = st.pcWorker.ageSec !== undefined ? ('cập nhật ' + st.pcWorker.ageSec + 's trước') : 'Live';
+          z1Html = '<div class="v147-zone">' +
+            '<div class="v147-zone-hdr"><span>ĐANG TẢI TRỰC TIẾP (CLOUD WORKER)</span><span>' + MOD_01_UTILS.esc(ageTxt) + '</span></div>' +
+            '<div class="v136-live-row">' +
+              '<div class="v136-live-title" style="white-space:normal;word-break:break-word;font-size:12.5px;">' + MOD_01_UTILS.esc(livePhaseTxt) + '</div>' +
+              '<div class="v136-prog-track"><div class="v136-prog-fill" style="width:' + livePctFallback + '%;"></div></div>' +
+            '</div>' +
           '</div>';
         }
 
@@ -30218,7 +30237,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V15.8 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V15.9 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -33893,9 +33912,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           }
           _enqueueBusy = true;
           var b1 = document.getElementById('btnAddStream1'), b2 = document.getElementById('btnAddStream2');
-          var oldB1Txt = b1 ? b1.textContent : 'Tải ngay';
+          var oldB1Txt = (b1 && b1.textContent && b1.textContent.indexOf('Đang') === -1) ? b1.textContent : 'Tải ngay';
           if (b1) { b1.disabled = true; b1.textContent = '⏳ Đang xếp hàng & gọi Cloud...'; }
           if (b2) b2.disabled = true;
+          var enqGuardTmr = setTimeout(function () {
+            _enqueueBusy = false;
+            if (b1) { b1.disabled = false; b1.textContent = oldB1Txt || 'Tải ngay'; }
+            if (b2) b2.disabled = false;
+          }, 35000);
 
           function sendAttempt(tryNo) {
             return MOD_03_STORAGE.callGas({ action: 'enqueueVideoTasks', urls: lines, streamType: streamType }, 45000).then(function (r) {
@@ -33943,6 +33967,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             MOD_01_UTILS.toast('Lỗi thêm hàng đợi: ' + e.message, 'err');
             return { ok: false, error: e.message };
           }).then(function (res) {
+            clearTimeout(enqGuardTmr);
             _enqueueBusy = false;
             if (b1) { b1.disabled = false; b1.textContent = oldB1Txt || 'Tải ngay'; }
             if (b2) b2.disabled = false;
@@ -38627,8 +38652,23 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 var masterListDrv = Array.isArray(exSnap.masterFiles) ? exSnap.masterFiles : [];
                 var masterCandidate = masterListDrv.find(function (mf) { return mf && mf.fileId && Number(mf.sizeBytes || 0) > 200; }) || null;
 
-                if (masterCandidate && ocrListDrv.length >= runtimeBatches.length) {
-                  tObj.stepText = '☁️ Phát hiện đã đủ ' + ocrListDrv.length + '/' + runtimeBatches.length + ' mẻ trên Drive — đang nạp 1 tệp OCR Tổng...';
+                // V15.9 IRONCLAD 100% UNIQUE-BATCH CHECK:
+                // CHI duoc nhay thang Buoc 4 khi CO DU 100% TUNG CHI SO ME RIENG BIET (M1..MN) tren Drive (KHONG bi lua boi file trung lap)!
+                var uniqueBatchMapDrv = {};
+                ocrListDrv.forEach(function (of) {
+                  var bi = (of.batchIndex || 0) - 1;
+                  if (bi >= 0 && bi < runtimeBatches.length && Number(of.sizeBytes || 0) > 30) {
+                    if (!uniqueBatchMapDrv[bi] || Number(of.sizeBytes || 0) > Number(uniqueBatchMapDrv[bi].sizeBytes || 0)) {
+                      uniqueBatchMapDrv[bi] = of;
+                    }
+                  }
+                });
+                var allBatchesTrulyDoneOnDrive = runtimeBatches.length > 0 && runtimeBatches.every(function (rb, bi) {
+                  return (rb.status === 'done' && rb.ocrText && rb.ocrText.length >= 25) || Boolean(uniqueBatchMapDrv[bi]);
+                });
+
+                if (masterCandidate && allBatchesTrulyDoneOnDrive) {
+                  tObj.stepText = '☁️ Xác thực đủ 100% (' + runtimeBatches.length + '/' + runtimeBatches.length + ' mẻ) trên Drive — đang nạp OCR Tổng...';
                   tObj.pct = 66;
                   renderV115AllBgUi();
                   var readMasterPr = (masterCandidate.text && masterCandidate.text.length >= 100)
@@ -38636,14 +38676,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                     : MOD_03_STORAGE.callGas({ action: 'medNlmBatchReadDriveFile', fileId: masterCandidate.fileId, driveSlotId: cpState.drive.driveSlotId || '' }, 40000).catch(function () { return null; });
                   return readMasterPr.then(function (mr) {
                     if (mr && mr.ok && mr.text && mr.text.length >= 100) {
-                      ocrListDrv.forEach(function (of) {
-                        var bi = (of.batchIndex || 0) - 1;
-                        if (bi >= 0 && bi < runtimeBatches.length) {
-                          runtimeBatches[bi].status = 'done';
-                          runtimeBatches[bi].driveTxtId = of.fileId;
-                          runtimeBatches[bi].driveTxtUrl = of.url;
-                          runtimeBatches[bi].quality = runtimeBatches[bi].quality || 96;
-                        }
+                      Object.keys(uniqueBatchMapDrv).forEach(function (kBi) {
+                        var bi = Number(kBi), of = uniqueBatchMapDrv[kBi];
+                        runtimeBatches[bi].status = 'done';
+                        runtimeBatches[bi].driveTxtId = of.fileId;
+                        runtimeBatches[bi].driveTxtUrl = of.url;
+                        runtimeBatches[bi].quality = runtimeBatches[bi].quality || 96;
                       });
                       cpState.batches = serializableBatches();
                       cpState.fullOcrText = mr.text;
@@ -38655,7 +38693,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                       tObj.masterOcrUrl = cpState.masterOcrUrl;
                       tObj.stages = makeStages(3, -1);
                       tObj.pct = 72;
-                      tObj.stepText = '☁️ Đã nạp trọn bộ OCR Tổng (' + Math.round(mr.text.length / 1000) + 'k kt) — nhảy thẳng sang Bước 4 (AI 11 Khối)!';
+                      tObj.stepText = '☁️ Đã nạp đủ 100% OCR Tổng (' + Math.round(mr.text.length / 1000) + 'k kt) — sang Bước 4 (AI 11 Khối)!';
                       renderV115AllBgUi();
                       return v123IdbSaveCheckpoint(cpState).then(function () {
                         return { skipToStage4: true, runtimeBatches: runtimeBatches, serializableBatches: serializableBatches };
@@ -38739,7 +38777,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }).then(function (ctxObj) {
           if (!ctxObj || tObj.cancelled) return null;
           if (tObj.cancelled) return null;
-          if (ctxObj.skipToStage4) return ctxObj;
+          if (ctxObj.skipToStage4) {
+            var anyMissingNow = Array.isArray(ctxObj.runtimeBatches) && ctxObj.runtimeBatches.some(function (b) { return !b || b.status !== 'done'; });
+            if (!anyMissingNow && !hasIncompleteBatchesV130(cpState && cpState.batches)) {
+              return ctxObj;
+            }
+            // Con me chua OCR xong -> TUYET DOI CAM nhay sang Buoc 4! Quay lai OCR du 100% me con thieu truoc!
+            if (cpState) { cpState.fullOcrText = ''; cpState.completedAll = false; }
+          }
 
           var runtimeBatches = ctxObj.runtimeBatches;
           var serializableBatches = ctxObj.serializableBatches;
