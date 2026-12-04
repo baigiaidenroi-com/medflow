@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V14.9 PRO — Tách 2 Làn Mới/Lỗi, Đọc 11K 1 Chạm &amp; Chống Nháy</title>
+  <title>MedFlow Studio V15.0 PRO — Nhắc Hạn GitHub Token Tự Động &amp; Toàn Diện</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8012,7 +8012,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V14.9</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V15.0</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8229,7 +8229,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V14.9 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V15.0 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9650,7 +9650,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V14.9 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V15.0 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -10091,6 +10091,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <span class="pill pill-purple" id="hubCloudPill">☁️ Cloud Worker: Chưa cài Token</span>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-red" id="btnV150Tab5CookieQuick" style="font-weight:800;">🍪 Cookie 1-Click</button>
           <button type="button" class="btn btn-sm" id="btnDedupeDriveX2"
             data-tip-title="🧹 Dọn Thư Mục Drive Bị Trùng (x2)"
             data-tip-what="Tự động quét thư mục Drive gốc, gộp toàn bộ file từ các thư mục con bị nhân đôi (x2) về 1 bản duy nhất rồi dọn sạch bản trống thừa."
@@ -10161,23 +10162,28 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <div class="muted" style="font-size:11.5px;">Bắn ting-ting về điện thoại &amp; Gmail ngay khi xong sạch mọi Playlist!</div>
         </div>
 
-        <!-- O 4: CLOUD WORKER 0D (GITHUB ACTIONS + GROQ WHISPER + DRIVE MP4 — ZERO PC) -->
-        <div class="hub-tile" style="border-color:#c4b5fd;background:#faf8ff;">
+        <!-- O 4: CLOUD WORKER 0D (GITHUB ACTIONS + TU DONG NHAC HAN FINE-GRAINED TOKEN!) -->
+        <div class="hub-tile" id="v150CloudWorkerTile" style="border-color:#c4b5fd;background:#faf8ff;">
           <div class="hub-tile-title">
-            <span style="color:#5b21b6;">4. ☁️ Cloud Worker 0đ (Không Cài PC)</span>
-            <span class="pill pill-purple" style="font-size:10px;">GITHUB ACTIONS</span>
+            <span style="color:#5b21b6;">4. ☁️ Cloud Worker 0đ (GitHub Public)</span>
+            <span class="pill pill-purple" id="hubGhTokenExpPill" style="font-size:10px;font-weight:800;">GITHUB ACTIONS</span>
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <input id="inpGhRepoCloud" class="input" autocomplete="off" data-lpignore="true" style="font-size:12px;padding:5px 8px;flex:1;min-width:140px;" value="baigiaidenroi-com/medflow" placeholder="owner/repo (VD: baigiaidenroi-com/medflow)">
-            <input id="inpGhTokenCloud" type="password" autocomplete="new-password" data-lpignore="true" class="input" style="font-size:12px;padding:5px 8px;flex:1;min-width:140px;" placeholder="GitHub PAT (ghp_... / github_pat_...)">
+            <input id="inpGhRepoCloud" class="input" autocomplete="off" data-lpignore="true" style="font-size:12px;padding:5px 8px;flex:1;min-width:140px;" value="baigiaidenroi-com/medflow-worker-public" placeholder="owner/repo (VD: baigiaidenroi-com/medflow-worker-public)">
+            <input id="inpGhTokenCloud" type="password" autocomplete="new-password" data-lpignore="true" class="input" style="font-size:12px;padding:5px 8px;flex:1;min-width:140px;" placeholder="GitHub Token (github_pat_... / ghp_...)">
+          </div>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:5px 0;">
+            <span class="muted" style="font-size:11px;font-weight:700;">Ngày hết hạn Token (tự dò từ GitHub):</span>
+            <input id="inpGhTokenExpCloud" type="date" class="input" style="font-size:11.5px;padding:3px 6px;width:auto;min-width:130px;" title="Tự động điền từ GitHub API khi Lưu, hoặc chọn tay nếu muốn">
+            <a class="btn btn-sm" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener" style="font-size:11px;padding:3px 8px;font-weight:800;">Gia hạn GitHub ↗</a>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn btn-purple btn-sm" id="btnSaveCloudCfg" style="flex:1;">💾 Lưu Cấu Hình Cloud</button>
             <button type="button" class="btn btn-green btn-sm" id="btnTestCloudDispatch">🚀 Test Đánh Thức Cloud</button>
             <button type="button" class="btn btn-amber btn-sm" id="btnToggleCloudOnlyMode">☁️ Cloud-Only: Đang kiểm tra</button>
-            <a id="lnkOpenGhActions" class="btn btn-sm" href="https://github.com/baigiaidenroi-com/medflow/actions" target="_blank" rel="noopener">Actions ↗</a>
+            <a id="lnkOpenGhActions" class="btn btn-sm" href="https://github.com/baigiaidenroi-com/medflow-worker-public/actions" target="_blank" rel="noopener">Actions ↗</a>
           </div>
-          <div class="muted" id="hubCloudStatusTxt" style="font-size:11.5px;">Chỉ cần cài 1 lần duy nhất để web tự gọi máy ảo GitHub tải MP4 lên Drive &amp; bóc băng Groq Whisper 0đ (không cần PC bật máy).</div>
+          <div class="muted" id="hubCloudStatusTxt" style="font-size:11.5px;">Tự động đọc ngày hết hạn của Fine-grained Token và nhắc Admin trước 14 ngày (trên thanh đỉnh + Gmail/Telegram).</div>
         </div>
 
         <!-- O 5: KHOA QUAN TRI ADMIN PIN (BAO MAT AN TOAN KHI SCALE UP CHO NHIEU USER) -->
@@ -10515,7 +10521,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V14.9 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V15.0 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10562,7 +10568,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V14.9_PRO_ZERO_FLICKER_2LANE_COOKIE_FIX',
+      BUILD_ID: 'MEDFLOW_V15.0_PRO_GH_TOKEN_EXPIRY_GUARD',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -12258,6 +12264,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         var srvKeys = (st.automation && Array.isArray(st.automation.keyStatuses)) ? st.automation.keyStatuses : [];
         var deadKeys = srvKeys.filter(function (k) { return k && k.state === 'ERROR'; }).length;
+        var cwMeta = (st.automation && st.automation.cloudWorker) || {};
+        var ghTokDays = (cwMeta.tokenDaysLeft !== null && cwMeta.tokenDaysLeft !== undefined) ? Number(cwMeta.tokenDaysLeft) : null;
 
         return {
           liveVids: liveVids,
@@ -12267,6 +12275,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           errTopics: errTopics,
           runBg: runBg,
           deadKeys: deadKeys,
+          ghTokDays: ghTokDays,
+          ghTokExpAt: String(cwMeta.tokenExpiresAt || ''),
           totalFixable: vidErrCnt + waitAiCards.length + errOcrDocs.length + errTopics.length
         };
       }
@@ -12333,6 +12343,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (info.deadKeys > 0 && isCurrentUserVerifiedAdmin()) {
           chips.push('<button type="button" class="v148-gs-chip c-err" data-gs-jump="keys">🔑 ' + info.deadKeys + ' Key DIE</button>');
         }
+        if (info.ghTokDays !== null && info.ghTokDays <= 14 && isCurrentUserVerifiedAdmin()) {
+          chips.push(info.ghTokDays <= 0
+            ? '<button type="button" class="v148-gs-chip c-err" data-gs-jump="cloud_token">🔑 GH Token HẾT HẠN</button>'
+            : '<button type="button" class="v148-gs-chip c-warn" data-gs-jump="cloud_token">🔑 GH Token còn ' + info.ghTokDays + ' ngày</button>');
+        }
 
         if (!chips.length) {
           bar.classList.remove('show');
@@ -12348,6 +12363,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           btn.onclick = function () {
             var tgt = this.getAttribute('data-gs-jump');
             if (tgt === 'keys') { openSysCenter('keys'); return; }
+            if (tgt === 'cloud_token') {
+              openSysCenter('drive');
+              setTimeout(function () {
+                var tile = document.getElementById('v150CloudWorkerTile');
+                if (tile) tile.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }, 120);
+              return;
+            }
             if (tgt === 'video') {
               if (window.innerWidth <= 860 && typeof enterV10MobTier2 === 'function') enterV10MobTier2('ws_ingest', 'tab1');
               else activateV8Workspace('ws_ingest', 'tab1');
@@ -29750,7 +29773,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V14.9 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V15.0 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -33455,19 +33478,23 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bWakeCloud) bWakeCloud.onclick = function () { triggerCloudNowFn(this); };
         var bTestCloud = document.getElementById('btnTestCloudDispatch');
         if (bTestCloud) bTestCloud.onclick = function () { triggerCloudNowFn(this); };
+        var bT5Ck = document.getElementById('btnV150Tab5CookieQuick');
+        if (bT5Ck) bT5Ck.onclick = function () { if (typeof openAdminCookieVaultModal === 'function') openAdminCookieVaultModal(); };
         var bSaveCloud = document.getElementById('btnSaveCloudCfg');
         if (bSaveCloud) bSaveCloud.onclick = function () {
           var repo = (document.getElementById('inpGhRepoCloud') && document.getElementById('inpGhRepoCloud').value || '').trim();
           var tok = (document.getElementById('inpGhTokenCloud') && document.getElementById('inpGhTokenCloud').value || '').trim();
-          if (!repo) return MOD_01_UTILS.toast('Hãy nhập tên kho GitHub (VD: baigiaidenroi-com/medflow)!', 'warn');
+          var expDt = (document.getElementById('inpGhTokenExpCloud') && document.getElementById('inpGhTokenExpCloud').value || '').trim();
+          if (!repo) return MOD_01_UTILS.toast('Hãy nhập tên kho GitHub (VD: baigiaidenroi-com/medflow-worker-public)!', 'warn');
           bSaveCloud.disabled = true; bSaveCloud.textContent = 'Đang lưu...';
-          MOD_03_STORAGE.callGas({ action: 'configureCloudWorker', ghRepo: repo, ghToken: tok }).then(function (r) {
+          MOD_03_STORAGE.callGas({ action: 'configureCloudWorker', ghRepo: repo, ghToken: tok, ghTokenExpiresAt: expDt }).then(function (r) {
             bSaveCloud.disabled = false; bSaveCloud.textContent = '💾 Lưu Cấu Hình Cloud';
             if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi lưu Cloud Worker');
-            MOD_01_UTILS.toast('✅ Đã lưu cấu hình Cloud Worker! Từ nay dán link là tự đánh thức GitHub Actions ngay!', 'ok');
-            var p = document.getElementById('hubCloudPill'); if (p) { p.textContent = '☁️ Cloud Auto: SẴN SÀNG ✓'; p.className = 'pill pill-green'; }
-            var s = document.getElementById('hubCloudStatusTxt'); if (s) s.textContent = r.lastStatus || 'Đã lưu cấu hình Cloud Worker!';
-            var lnk = document.getElementById('lnkOpenGhActions'); if (lnk && r.actionsUrl) lnk.href = r.actionsUrl;
+            if (!st.automation) st.automation = {};
+            st.automation.cloudWorker = r;
+            MOD_01_UTILS.toast(r.message || 'Đã lưu cấu hình Cloud Worker!', 'ok');
+            renderAutomationHub(st.automation);
+            if (typeof renderGlobalStatusStripV148 === 'function') renderGlobalStatusStripV148();
           }).catch(function (e) {
             bSaveCloud.disabled = false; bSaveCloud.textContent = '💾 Lưu Cấu Hình Cloud';
             MOD_01_UTILS.toast(e.message, 'err');
@@ -33835,6 +33862,27 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (cRepo && cw.ghRepo) cRepo.value = cw.ghRepo;
           if (cTok && cw.ghConfigured && !cTok.value) cTok.value = '__KEEP__';
           if (cLnk && cw.actionsUrl) cLnk.href = cw.actionsUrl;
+          var expInp = document.getElementById('inpGhTokenExpCloud');
+          if (expInp && cw.tokenExpiresAt) expInp.value = cw.tokenExpiresAt;
+          var expPill = document.getElementById('hubGhTokenExpPill');
+          if (expPill) {
+            if (cw.tokenDaysLeft !== null && cw.tokenDaysLeft !== undefined) {
+              var dl = Number(cw.tokenDaysLeft);
+              if (dl <= 0) {
+                expPill.textContent = '🔴 TOKEN HẾT HẠN (' + cw.tokenExpiresAt + ')';
+                expPill.className = 'pill pill-red';
+              } else if (dl <= 14) {
+                expPill.textContent = '⚠️ Còn ' + dl + ' ngày (' + cw.tokenExpiresAt + ')';
+                expPill.className = 'pill pill-amber';
+              } else {
+                expPill.textContent = '✓ Hạn ' + cw.tokenExpiresAt + ' (còn ' + dl + ' ngày)';
+                expPill.className = 'pill pill-green';
+              }
+            } else {
+              expPill.textContent = cw.ghConfigured ? 'GITHUB ACTIONS ✓' : 'CHƯA CÀI TOKEN';
+              expPill.className = cw.ghConfigured ? 'pill pill-purple' : 'pill pill-amber';
+            }
+          }
         }
         if (auto.savedServerKeyCount > 0) {
           MOD_04_AI.setServerKeyCount(auto.savedServerKeyCount);

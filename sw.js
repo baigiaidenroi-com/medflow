@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v14-9-pro-zero-flicker-2lane-queue';
+const CACHE_NAME = 'medflow-full-v15-0-pro-gh-token-expiry-guard';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
