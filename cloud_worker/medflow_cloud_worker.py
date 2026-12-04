@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ===============================================================================
-MEDFLOW STUDIO V13.0 PRO — ANDROID TERMUX & GITHUB CLOUD WORKER (AUTO-SYNC GAS_CONFIG)
+MEDFLOW STUDIO V15.1 PRO — GITHUB CLOUD WORKER 24/7 (AUTO-SYNC GAS_CONFIG & COOKIE)
 - Chay 100% tren may ao GitHub Actions (KHONG CAN CAI DAT LEN PC HAY DIEN THOAI)
 - Tu dong nhan hang doi FIFO tu Google Sheets (Code.gs)
 - Tai phu de YouTube/TikTok -> Neu KHONG CO phu de: tu dong cat audio & boc bang
@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V13.5 PRO"
+WORKER_VERSION = "V15.1 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -1111,7 +1111,12 @@ def process_single_video(
                 for fb_prof, fb_ck in fb_chain:
                     log_cmd(f"[ANTI-403 RETRY] Thu lai voi {fb_prof} cho #{order_idx}/{total_cnt}...")
                     set_active_video_progress(track_vkey, phase=f"Thử lại ({fb_prof})", pct=10)
-                    cmd_fb = base_ytdlp_flags(fb_prof, use_cookie=fb_ck) + tail_args
+                    eff_tail = list(tail_args)
+                    if is_age_err and "-f" in eff_tail:
+                        f_pos = eff_tail.index("-f")
+                        if f_pos + 1 < len(eff_tail):
+                            eff_tail[f_pos + 1] = "ba/b/best"
+                    cmd_fb = base_ytdlp_flags(fb_prof, use_cookie=fb_ck) + eff_tail
                     rc, err_fb = run_ytdlp_streaming(cmd_fb, f"{dl_lbl} ({fb_prof})", track_vkey=track_vkey)
                     if err_fb:
                         err_msg = err_fb

@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V15.0 PRO — Nhắc Hạn GitHub Token Tự Động &amp; Toàn Diện</title>
+  <title>MedFlow Studio V15.1 PRO — Thêm Playlist Siêu Tốc &amp; AI 11 Khối Bền Bỉ</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8012,7 +8012,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V15.0</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V15.1</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8229,7 +8229,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V15.0 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V15.1 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9650,7 +9650,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V15.0 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V15.1 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -10521,7 +10521,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V15.0 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V15.1 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10568,7 +10568,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V15.0_PRO_GH_TOKEN_EXPIRY_GUARD',
+      BUILD_ID: 'MEDFLOW_V15.1_PRO_FAST_ENQUEUE_FAST_AI_AGE_FIX',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -29773,7 +29773,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V15.0 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V15.1 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -33377,13 +33377,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
           MOD_01_UTILS.toast('⏳ Đang lấy tên Playlist & đưa vào hàng đợi Cloud...', 'info');
           function sendAttempt(tryNo) {
-            return MOD_03_STORAGE.callGas({ action: 'enqueueVideoTasks', urls: lines, streamType: streamType }, 30000).then(function (r) {
-              if ((!r || !r.ok) && tryNo < 2 && /đang bận/i.test(String((r && r.error) || ''))) {
+            return MOD_03_STORAGE.callGas({ action: 'enqueueVideoTasks', urls: lines, streamType: streamType }, 55000).then(function (r) {
+              if ((!r || !r.ok) && tryNo < 2 && /đang bận|quá thời gian/i.test(String((r && r.error) || ''))) {
                 MOD_01_UTILS.toast('Máy chủ vừa đồng bộ xong — tự thử lại lần ' + (tryNo + 1) + '...', 'info');
-                return new Promise(function (res) { setTimeout(res, 2200); }).then(function () { return sendAttempt(tryNo + 1); });
+                return new Promise(function (res) { setTimeout(res, 2000); }).then(function () { return sendAttempt(tryNo + 1); });
               }
               if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi xếp hàng đợi');
               return r;
+            }).catch(function (errTry) {
+              if (tryNo < 2 && /Quá thời gian|Failed to fetch|NetworkError|AbortError/i.test(String((errTry && errTry.message) || errTry))) {
+                MOD_01_UTILS.toast('Mạng chậm tạm thời — đang tự gửi lại link vào hàng đợi...', 'info');
+                return new Promise(function (res) { setTimeout(res, 2000); }).then(function () { return sendAttempt(tryNo + 1); });
+              }
+              throw errTry;
             });
           }
           return sendAttempt(1).then(function (r) {
