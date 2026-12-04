@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ===============================================================================
-MEDFLOW STUDIO V15.3 PRO — GITHUB CLOUD WORKER 24/7 (TOI DA 3 VIDEO AI SONG SONG + AUTO-COOKIE)
+MEDFLOW STUDIO V15.7 PRO — GITHUB CLOUD WORKER 24/7 (AUTO SELF-CHAIN + 3 LUONG AI + AUTO-COOKIE)
 - Chay 100% tren may ao GitHub Actions (KHONG CAN CAI DAT LEN PC HAY DIEN THOAI)
 - Tu dong nhan hang doi FIFO tu Google Sheets (Code.gs)
 - Tai phu de YouTube/TikTok -> Neu KHONG CO phu de: tu dong cat audio & boc bang
@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V15.3 PRO"
+WORKER_VERSION = "V15.7 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -1732,23 +1732,38 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
 def trigger_self_continuation() -> None:
     gh_tok = (os.environ.get("GH_DISPATCH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
     gh_repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
-    if not gh_tok or not gh_repo:
-        return
-    try:
-        url = f"https://api.github.com/repos/{gh_repo}/actions/workflows/medflow-cloud-worker.yml/dispatches"
-        r = requests.post(
-            url,
-            headers={
-                "Authorization": f"Bearer {gh_tok}",
-                "Accept": "application/vnd.github+json",
-                "X-GitHub-Api-Version": "2022-11-28",
-            },
-            json={"ref": "main", "inputs": {"trigger_reason": "self_chain_continuation"}},
-            timeout=20,
-        )
-        log_cmd(f"[HE THONG] Tu kich hoat phien Cloud ke tiep (HTTP {r.status_code}).")
-    except Exception as e:
-        log_cmd(f"[WARNING] Khong tu chain duoc phien ke tiep (lich 15p se tu chay tiep): {e}")
+    chained_ok = False
+    if gh_tok and gh_repo:
+        try:
+            url = f"https://api.github.com/repos/{gh_repo}/actions/workflows/medflow-cloud-worker.yml/dispatches"
+            r = requests.post(
+                url,
+                headers={
+                    "Authorization": f"Bearer {gh_tok}",
+                    "Accept": "application/vnd.github+json",
+                    "X-GitHub-Api-Version": "2022-11-28",
+                },
+                json={"ref": "main", "inputs": {"trigger_reason": "self_chain_continuation"}},
+                timeout=20,
+            )
+            log_cmd(f"[HE THONG] Tu kich hoat phien Cloud ke tiep (HTTP {r.status_code}).")
+            if r.status_code in (200, 201, 204):
+                chained_ok = True
+        except Exception as e:
+            log_cmd(f"[WARNING] Direct self-chain that bai ({e}) -> Thu qua Apps Script Server...")
+    if not chained_ok:
+        try:
+            res_c = call_gas(
+                {"action": "triggerCloudWorkerNow", "workerRole": "MEDFLOW_CLOUD_WORKER", "reason": "worker_self_chain"},
+                timeout=30,
+                retries=1,
+            )
+            if res_c.get("ok"):
+                log_cmd("[HE THONG] Da kich hoat phien Cloud ke tiep thanh cong qua Apps Script ✓")
+            else:
+                log_cmd(f"[WARNING] Khong tu chain duoc qua Apps Script ({res_c.get('error', '')[:80]})")
+        except Exception as e2:
+            log_cmd(f"[WARNING] Self-chain GAS fallback loi: {e2}")
 
 
 def wait_for_internet(max_wait_sec: int = 180) -> bool:

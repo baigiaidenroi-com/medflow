@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v15-5-pro-zero-bounce-users-vault-daily-stats';
+const CACHE_NAME = 'medflow-full-v15-7-pro-table-render-full-mobile';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
