@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V14.8 PRO — Thanh Trạng Thái 1 Dòng FIX ALL &amp; Video Trực Quan</title>
+  <title>MedFlow Studio V14.9 PRO — Tách 2 Làn Mới/Lỗi, Đọc 11K 1 Chạm &amp; Chống Nháy</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8012,7 +8012,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V14.8</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V14.9</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8229,7 +8229,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V14.8 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V14.9 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9650,7 +9650,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V14.8 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V14.9 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -10515,7 +10515,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V14.8 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V14.9 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10562,7 +10562,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V14.8_PRO_FIXALL_STATUSBAR_NEWBADGE_AQVERTEX',
+      BUILD_ID: 'MEDFLOW_V14.9_PRO_ZERO_FLICKER_2LANE_COOKIE_FIX',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -12365,10 +12365,28 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
-      function renderTab1Queue() {
+      function renderTab1Queue(isSoftHeartbeat) {
         var wrap = document.getElementById('videoQueueTableWrap');
         if (!wrap) return;
         if (st.hideDoneQueues === undefined) st.hideDoneQueues = true;
+        if (!st.expandedDoneSubs) st.expandedDoneSubs = {};
+
+        // V14.9 ZERO-FLICKER GUARD: Khi polling 2.5s goi mem -> chi ve lai khi du lieu that su doi! (Het han loi tu dong thu gon sau <1s!)
+        var actV0 = (st.pcWorker && Array.isArray(st.pcWorker.activeVideos)) ? st.pcWorker.activeVideos : [];
+        var sigParts = [
+          st.hideDoneQueues ? '1' : '0',
+          Object.keys(st.expandedQueues || {}).filter(function (k) { return st.expandedQueues[k]; }).sort().join(','),
+          Object.keys(st.expandedDoneSubs || {}).filter(function (k) { return st.expandedDoneSubs[k]; }).sort().join(','),
+          String((st.cards || []).length),
+          actV0.map(function (v) { return [v.id, v.pct, v.downloadedMb, v.phase].join(':'); }).join('|'),
+          (st.videoQueue || []).filter(function (q) { return q && !q.IsDeleted; }).map(function (q) { return [q.QueueUUID, q.Status, q.ProgressPercent, String(q.UpdatedAt || '').slice(0, 19), String(q.PlaylistItemsJson || '').length].join(':'); }).join('|')
+        ];
+        var nextSigV149 = sigParts.join('##');
+        if (isSoftHeartbeat && st._lastTab1RenderSig === nextSigV149 && wrap.childNodes.length > 0) {
+          if (typeof renderGlobalStatusStripV148 === 'function') renderGlobalStatusStripV148();
+          return;
+        }
+        st._lastTab1RenderSig = nextSigV149;
 
         var cardByUid = {}, cardById = {};
         (st.cards || []).forEach(function (c) {
@@ -12454,7 +12472,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var masterBarHtml =
           '<div class="v147-master-bar">' +
             '<button type="button" class="v147-resume-all-btn" id="btnV147MasterResumeAll">⚡ FIX ALL' + (totalIssues > 0 ? (' (' + totalIssues + ')') : '') + '</button>' +
-            (hasCookieErrGlobal ? '<button type="button" class="btn btn-sm btn-amber" id="btnV136QuickCookieFix" style="height:36px;font-weight:800;">Cookie</button>' : '') +
+            (hasCookieErrGlobal ? ('<button type="button" class="btn btn-sm btn-amber" id="btnV136QuickCookieFix" style="height:36px;font-weight:800;">' + (isCurrentUserVerifiedAdmin() ? 'Cookie' : 'Báo Cookie') + '</button>') : '') +
             (doneList.length > 0 ? '<button type="button" class="btn btn-sm" id="btnV139ClearDoneQueues" style="height:36px;font-weight:800;">Dọn xong (' + doneList.length + ')</button>' : '') +
             '<button type="button" class="btn btn-sm" id="btnV147RefreshTab1" style="height:36px;" title="Cập nhật trạng thái">🔄</button>' +
           '</div>';
@@ -12588,9 +12606,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               if (isD) doneRows.push(rowHtml);
               else pendRows.push(rowHtml);
             });
+            var isDoneSubOpen = isDoneZone || Boolean(st.expandedDoneSubs && st.expandedDoneSubs[q.QueueUUID]);
             subHtml = '<div style="margin-top:7px;padding-top:5px;border-top:1px dashed var(--border-strong);">' +
               (pendRows.length ? pendRows.join('') : '') +
-              (doneRows.length ? ('<details style="margin-top:5px;"><summary style="font-size:11.5px;font-weight:800;color:#059669;cursor:pointer;">Đã xong ' + doneRows.length + ' video ▾</summary>' + doneRows.join('') + '</details>') : '') +
+              (doneRows.length
+                ? (isDoneZone
+                    ? doneRows.join('')
+                    : ('<div style="margin-top:5px;"><button type="button" class="btn btn-sm" data-v149-tog-donesub="' + MOD_01_UTILS.esc(q.QueueUUID) + '" style="font-size:11.5px;font-weight:800;color:#059669;padding:3px 8px;">' + (isDoneSubOpen ? ('Ẩn ' + doneRows.length + ' video đã xong ▴') : ('Xem ' + doneRows.length + ' video đã xong ▾')) + '</button>' + (isDoneSubOpen ? ('<div style="margin-top:4px;">' + doneRows.join('') + '</div>') : '') + '</div>'))
+                : '') +
             '</div>';
           }
 
@@ -12621,7 +12644,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         };
 
         var z3Html = '<div class="v147-zone">' +
-          '<div class="v147-zone-hdr z-fifo"><span>HÀNG ĐỢI FIFO — VÀO TRƯỚC CHẠY TRƯỚC (' + fifoList.length + ')</span><span>Tự chạy 24/7</span></div>' +
+          '<div class="v147-zone-hdr z-fifo"><span>HÀNG ĐỢI TẢI (ƯU TIÊN LIST MỚI CHẠY LIỀN • ' + fifoList.length + ')</span><span>Tự chạy 24/7</span></div>' +
           (fifoList.length
             ? fifoList.map(function (a, i) { return buildFifoCardHtml(a, i, false); }).join('')
             : '<div class="muted" style="padding:14px 10px;text-align:center;font-size:13px;">Hàng đợi đang trống — dán link Playlist/Video ở trên để thêm mới.</div>') +
@@ -12698,8 +12721,34 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         var bTogDone = document.getElementById('btnV136ToggleDoneSection');
         if (bTogDone) bTogDone.onclick = function () { st.hideDoneQueues = !st.hideDoneQueues; renderTab1Queue(); };
+        Array.prototype.forEach.call(wrap.querySelectorAll('[data-v149-tog-donesub]'), function (btn) {
+          btn.onclick = function () {
+            var qid = this.getAttribute('data-v149-tog-donesub');
+            st.expandedDoneSubs[qid] = !st.expandedDoneSubs[qid];
+            renderTab1Queue(false);
+          };
+        });
         var bCkFix = document.getElementById('btnV136QuickCookieFix');
-        if (bCkFix) bCkFix.onclick = function () { if (typeof openAdminCookieVaultModal === 'function') openAdminCookieVaultModal(); };
+        if (bCkFix) bCkFix.onclick = function () {
+          if (isCurrentUserVerifiedAdmin()) {
+            if (typeof openAdminCookieVaultModal === 'function') openAdminCookieVaultModal();
+          } else {
+            var ckM = (st.automation && st.automation.cookieVaultMeta) || {};
+            var stTxt = ckM.hasServerCookie ? ('Cookie dùng chung từ Admin đang có sẵn (' + (ckM.liveStatus || 'READY') + ').') : 'Admin chưa nạp Cookie YouTube 18+ lên máy chủ chung.';
+            MOD_01_UTILS.modal.open(
+              'Trạng thái Cookie YouTube (Dùng chung từ Admin)',
+              '<div style="font-size:13px;line-height:1.55;">' +
+                '<p style="margin:0 0 8px;"><strong>' + MOD_01_UTILS.esc(stTxt) + '</strong></p>' +
+                '<p class="muted" style="margin:0 0 10px;">Tài khoản User không cần nạp Cookie riêng — toàn bộ hệ thống tự dùng chung Cookie từ máy chủ Admin. Nếu có video 18+ chưa tải được, bạn có thể báo Admin làm mới Cookie 1 chạm bên dưới.</p>' +
+                '<button type="button" class="btn btn-amber" id="btnV149UserReportCookie" style="width:100%;font-weight:800;">Báo Admin làm mới Cookie</button>' +
+              '</div>'
+            );
+            setTimeout(function () {
+              var br = document.getElementById('btnV149UserReportCookie');
+              if (br) br.onclick = function () { MOD_01_UTILS.modal.close(); if (typeof openUserReportIssueModal === 'function') openUserReportIssueModal(); };
+            }, 30);
+          }
+        };
         var bClrDone = document.getElementById('btnV139ClearDoneQueues');
         if (bClrDone) bClrDone.onclick = function () {
           if (!confirm('Dọn ' + doneList.length + ' playlist/video đã xong 100% khỏi bảng Hàng Đợi?\n(Toàn bộ bài 11 Khối trong Tủ Hồ Sơ & Google Drive vẫn giữ nguyên 100%.)')) return;
@@ -12795,13 +12844,20 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               MOD_01_UTILS.toast('⚠️ Bài này chưa đồng bộ về Kho Phác Đồ của bạn — hãy bấm "🛠️ Nạp Bù" để đưa ngay vào Kho!', 'warn');
               return;
             }
+            st.selectedCardId = cid;
+            if (window.innerWidth <= 860 && typeof openCardStackedPopupV103 === 'function') {
+              openCardStackedPopupV103(cid, '← Video');
+              return;
+            }
             st.cabinetMode = 'SOURCE';
             st.selectedFolderKey = 'ALL';
             st.safFilter = 'ALL';
             st.popFilter = 'ALL';
             st.searchQ = '';
             st.tab3Limit = Math.max(100, (st.cards || []).length);
-            st.selectedCardId = cid;
+            Array.prototype.forEach.call(document.querySelectorAll('[data-cabmode]'), function (x) {
+              x.classList.toggle('active', x.getAttribute('data-cabmode') === 'SOURCE');
+            });
             var spW = document.querySelector('#tab3 .split-layout');
             if (spW && spW.classList.contains('vault-wide-mode')) spW.classList.remove('vault-wide-mode');
             activateV8Workspace('ws_vault');
@@ -13866,7 +13922,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var activeEl = document.activeElement;
         if (activeEl && activeEl.id === 'inpQueueSearchV944') return;
         if (document.getElementById('tab1') && document.getElementById('tab1').classList.contains('active')) {
-          renderTab1Queue();
+          renderTab1Queue(true);
         }
       }
 
@@ -29694,7 +29750,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V14.8 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V14.9 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');

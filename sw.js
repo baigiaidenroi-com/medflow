@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v14-8-pro-fixall-statusbar-newbadge';
+const CACHE_NAME = 'medflow-full-v14-9-pro-zero-flicker-2lane-queue';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
