@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v14-4-pro-ai-chat-fullbleed';
+const CACHE_NAME = 'medflow-full-v14-5-pro-clean-tasks-topbar-pill';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

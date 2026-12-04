@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V14.4 PRO — Trợ Lý AI Tràn Viền, Đọc Tối Đa &amp; Chia Làn API Key</title>
+  <title>MedFlow Studio V14.5 PRO — Quản Lý Tác Vụ Trên Thanh Đỉnh &amp; Dọn Xong Vĩnh Viễn</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -7821,6 +7821,42 @@
       }
     }
 
+
+    /* === V14.5 PRO: XOA HAN DOCK NOI CHE MAN HINH -> THAY BANG PILL NHO GON TREN THANH DINH === */
+    #v115BgDock { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+
+    .v145-top-task-pill {
+      display: none; align-items: center; justify-content: center; gap: 4px;
+      height: 28px; min-height: 28px; padding: 0 8px; border-radius: 999px;
+      border: 1.5px solid #2563eb; background: #eff6ff; color: #1d4ed8;
+      font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      line-height: 1; transition: background 0.15s;
+    }
+    .v145-top-task-pill.show { display: inline-flex; }
+    .v145-top-task-pill.is-run { background: #1d4ed8; border-color: #1e40af; color: #ffffff; }
+    .v145-top-task-pill.is-err { background: #dc2626; border-color: #b91c1c; color: #ffffff; }
+    .v145-top-task-pill.is-done { background: #059669; border-color: #047857; color: #ffffff; }
+    .v145-top-task-pill .v145-tp-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0;
+    }
+    .v145-top-task-pill.is-run .v145-tp-dot { animation: mfPulseMic 1s infinite; }
+
+    .v145-bg-filter-bar {
+      display: flex; align-items: center; gap: 5px; padding: 6px 12px;
+      border-bottom: 1px solid var(--border, #e2e8f0); background: var(--bg-soft, #f8fafc);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .v145-bg-filter-bar::-webkit-scrollbar { display: none; }
+    .v145-bg-ftab {
+      flex: 0 0 auto; padding: 4px 10px; border-radius: 999px; border: none;
+      background: #e2e8f0; color: #334155; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .v145-bg-ftab.active { background: #2563eb; color: #ffffff; }
+    .v145-bg-ftab.t-err.active { background: #dc2626; color: #ffffff; }
+    .v145-bg-ftab.t-done.active { background: #059669; color: #ffffff; }
+    body.theme-dark .v145-bg-ftab { background: #1e293b; color: #cbd5e1; }
+    body.theme-dark .v145-bg-ftab.active { background: #2563eb; color: #ffffff; }
+
   </style>
 </head>
 <body>
@@ -7829,10 +7865,11 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V14.4</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V14.5</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
+      <button type="button" class="v145-top-task-pill" id="btnV145MobBgPill" title="Xem tiến trình AI / OCR đang chạy"><span class="v145-tp-dot"></span><span data-v145-pill-txt="1"></span></button>
       <button type="button" class="v137-upd-btn" id="btnV137MobUpdateData" title="Cập nhật dữ liệu mới nhất của ứng dụng">Cập nhật</button>
       <button type="button" class="v10-mt-syspill" id="btnV10MobSysPill" title="Cài đặt &amp; Kho Đa Drive">
         <span class="v10-mt-dot" id="v10MobSysDot"></span>
@@ -7848,7 +7885,10 @@
   <div id="v10MobTier2Bar">
     <button type="button" class="v10-t2-back" id="btnV10MobBackHome">← Home</button>
     <div class="v10-t2-title" id="v10MobTier2Title">📚 Kho Phác Đồ</div>
-    <button type="button" class="v10-t2-act" id="btnV10MobTier2Act">🏷️ Tag</button>
+    <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+      <button type="button" class="v145-top-task-pill" id="btnV145T2BgPill" title="Xem tiến trình AI / OCR"><span class="v145-tp-dot"></span><span data-v145-pill-txt="1"></span></button>
+      <button type="button" class="v10-t2-act" id="btnV10MobTier2Act">🏷️ Tag</button>
+    </div>
   </div>
 
   <!-- TẦNG 1: BẢNG TÁC CHIẾN LÂM SÀNG (0 TRÙNG LẶP VỚI THANH ĐÁY!) -->
@@ -8002,11 +8042,17 @@
   <div id="v115BgDrawer" role="dialog" aria-modal="true" aria-label="Danh sách tác vụ chạy song song">
     <div class="v115-bg-sheet">
       <div class="v115-bg-head">
-        <strong style="font-size:15px;">⚡ Quản Lý Tác Vụ AI Song Song</strong>
+        <strong style="font-size:14.5px;">Tác vụ AI &amp; OCR</strong>
         <div style="display:flex;gap:6px;align-items:center;">
-          <button type="button" class="btn btn-sm" id="btnV115ClearDoneBg" style="font-size:11px;">🧹 Dọn đã xong</button>
+          <button type="button" class="btn btn-sm" id="btnV115ClearDoneBg" style="font-size:11px;font-weight:800;">Dọn xong</button>
           <button type="button" class="v992-x-btn" id="btnV115CloseBgDrawer" aria-label="Đóng">✕</button>
         </div>
+      </div>
+      <div class="v145-bg-filter-bar" id="v145BgFilterBar">
+        <button type="button" class="v145-bg-ftab active" data-bgflt="ALL">Tất cả</button>
+        <button type="button" class="v145-bg-ftab" data-bgflt="RUN">Đang chạy</button>
+        <button type="button" class="v145-bg-ftab t-err" data-bgflt="ERR">Lỗi / Dở</button>
+        <button type="button" class="v145-bg-ftab t-done" data-bgflt="DONE">Đã xong</button>
       </div>
       <div class="v115-bg-list" id="v115BgDrawerList"></div>
     </div>
@@ -8030,7 +8076,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V14.4 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V14.5 PRO</span></div>
         </div>
       </div>
     </div>
@@ -8065,6 +8111,7 @@
       <button type="button" class="v951-drive-top-btn" id="btnOpenUnifiedDriveHubTop" title="Mở Cây Thư Mục Google Drive 10 Nhánh Khoa Học &amp; Đồng Bộ 100% Dữ Liệu">📂 <span class="v952-drv-lbl">Drive</span></button>
       <button type="button" class="v8-sys-btn" id="btnShowTopRadar" style="display:none;background:var(--primary-soft);border-color:var(--primary);color:var(--primary);" data-tip-title="📡 Hiện Lại Thanh Radar Tác Vụ Live Cố Định" data-tip-what="Mở lại dải Radar 6 ô tác vụ ở mép trên để theo dõi tải video, Whisper, AI &amp; Drive.">📡 Radar</button>
       <button type="button" class="v88-acc-chip" id="btnTopAccountChip" title="Tài khoản đang đăng nhập (Bấm để đổi mật khẩu / đăng xuất)">👤 ...</button>
+      <button type="button" class="v145-top-task-pill" id="btnV145DeskBgPill" title="Quản lý tác vụ AI / OCR song song"><span class="v145-tp-dot"></span><span data-v145-pill-txt="1"></span></button>
       <button type="button" class="v135-sync-top-btn" id="btnV135TopSyncJson" title="Đồng bộ và Sao lưu toàn kho JSON lên Google Drive Chính Chủ">Sync JSON Drive</button>
       <button type="button" class="v8-sys-btn" id="btnOpenSysCenter"
         data-tip-title="⚙️ Trung Tâm Hệ Thống &amp; Kỹ Thuật (Popup Gọn Sạch)"
@@ -9453,7 +9500,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V14.4 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V14.5 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -10308,7 +10355,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V14.4 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V14.5 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10355,7 +10402,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V14.4_PRO_AI_CHAT_FULLBLEED_CLEAN',
+      BUILD_ID: 'MEDFLOW_V14.5_PRO_PERSISTENT_CLEAR_INLINE_TASK_PILL',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -29298,7 +29345,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V14.4 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V14.5 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -37088,6 +37135,42 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
+      /* === V14.5 PRO: LUU VINH VIEN CAC TAC VU DA DON XONG / XOA (CHONG HIEN LAI SAU F5 & DRIVE SYNC) === */
+      function getDismissedBgMapV145() {
+        var m = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get('mf145_dismissed_bg_ids', '{}'), {});
+        return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
+      }
+      function markBgTaskDismissedV145(cpId, driveFolderId) {
+        try {
+          var m = getDismissedBgMapV145();
+          var now = Date.now();
+          if (cpId) m[String(cpId)] = now;
+          if (driveFolderId) m['DRV::' + String(driveFolderId)] = now;
+          // Giu toi da 200 muc gan nhat
+          var ks = Object.keys(m);
+          if (ks.length > 200) {
+            ks.sort(function (a, b) { return Number(m[a] || 0) - Number(m[b] || 0); });
+            for (var i = 0; i < ks.length - 160; i++) delete m[ks[i]];
+          }
+          MOD_01_UTILS.ls.set('mf145_dismissed_bg_ids', JSON.stringify(m), true);
+        } catch (eDm) {}
+      }
+      function unmarkBgTaskDismissedV145(cpId, driveFolderId) {
+        try {
+          var m = getDismissedBgMapV145();
+          var dirty = false;
+          if (cpId && m[String(cpId)]) { delete m[String(cpId)]; dirty = true; }
+          if (driveFolderId && m['DRV::' + String(driveFolderId)]) { delete m['DRV::' + String(driveFolderId)]; dirty = true; }
+          if (dirty) MOD_01_UTILS.ls.set('mf145_dismissed_bg_ids', JSON.stringify(m), true);
+        } catch (eUd) {}
+      }
+      function isBgTaskDismissedV145(cpId, driveFolderId) {
+        var m = getDismissedBgMapV145();
+        if (cpId && m[String(cpId)]) return true;
+        if (driveFolderId && m['DRV::' + String(driveFolderId)]) return true;
+        return false;
+      }
+
       function restoreUnfinishedV123CheckpointsOnBoot() {
         v123IdbLoadAllCheckpoints().then(function (list) {
           if (!Array.isArray(list) || !list.length) return;
@@ -37098,6 +37181,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           list.slice(0, 12).forEach(function (cp) {
             if (!cp || !cp.cpId) return;
             if (cp.ownerUserId && String(cp.ownerUserId).toLowerCase() !== activeUidBoot) return;
+            var drvFidBoot = (cp.drive && cp.drive.jobFolderId) || '';
+            if (isBgTaskDismissedV145(cp.cpId, drvFidBoot)) { v123IdbDeleteCheckpoint(cp.cpId); return; }
             var isFinished = Boolean(cp.completedAll && cp.resultEntry && !isFakeOrEmptyReportV124(cp.resultEntry.reportMarkdown));
             var maxAgeMsV139 = isFinished ? (7 * 86400000) : (14 * 86400000);
             if (now - Number(cp.updatedAt || 0) > maxAgeMsV139) { v123IdbDeleteCheckpoint(cp.cpId); return; }
@@ -37227,6 +37312,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         var cpFingerprint = (resumeCpObj && resumeCpObj.cpId) ||
           ('CP124_' + String(task.keyword || 'doc').toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 36));
+        unmarkBgTaskDismissedV145(cpFingerprint, resumeCpObj && resumeCpObj.drive && resumeCpObj.drive.jobFolderId);
 
         var makeStages = function (activeIdx, errIdx) {
           var labels = ['1.Cắt Mẻ', '2.OCR Mẻ', '3.Gộp OCR', '4.AI 11K', '5.Lưu Kho'];
@@ -38792,48 +38878,94 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var tid = this.getAttribute('data-v115-dismiss');
             var t = window._v115BgTasks[tid];
             if (t && t.timerId) clearInterval(t.timerId);
-            if (t && t.cpId && typeof v123IdbDeleteCheckpoint === 'function') v123IdbDeleteCheckpoint(t.cpId);
+            if (t) {
+              markBgTaskDismissedV145(t.cpId || tid, t.driveFolderId || (t._cpRef && t._cpRef.drive && t._cpRef.drive.jobFolderId) || '');
+              if (t.cpId && typeof v123IdbDeleteCheckpoint === 'function') v123IdbDeleteCheckpoint(t.cpId);
+            }
             delete window._v115BgTasks[tid];
             renderV115AllBgUi();
           };
         });
       }
 
+      function syncInlineTopbarTaskPillsV145(allT) {
+        var pills = [
+          document.getElementById('btnV145MobBgPill'),
+          document.getElementById('btnV145T2BgPill'),
+          document.getElementById('btnV145DeskBgPill')
+        ].filter(Boolean);
+        var runList = allT.filter(function (x) { return x.status === 'running'; });
+        var errList = allT.filter(function (x) { return x.status === 'error'; });
+        var doneList = allT.filter(function (x) { return x.status === 'done'; });
+
+        pills.forEach(function (p) {
+          var tSp = p.querySelector('[data-v145-pill-txt="1"]');
+          if (!allT.length) {
+            p.classList.remove('show', 'is-run', 'is-err', 'is-done');
+            return;
+          }
+          p.classList.add('show');
+          p.classList.remove('is-run', 'is-err', 'is-done');
+          if (runList.length) {
+            var avgP = Math.round(runList.reduce(function (s, x) { return s + (x.pct || 0); }, 0) / runList.length);
+            p.classList.add('is-run');
+            if (tSp) tSp.textContent = (runList.length > 1 ? (runList.length + ' • ') : '') + avgP + '%';
+          } else if (errList.length) {
+            p.classList.add('is-err');
+            if (tSp) tSp.textContent = errList.length + ' dở';
+          } else {
+            p.classList.add('is-done');
+            if (tSp) tSp.textContent = '✓' + doneList.length;
+          }
+        });
+
+        var bClr = document.getElementById('btnV115ClearDoneBg');
+        if (bClr) {
+          var clearableN = allT.filter(function (x) { return x.status === 'done' || x.status === 'cancelled'; }).length;
+          bClr.textContent = clearableN > 0 ? ('Dọn xong (' + clearableN + ')') : 'Dọn xong';
+          bClr.disabled = (clearableN === 0);
+        }
+      }
+
       function renderV115AllBgUi() {
         if (typeof nlmRenderMultiActiveBars === 'function') nlmRenderMultiActiveBars();
         var dock = document.getElementById('v115BgDock');
-        var dockTxt = document.getElementById('v115BgDockTxt');
+        if (dock) dock.classList.remove('show', 'all-done', 'has-err');
         var drawer = document.getElementById('v115BgDrawer');
         var dList = document.getElementById('v115BgDrawerList');
         var allT = Object.keys(window._v115BgTasks || {}).map(function (k) { return window._v115BgTasks[k]; }).filter(function (x) { return x && !x.dismissed; });
-        allT.sort(function (a, b) { return (b.startedAt || 0) - (a.startedAt || 0); });
+        allT.sort(function (a, b) {
+          var rk = function (s) { return s === 'running' ? 0 : (s === 'error' ? 1 : 2); };
+          var d = rk(a.status) - rk(b.status);
+          return d !== 0 ? d : ((b.startedAt || 0) - (a.startedAt || 0));
+        });
 
-        if (dock && dockTxt) {
-          var onTab4Direct = Boolean(
-            document.getElementById('ws_ingest') && document.getElementById('ws_ingest').classList.contains('active') &&
-            document.getElementById('tab4') && document.getElementById('tab4').classList.contains('active')
-          );
-          if (!allT.length || onTab4Direct) {
-            dock.classList.remove('show', 'all-done', 'has-err');
-          } else {
-            var runList = allT.filter(function (x) { return x.status === 'running'; });
-            var doneList = allT.filter(function (x) { return x.status === 'done'; });
-            var errList = allT.filter(function (x) { return x.status === 'error'; });
-            dock.classList.add('show');
-            dock.classList.toggle('all-done', runList.length === 0 && doneList.length > 0 && errList.length === 0);
-            dock.classList.toggle('has-err', runList.length === 0 && errList.length > 0);
-            if (runList.length) {
-              var avgP = Math.round(runList.reduce(function (s, x) { return s + (x.pct || 0); }, 0) / runList.length);
-              dockTxt.textContent = '⚡ ' + runList.length + ' đang chạy (' + avgP + '%)' + (doneList.length ? (' • ' + doneList.length + ' xong') : '') + ' ▴';
-            } else if (errList.length) {
-              dockTxt.textContent = '🔴 ' + errList.length + ' lỗi' + (doneList.length ? (' • ' + doneList.length + ' xong') : '') + ' • Mở ▴';
-            } else {
-              dockTxt.textContent = '✅ Xong ' + doneList.length + ' bài (' + String(doneList[0].title || '').slice(0, 18) + ') ▴';
-            }
-          }
+        syncInlineTopbarTaskPillsV145(allT);
+
+        var fBar = document.getElementById('v145BgFilterBar');
+        var curFlt = window._v145BgDrawerFilter || 'ALL';
+        if (fBar) {
+          var cRun = allT.filter(function (x) { return x.status === 'running'; }).length;
+          var cErr = allT.filter(function (x) { return x.status === 'error'; }).length;
+          var cDone = allT.filter(function (x) { return x.status === 'done'; }).length;
+          Array.prototype.forEach.call(fBar.querySelectorAll('[data-bgflt]'), function (fb) {
+            var k = fb.getAttribute('data-bgflt');
+            fb.classList.toggle('active', k === curFlt);
+            if (k === 'ALL') fb.textContent = 'Tất cả (' + allT.length + ')';
+            else if (k === 'RUN') fb.textContent = 'Đang chạy (' + cRun + ')';
+            else if (k === 'ERR') fb.textContent = 'Lỗi / Dở (' + cErr + ')';
+            else if (k === 'DONE') fb.textContent = 'Đã xong (' + cDone + ')';
+          });
         }
+
         if (drawer && drawer.classList.contains('open') && dList) {
-          dList.innerHTML = allT.length ? allT.map(renderOneV115BgTaskCardHtml).join('') : '<div class="muted" style="padding:14px;text-align:center;">Không có tác vụ nào đang chạy.</div>';
+          var visT = allT.filter(function (x) {
+            if (curFlt === 'RUN') return x.status === 'running';
+            if (curFlt === 'ERR') return x.status === 'error';
+            if (curFlt === 'DONE') return x.status === 'done';
+            return true;
+          });
+          dList.innerHTML = visT.length ? visT.map(renderOneV115BgTaskCardHtml).join('') : '<div class="muted" style="padding:14px;text-align:center;">Không có tác vụ nào trong mục này.</div>';
           bindV115BgTaskCardActions(dList);
         }
       }
@@ -38853,16 +38985,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var metaNodes = document.querySelectorAll('[data-v121-meta="' + tid + '"]');
         for (var k = 0; k < metaNodes.length; k++) metaNodes[k].textContent = metaLine;
 
-        var dockTxt = document.getElementById('v115BgDockTxt');
-        if (dockTxt) {
-          var allT = Object.keys(window._v115BgTasks || {}).map(function (key) { return window._v115BgTasks[key]; }).filter(function (x) { return x && !x.dismissed; });
-          var runList = allT.filter(function (x) { return x.status === 'running'; });
-          var doneList = allT.filter(function (x) { return x.status === 'done'; });
-          if (runList.length) {
-            var avgP = Math.round(runList.reduce(function (s, x) { return s + (x.pct || 0); }, 0) / runList.length);
-            dockTxt.textContent = '⚡ ' + runList.length + ' đang chạy (' + avgP + '%)' + (doneList.length ? (' • ' + doneList.length + ' xong') : '') + ' ▴';
-          }
-        }
+        var allT = Object.keys(window._v115BgTasks || {}).map(function (key) { return window._v115BgTasks[key]; }).filter(function (x) { return x && !x.dismissed; });
+        syncInlineTopbarTaskPillsV145(allT);
       }
 
       function runFastDirectTopicEbmV113(task) {
@@ -39249,15 +39373,28 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var cnt = collectAllSavedHandbooksAndSynthV113().length;
           scEl.textContent = cnt ? (cnt + ' bản') : 'Sổ Tay';
         }
-        var bgDock = document.getElementById('v115BgDock');
         var bgDr = document.getElementById('v115BgDrawer');
-        if (bgDock && bgDr) {
-          bgDock.onclick = function () {
-            bgDr.classList.add('open');
-            if (typeof window.__mfPushPopupState === 'function') window.__mfPushPopupState();
-            renderV115AllBgUi();
-          };
+        var openBgDrawerV145 = function () {
+          if (!bgDr) return;
+          bgDr.classList.add('open');
+          if (typeof window.__mfPushPopupState === 'function') window.__mfPushPopupState();
+          renderV115AllBgUi();
+        };
+        if (bgDr) {
           bgDr.addEventListener('click', function (ev) { if (ev.target === bgDr) bgDr.classList.remove('open'); });
+        }
+        ['v115BgDock', 'btnV145MobBgPill', 'btnV145T2BgPill', 'btnV145DeskBgPill'].forEach(function (pid) {
+          var pEl = document.getElementById(pid);
+          if (pEl) pEl.onclick = openBgDrawerV145;
+        });
+        var fBarBg = document.getElementById('v145BgFilterBar');
+        if (fBarBg) {
+          Array.prototype.forEach.call(fBarBg.querySelectorAll('[data-bgflt]'), function (fb) {
+            fb.onclick = function () {
+              window._v145BgDrawerFilter = this.getAttribute('data-bgflt') || 'ALL';
+              renderV115AllBgUi();
+            };
+          });
         }
         var bCloseBg = document.getElementById('btnV115CloseBgDrawer');
         if (bCloseBg && bgDr) bCloseBg.onclick = function () { bgDr.classList.remove('open'); };
@@ -39265,11 +39402,20 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bScanDrv) bScanDrv.onclick = openV124DriveBatchesModal;
         var bClrBg = document.getElementById('btnV115ClearDoneBg');
         if (bClrBg) bClrBg.onclick = function () {
+          var removedCnt = 0;
           Object.keys(window._v115BgTasks || {}).forEach(function (k) {
             var it = window._v115BgTasks[k];
-            if (it && it.status !== 'running') delete window._v115BgTasks[k];
+            // V14.5 FIX: CHI don tac vu DA XONG / DA HUY (khong xoa nham bai dang do!), dong thoi xoa han khoi IndexedDB & ghim bo qua vinh vien khi F5!
+            if (it && (it.status === 'done' || it.status === 'cancelled')) {
+              markBgTaskDismissedV145(it.cpId || k, it.driveFolderId || (it._cpRef && it._cpRef.drive && it._cpRef.drive.jobFolderId) || '');
+              if (it.cpId && typeof v123IdbDeleteCheckpoint === 'function') v123IdbDeleteCheckpoint(it.cpId);
+              delete window._v115BgTasks[k];
+              removedCnt++;
+            }
           });
           renderV115AllBgUi();
+          if (removedCnt > 0) MOD_01_UTILS.toast('Đã dọn vĩnh viễn ' + removedCnt + ' tác vụ đã xong (bài trong Kho & Drive vẫn giữ nguyên 100%).', 'ok');
+          else MOD_01_UTILS.toast('Không có tác vụ đã xong nào cần dọn.', 'info');
         };
       }
 
@@ -39441,6 +39587,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           r.jobs.slice(0, 8).forEach(function (j) {
             var meta = j.checkpointState || {};
             var cpId = meta.cpId || ('CPDRV_' + j.jobFolderId.slice(-10));
+            if (isBgTaskDismissedV145(cpId, j.jobFolderId)) return;
             if (window._v115BgTasks[cpId]) return;
             var totN = Math.max(Number(meta.totalBatches || 0), (j.ocrFiles || []).length, (j.pdfFiles || []).length, 1);
             var doneN = (j.ocrFiles || []).length;
