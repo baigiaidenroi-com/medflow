@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v13-9-pro-gd3-ocr-video-podcast';
+const CACHE_NAME = 'medflow-full-v14-0-pro-gd4-ops-health-complete';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

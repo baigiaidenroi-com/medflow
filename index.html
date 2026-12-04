@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V13.9 PRO — Xưởng OCR Thông Minh, Video Gọn &amp; Podcast Hẹn Giờ</title>
+  <title>MedFlow Studio V14.0 PRO — Ổn Định Toàn Diện, Đa Drive Tuần Tự &amp; Kiểm Tra 4 Đèn</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -7481,6 +7481,53 @@
     }
     body.theme-dark .v139-err-split-strip { background: #2d1a05; border-bottom-color: #92400e; }
 
+
+    /* === V14.0 PRO (GD4): 4-LIGHT HEALTH CHECK + OUTBOX BADGE + 60S QUICK GUIDE === */
+    .v140-health-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px;
+    }
+    @media (max-width: 520px) { .v140-health-grid { grid-template-columns: 1fr; } }
+    .v140-hl-card {
+      padding: 10px 11px; border-radius: 10px; border: 1.5px solid var(--border, #e2e8f0);
+      background: var(--bg-soft, #f8fafc); display: flex; flex-direction: column; gap: 4px;
+    }
+    .v140-hl-card.ok { border-color: #10b981; background: #ecfdf5; }
+    .v140-hl-card.warn { border-color: #f59e0b; background: #fffbeb; }
+    .v140-hl-card.err { border-color: #ef4444; background: #fef2f2; }
+    body.theme-dark .v140-hl-card.ok { background: #064e3b; border-color: #10b981; }
+    body.theme-dark .v140-hl-card.warn { background: #451a03; border-color: #f59e0b; }
+    body.theme-dark .v140-hl-card.err { background: #450a0a; border-color: #ef4444; }
+    .v140-hl-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px;
+      background: #94a3b8; flex-shrink: 0;
+    }
+    .v140-hl-card.ok .v140-hl-dot { background: #10b981; }
+    .v140-hl-card.warn .v140-hl-dot { background: #f59e0b; }
+    .v140-hl-card.err .v140-hl-dot { background: #ef4444; }
+
+    .v140-outbox-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; margin: 0 0 8px; border-radius: 9px;
+      background: #fffbeb; border: 1px solid #f59e0b; color: #92400e; font-size: 12px; font-weight: 700;
+    }
+    .v140-outbox-bar.show { display: flex; }
+    body.theme-dark .v140-outbox-bar { background: #451a03; color: #fde68a; border-color: #d97706; }
+
+    .v140-qguide-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px;
+    }
+    .v140-qguide-tab {
+      padding: 7px 4px; border-radius: 8px; border: 1.5px solid var(--border-strong, #cbd5e1);
+      background: var(--bg-soft, #f8fafc); color: var(--text-sub, #475569);
+      font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .v140-qguide-tab.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+    .v140-qguide-pane {
+      padding: 12px; border-radius: 10px; border: 1px solid var(--border, #e2e8f0);
+      background: var(--bg-card, #ffffff); font-size: 13px; line-height: 1.6;
+    }
+    body.theme-dark .v140-qguide-pane { background: #0f172a; border-color: #334155; }
+
   </style>
 </head>
 <body>
@@ -7489,7 +7536,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V13.9</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V14.0</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -7535,6 +7582,7 @@
     <div id="v138MobSearchHistStrip" class="v138-shist-strip"></div>
     <div id="v10MobSearchResults"></div>
 
+    <div id="v140MobOutboxBar" class="v140-outbox-bar"><span id="v140MobOutboxTxt">Đang chờ đẩy 0 thay đổi ngoại tuyến</span><button type="button" class="btn btn-sm btn-primary" id="btnV140MobOutboxFlush">Đẩy ngay</button></div>
     <div class="v11-pt-bar is-empty" id="v11ActivePatientBar" role="button" tabindex="0">
       <div class="v11-pt-main">
         <div class="v11-pt-lbl" id="v11PtBarTitle">Ca khám: Chưa đặt — Chạm để nhập</div>
@@ -7689,7 +7737,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V13.9 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V14.0 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9112,7 +9160,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V13.7 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V14.0 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -9137,6 +9185,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             <a class="btn btn-sm" id="lnkV129PortalOpenDrive" href="https://drive.google.com" target="_blank" rel="noopener" style="display:none;font-weight:800;">Mở</a>
             <button type="button" class="btn btn-sm" id="btnV129PortalTestDrive" style="font-weight:800;">Kiểm tra</button>
             <button type="button" class="btn btn-sm btn-green" id="btnV137PortalBackupJson" style="font-weight:800;">Sao lưu</button>
+            <button type="button" class="btn btn-sm" id="btnV140PortalExportLite" style="font-weight:800;">Xuất gọn</button>
             <button type="button" class="btn btn-sm btn-red" id="btnV132PortalDisconnectDrive" style="display:none;font-weight:800;">Ngắt</button>
           </div>
           <div id="v129PortalDriveResultTxt" style="font-size:11.5px;font-weight:700;color:#047857;margin-bottom:5px;"></div>
@@ -9154,10 +9203,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         <div class="v137-portal-sec">
           <div class="v137-portal-sec-hdr"><span>Hỗ trợ &amp; Ứng dụng</span></div>
           <div class="v137-portal-grid2">
+            <button type="button" class="btn btn-primary" id="btnV140PortalHealthCheck">Kiểm tra hệ thống</button>
+            <button type="button" class="btn btn-purple" id="btnV140PortalQuick60s">Hướng dẫn 60s</button>
             <button type="button" class="btn btn-amber" id="btnUserPortalReportIssue">Báo lỗi</button>
-            <button type="button" class="btn btn-primary" id="btnUserPortalMemberHelp">Hội viên YT</button>
-            <button type="button" class="btn btn-purple" id="btnUserPortalOpenGuide">Hướng dẫn</button>
             <button type="button" class="btn btn-green" id="btnV113UserInstallPwa">Cài App</button>
+            <button type="button" class="btn" id="btnUserPortalMemberHelp">Hội viên YT</button>
+            <button type="button" class="btn" id="btnUserPortalOpenGuide">Cẩm nang đủ</button>
           </div>
         </div>
 
@@ -9202,6 +9253,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 <button type="button" class="btn btn-sm btn-red" id="btnAdmDashCookieQuick">🍪 Quản Lý Cookie 1-Click</button>
                 <a class="btn btn-sm" id="lnkAdmDashIncSheet" href="https://docs.google.com/spreadsheets" target="_blank" rel="noopener" style="display:none;">📊 Sheet 9_BaoCao_SuCo ↗</a>
                 <a class="btn btn-sm" id="lnkAdmDashUsersSheet" href="https://docs.google.com/spreadsheets" target="_blank" rel="noopener" style="display:none;">📋 Sheet 8_TaiKhoan ↗</a>
+                <button type="button" class="btn btn-sm btn-green" id="btnV140AdmHealthCheck">Kiểm tra 4 đèn</button>
                 <button type="button" class="btn btn-sm btn-primary" id="btnAdmDashRefresh">🔄 Quét Live Toàn Hệ Thống</button>
               </div>
             </div>
@@ -9963,7 +10015,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V13.9 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V14.0 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10010,7 +10062,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V13.9_PRO_GD3_OCR_VIDEO_PODCAST_PRO',
+      BUILD_ID: 'MEDFLOW_V14.0_PRO_GD4_OPS_HEALTH_COMPLETE',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -12270,7 +12322,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var qid = btn.getAttribute('data-delq');
             var it = st.videoQueue.find(function (x) { return x.QueueUUID === qid; });
             if (!it) return;
-            btn.disabled = true; btn.textContent = '⏳...';
+            if (!confirm('Xóa "' + String(it.PlaylistTitle || it.Url || 'mục này').slice(0, 58) + '" khỏi danh sách Hàng Đợi?\n\n• Chỉ xóa khỏi danh sách chờ tải.\n• Toàn bộ bài 11 Khối đã tạo xong trong Tủ Hồ Sơ & Google Drive vẫn được giữ nguyên 100%.')) return;
+            btn.disabled = true; btn.textContent = '...';
             it.IsDeleted = true;
             MOD_03_STORAGE.put('video_queue', it).then(function () {
               MOD_03_STORAGE.callGas({ action: 'updateVideoTaskProgress', queueUuid: qid, isDeleted: true }).catch(function () {});
@@ -20606,7 +20659,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v964-senior-banner">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
               '<strong style="font-size:17px;color:#065f46;">🩺 HƯỚNG DẪN SỬ DỤNG MEDFLOW CHO BÁC SĨ (DỄ HIỂU • KHÔNG CẦN RÀNH MÁY TÍNH)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V13.9 PRO</span>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V14.0 PRO</span>' +
             '</div>' +
             '<div>Trang này hướng dẫn từng bước bấm nút cho bác sĩ ở mọi lứa tuổi. <strong>Bác sĩ chỉ cần đọc phần trên này là dùng thành thạo 100% ứng dụng</strong> (phần kỹ thuật đã được giấu gọn ở cuối trang).</div>' +
             '<div class="v964-senior-tips">' +
@@ -23925,7 +23978,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             function deleteCard(card, silentToast) {
         if (!card || !card.CardUUID) return Promise.resolve();
         if (!silentToast && card.Status === 'COMPLETED') {
-          if (!confirm('XÓA SẠCH TẬN GỐC bài "' + String(card.Title || '').slice(0, 70) + '" khỏi App, Google Sheets, Excel Kênh, Anki & Google Drive?\n(Hành động này sẽ xóa vĩnh viễn mọi dấu vết của bài này!)')) {
+          if (!confirm('Xác nhận xóa bài "' + String(card.Title || '').slice(0, 65) + '"?\n\n• Sẽ xóa khỏi: Tủ Hồ Sơ trên App, Google Sheets và tệp liên kết của bài này.\n• Các bản sao lưu JSON cũ trên Google Drive vẫn giữ nguyên an toàn.\n\nBấm OK để xác nhận xóa.')) {
             return Promise.resolve();
           }
         }
@@ -27855,6 +27908,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (hint) hint.style.display = showDefaultHint ? 'block' : 'none';
         if (err) { err.style.display = 'none'; err.textContent = ''; }
         if (ov) ov.classList.add('open');
+        if (st._invitedUsernameV140) {
+          var uInpInv = document.getElementById('inpLoginUsername');
+          var pInpInv = document.getElementById('inpLoginPassword');
+          if (uInpInv && !uInpInv.value) uInpInv.value = st._invitedUsernameV140;
+          if (pInpInv) setTimeout(function () { pInpInv.focus(); }, 100);
+        }
       }
       window.__mfOpenLoginGate = openLoginGateOverlay;
 
@@ -27952,6 +28011,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '</div>' +
             '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
               (u.driveWorkspaceUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(u.driveWorkspaceUrl) + '" target="_blank" rel="noopener">📂 Mở Drive ↗</a>') : '') +
+              (!isA ? ('<button type="button" class="btn btn-sm btn-purple" data-uinvite="' + MOD_01_UTILS.esc(u.username) + '" title="Sao chép link mời cấu hình sẵn máy chủ &amp; tên đăng nhập">Link mời</button>') : '') +
               (!isA ? ('<button type="button" class="btn btn-sm btn-green" data-utest-drv="' + MOD_01_UTILS.esc(u.userId) + '">🧪 Test Drive</button>') : '') +
               (!isA ? ('<button type="button" class="btn btn-sm btn-primary" data-ubind-drv="' + MOD_01_UTILS.esc(u.userId) + '">🔗 Gắn Drive Hộ</button>') : '') +
               '<button type="button" class="btn btn-sm" data-uedit-plan="' + MOD_01_UTILS.esc(u.userId) + '" data-ucurplan="' + MOD_01_UTILS.esc(u.planTier || 'STANDARD') + '" data-ucurquota="' + (u.dailyAiQuota || 80) + '">⚙️ Gói/Ghi chú</button>' +
@@ -27961,6 +28021,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>';
         }).join('');
 
+        Array.prototype.forEach.call(box.querySelectorAll('[data-uinvite]'), function (b) {
+          b.onclick = function () {
+            var uname = this.getAttribute('data-uinvite') || '';
+            var gasU = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || '').trim();
+            var baseOrigin = (window.location.origin && /^https?:/i.test(window.location.origin)) ? (window.location.origin + window.location.pathname) : 'https://medflow-studio.vercel.app/';
+            var invUrl = baseOrigin + '?u=' + encodeURIComponent(uname) + (gasU ? ('&gas=' + encodeURIComponent(gasU)) : '');
+            MOD_01_UTILS.copyText(invUrl, 'Đã sao chép Link mời cho @' + uname + ' (cấu hình sẵn máy chủ & tên đăng nhập).');
+          };
+        });
         Array.prototype.forEach.call(box.querySelectorAll('[data-utest-drv]'), function (b) {
           b.onclick = function () {
             var tid = this.getAttribute('data-utest-drv');
@@ -28173,6 +28242,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
               '<button type="button" class="btn btn-sm btn-green" data-mdr-add="1" style="font-weight:800;">+ Drive</button>' +
               '<button type="button" class="btn btn-sm btn-primary" data-mdr-refresh="1" style="font-weight:800;">Quét dung lượng</button>' +
+              '<button type="button" class="btn btn-sm" data-mdr-health="1" style="font-weight:800;">Kiểm tra kết nối</button>' +
             '</div>' +
           '</div>' +
           lowWarnHtml +
@@ -28195,6 +28265,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           startUserOwnDriveOAuthFlow(this, { poolAction: 'ADD_STANDBY' });
         };
 
+        var bHc = root.querySelector('[data-mdr-health="1"]');
+        if (bHc) bHc.onclick = function () {
+          var btn = this; btn.disabled = true; btn.textContent = 'Đang kiểm...';
+          MOD_03_STORAGE.callGas({ action: 'userMultiDriveHealthCheck' }, 45000).then(function (r) {
+            if (!r || !r.ok) throw new Error((r && r.error) || 'Không kiểm tra được kết nối Drive.');
+            if (r.status) renderUserOwnDriveBoxUI(r.status);
+            var msg = 'Kiểm tra xong ' + (r.totalSlots || 0) + ' kho Drive: ' + (r.okCount || 0) + ' tốt' +
+              (r.fullCount ? (', ' + r.fullCount + ' đầy') : '') +
+              (r.errCount ? (', ' + r.errCount + ' lỗi cần kết nối lại!') : '.');
+            MOD_01_UTILS.toast(msg, r.errCount ? 'warn' : 'ok');
+            if (typeof onReloadFn === 'function') onReloadFn(r.pool);
+          }).catch(function (e) {
+            btn.disabled = false; btn.textContent = 'Kiểm tra kết nối';
+            MOD_01_UTILS.toast(humanizeErrorV137(e), 'err');
+          });
+        };
         var bRef = root.querySelector('[data-mdr-refresh="1"]');
         if (bRef) bRef.onclick = function () {
           var btn = this;
@@ -28864,7 +28950,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V13.9 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V14.0 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -28885,6 +28971,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           }
           var bBkP = document.getElementById('btnV137PortalBackupJson');
           if (bBkP) bBkP.onclick = function () { closeSysCenter(); runTopRightSyncBackupJsonV135(); };
+          var bExpL = document.getElementById('btnV140PortalExportLite');
+          if (bExpL) bExpL.onclick = function () { exportLiteBackupForNewDeviceV140(); };
+          var bHcP = document.getElementById('btnV140PortalHealthCheck');
+          if (bHcP) bHcP.onclick = function () { closeSysCenter(); openSystemHealth4LightsModalV140(); };
+          var bQgP = document.getElementById('btnV140PortalQuick60s');
+          if (bQgP) bQgP.onclick = function () { closeSysCenter(); openQuick60sGuideModalV140(); };
           var bRep = document.getElementById('btnUserPortalReportIssue');
           if (bRep) bRep.onclick = function () { closeSysCenter(); openUserReportIssueModal(); };
           var tBox = document.getElementById('v89UserMyTicketsBox');
@@ -33508,11 +33600,23 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           q = q.filter(function (it) { return !(it && it.action === payload.action && it.cardUuid === payload.cardUuid); });
           q.push(Object.assign({ _queuedAt: Date.now() }, payload));
           MOD_01_UTILS.ls.set(V101_OUTBOX_KEY, JSON.stringify(q.slice(-40)));
-          MOD_01_UTILS.toast('📡 Đang mất sóng — đã lưu tạm vào Hàng Đợi Offline, tự đồng bộ khi có 4G/WiFi!', 'warn');
+          renderV140OutboxBanner();
+          MOD_01_UTILS.toast('Đang mất mạng — đã lưu tạm vào Hàng đợi ngoại tuyến, sẽ tự đẩy khi có sóng.', 'warn');
         } catch (e) {}
       }
 
+      function renderV140OutboxBanner() {
+        var bar = document.getElementById('v140MobOutboxBar');
+        var txt = document.getElementById('v140MobOutboxTxt');
+        if (!bar || !txt) return;
+        var q = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get(V101_OUTBOX_KEY, '[]'), []);
+        var cnt = Array.isArray(q) ? q.length : 0;
+        bar.classList.toggle('show', cnt > 0);
+        if (cnt > 0) txt.textContent = 'Chờ đẩy ' + cnt + ' thay đổi ngoại tuyến (ghi chú / ghim / tag)';
+      }
+
       function flushV101SyncOutbox() {
+        renderV140OutboxBanner();
         if (!navigator.onLine || !MOD_03_STORAGE.hasGasConnection()) return;
         var q = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get(V101_OUTBOX_KEY, '[]'), []);
         if (!Array.isArray(q) || !q.length) return;
@@ -33527,10 +33631,192 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           });
         }, Promise.resolve()).then(function () {
           MOD_01_UTILS.ls.set(V101_OUTBOX_KEY, JSON.stringify(remaining));
+          renderV140OutboxBanner();
           if (q.length > remaining.length) {
-            MOD_01_UTILS.toast('✅ Đã tự đồng bộ bù ' + (q.length - remaining.length) + ' thao tác Offline lên Google Sheets!', 'ok');
+            MOD_01_UTILS.toast('Đã tự đồng bộ bù ' + (q.length - remaining.length) + ' thao tác ngoại tuyến lên máy chủ.', 'ok');
           }
         });
+      }
+
+      /* === V14.0 PRO (GD4): XUAT BAN SAO LUU GON CHO MAY MOI + KIEM TRA 4 DEN + HUONG DAN 60S + CO GI MOI === */
+      function exportLiteBackupForNewDeviceV140() {
+        try {
+          var liteCards = (st.cards || []).map(function (c) {
+            var cp = Object.assign({}, c);
+            // Bo truong van ban tho qua nang de file nhe, nhap sang may moi trong 2 giay
+            delete cp.RawTranscript;
+            delete cp.RawOcrText;
+            return cp;
+          });
+          var pkg = {
+            format: 'MEDFLOW_LITE_BACKUP_V140',
+            exportedAt: MOD_01_UTILS.nowIso(),
+            account: (st.currentUser && st.currentUser.username) || 'user',
+            cardsCount: liteCards.length,
+            cards: liteCards,
+            collections: MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get('mf971_collections', '[]'), []),
+            syntheses: MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get('mf991_saved_syntheses', '[]'), []),
+            recentSearches: getV138RecentSearches()
+          };
+          var jsonStr = JSON.stringify(pkg);
+          var kb = Math.max(1, Math.round(jsonStr.length / 1024));
+          var day = new Date().toISOString().slice(0, 10);
+          var fn = 'MedFlow_Lite_' + pkg.account + '_' + day + '.json';
+          MOD_01_UTILS.downloadFile(fn, jsonStr, 'application/json;charset=utf-8');
+          MOD_01_UTILS.toast('Đã tải bản sao lưu gọn ' + fn + ' (' + liteCards.length + ' bài, ' + kb + ' KB).', 'ok');
+        } catch (e) {
+          MOD_01_UTILS.toast(humanizeErrorV137(e), 'err');
+        }
+      }
+
+      function openSystemHealth4LightsModalV140() {
+        MOD_01_UTILS.modal.open(
+          'Kiểm tra sức khỏe hệ thống (4 đèn)',
+          '<div class="empty-state"><p>Đang kiểm tra Máy chủ, Khóa AI, Kho Đa Drive và Worker...</p></div>'
+        );
+        var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
+        var t0 = Date.now();
+        var pingPr = MOD_03_STORAGE.callGas({ action: 'ping', fastPing: true }, 25000)
+          .then(function (r) { return { ok: Boolean(r && r.ok), ms: Date.now() - t0, buildId: (r && r.buildId) || '' }; })
+          .catch(function (e) { return { ok: false, ms: Date.now() - t0, error: humanizeErrorV137(e) }; });
+        var drvPr = MOD_03_STORAGE.callGas({ action: 'userMultiDriveHealthCheck' }, 40000)
+          .catch(function (e) { return { ok: false, error: humanizeErrorV137(e) }; });
+
+        Promise.all([pingPr, drvPr]).then(function (res) {
+          var pR = res[0] || {};
+          var dR = res[1] || {};
+          if (dR && dR.status) renderUserOwnDriveBoxUI(dR.status);
+
+          // 1. Server
+          var srvCls = pR.ok ? (pR.ms < 5000 ? 'ok' : 'warn') : 'err';
+          var srvSub = pR.ok ? ('Phản hồi ' + (pR.ms / 1000).toFixed(1) + 's • ' + String(pR.buildId || 'OK').slice(0, 22)) : (pR.error || 'Không kết nối được máy chủ');
+
+          // 2. AI Keys
+          var srvKeys = (st.automation && Array.isArray(st.automation.keyStatuses)) ? st.automation.keyStatuses : [];
+          var totK = Math.max(srvKeys.length, Number((st.automation && st.automation.savedServerKeyCount) || 0));
+          var nowMs = Date.now();
+          var errK = srvKeys.filter(function (k) { return k && k.state === 'ERROR' && (!k.cooldownUntil || k.cooldownUntil > nowMs); }).length;
+          var okK = Math.max(0, totK - errK);
+          var keyCls = totK === 0 ? 'err' : (okK > 0 ? (errK > 0 ? 'warn' : 'ok') : 'err');
+          var keySub = totK === 0 ? 'Chưa cấu hình khóa AI trên máy chủ' : ('Khỏe: ' + okK + '/' + totK + ' khóa' + (errK > 0 ? (' • ' + errK + ' khóa đang nghỉ 30p') : ''));
+
+          // 3. Multi-Drive
+          var poolD = dR.pool || (st.myDriveStatus && st.myDriveStatus.multiDrivePool) || null;
+          var dTot = (dR && typeof dR.totalSlots === 'number') ? dR.totalSlots : (poolD ? poolD.poolCount : 0);
+          var dOk = (dR && typeof dR.okCount === 'number') ? dR.okCount : dTot;
+          var dErr = (dR && typeof dR.errCount === 'number') ? dR.errCount : 0;
+          var drvCls = dTot === 0 ? 'warn' : (dErr > 0 ? 'err' : ((poolD && poolD.lowSpaceAlert) ? 'warn' : 'ok'));
+          var drvSub = dTot === 0
+            ? 'Chưa gắn Google Drive riêng (nên gắn để không tốn Drive Admin)'
+            : (dOk + '/' + dTot + ' kho khỏe • Trống ' + formatStorageSizeV137(poolD ? poolD.totalFreeGb : 0) + (dErr > 0 ? (' • ' + dErr + ' kho lỗi token!') : ''));
+
+          // 4. Video Worker
+          var wk = st.pcWorker || {};
+          var wkOn = Boolean(wk.online);
+          var wkCls = wkOn ? 'ok' : 'warn';
+          var wkSub = wkOn
+            ? ('Đang trực tuyến • Nhịp tim ' + Number(wk.ageSec || 0) + 's trước')
+            : 'Đang ngoại tuyến (bật Termux gõ mf khi cần tải video mới)';
+
+          var html4 =
+            '<div class="v140-health-grid">' +
+              '<div class="v140-hl-card ' + srvCls + '"><div style="font-weight:900;font-size:13px;"><span class="v140-hl-dot"></span>1. Kết nối máy chủ</div><div style="font-size:12px;">' + MOD_01_UTILS.esc(srvSub) + '</div></div>' +
+              '<div class="v140-hl-card ' + keyCls + '"><div style="font-weight:900;font-size:13px;"><span class="v140-hl-dot"></span>2. Khóa AI Gemini</div><div style="font-size:12px;">' + MOD_01_UTILS.esc(keySub) + '</div></div>' +
+              '<div class="v140-hl-card ' + drvCls + '"><div style="font-weight:900;font-size:13px;"><span class="v140-hl-dot"></span>3. Kho Đa Drive</div><div style="font-size:12px;">' + MOD_01_UTILS.esc(drvSub) + '</div></div>' +
+              '<div class="v140-hl-card ' + wkCls + '"><div style="font-weight:900;font-size:13px;"><span class="v140-hl-dot"></span>4. Worker tải Video</div><div style="font-size:12px;">' + MOD_01_UTILS.esc(wkSub) + '</div></div>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm btn-primary" id="btnV140HealthOpenMdr">Quản lý Kho Đa Drive</button>' +
+              '<button type="button" class="btn btn-sm btn-green" id="btnV140HealthRerun">Kiểm tra lại</button>' +
+            '</div>';
+          MOD_01_UTILS.modal.open('Kiểm tra sức khỏe hệ thống (4 đèn)', html4);
+          setTimeout(function () {
+            var bM = document.getElementById('btnV140HealthOpenMdr');
+            if (bM) bM.onclick = function () { openMultiDrivePoolManagerModalV135(false); };
+            var bR = document.getElementById('btnV140HealthRerun');
+            if (bR) bR.onclick = openSystemHealth4LightsModalV140;
+          }, 30);
+        });
+      }
+
+      function openQuick60sGuideModalV140() {
+        var steps = [
+          {
+            tab: '1. Tra bài',
+            title: 'Tra cứu nhanh trong 10 giây tại giường bệnh',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Gõ thẳng từ viết tắt y khoa trên thanh tìm kiếm (ví dụ: <strong>SXH, THA, NKQ, NMCT, TBMMN</strong>).</li><li>Trong Tủ Hồ Sơ: mặc định là <strong>Chuyên khoa</strong>; bấm <strong>Mới nhất</strong> để chọn riêng 1 trong 5 loại nguồn cố định xếp từ mới đến cũ.</li><li>Trong bài phác đồ: bấm <strong>3 Khối</strong> để chỉ xem Chẩn đoán (K5), Liều thuốc (K6) và Cờ đỏ (K7); bấm <strong>Copy K6 / K8</strong> để dán nhanh.</li></ul>'
+          },
+          {
+            tab: '2. Nạp bài',
+            title: 'Nạp PDF chụp tay, Ảnh sách, Viết Chủ Đề & Video',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li><strong>Tài liệu:</strong> Chọn PDF/Word/Ảnh hoặc bấm Chụp ảnh (tự nén 1600px nhẹ RAM). Khi chạy OCR PDF, màn hình tự giữ sáng và có nút <strong>Tạm dừng</strong> an toàn giữa 2 mẻ.</li><li><strong>Viết Chủ Đề:</strong> Gõ chủ đề rồi bấm <strong>Viết bài</strong> để AI biên soạn 11 Khối trong khoảng 15 giây.</li><li><strong>Video:</strong> Bấm <strong>Dán link</strong> rồi tải; dùng <strong>Dọn xong</strong> để làm sạch hàng đợi mà vẫn giữ nguyên bài 11 Khối trong Kho.</li></ul>'
+          },
+          {
+            tab: '3. Đa Drive',
+            title: 'Gộp nhiều Google Drive chạy tuần tự #1 → #N',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Vào <strong>Cài đặt → Quản lý Kho Đa Drive</strong> để bấm <strong>+ Drive</strong> thêm nhiều tài khoản Gmail.</li><li>Dùng nút <strong>Lên / Xuống / Đặt #1</strong> để chọn thứ tự ưu tiên và nút <strong>Tên</strong> để đặt tên gợi nhớ.</li><li>Hệ thống luôn ghi vào kho <strong>#1</strong> trước; chỉ khi #1 còn dưới 500 MB mới tự dựng thư mục và chuyển sang kho <strong>#2</strong> bên dưới.</li></ul>'
+          },
+          {
+            tab: '4. Podcast',
+            title: 'Nghe Podcast rảnh mắt & Đồng bộ tự động',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Trong <strong>Podcast Y Khoa</strong>: chọn tốc độ 1 chạm (1.0x đến 2.5x), hẹn giờ tắt (15p / 30p / Hết bài) hoặc tải MP3.</li><li>Lần sau mở lại Podcast, bấm <strong>Tiếp tục</strong> để nghe tiếp đúng bài và đúng câu cũ.</li><li>Mỗi lần đăng nhập hoặc kéo màn hình xuống, ứng dụng tự đồng bộ máy chủ và dữ liệu mới nhất; bản sao lưu JSON tự chạy ngầm mỗi ngày 1 lần.</li></ul>'
+          }
+        ];
+        var activeIdx = 0;
+        var renderStep = function () {
+          var cur = steps[activeIdx];
+          var h =
+            '<div class="v140-qguide-tabs">' +
+              steps.map(function (s, i) {
+                return '<button type="button" class="v140-qguide-tab' + (i === activeIdx ? ' active' : '') + '" data-qg-idx="' + i + '">' + s.tab + '</button>';
+              }).join('') +
+            '</div>' +
+            '<div class="v140-qguide-pane">' +
+              '<strong style="font-size:14px;color:#1e3a8a;display:block;margin-bottom:4px;">' + cur.title + '</strong>' +
+              cur.body +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">' +
+              '<button type="button" class="btn btn-sm" id="btnV140QgPrev"' + (activeIdx === 0 ? ' disabled' : '') + '>← Trước</button>' +
+              '<span class="muted" style="font-size:12px;font-weight:800;">Bước ' + (activeIdx + 1) + '/4</span>' +
+              '<button type="button" class="btn btn-sm btn-primary" id="btnV140QgNext">' + (activeIdx === 3 ? 'Hoàn tất' : 'Tiếp →') + '</button>' +
+            '</div>';
+          MOD_01_UTILS.modal.open('Hướng dẫn nhanh 60 giây', h);
+          setTimeout(function () {
+            Array.prototype.forEach.call(document.querySelectorAll('[data-qg-idx]'), function (b) {
+              b.onclick = function () { activeIdx = Number(this.getAttribute('data-qg-idx') || 0); renderStep(); };
+            });
+            var bp = document.getElementById('btnV140QgPrev');
+            if (bp) bp.onclick = function () { if (activeIdx > 0) { activeIdx--; renderStep(); } };
+            var bn = document.getElementById('btnV140QgNext');
+            if (bn) bn.onclick = function () {
+              if (activeIdx < 3) { activeIdx++; renderStep(); }
+              else MOD_01_UTILS.modal.close();
+            };
+          }, 25);
+        };
+        renderStep();
+      }
+
+      function maybeShowWhatsNewOnceV140() {
+        var verKey = 'V14.0';
+        try {
+          if (MOD_01_UTILS.ls.get('mf_whats_new_seen_ver', '') === verKey) return;
+          MOD_01_UTILS.ls.set('mf_whats_new_seen_ver', verKey, true);
+          var h =
+            '<div style="font-size:13px;line-height:1.6;">' +
+              '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản <strong>MedFlow V14.0 PRO</strong> với các nâng cấp mới:</p>' +
+              '<ul style="margin:0 0 10px 18px;padding:0;">' +
+                '<li><strong>Kiểm tra hệ thống 4 đèn &amp; Xuất gọn:</strong> Vào <em>Cài đặt</em> để kiểm tra nhanh Máy chủ, Khóa AI, Kho Đa Drive, Worker và xuất bản sao lưu gọn mang sang máy mới.</li>' +
+                '<li><strong>Khóa AI thông minh:</strong> Khóa lỗi tự nghỉ 30 phút xuống cuối hàng giúp chạy AI nhanh và ổn định hơn.</li>' +
+                '<li><strong>Hướng dẫn nhanh 60 giây &amp; Hàng đợi ngoại tuyến:</strong> Tự lưu thay đổi khi rớt mạng và đẩy bù ngay khi có sóng.</li>' +
+              '</ul>' +
+            '</div>';
+          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V14.0 PRO', h, '<button type="button" class="btn btn-sm btn-purple" id="btnV140WnGuide">Xem Hướng dẫn 60s</button>');
+          setTimeout(function () {
+            var bg = document.getElementById('btnV140WnGuide');
+            if (bg) bg.onclick = openQuick60sGuideModalV140;
+          }, 30);
+        } catch (eWn) {}
       }
 
       var V112_FSRS_KEY = 'mf112_fsrs_v1';
@@ -33717,6 +34003,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bFc) bFc.onclick = openV101OneHandFlashcardDeck;
 
         window.addEventListener('online', function () { flushV101SyncOutbox(); });
+        var bFlOb = document.getElementById('btnV140MobOutboxFlush');
+        if (bFlOb) bFlOb.onclick = function () { flushV101SyncOutbox(); };
+        var bAdmHc = document.getElementById('btnV140AdmHealthCheck');
+        if (bAdmHc) bAdmHc.onclick = function () { closeSysCenter(); openSystemHealth4LightsModalV140(); };
+        renderV140OutboxBanner();
         setTimeout(flushV101SyncOutbox, 4500);
 
         try {
@@ -38666,6 +38957,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       function hydrateCentralGasUrlV125(forceResetUser) {
         try {
           var qs = new URLSearchParams(window.location.search || '');
+          var qInvU = String(qs.get('u') || '').trim();
+          if (qInvU) {
+            st._invitedUsernameV140 = qInvU;
+            try {
+              qs.delete('u');
+              var cleanU = window.location.pathname + (qs.toString() ? ('?' + qs.toString()) : '') + (window.location.hash || '');
+              window.history.replaceState({}, document.title, cleanU);
+            } catch (eHu) {}
+          }
           var qGas = String(qs.get('gas') || '').trim();
           if (isValidGasExecUrlV125(qGas)) {
             window.__mfApplySyncedGasUrlV125(qGas, Date.now(), 'url_param', true);
@@ -39020,6 +39320,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                   }, 12000);
                 }
               } catch (eBkAuto) {}
+              setTimeout(function () { if (typeof maybeShowWhatsNewOnceV140 === 'function') maybeShowWhatsNewOnceV140(); }, 1800);
             });
             document.addEventListener('visibilitychange', function () {
               if (document.visibilityState !== 'visible') return;
