@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V15.7 PRO — Bảng Chuẩn, Full Chữ Mobile &amp; Chat AI Siêu Tốc</title>
+  <title>MedFlow Studio V15.8 PRO — Tải Ngay Siêu Tốc, OCR 0 Đơ &amp; AI Thống Nhất</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8085,8 +8085,7 @@
         max-width: 100% !important;
       }
       #tab5 .chat-head-acts .btn {
-        flex: 1 1 auto !important;
-        min-width: fit-content !important;
+        flex: 0 0 auto !important;
         padding: 0 7px !important;
         font-size: 11px !important;
         height: 27px !important;
@@ -8222,7 +8221,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V15.7</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V15.8</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8439,7 +8438,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V15.7 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V15.8 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9860,7 +9859,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V15.7 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V15.8 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -10728,7 +10727,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V15.7 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V15.8 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10775,7 +10774,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V15.7_PRO_TABLE_RENDER_FULL_MOBILE_CHAIN_FAST_CHAT',
+      BUILD_ID: 'MEDFLOW_V15.8_PRO_INSTANT_ENQUEUE_FAST_OCR_UNIFIED_AI_LADDER',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -30219,7 +30218,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V15.7 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V15.8 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -33894,22 +33893,20 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           }
           _enqueueBusy = true;
           var b1 = document.getElementById('btnAddStream1'), b2 = document.getElementById('btnAddStream2');
-          if (b1) b1.disabled = true;
+          var oldB1Txt = b1 ? b1.textContent : 'Tải ngay';
+          if (b1) { b1.disabled = true; b1.textContent = '⏳ Đang xếp hàng & gọi Cloud...'; }
           if (b2) b2.disabled = true;
 
-          MOD_01_UTILS.toast('⏳ Đang lấy tên Playlist & đưa vào hàng đợi Cloud...', 'info');
           function sendAttempt(tryNo) {
-            return MOD_03_STORAGE.callGas({ action: 'enqueueVideoTasks', urls: lines, streamType: streamType }, 55000).then(function (r) {
+            return MOD_03_STORAGE.callGas({ action: 'enqueueVideoTasks', urls: lines, streamType: streamType }, 45000).then(function (r) {
               if ((!r || !r.ok) && tryNo < 2 && /đang bận|quá thời gian/i.test(String((r && r.error) || ''))) {
-                MOD_01_UTILS.toast('Máy chủ vừa đồng bộ xong — tự thử lại lần ' + (tryNo + 1) + '...', 'info');
-                return new Promise(function (res) { setTimeout(res, 2000); }).then(function () { return sendAttempt(tryNo + 1); });
+                return new Promise(function (res) { setTimeout(res, 1800); }).then(function () { return sendAttempt(tryNo + 1); });
               }
               if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi xếp hàng đợi');
               return r;
             }).catch(function (errTry) {
               if (tryNo < 2 && /Quá thời gian|Failed to fetch|NetworkError|AbortError/i.test(String((errTry && errTry.message) || errTry))) {
-                MOD_01_UTILS.toast('Mạng chậm tạm thời — đang tự gửi lại link vào hàng đợi...', 'info');
-                return new Promise(function (res) { setTimeout(res, 2000); }).then(function () { return sendAttempt(tryNo + 1); });
+                return new Promise(function (res) { setTimeout(res, 1800); }).then(function () { return sendAttempt(tryNo + 1); });
               }
               throw errTry;
             });
@@ -33922,42 +33919,32 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (r.addedCount > 0) {
               var cd = r.cloudDispatch || null;
               if (cd && cd.ok) {
-                MOD_01_UTILS.toast('✅ Đã xếp ' + r.addedCount + ' link & ĐÁNH THỨC CLOUD WORKER chạy ngay (bắt đầu tải sau ~30 giây)!', 'ok');
+                MOD_01_UTILS.toast('✅ Đã xếp ' + r.addedCount + ' link & ĐÁNH THỨC CLOUD WORKER chạy ngay (~25–40 giây bắt đầu tải)!', 'ok');
               } else {
-                MOD_01_UTILS.toast('✅ Đã xếp ' + r.addedCount + ' link vào hàng đợi! Cloud Worker tự quét mỗi 15 phút (hoặc Admin gắn GitHub Token để chạy tức thì 30 giây).', 'ok');
+                var cdWhy = (cd && cd.error) ? (' (' + String(cd.error).slice(0, 90) + ')') : '';
+                MOD_01_UTILS.toast('✅ Đã xếp ' + r.addedCount + ' link vào hàng đợi! Cloud sẽ chạy theo lịch' + cdWhy, cdWhy ? 'warn' : 'ok');
               }
-            }
-            if (r.addedCount > 0) {
-              // V9.5.0: Cong don tuc thi so DS & vid dang cho len thanh Progress Bar & Top Radar trong 0.1s!
-              var nowIsoOpt = MOD_01_UTILS.nowIso();
-              lines.slice(0, r.addedCount).forEach(function (uLine, idxOpt) {
-                st.videoQueue.unshift({
-                  QueueUUID: 'OPT_' + Date.now() + '_' + idxOpt,
-                  Url: uLine,
-                  PlaylistTitle: uLine,
-                  StreamType: streamType,
-                  Status: 'PENDING',
-                  CurrentStep: 'Bước 1/5: Vừa thêm vào hàng chờ...',
-                  ProgressPercent: 5,
-                  PlaylistItemsJson: '',
-                  UpdatedAt: nowIsoOpt
-                });
+              var realAdded = Array.isArray(r.added) ? r.added : [];
+              var putPrs = realAdded.map(function (it) {
+                st.videoQueue.unshift(it);
+                return MOD_03_STORAGE.put('video_queue', it).catch(function () {});
               });
-              renderTab1Queue();
-              renderMissionControlRadar();
-              updateSlimBarQueueCountsV95();
+              Promise.all(putPrs).then(function () {
+                renderTab1Queue(false);
+                renderMissionControlRadar();
+                updateSlimBarQueueCountsV95();
+              });
+              setTimeout(function () {
+                MOD_03_STORAGE.syncAllWithSheets('pull').then(reloadAll).catch(function () {});
+              }, 1500);
             }
-            return MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).then(function () {
-              renderMissionControlRadar();
-              updateSlimBarQueueCountsV95();
-              return r;
-            });
+            return r;
           }).catch(function (e) {
             MOD_01_UTILS.toast('Lỗi thêm hàng đợi: ' + e.message, 'err');
             return { ok: false, error: e.message };
           }).then(function (res) {
             _enqueueBusy = false;
-            if (b1) b1.disabled = false;
+            if (b1) { b1.disabled = false; b1.textContent = oldB1Txt || 'Tải ngay'; }
             if (b2) b2.disabled = false;
             return res;
           });
@@ -38630,50 +38617,111 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               tObj.driveFolderId = drvInfo.jobFolderId || '';
               tObj.driveFolderUrl = drvInfo.jobFolderUrl || '';
 
-              // Neu tren Drive da co san me nao -> tu dong tai noi dung & bo qua me do!
               var exSnap = drvInfo.existingOnDrive;
-              if (exSnap && Array.isArray(exSnap.ocrFiles) && exSnap.ocrFiles.length) {
-                var needReadFromDrive = [];
-                exSnap.ocrFiles.forEach(function (of) {
-                  var bi = (of.batchIndex || 0) - 1;
-                  if (bi >= 0 && bi < runtimeBatches.length) {
-                    runtimeBatches[bi].driveTxtId = of.fileId;
-                    runtimeBatches[bi].driveTxtUrl = of.url;
-                    if (of.text && of.text.length >= 25) {
-                      runtimeBatches[bi].status = 'done';
-                      runtimeBatches[bi].ocrText = of.text;
-                      runtimeBatches[bi].quality = runtimeBatches[bi].quality || 95;
-                    } else if (runtimeBatches[bi].status !== 'done' && of.fileId && of.sizeBytes > 30) {
-                      needReadFromDrive.push({ bi: bi, fileId: of.fileId });
-                    }
-                  }
-                });
+              if (exSnap) {
                 (exSnap.pdfFiles || []).forEach(function (pf) {
                   var bi = (pf.batchIndex || 0) - 1;
                   if (bi >= 0 && bi < runtimeBatches.length) runtimeBatches[bi].drivePdfUrl = pf.url;
                 });
-                if (needReadFromDrive.length) {
-                  return needReadFromDrive.reduce(function (pR, item) {
-                    return pR.then(function () {
-                      return MOD_03_STORAGE.callGas({ action: 'medNlmBatchReadDriveFile', fileId: item.fileId }, 30000).then(function (rf) {
-                        if (rf && rf.ok && rf.text && rf.text.length >= 25) {
-                          runtimeBatches[item.bi].status = 'done';
-                          runtimeBatches[item.bi].ocrText = rf.text;
-                          runtimeBatches[item.bi].quality = 95;
+                var ocrListDrv = Array.isArray(exSnap.ocrFiles) ? exSnap.ocrFiles : [];
+                var masterListDrv = Array.isArray(exSnap.masterFiles) ? exSnap.masterFiles : [];
+                var masterCandidate = masterListDrv.find(function (mf) { return mf && mf.fileId && Number(mf.sizeBytes || 0) > 200; }) || null;
+
+                if (masterCandidate && ocrListDrv.length >= runtimeBatches.length) {
+                  tObj.stepText = '☁️ Phát hiện đã đủ ' + ocrListDrv.length + '/' + runtimeBatches.length + ' mẻ trên Drive — đang nạp 1 tệp OCR Tổng...';
+                  tObj.pct = 66;
+                  renderV115AllBgUi();
+                  var readMasterPr = (masterCandidate.text && masterCandidate.text.length >= 100)
+                    ? Promise.resolve({ ok: true, text: masterCandidate.text, url: masterCandidate.url })
+                    : MOD_03_STORAGE.callGas({ action: 'medNlmBatchReadDriveFile', fileId: masterCandidate.fileId, driveSlotId: cpState.drive.driveSlotId || '' }, 40000).catch(function () { return null; });
+                  return readMasterPr.then(function (mr) {
+                    if (mr && mr.ok && mr.text && mr.text.length >= 100) {
+                      ocrListDrv.forEach(function (of) {
+                        var bi = (of.batchIndex || 0) - 1;
+                        if (bi >= 0 && bi < runtimeBatches.length) {
+                          runtimeBatches[bi].status = 'done';
+                          runtimeBatches[bi].driveTxtId = of.fileId;
+                          runtimeBatches[bi].driveTxtUrl = of.url;
+                          runtimeBatches[bi].quality = runtimeBatches[bi].quality || 96;
                         }
-                      }).catch(function () {});
-                    });
-                  }, Promise.resolve()).then(function () {
-                    cpState.batches = serializableBatches();
-                    cpState.stages = makeStages(1, -1);
-                    cpState.updatedAt = Date.now();
-                    tObj.batches = cpState.batches;
-                    tObj.stages = makeStages(1, -1);
-                    renderV115AllBgUi();
-                    return v123IdbSaveCheckpoint(cpState).then(function () {
-                      return { skipToStage4: false, runtimeBatches: runtimeBatches, serializableBatches: serializableBatches };
-                    });
+                      });
+                      cpState.batches = serializableBatches();
+                      cpState.fullOcrText = mr.text;
+                      cpState.masterOcrUrl = mr.url || masterCandidate.url || '';
+                      cpState.stages = makeStages(3, -1);
+                      cpState.updatedAt = Date.now();
+                      tObj.batches = cpState.batches;
+                      tObj.rawOcrText = mr.text;
+                      tObj.masterOcrUrl = cpState.masterOcrUrl;
+                      tObj.stages = makeStages(3, -1);
+                      tObj.pct = 72;
+                      tObj.stepText = '☁️ Đã nạp trọn bộ OCR Tổng (' + Math.round(mr.text.length / 1000) + 'k kt) — nhảy thẳng sang Bước 4 (AI 11 Khối)!';
+                      renderV115AllBgUi();
+                      return v123IdbSaveCheckpoint(cpState).then(function () {
+                        return { skipToStage4: true, runtimeBatches: runtimeBatches, serializableBatches: serializableBatches };
+                      });
+                    }
+                    return { skipToStage4: false, runtimeBatches: runtimeBatches, serializableBatches: serializableBatches };
                   });
+                }
+
+                if (ocrListDrv.length) {
+                  var needReadFromDrive = [];
+                  ocrListDrv.forEach(function (of) {
+                    var bi = (of.batchIndex || 0) - 1;
+                    if (bi >= 0 && bi < runtimeBatches.length) {
+                      runtimeBatches[bi].driveTxtId = of.fileId;
+                      runtimeBatches[bi].driveTxtUrl = of.url;
+                      if (of.text && of.text.length >= 25) {
+                        runtimeBatches[bi].status = 'done';
+                        runtimeBatches[bi].ocrText = of.text;
+                        runtimeBatches[bi].quality = runtimeBatches[bi].quality || 95;
+                      } else if (runtimeBatches[bi].status !== 'done' && of.fileId && of.sizeBytes > 30) {
+                        needReadFromDrive.push({ bi: bi, fileId: of.fileId });
+                      }
+                    }
+                  });
+                  if (needReadFromDrive.length) {
+                    var wavesDrv = [];
+                    for (var wdi = 0; wdi < needReadFromDrive.length; wdi += 10) wavesDrv.push(needReadFromDrive.slice(wdi, wdi + 10));
+                    var loadedDrvCnt = 0;
+                    return wavesDrv.reduce(function (pW, wItems) {
+                      return pW.then(function () {
+                        if (tObj.cancelled) return;
+                        tObj.stepText = '☁️ Đang đồng bộ ' + loadedDrvCnt + '/' + needReadFromDrive.length + ' mẻ đã OCR từ Google Drive...';
+                        tObj.pct = Math.min(62, 10 + Math.round((loadedDrvCnt / Math.max(1, needReadFromDrive.length)) * 50));
+                        tObj.batches = serializableBatches();
+                        renderV115AllBgUi();
+                        return MOD_03_STORAGE.callGas({
+                          action: 'medNlmBatchReadDriveFilesBatch',
+                          driveSlotId: cpState.drive.driveSlotId || '',
+                          fileIds: wItems.map(function (x) { return x.fileId; })
+                        }, 40000).then(function (rb) {
+                          if (rb && rb.ok && rb.files) {
+                            wItems.forEach(function (it) {
+                              var txtD = String(rb.files[it.fileId] || '');
+                              if (txtD.length >= 25) {
+                                runtimeBatches[it.bi].status = 'done';
+                                runtimeBatches[it.bi].ocrText = txtD;
+                                runtimeBatches[it.bi].quality = 95;
+                              }
+                            });
+                          }
+                          loadedDrvCnt += wItems.length;
+                        }).catch(function () { loadedDrvCnt += wItems.length; });
+                      });
+                    }, Promise.resolve()).then(function () {
+                      cpState.batches = serializableBatches();
+                      cpState.stages = makeStages(1, -1);
+                      cpState.updatedAt = Date.now();
+                      tObj.batches = cpState.batches;
+                      tObj.stages = makeStages(1, -1);
+                      renderV115AllBgUi();
+                      return v123IdbSaveCheckpoint(cpState).then(function () {
+                        return { skipToStage4: false, runtimeBatches: runtimeBatches, serializableBatches: serializableBatches };
+                      });
+                    });
+                  }
                 }
               }
             }
