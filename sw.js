@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v15-2-pro-deep-fix-ai-engine';
+const CACHE_NAME = 'medflow-full-v15-4-pro-aq-aistudio-2026-models';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

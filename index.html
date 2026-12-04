@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V15.2 PRO — FIX ALL Tuần Tự Thực Chiến &amp; Xoay 100% Key</title>
+  <title>MedFlow Studio V15.4 PRO — Sửa Gốc AQ. AI Studio, Model Free 2026 &amp; Báo Trạng Thái Thật</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8012,7 +8012,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V15.2</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V15.4</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8229,7 +8229,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V15.2 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V15.4 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9650,7 +9650,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V15.2 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V15.4 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -9890,51 +9890,46 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         <h3>1. Dàn Gemini API Keys (Chống CORS 100% Cho Key AQ. &amp; AIza)</h3>
         <div class="field">
           <label>
-            Dán 1 hoặc nhiều Key (mỗi dòng 1 khóa — lưu cục bộ, 0 dính vào code):
-            <button type="button" class="btn btn-sm" id="btnCleanKeys" style="margin-left:5px;"
-              data-tip-title="Lọc Sạch API Key"
-              data-tip-what="Tự nhặt đúng chuỗi khóa AIza... và AQ.... hợp lệ, xóa bỏ chữ thừa và dòng trống."
-              data-tip-task="Tránh lỗi dính khoảng trắng hoặc ký tự thừa khi bạn dán danh sách khóa."
-              data-tip-outcome="Ô nhập chỉ còn các khóa chuẩn, mỗi dòng 1 khóa.">Lọc Key</button>
+            Dán KHÔNG GIỚI HẠN số API Key (hỗ trợ cả dạng <code>email@gmail.com | AQ.Ab8...</code> hoặc mỗi dòng 1 Key):
+            <button type="button" class="btn btn-sm" id="btnCleanKeys" style="margin-left:5px;">Lọc &amp; Giữ Gmail</button>
             <button type="button" class="btn btn-sm" id="btnToggleMask">Hiện/Ẩn</button>
           </label>
-          <textarea id="inpGeminiKeys" class="textarea masked" rows="3" placeholder="Dán dàn khóa AQ.... hoặc AIza... vào đây..."></textarea>
+          <textarea id="inpGeminiKeys" class="textarea masked" rows="5" placeholder="Mỗi dòng 1 Key (không giới hạn 10, 15, 20+ Key). Ví dụ:&#10;bacsi1@gmail.com | AQ.Ab8...&#10;bacsi2@gmail.com | AIzaSy..."></textarea>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;padding:8px;margin-bottom:8px;background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;">
+          <input id="inpV153QuickGmail" class="input" style="flex:1 1 150px;min-width:130px;font-size:12px;padding:5px 8px;" placeholder="Gmail chủ Key (VD: abc@gmail.com)">
+          <input id="inpV153QuickKey" class="input" style="flex:1 1 190px;min-width:150px;font-size:12px;padding:5px 8px;" placeholder="Dán 1 API Key (AQ.... hoặc AIza...)">
+          <button type="button" class="btn btn-sm btn-green" id="btnV153QuickAddKey" style="font-weight:800;white-space:nowrap;">+ Thêm Key này</button>
         </div>
         <div class="field">
-          <label>Model Gemini Đang Dùng (Tự điền khi bấm Test &amp; Dò Model Sống):</label>
+          <label>Model Gemini Ưu Tiên (Hệ thống tự xoay N Key × Model tốt nhất → hạ dần nếu 429):</label>
           <input id="inpModelName" class="input" value="gemini-2.5-flash">
         </div>
         <div class="field">
-          <label>Số Luồng AI Chạy Song Song (Giảm xuống 1–2 cho 6 Key Free để chống 429):</label>
-          <select id="selAiConcurrency" class="select">
-            <option value="1">1 luồng tuần tự (An toàn nhất — ít chạm 429 nhất)</option>
-            <option value="2" selected>2 luồng song song (Cân bằng tốc độ &amp; hạn mức)</option>
-            <option value="3">3 luồng song song (Tối đa tốc độ)</option>
+          <label>Quy Tắc Chia Luồng Cứng (V15.3 — Bảo Vệ Dàn N Key Không Quá Tải):</label>
+          <div style="font-size:11.5px;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:7px;padding:6px 9px;font-weight:700;">
+            • Video AI 11 Khối: tối đa 3 bài song song • Viết Chủ Đề: tối đa 1 bài • Tài liệu/PDF/OCR: tối đa 1 bài • Phần dư tự xếp hàng chờ (Pending) &amp; xoay Key rảnh theo lượt dùng ít nhất (LRU).
+          </div>
+          <select id="selAiConcurrency" class="select" style="display:none;">
+            <option value="3" selected>3</option>
           </select>
         </div>
         <div id="keyPoolChips" class="chip-row"></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="btnSaveAiKeys"
-            data-tip-title="Lưu Dàn API Key"
-            data-tip-what="Lưu danh sách khóa vào bộ nhớ trình duyệt trên máy bạn."
-            data-tip-task="Nạp ngay vào bộ xoay vòng Key (tự nghỉ 60 giây khi hết lượt)."
-            data-tip-outcome="Các thẻ Key hiện màu xanh sẵn sàng ở trên.">Lưu Dàn Key</button>
-          <button type="button" class="btn btn-amber" id="btnProbeKeys"
-            data-tip-title="Test & Dò Model Sống Qua Google Server"
-            data-tip-what="Kiểm tra toàn bộ dàn Key thông qua máy chủ Google Apps Script (miễn nhiễm 100% lỗi CORS)."
-            data-tip-task="Tự chọn model sống tốt nhất (ưu tiên gemini-3-flash-preview) và đo tốc độ phản hồi (ms) từng Key."
-            data-tip-outcome="Hiện rõ [PASS] từng Key để bạn yên tâm chạy xuyên đêm.">Test &amp; Dò Model Sống</button>
+          <button type="button" class="btn btn-primary" id="btnSaveAiKeys">💾 Lưu Dàn Key &amp; Gmail</button>
+          <button type="button" class="btn btn-amber" id="btnProbeKeys">🔬 Test Nhanh Toàn Bộ Dàn Key</button>
+          <button type="button" class="btn btn-sm" id="btnV153ClearAllCooldowns" style="font-weight:800;">♻️ Xả Cooldown &amp; Lease</button>
         </div>
         <div id="probeResultBox" class="code-diag" style="display:none;"></div>
         <div id="v147VisualKeyPoolBox" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-strong);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-            <strong style="font-size:13px;color:#1e3a8a;">Bảng Giám Sát 6 API Key (Theo Từng Gmail — 0 Báo DIE Ảo)</strong>
-            <div style="display:flex;gap:5px;">
+            <strong style="font-size:13px;color:#1e3a8a;">Bảng Giám Sát <span id="v153KeyCountTitle">0</span> API Key (Gắn Chặt Theo Gmail — Tự Nhận Diện Số Key)</strong>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button type="button" class="btn btn-sm btn-primary" id="btnV147RefreshKeyVisual">Quét trạng thái</button>
               <button type="button" class="btn btn-sm btn-green" id="btnV147SaveKeyLabels">Lưu tên Gmail</button>
             </div>
           </div>
-          <div id="v147KeyVisualRows" class="v147-key-grid"><div class="muted" style="font-size:12px;">Bấm "Quét trạng thái" hoặc "Test &amp; Dò Model Sống" để xem chính xác từng Key đang LIVE / Chờ 429 / Đang chạy Task nào / DIE thật.</div></div>
+          <div id="v147KeyVisualRows" class="v147-key-grid"><div class="muted" style="font-size:12px;">Bấm "Quét trạng thái" hoặc "Test Nhanh Toàn Bộ Dàn Key" để xem chính xác từng Key đang LIVE / Đang chạy Task nào / Số lượt dùng / DIE thật.</div></div>
         </div>
       </div>
 
@@ -10521,7 +10516,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V15.2 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V15.4 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10568,7 +10563,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V15.2_PRO_DEEP_FIX_AI_ZERO_SKIP_LIVE_FIXALL',
+      BUILD_ID: 'MEDFLOW_V15.4_PRO_AQ_AISTUDIO_FIRST_2026_FREE_MODELS_TRUTH_PROBE',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -11205,14 +11200,57 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     var MOD_04_AI = (function () {
       var keyPool = [], rrCursor = 0, activeController = null, useServerProxy = false, serverKeyCount = 0;
 
-      function cleanKeys(raw) {
-        var txt = String(raw || ''), out = [];
-        [new RegExp('AI' + 'za[0-9A-Za-z_\\-]{20,}', 'g'), new RegExp('AQ' + '\\.[0-9A-Za-z_\\-\\.]{20,}', 'g')].forEach(function (re) {
-          var m; while ((m = re.exec(txt)) !== null) { if (out.indexOf(m[0]) === -1) out.push(m[0]); }
-        });
-        if (!out.length) {
-          txt.split(/[\r\n,]+/).forEach(function (k) { var s = k.trim(); if (s.length > 18 && s.indexOf(' ') === -1 && out.indexOf(s) === -1) out.push(s); });
+      function getKeyFingerprintV153(rawKey) {
+        var s = String(rawKey || '').trim();
+        if (!s) return '';
+        if (s.length <= 16) return s;
+        var hash = 0;
+        for (var i = 0; i < s.length; i++) {
+          hash = ((hash << 5) - hash) + s.charCodeAt(i);
+          hash = hash & hash;
         }
+        return s.slice(0, 6) + '_' + s.slice(-6) + '_' + ((hash >>> 0).toString(36));
+      }
+
+      function parseKeysWithGmailsV153(raw) {
+        var lines = String(raw || '').split(/\r?\n/);
+        var keys = [], gmailMap = {}, seen = {};
+        var keyRx = /(?:AIza[0-9A-Za-z_\-]{20,}|AQ\.[0-9A-Za-z_\-\.]{20,})/;
+        var emailRx = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/;
+        lines.forEach(function (ln) {
+          var s = String(ln || '').trim();
+          if (!s) return;
+          var km = s.match(keyRx);
+          if (!km) return;
+          var k = km[0].trim();
+          if (!seen[k]) {
+            seen[k] = true;
+            keys.push(k);
+          }
+          var fp = getKeyFingerprintV153(k);
+          var em = s.match(emailRx);
+          if (em && em[0]) {
+            gmailMap[fp] = em[0].trim();
+          } else {
+            var rest = s.replace(k, '').replace(/[\|\t#,;]+/g, ' ').trim();
+            if (rest && rest.length >= 2 && rest.length <= 70) gmailMap[fp] = rest;
+          }
+        });
+        if (!keys.length) {
+          var allMatches = String(raw || '').match(/(?:AIza[0-9A-Za-z_\-]{20,}|AQ\.[0-9A-Za-z_\-\.]{20,})/g) || [];
+          allMatches.forEach(function (k) { if (!seen[k]) { seen[k] = true; keys.push(k); } });
+        }
+        return { keys: keys, gmailMap: gmailMap };
+      }
+
+      function cleanKeys(raw) {
+        var parsed = parseKeysWithGmailsV153(raw);
+        if (parsed.keys.length) return parsed.keys;
+        var out = [];
+        String(raw || '').split(/[\r\n,]+/).forEach(function (k) {
+          var s = k.trim();
+          if (s.length > 18 && s.indexOf(' ') === -1 && out.indexOf(s) === -1) out.push(s);
+        });
         return out;
       }
 
@@ -11243,7 +11281,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           });
         } else if (serverKeyCount > 0) {
           keyPool = [];
-          for (var si = 0; si < Math.min(serverKeyCount, 8); si++) {
+          for (var si = 0; si < serverKeyCount; si++) {
             var spPrev = old['__SERVER_POOL___' + (si + 1)];
             keyPool.push({
               index: si + 1, raw: '__SERVER_POOL__', isServerPool: true, isAq: false,
@@ -11832,7 +11870,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
-      return { cleanKeys: cleanKeys, loadPool: loadPool, setServerKeyCount: setServerKeyCount, getEffectiveKeyCount: getEffectiveKeyCount, renderKeyChips: renderKeyChips, probeAllKeys: probeAllKeys, callGemini: callGemini, buildPlainWordHandout: buildPlainWordHandout, analyzeMedicalFull: analyzeMedicalFull, cancelActive: cancelActive };
+      return { cleanKeys: cleanKeys, parseKeysWithGmails: parseKeysWithGmailsV153, getKeyFingerprint: getKeyFingerprintV153, loadPool: loadPool, setServerKeyCount: setServerKeyCount, getEffectiveKeyCount: getEffectiveKeyCount, renderKeyChips: renderKeyChips, probeAllKeys: probeAllKeys, callGemini: callGemini, buildPlainWordHandout: buildPlainWordHandout, analyzeMedicalFull: analyzeMedicalFull, cancelActive: cancelActive };
     })();
 
     /* =========================================================================
@@ -12283,7 +12321,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
       function runGlobalFixAllV148(triggerBtn) {
         if (window._v152FixAllRunning) {
-          MOD_01_UTILS.toast('FIX ALL đang chạy tuần tự từng mục — vui lòng chờ hoàn tất!', 'info');
+          MOD_01_UTILS.toast('FIX ALL đang chạy theo luật 3 Video AI • 1 Chủ Đề • 1 Tài Liệu — vui lòng chờ!', 'info');
           return;
         }
         window._v152FixAllRunning = true;
@@ -12294,12 +12332,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var bG = document.getElementById('btnV148GlobalFixAll');
           if (bG && bG !== triggerBtn) { bG.disabled = true; bG.textContent = txt; }
         };
-        setBtnLbl('Đang xả khóa Key...');
+        setBtnLbl('Xả khóa N Key...');
 
-        // BUOC 1: Xoa sach cooldown 429 & khoa AUTO_AI_BUSY_UNTIL bi ket tren may chu
         var chain = MOD_03_STORAGE.callGas({ action: 'clearAiKeyCooldowns' }, 20000).catch(function () {});
 
-        // BUOC 2: Kich hoat lai Video loi / cho (neu co)
         if (info.vidErrCnt > 0 || (st.videoQueue || []).some(function (q) { return q && !q.IsDeleted && q.Status !== 'DONE'; })) {
           chain = chain.then(function () {
             setBtnLbl('Đánh thức Video...');
@@ -12307,49 +12343,76 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           });
         }
 
-        // BUOC 3: Chay AI 11 Khoi TUAN TU TUNG BAI MOT cho cac bai cho AI (hien tien do that & cap nhat ngay sau moi bai!)
-        var doneAiOk = 0, doneAiFail = 0;
-        var cardsToRun = (info.waitAiCards || []).slice(0, 12);
-        cardsToRun.forEach(function (cardObj, idxC) {
-          chain = chain.then(function () {
-            setBtnLbl('AI ' + (idxC + 1) + '/' + cardsToRun.length + '...');
-            MOD_01_UTILS.toast('Đang viết 11 Khối (' + (idxC + 1) + '/' + cardsToRun.length + '): ' + String(cardObj.Title || '').slice(0, 38), 'info');
-            return MOD_03_STORAGE.callGas({ action: 'runAutoAiForSingleCard', cardUuid: cardObj.CardUUID }, 90000).then(function (r) {
+        var doneAiOk = 0, doneAiFail = 0, inFlightVid = 0;
+        var cardsToRun = (info.waitAiCards || []).slice();
+        var pendingQueue = cardsToRun.slice();
+        var MAX_VIDEO_AI_SLOTS = 3;
+
+        var markCardBtnState = function (cid, txt, disabled) {
+          var b = document.querySelector('[data-v147-run-card-ai="' + cid + '"]');
+          if (b) { b.textContent = txt; b.disabled = Boolean(disabled); }
+        };
+
+        var runVideoAiPoolPr = function () {
+          if (!pendingQueue.length) return Promise.resolve();
+          pendingQueue.forEach(function (c) { markCardBtnState(c.CardUUID, 'Chờ lượt...', true); });
+          var updatePoolLbl = function () {
+            setBtnLbl('Video AI: ' + inFlightVid + '/3 chạy • ' + doneAiOk + '/' + cardsToRun.length + ' xong');
+          };
+          var runOneWorker = function (workerNo) {
+            if (!pendingQueue.length) return Promise.resolve();
+            var cardObj = pendingQueue.shift();
+            inFlightVid++;
+            updatePoolLbl();
+            markCardBtnState(cardObj.CardUUID, 'Đang AI #' + workerNo + '...', true);
+            return MOD_03_STORAGE.callGas({ action: 'runAutoAiForSingleCard', cardUuid: cardObj.CardUUID }, 95000).then(function (r) {
+              inFlightVid = Math.max(0, inFlightVid - 1);
               if (r && r.ok) {
                 doneAiOk++;
-                MOD_01_UTILS.toast('Xong 11 Khối (' + doneAiOk + '/' + cardsToRun.length + '): ' + String(cardObj.Title || '').slice(0, 35), 'ok');
-                return MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {});
+                markCardBtnState(cardObj.CardUUID, 'Xong ✓', true);
+                MOD_01_UTILS.toast('Xong 11 Khối (' + doneAiOk + '/' + cardsToRun.length + '): ' + String(cardObj.Title || '').slice(0, 36), 'ok');
+                MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {});
               } else {
                 doneAiFail++;
+                markCardBtnState(cardObj.CardUUID, 'Thử lại', false);
               }
-            }).catch(function () { doneAiFail++; }).then(function () {
-              return new Promise(function (res) { setTimeout(res, 1500); });
+              updatePoolLbl();
+            }).catch(function () {
+              inFlightVid = Math.max(0, inFlightVid - 1);
+              doneAiFail++;
+              markCardBtnState(cardObj.CardUUID, 'Thử lại', false);
+              updatePoolLbl();
+            }).then(function () {
+              return new Promise(function (res) { setTimeout(res, 900); }).then(function () { return runOneWorker(workerNo); });
             });
-          });
-        });
+          };
+          var workers = [];
+          var slotCount = Math.min(MAX_VIDEO_AI_SLOTS, pendingQueue.length);
+          for (var w = 0; w < slotCount; w++) {
+            (function (wno) {
+              workers.push(new Promise(function (res) { setTimeout(res, wno * 700); }).then(function () { return runOneWorker(wno + 1); }));
+            })(w);
+          }
+          return Promise.all(workers);
+        };
 
-        // BUOC 4: Sau khi chay xong cac bai video cho AI -> chay tiep PDF / Viet Chu De dang do (0 tranh chap Key!)
-        var bgToResume = info.errOcrDocs.concat(info.errTopics);
-        if (bgToResume.length) {
-          chain = chain.then(function () {
-            setBtnLbl('Chạy OCR/PDF...');
-            return MOD_03_STORAGE.callGas({ action: 'clearAiKeyCooldowns' }, 15000).catch(function () {}).then(function () {
-              bgToResume.forEach(function (t, iB) {
-                if (t && typeof t.retryFn === 'function') {
-                  setTimeout(function () { try { t.retryFn(); } catch (eR) {} }, iB * 2000);
-                }
-              });
-            });
-          });
-        }
+        var docsToResume = info.errOcrDocs || [];
+        var topicsToResume = info.errTopics || [];
+
+        chain = chain.then(function () {
+          docsToResume.forEach(function (t) { if (t && typeof t.retryFn === 'function') { try { t.retryFn(); } catch (eD) {} } });
+          topicsToResume.forEach(function (t) { if (t && typeof t.retryFn === 'function') { try { t.retryFn(); } catch (eT) {} } });
+          return runVideoAiPoolPr();
+        });
 
         chain.then(function () {
           return MOD_03_STORAGE.syncAllWithSheets().then(reloadAll).catch(function () {});
         }).then(function () {
           var summaryParts = [];
-          if (cardsToRun.length) summaryParts.push('AI 11 Khối xong ' + doneAiOk + '/' + cardsToRun.length);
-          if (bgToResume.length) summaryParts.push('đã kích hoạt ' + bgToResume.length + ' tài liệu PDF/Chủ đề');
-          MOD_01_UTILS.toast('FIX ALL hoàn tất: ' + (summaryParts.length ? summaryParts.join(' • ') : 'đã kiểm tra toàn bộ hệ thống!'), doneAiFail > 0 ? 'warn' : 'ok');
+          if (cardsToRun.length) summaryParts.push('Video AI xong ' + doneAiOk + '/' + cardsToRun.length);
+          if (docsToResume.length) summaryParts.push(docsToResume.length + ' Tài liệu (tối đa 1/lần)');
+          if (topicsToResume.length) summaryParts.push(topicsToResume.length + ' Chủ đề (tối đa 1/lần)');
+          MOD_01_UTILS.toast('FIX ALL hoàn tất: ' + (summaryParts.length ? summaryParts.join(' • ') : 'toàn bộ hệ thống ổn định!'), doneAiFail > 0 ? 'warn' : 'ok');
         }).catch(function (e) {
           MOD_01_UTILS.toast(humanizeErrorV137(e), 'err');
         }).then(function () {
@@ -28241,9 +28304,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
       function renderVisualKeyRowsV147(rows) {
         var host = document.getElementById('v147KeyVisualRows');
+        var cntSp = document.getElementById('v153KeyCountTitle');
+        if (cntSp) cntSp.textContent = String(Array.isArray(rows) ? rows.length : 0);
         if (!host) return;
         if (!Array.isArray(rows) || !rows.length) {
-          host.innerHTML = '<div class="muted" style="font-size:12px;">Chưa có API Key nào trên máy chủ. Dán 6 Key của 6 Gmail ở trên rồi bấm Lưu Dàn Key.</div>';
+          host.innerHTML = '<div class="muted" style="font-size:12px;">Chưa có API Key nào trên máy chủ. Dán danh sách Key (kèm Gmail) ở trên rồi bấm Lưu Dàn Key.</div>';
           return;
         }
         host.innerHTML = rows.map(function (r) {
@@ -28256,25 +28321,71 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 : ((st === 'COOLDOWN' || st === 'BUSY_429')
                     ? '<span class="pill pill-amber" style="font-weight:900;">🟡 Chạm trần 429 (không DIE)</span>'
                     : '<span class="pill pill-green" style="font-weight:900;">🟢 LIVE</span>'));
+          var usesPill = '<span class="pill" style="font-size:10px;padding:1px 6px;font-weight:800;">' + Number(r.usesCount || 0) + ' lượt</span>';
           var mPills = Array.isArray(r.modelStates)
             ? r.modelStates.map(function (ms) {
                 var shortM = String(ms.model || '').replace('gemini-', '').replace('-preview', '');
-                return ms.cooldownSec > 0
-                  ? ('<span class="pill pill-amber" style="font-size:10px;padding:1px 5px;">' + MOD_01_UTILS.esc(shortM) + ': nghỉ ' + ms.cooldownSec + 's</span>')
-                  : ('<span class="pill pill-green" style="font-size:10px;padding:1px 5px;">' + MOD_01_UTILS.esc(shortM) + ' ✓</span>');
+                var stM = String(ms.state || 'UNTESTED');
+                if (ms.cooldownSec > 0 || stM === 'COOLDOWN') {
+                  return '<span class="pill pill-amber" style="font-size:10px;padding:1px 5px;">' + MOD_01_UTILS.esc(shortM) + ': nghỉ ' + (ms.cooldownSec || 30) + 's</span>';
+                }
+                if (stM === 'OK') {
+                  return '<span class="pill pill-green" style="font-size:10px;padding:1px 5px;font-weight:800;">' + MOD_01_UTILS.esc(shortM) + ' ✓</span>';
+                }
+                if (stM === '429_ZERO') {
+                  return '<span class="pill pill-red" style="font-size:10px;padding:1px 5px;" title="Hạn mức = 0 trên Project này">' + MOD_01_UTILS.esc(shortM) + ': limit 0</span>';
+                }
+                if (stM === '429_RPM' || stM === '429_DAILY') {
+                  return '<span class="pill pill-amber" style="font-size:10px;padding:1px 5px;">' + MOD_01_UTILS.esc(shortM) + ': 429</span>';
+                }
+                if (stM === '404') {
+                  return '<span class="pill" style="font-size:10px;padding:1px 5px;opacity:0.65;">' + MOD_01_UTILS.esc(shortM) + ': 404</span>';
+                }
+                if (stM === 'DIE') {
+                  return '<span class="pill pill-red" style="font-size:10px;padding:1px 5px;">' + MOD_01_UTILS.esc(shortM) + ': DIE</span>';
+                }
+                return '<span class="pill" style="font-size:10px;padding:1px 5px;opacity:0.75;">' + MOD_01_UTILS.esc(shortM) + ' • chưa test</span>';
               }).join('')
             : (r.bestModel ? ('<span class="pill pill-green" style="font-size:10.5px;">' + MOD_01_UTILS.esc(r.bestModel) + ' (' + (r.ms || 0) + 'ms)</span>') : '');
           return '<div class="v147-key-row ' + rowCls + '">' +
             '<div class="v147-key-top">' +
               '<span class="v147-fifo-num">#' + r.index + '</span>' +
-              '<input type="text" class="input v147-key-lbl-inp" data-v147-klabel="' + (r.index - 1) + '" value="' + MOD_01_UTILS.esc(r.label || ('Gmail #' + r.index)) + '" placeholder="Ghi chú Gmail #' + r.index + '...">' +
+              '<input type="text" class="input v147-key-lbl-inp" data-v147-klabel="' + (r.index - 1) + '" data-v153-kfp="' + MOD_01_UTILS.esc(r.fp || '') + '" value="' + MOD_01_UTILS.esc(r.label || ('Gmail #' + r.index)) + '" placeholder="Email Gmail #' + r.index + '...">' +
               '<code style="font-size:11px;color:var(--text-sub);">' + MOD_01_UTILS.esc(r.keyMask || '') + '</code>' +
+              usesPill +
               badge +
+              '<button type="button" class="btn btn-sm btn-red" data-v153-del-key="' + MOD_01_UTILS.esc(r.fp || '') + '" data-v153-del-idx="' + r.index + '" style="padding:2px 7px;font-size:10.5px;font-weight:800;">Xóa</button>' +
             '</div>' +
             '<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">' + mPills + '</div>' +
             (r.lastMsg || r.detail ? ('<div class="muted" style="font-size:11px;">' + MOD_01_UTILS.esc(r.detail || r.lastMsg) + '</div>') : '') +
           '</div>';
         }).join('');
+
+        Array.prototype.forEach.call(host.querySelectorAll('[data-v153-del-key]'), function (btn) {
+          btn.onclick = function () {
+            var fp = this.getAttribute('data-v153-del-key') || '';
+            var idx = Number(this.getAttribute('data-v153-del-idx') || 0);
+            if (!confirm('Xóa API Key #' + idx + ' khỏi dàn máy chủ?\n(Nhãn Gmail của các Key còn lại vẫn được giữ nguyên 100%!)')) return;
+            this.disabled = true; this.textContent = '...';
+            MOD_03_STORAGE.callGas({ action: 'adminDeleteSingleKey', fp: fp, index: idx }, 20000).then(function (r) {
+              if (!r || !r.ok) throw new Error((r && r.error) || 'Không xóa được Key');
+              if (Array.isArray(r.keys)) {
+                var taK = document.getElementById('inpGeminiKeys');
+                var gmNow = {};
+                (r.rows || []).forEach(function (rw) { if (rw.fp && rw.label) gmNow[rw.fp] = rw.label; });
+                var linesOut = r.keys.map(function (rk) {
+                  var fpk = MOD_04_AI.getKeyFingerprint(rk);
+                  return gmNow[fpk] ? (gmNow[fpk] + ' | ' + rk) : rk;
+                });
+                if (taK) taK.value = linesOut.join('\n');
+                MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.KEYS, linesOut.join('\n'));
+                MOD_04_AI.setServerKeyCount(r.keys.length);
+              }
+              renderVisualKeyRowsV147(r.rows || []);
+              MOD_01_UTILS.toast(r.message || 'Đã xóa Key.', 'ok');
+            }).catch(function (e) { MOD_01_UTILS.toast(humanizeErrorV137(e), 'err'); loadAndRenderVisualKeyPoolV147(); });
+          };
+        });
       }
 
       function loadAndRenderVisualKeyPoolV147() {
@@ -29827,7 +29938,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V15.2 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V15.4 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -32603,65 +32714,127 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var bEng = document.getElementById('btnToggleEngine'); if (bEng) bEng.onclick = function () { openSysCenter('keys'); };
 
         // Engine Room
-        document.getElementById('btnCleanKeys').onclick = function () { var c = MOD_04_AI.cleanKeys(document.getElementById('inpGeminiKeys').value); document.getElementById('inpGeminiKeys').value = c.join('\n'); MOD_01_UTILS.toast('Đã lọc ' + c.length + ' Key chuẩn!', 'ok'); };
+        document.getElementById('btnCleanKeys').onclick = function () {
+          var ta = document.getElementById('inpGeminiKeys');
+          var parsed = MOD_04_AI.parseKeysWithGmails(ta.value);
+          var fmt = parsed.keys.map(function (k) {
+            var fp = MOD_04_AI.getKeyFingerprint(k);
+            return parsed.gmailMap[fp] ? (parsed.gmailMap[fp] + ' | ' + k) : k;
+          });
+          ta.value = fmt.join('\n');
+          MOD_01_UTILS.toast('Đã lọc ' + parsed.keys.length + ' API Key (kèm ' + Object.keys(parsed.gmailMap).length + ' nhãn Gmail)!', 'ok');
+        };
         document.getElementById('btnToggleMask').onclick = function () { document.getElementById('inpGeminiKeys').classList.toggle('masked'); };
+        var bQuickAddK = document.getElementById('btnV153QuickAddKey');
+        if (bQuickAddK) bQuickAddK.onclick = function () {
+          var gEl = document.getElementById('inpV153QuickGmail');
+          var kEl = document.getElementById('inpV153QuickKey');
+          var ta = document.getElementById('inpGeminiKeys');
+          var gVal = String((gEl && gEl.value) || '').trim();
+          var kRaw = MOD_04_AI.cleanKeys((kEl && kEl.value) || '')[0] || '';
+          if (!kRaw) return MOD_01_UTILS.toast('Hãy dán 1 API Key hợp lệ (bắt đầu bằng AQ. hoặc AIza)!', 'warn');
+          var curP = MOD_04_AI.parseKeysWithGmails(ta.value);
+          if (curP.keys.indexOf(kRaw) === -1) curP.keys.push(kRaw);
+          if (gVal) curP.gmailMap[MOD_04_AI.getKeyFingerprint(kRaw)] = gVal;
+          ta.value = curP.keys.map(function (k) {
+            var fp = MOD_04_AI.getKeyFingerprint(k);
+            return curP.gmailMap[fp] ? (curP.gmailMap[fp] + ' | ' + k) : k;
+          }).join('\n');
+          if (gEl) gEl.value = '';
+          if (kEl) kEl.value = '';
+          document.getElementById('btnSaveAiKeys').click();
+        };
         var concSelEl = document.getElementById('selAiConcurrency');
         if (concSelEl) {
-          concSelEl.value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AI_CONCURRENCY, '2');
-          concSelEl.onchange = function () {
-            MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.AI_CONCURRENCY, this.value);
-            renderMissionControlRadar();
-            MOD_01_UTILS.toast('Đã đặt chế độ chạy AI song song: ' + this.value + ' luồng!', 'info');
-          };
+          MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.AI_CONCURRENCY, '3');
         }
         document.getElementById('btnSaveAiKeys').onclick = function () {
-          MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.KEYS, document.getElementById('inpGeminiKeys').value);
-          var mVal = document.getElementById('inpModelName').value.trim() || 'gemini-3-flash-preview';
+          var taVal = document.getElementById('inpGeminiKeys').value;
+          var parsed = MOD_04_AI.parseKeysWithGmails(taVal);
+          Array.prototype.forEach.call(document.querySelectorAll('[data-v153-kfp]'), function (el) {
+            var fp = el.getAttribute('data-v153-kfp');
+            var lv = String(el.value || '').trim();
+            if (fp && lv && !parsed.gmailMap[fp]) parsed.gmailMap[fp] = lv;
+          });
+          MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.KEYS, taVal);
+          var mVal = document.getElementById('inpModelName').value.trim() || 'gemini-2.5-flash';
           MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.MODEL, mVal);
-          if (concSelEl) MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.AI_CONCURRENCY, concSelEl.value);
           var p = MOD_04_AI.loadPool();
-          MOD_01_UTILS.toast('Đã lưu ' + p.length + ' API Key + chế độ ' + (concSelEl ? concSelEl.value : '2') + ' luồng AI!', 'ok');
-          // V9.9.4: Dong bo ngay dan Key & Model len Server de Acc User luon nhan dung Key song (0 bao DIE ao!)
+          MOD_04_AI.setServerKeyCount(p.length);
+          MOD_01_UTILS.toast('Đã lưu ' + p.length + ' API Key (gắn chặt ' + Object.keys(parsed.gmailMap).length + ' Gmail) — đang đồng bộ máy chủ...', 'ok');
           if (MOD_03_STORAGE.hasGasConnection() && p.length && typeof isCurrentUserVerifiedAdmin === 'function' && isCurrentUserVerifiedAdmin()) {
             MOD_03_STORAGE.callGas({
               action: 'configureOvernightAutomation',
-              keys: p.map(function (k) { return k.raw; }),
+              keys: parsed.keys,
+              keyGmailMap: parsed.gmailMap,
               model: mVal
-            }, 25000).then(function (ar) {
+            }, 30000).then(function (ar) {
               if (ar && ar.ok && typeof renderAutomationHub === 'function') renderAutomationHub(ar);
+              if (typeof loadAndRenderVisualKeyPoolV147 === 'function') loadAndRenderVisualKeyPoolV147();
             }).catch(function () {});
           }
         };
         document.getElementById('btnProbeKeys').onclick = function () {
-          document.getElementById('btnSaveAiKeys').click();
+          var taVal = document.getElementById('inpGeminiKeys').value;
+          var parsed = MOD_04_AI.parseKeysWithGmails(taVal);
+          Array.prototype.forEach.call(document.querySelectorAll('[data-v153-kfp]'), function (el) {
+            var fp = el.getAttribute('data-v153-kfp');
+            var lv = String(el.value || '').trim();
+            if (fp && lv && !parsed.gmailMap[fp]) parsed.gmailMap[fp] = lv;
+          });
+          MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.KEYS, taVal);
+          MOD_04_AI.loadPool();
           var box = document.getElementById('probeResultBox'); box.style.display = 'block';
-          box.textContent = 'Đang kiểm tra toàn bộ dàn Key qua Google Server (0 CORS)...';
-          MOD_04_AI.probeAllKeys(function (m) { box.textContent = m; }).then(function (rep) {
-            var txtOut = (typeof rep === 'string') ? rep : (
-              '✅ KẾT QUẢ KIỂM TRA DÀN KEY (' + (rep.passCount || 0) + '/' + (rep.totalKeys || 0) + ' KEY KHỎE)\n' +
-              '• Model TỐT NHẤT (Auto #1): ' + (rep.model || '') + ' (' + (rep.endpointMode || 'aistudio') + ')\n' +
-              (Array.isArray(rep.liveModels) && rep.liveModels.length ? ('• Xếp hạng Model sống (Xịn → Nhanh, Try 3 lần trước khi hạ bậc): ' + rep.liveModels.join(' → ') + '\n') : '') +
+          box.textContent = 'Đang tự dò model Free 2026 & quét song song toàn bộ ' + (parsed.keys.length || 'dàn') + ' API Key trên AI Studio (3–6 giây)...';
+          MOD_03_STORAGE.callGas({
+            action: 'probeGeminiKeysServer',
+            keys: parsed.keys,
+            keyGmailMap: parsed.gmailMap
+          }, 60000).then(function (rep) {
+            if (!rep || !rep.ok) throw new Error((rep && rep.error) || 'Lỗi dò Key phía Server.');
+            MOD_04_AI.setServerKeyCount(rep.totalKeys || parsed.keys.length);
+            if (!st.automation) st.automation = {};
+            st.automation.keyStatuses = rep.keyStatuses || [];
+            st.automation.savedServerKeyCount = rep.totalKeys || parsed.keys.length;
+            var txtOut =
+              '✅ KẾT QUẢ QUÉT SONG SONG ' + (rep.totalKeys || 0) + ' KEY (' + (rep.passCount || 0) + '/' + (rep.totalKeys || 0) + ' KEY LIVE)\n' +
+              '• Model #1: ' + (rep.model || '') + ' (' + (rep.endpointMode || 'aistudio') + ')\n' +
+              (Array.isArray(rep.liveModels) && rep.liveModels.length ? ('• Dàn Model sống đang xoay vòng: ' + rep.liveModels.join(' → ') + '\n') : '') +
               (rep.keyResults || []).map(function (kr) {
-                return '  - Key ' + kr.index + ': ' + (kr.ok ? ('KHỎE ✓ (' + kr.ms + 'ms)') : ('LỖI HTTP ' + kr.status + ' — ' + (kr.detail || '')));
-              }).join('\n')
-            );
+                return '  - #' + kr.index + ' [' + (kr.label || 'Gmail') + '] (' + (kr.keyMask || '') + '): ' + (kr.ok ? ('LIVE ✓ ' + kr.bestModel + ' (' + kr.ms + 'ms)') : kr.detail);
+              }).join('\n');
             box.textContent = txtOut;
-            if (rep && rep.model) document.getElementById('inpModelName').value = rep.model;
-            MOD_03_STORAGE.callGas({ action: 'listVerifiedGeminiModels', keys: getActiveClientApiKeysList() }).then(function (vm) { if (vm && vm.ok && vm.models && vm.models.length) { MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.VERIFIED_MODELS, JSON.stringify(vm.models)); var exM = document.getElementById('selExamModel'); if (exM) exM.innerHTML = buildVerifiedModelOptionsHtml(''); renderTab3Vault(); } }).catch(function () {});
-            if (rep && Array.isArray(rep.keyResults)) renderVisualKeyRowsV147(rep.keyResults);
-            MOD_01_UTILS.toast('Kiểm tra dàn API Key xong: ' + (rep.passCount || 0) + '/' + (rep.totalKeys || 0) + ' Key LIVE!', 'ok');
+            if (rep.model) document.getElementById('inpModelName').value = rep.model;
+            if (Array.isArray(rep.keyResults)) renderVisualKeyRowsV147(rep.keyResults);
+            if (typeof renderLiveHealthAlertBanner === 'function') renderLiveHealthAlertBanner();
+            MOD_01_UTILS.toast('Quét xong ' + (rep.totalKeys || 0) + ' API Key: ' + (rep.passCount || 0) + '/' + (rep.totalKeys || 0) + ' LIVE!', 'ok');
           }).catch(function (e) { box.textContent = 'LỖI:\n' + e.message; MOD_01_UTILS.toast('Kiểm tra Key gặp lỗi.', 'err'); });
+        };
+        var bClrCd = document.getElementById('btnV153ClearAllCooldowns');
+        if (bClrCd) bClrCd.onclick = function () {
+          this.disabled = true;
+          var self = this;
+          MOD_03_STORAGE.callGas({ action: 'clearAiKeyCooldowns' }, 20000).then(function (r) {
+            MOD_01_UTILS.toast('Đã xả toàn bộ Cooldown 429 & Lease cho ' + ((r && r.keyCount) || 'toàn bộ') + ' API Key!', 'ok');
+            loadAndRenderVisualKeyPoolV147();
+          }).catch(function (e) { MOD_01_UTILS.toast(humanizeErrorV137(e), 'err'); }).then(function () { self.disabled = false; });
         };
         var bRefKV = document.getElementById('btnV147RefreshKeyVisual');
         if (bRefKV) bRefKV.onclick = loadAndRenderVisualKeyPoolV147;
         var bSavKL = document.getElementById('btnV147SaveKeyLabels');
         if (bSavKL) bSavKL.onclick = function () {
           var inps = document.querySelectorAll('[data-v147-klabel]');
-          var lbls = [];
-          Array.prototype.forEach.call(inps, function (el) { lbls[Number(el.getAttribute('data-v147-klabel') || 0)] = String(el.value || '').trim(); });
-          MOD_03_STORAGE.callGas({ action: 'adminSaveKeyLabels', labels: lbls }, 20000).then(function (r) {
+          var lbls = [], gMap = {};
+          Array.prototype.forEach.call(inps, function (el) {
+            var idx = Number(el.getAttribute('data-v147-klabel') || 0);
+            var fp = el.getAttribute('data-v153-kfp') || '';
+            var v = String(el.value || '').trim();
+            lbls[idx] = v;
+            if (fp && v) gMap[fp] = v;
+          });
+          MOD_03_STORAGE.callGas({ action: 'adminSaveKeyLabels', labels: lbls, keyGmailMap: gMap }, 20000).then(function (r) {
             if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi lưu nhãn');
-            MOD_01_UTILS.toast(r.message || 'Đã lưu tên Gmail cho dàn API Key.', 'ok');
+            MOD_01_UTILS.toast(r.message || 'Đã gắn chặt tên Gmail cho toàn bộ API Key!', 'ok');
           }).catch(function (e) { MOD_01_UTILS.toast(humanizeErrorV137(e), 'err'); });
         };
 
@@ -37806,7 +37979,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             acquireOcrWakeLockV139();
             return Promise.resolve();
           }
-          taskObj.stepText = 'Đang xếp hàng tuần tự (tối đa 1 file PDF nặng tại một thời điểm để tránh đụng API)...';
+          taskObj.status = 'pending';
+          taskObj.stepText = '🕒 Chờ lượt #' + (hst.queue.length + 2) + ' (tối đa 1 Tài liệu/OCR cùng lúc — tự chạy khi bài trước xong)';
           renderV115AllBgUi();
           return new Promise(function (resolve) {
             hst.queue.push({ idKey: idKey, taskObj: taskObj, resolve: resolve });
@@ -37821,6 +37995,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var nextItem = hst.queue.shift();
             if (!nextItem || (nextItem.taskObj && nextItem.taskObj.cancelled)) continue;
             hst.activeId = nextItem.idKey;
+            if (nextItem.taskObj) { nextItem.taskObj.status = 'running'; nextItem.taskObj.startedAt = Date.now(); }
             hadNextLock = true;
             acquireOcrWakeLockV139();
             nextItem.resolve();
@@ -39115,6 +39290,78 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
+      /* === V15.3 STRICT CONCURRENCY LANES: MAX 1 DOC/FILE + MAX 1 TOPIC (CON LAI TU VAO PENDING) === */
+      if (!window._v135HeavyPdfState) window._v135HeavyPdfState = { activeId: '', queue: [] };
+      if (!window._v153TopicLaneState) window._v153TopicLaneState = { activeId: '', queue: [] };
+
+      window.__mfAcquireDocLaneV153 = function (idKey, taskObj) {
+        var hst = window._v135HeavyPdfState;
+        if (!hst.activeId || hst.activeId === idKey) {
+          hst.activeId = idKey;
+          if (taskObj) { taskObj.status = 'running'; }
+          return Promise.resolve();
+        }
+        if (taskObj) {
+          taskObj.status = 'pending';
+          taskObj.stepText = '🕒 Chờ lượt #' + (hst.queue.length + 2) + ' (tối đa 1 Tài liệu/OCR cùng lúc — tự chạy ngay khi bài trước xong)';
+          renderV115AllBgUi();
+        }
+        return new Promise(function (resolve) {
+          hst.queue.push({ idKey: idKey, taskObj: taskObj, resolve: resolve });
+        });
+      };
+
+      window.__mfReleaseDocLaneV153 = function (idKey) {
+        var hst = window._v135HeavyPdfState;
+        if (!hst) return;
+        hst.queue = (hst.queue || []).filter(function (x) { return x && x.idKey !== idKey; });
+        if (hst.activeId !== idKey) return;
+        hst.activeId = '';
+        while (hst.queue.length > 0) {
+          var nx = hst.queue.shift();
+          if (!nx || (nx.taskObj && nx.taskObj.cancelled)) continue;
+          hst.activeId = nx.idKey;
+          if (nx.taskObj) { nx.taskObj.status = 'running'; nx.taskObj.startedAt = Date.now(); }
+          renderV115AllBgUi();
+          nx.resolve();
+          break;
+        }
+      };
+
+      window.__mfAcquireTopicLaneV153 = function (idKey, taskObj) {
+        var tst = window._v153TopicLaneState;
+        if (!tst.activeId || tst.activeId === idKey) {
+          tst.activeId = idKey;
+          if (taskObj) { taskObj.status = 'running'; }
+          return Promise.resolve();
+        }
+        if (taskObj) {
+          taskObj.status = 'pending';
+          taskObj.stepText = '🕒 Chờ lượt #' + (tst.queue.length + 2) + ' (tối đa 1 Viết Chủ Đề cùng lúc — tự chạy ngay khi bài trước xong)';
+          renderV115AllBgUi();
+        }
+        return new Promise(function (resolve) {
+          tst.queue.push({ idKey: idKey, taskObj: taskObj, resolve: resolve });
+        });
+      };
+
+      window.__mfReleaseTopicLaneV153 = function (idKey) {
+        var tst = window._v153TopicLaneState;
+        if (!tst) return;
+        tst.queue = (tst.queue || []).filter(function (x) { return x && x.idKey !== idKey; });
+        if (tst.activeId !== idKey) return;
+        tst.activeId = '';
+        while (tst.queue.length > 0) {
+          var nx = tst.queue.shift();
+          if (!nx || (nx.taskObj && nx.taskObj.cancelled)) continue;
+          tst.activeId = nx.idKey;
+          if (nx.taskObj) { nx.taskObj.status = 'running'; nx.taskObj.startedAt = Date.now(); }
+          renderV115AllBgUi();
+          nx.resolve();
+          break;
+        }
+      };
+
       function runFastDirectFileEbmV114(task, extractedText) {
         var seq = ++_v115TaskSeq;
         var tid = 'F115_' + Date.now() + '_' + seq;
@@ -39161,16 +39408,20 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           });
         };
 
-        MOD_03_STORAGE.callGas({
-          action: 'generateFileEbmDirect',
-          title: task.keyword, specialty: task.specialty || '',
-          docProfileCode: task.docProfileCode || 'GUIDELINE', presetType: task.presetType || 'GUIDELINE',
-          customDocType: task.customDocType || '', requirement: task.requirement || '',
-          extractedText: extractedText.slice(0, 110000), keyOffset: seq - 1, model: activeMod
-        }, 95000).then(function (r) {
-          if (r && r.ok && r.reportMarkdown) return r;
-          return runChatFileFb();
-        }, function () { return runChatFileFb(); }).then(function (r) {
+        var __v153FastDocPr = window.__mfAcquireDocLaneV153(tid, tObj).then(function () {
+          if (tObj.cancelled) return null;
+          return MOD_03_STORAGE.callGas({
+            action: 'generateFileEbmDirect',
+            title: task.keyword, specialty: task.specialty || '',
+            docProfileCode: task.docProfileCode || 'GUIDELINE', presetType: task.presetType || 'GUIDELINE',
+            customDocType: task.customDocType || '', requirement: task.requirement || '',
+            extractedText: extractedText.slice(0, 110000), keyOffset: -1, model: activeMod
+          }, 95000).then(function (r) {
+            if (r && r.ok && r.reportMarkdown) return r;
+            return runChatFileFb();
+          }, function () { return runChatFileFb(); });
+        }).then(function (r) {
+          if (!r) return;
           clearInterval(tObj.timerId); tObj.timerId = null;
           if (tObj.cancelled) return;
           var entry = {
@@ -39211,6 +39462,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           renderV115AllBgUi();
           MOD_01_UTILS.toast('❌ Lỗi file "' + task.keyword + '": ' + e.message, 'err');
         });
+        __v153FastDocPr.then(function () { window.__mfReleaseDocLaneV153(tid); }, function () { window.__mfReleaseDocLaneV153(tid); });
       }
 
       /* ============================================================================
@@ -39221,12 +39473,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
       function renderOneV115BgTaskCardHtml(t) {
         var isRun = t.status === 'running';
+        var isPend = t.status === 'pending';
         var isDone = t.status === 'done';
         var isErr = t.status === 'error';
         var isCan = t.status === 'cancelled';
         var cardCls = 'v102-job-card' + (isErr ? ' is-hung' : (isDone ? ' is-done' : ''));
-        var fillColor = isErr ? '#dc2626' : (isDone ? '#059669' : (isCan ? '#94a3b8' : '#2563eb'));
-        var dotIc = isDone ? '✅' : (isErr ? '🔴' : (isCan ? '⚪' : '🟢'));
+        var fillColor = isErr ? '#dc2626' : (isDone ? '#059669' : (isPend ? '#d97706' : (isCan ? '#94a3b8' : '#2563eb')));
+        var dotIc = isDone ? '✅' : (isErr ? '🔴' : (isPend ? '🕒' : (isCan ? '⚪' : '🟢')));
         var sec = isRun ? Math.max(0, Math.round((Date.now() - t.startedAt) / 1000)) : Math.max(0, Math.round(((t.finishedAt || Date.now()) - t.startedAt) / 1000));
         var kindTag = t.kind === 'SYNTH' ? '🧠 AI Gom' : (t.kind === 'FILE' ? '📄 File' : '✍️ Chủ Đề');
         var metaLine = '✨ ' + (t.model || 'Gemini') + ' • ⏱ ' + sec + 's • ' + (t.stepText || '');
@@ -39387,6 +39640,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             t.finishedAt = Date.now();
             if (t.timerId) { clearInterval(t.timerId); t.timerId = null; }
             if (typeof window.__mfReleaseHeavyPdfLockV135 === 'function') window.__mfReleaseHeavyPdfLockV135(tid);
+            if (typeof window.__mfReleaseDocLaneV153 === 'function') window.__mfReleaseDocLaneV153(tid);
+            if (typeof window.__mfReleaseTopicLaneV153 === 'function') window.__mfReleaseTopicLaneV153(tid);
             MOD_01_UTILS.toast('Đã hủy tác vụ "' + t.title + '"', 'info');
             renderV115AllBgUi();
           };
@@ -39595,7 +39850,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         };
         window._v115BgTasks[tid] = tObj;
         renderV115AllBgUi();
-        MOD_01_UTILS.toast('🚀 Đang chạy song song "' + tObj.title + '" (' + activeMod + ') — bạn có thể gõ tiếp chủ đề khác ngay!', 'info');
+        var isQueuedTop = Boolean(window._v153TopicLaneState && window._v153TopicLaneState.activeId);
+        MOD_01_UTILS.toast(isQueuedTop ? ('🕒 Đã xếp hàng chờ lượt cho "' + tObj.title + '" (tối đa 1 Viết Chủ Đề cùng lúc)!') : ('🚀 Đang viết "' + tObj.title + '" — bạn có thể gõ tiếp chủ đề khác vào hàng chờ!'), 'info');
 
         tObj.timerId = setInterval(function () {
           if (tObj.cancelled || tObj.status !== 'running') { clearInterval(tObj.timerId); return; }
@@ -39637,22 +39893,28 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           });
         };
 
-        MOD_03_STORAGE.callGas({
-          action: 'generateTopicEbmDirect',
-          keyword: task.keyword,
-          specialty: task.specialty || '',
-          docProfileCode: task.docProfileCode || 'GUIDELINE',
-          presetType: task.presetType || 'GUIDELINE',
-          customDocType: task.customDocType || '',
-          requirement: task.requirement || '',
-          keyOffset: seq - 1,
-          model: activeMod
-        }, 95000).then(function (r) {
-          if (r && r.ok && r.reportMarkdown) return r;
-          return runChatFallback();
-        }, function () {
-          return runChatFallback();
+        var __v153TopicPr = window.__mfAcquireTopicLaneV153(tid, tObj).then(function () {
+          if (tObj.cancelled) return null;
+          tObj.stepText = 'Đang kết nối ' + activeMod + ' (lấy Key rảnh)...';
+          renderV115AllBgUi();
+          return MOD_03_STORAGE.callGas({
+            action: 'generateTopicEbmDirect',
+            keyword: task.keyword,
+            specialty: task.specialty || '',
+            docProfileCode: task.docProfileCode || 'GUIDELINE',
+            presetType: task.presetType || 'GUIDELINE',
+            customDocType: task.customDocType || '',
+            requirement: task.requirement || '',
+            keyOffset: -1,
+            model: activeMod
+          }, 95000).then(function (r) {
+            if (r && r.ok && r.reportMarkdown) return r;
+            return runChatFallback();
+          }, function () {
+            return runChatFallback();
+          });
         }).then(function (r) {
+          if (!r) return;
           clearInterval(tObj.timerId); tObj.timerId = null;
           if (tObj.cancelled) return;
           var entry = {
@@ -39714,6 +39976,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           renderV115AllBgUi();
           MOD_01_UTILS.toast('❌ Lỗi "' + task.keyword + '": ' + e.message, 'err');
         });
+        __v153TopicPr.then(function () { window.__mfReleaseTopicLaneV153(tid); }, function () { window.__mfReleaseTopicLaneV153(tid); });
       }
 
       /* ---------- BỘ CÔNG CỤ SIÊU ÂM PRO 5-IN-1 (100% OFFLINE CHO BÁC SĨ SIÊU ÂM) ---------- */

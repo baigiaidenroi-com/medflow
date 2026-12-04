@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ===============================================================================
-MEDFLOW STUDIO V15.2 PRO — GITHUB CLOUD WORKER 24/7 (1-LUONG AI CHONG 429 + AUTO-COOKIE)
+MEDFLOW STUDIO V15.3 PRO — GITHUB CLOUD WORKER 24/7 (TOI DA 3 VIDEO AI SONG SONG + AUTO-COOKIE)
 - Chay 100% tren may ao GitHub Actions (KHONG CAN CAI DAT LEN PC HAY DIEN THOAI)
 - Tu dong nhan hang doi FIFO tu Google Sheets (Code.gs)
 - Tai phu de YouTube/TikTok -> Neu KHONG CO phu de: tu dong cat audio & boc bang
@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V15.2 PRO"
+WORKER_VERSION = "V15.3 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -63,7 +63,7 @@ HOME_PARALLEL_DL = max(1, min(4, int(os.environ.get("HOME_PARALLEL_DL") or ("3" 
 MAX_RUNTIME_SEC = int(os.environ.get("CLOUD_MAX_RUNTIME_SEC") or ("86400" if IS_HOME_WORKER else "2700"))
 POT_SERVER_URL = (os.environ.get("POT_SERVER_URL") or "http://127.0.0.1:4416").strip()
 CLOUD_PACING_SEC = min(0.3, float(os.environ.get("CLOUD_PACING_SEC") or "0.2")) if IS_HOME_WORKER else float(os.environ.get("CLOUD_PACING_SEC") or "2.0")
-AI_EXECUTOR = ThreadPoolExecutor(max_workers=1, thread_name_prefix="mf_ai")
+AI_EXECUTOR = ThreadPoolExecutor(max_workers=3, thread_name_prefix="mf_ai")
 UPLOAD_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="mf_up")
 AI_FUTURES: List[Any] = []
 AI_FUTURES_LOCK = threading.Lock()
