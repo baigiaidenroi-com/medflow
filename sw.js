@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v16-3-pro-live-dashboard-parallel-fixall-safe-img';
+const CACHE_NAME = 'medflow-full-v16-4-pro-gd1-rocksolid-ocr-history-clean-home';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
