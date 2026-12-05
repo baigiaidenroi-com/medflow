@@ -93,13 +93,15 @@ def set_active_video_progress(vkey: str, **kwargs: Any) -> None:
         cur.update(kwargs)
         cur["updatedAt"] = int(time.time())
         ACTIVE_VIDEOS[vkey] = cur
-        HEARTBEAT_STATE["activeVideos"] = list(ACTIVE_VIDEOS.values())[:6]
+        HEARTBEAT_STATE["activeVideos"] = list(ACTIVE_VIDEOS.values())[:8]
+        HEARTBEAT_STATE["activeCount"] = len(ACTIVE_VIDEOS)
 
 
 def clear_active_video_progress(vkey: str) -> None:
     with STATE_LOCK:
         ACTIVE_VIDEOS.pop(vkey, None)
-        HEARTBEAT_STATE["activeVideos"] = list(ACTIVE_VIDEOS.values())[:6]
+        HEARTBEAT_STATE["activeVideos"] = list(ACTIVE_VIDEOS.values())[:8]
+        HEARTBEAT_STATE["activeCount"] = len(ACTIVE_VIDEOS)
 LIVE_CMD_LINES: List[str] = []
 HEARTBEAT_STATE: Dict[str, Any] = {
     "isCloudWorker": True,
@@ -948,10 +950,10 @@ def process_single_video(
         track_vkey,
         id=vid,
         queueUuid=queue_uuid,
-        playlistTitle=(playlist_title or channel or "")[:70],
+        playlistTitle=(playlist_title or channel or "")[:240],
         orderIdx=order_idx,
         totalCnt=total_cnt,
-        title=vtitle[:75],
+        title=vtitle[:240],
         ownerUid=owner_uid,
         phase="Đang lấy phụ đề / kiểm tra định dạng...",
         pct=8,
@@ -1410,8 +1412,8 @@ def process_single_video(
             up_key = f"up_{track_vkey}"
             set_active_video_progress(
                 up_key,
-                id=vid, queueUuid=queue_uuid, orderIdx=order_idx, totalCnt=total_cnt,
-                title=vtitle[:70], ownerUid=owner_uid,
+                id=vid, queueUuid=queue_uuid, playlistTitle=(playlist_title or channel or "")[:240], orderIdx=order_idx, totalCnt=total_cnt,
+                title=vtitle[:240], ownerUid=owner_uid,
                 phase=f"Up Drive ({deferred_media_job['m_kind']})", pct=5, downloadedMb=0.0, totalMb=0.0, speed="Google Drive", eta=""
             )
             ufut = UPLOAD_EXECUTOR.submit(_run_bg_upload, card_uuid, deferred_media_job, up_key)
@@ -1466,9 +1468,10 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
         probe_vkey,
         id="probe",
         queueUuid=qid,
+        playlistTitle=pl_title_hint[:240],
         orderIdx=0,
         totalCnt=0,
-        title=pl_title_hint[:70],
+        title=pl_title_hint[:240],
         ownerUid=owner_uid,
         phase="🔍 Đang đồng bộ & kiểm tra danh sách video...",
         pct=12,
