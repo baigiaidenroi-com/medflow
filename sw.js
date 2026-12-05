@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v16-6-pro-fix-ytdlp-3tab-video-clean-fixall';
+const CACHE_NAME = 'medflow-full-v16-7-pro-bulletproof-playlist-no-wake-open-ocr';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

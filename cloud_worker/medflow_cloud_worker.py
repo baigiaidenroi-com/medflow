@@ -790,61 +790,213 @@ def is_permanent_dead_youtube_error(err_msg: str) -> bool:
     return any(m in low for m in dead_markers)
 
 
-def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
-    # V9.8.4 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
-    cmd = get_ytdlp_cmd() + ["--no-warnings", "--ignore-errors", "--flat-playlist", "-J", "--socket-timeout", "25"]
-    if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
-        cmd += ["--cookies", str(COOKIE_PATH)]
-    cmd.append(url)
-    log_cmd(f"[PLAYLIST] Dang quet nhanh danh sach video tu: {url[:75]}")
+def _extract_yt_playlist_http_fallback(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
+    """V16.7 TIER 3 & 4: Quet truc tiep HTML ytInitialData + RSS feed YouTube (~1s, 0 can yt-dlp, 0 bi chan cookie!)."""
+    m_pid = re.search(r"[?&]list=([A-Za-z0-9_-]{10,})", url)
+    if not m_pid:
+        return ("", "YouTube", [])
+    pid = m_pid.group(1)
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept-Language": "vi-VN,vi;q=0.9,en;q=0.8",
+    }
+    # Tier 3: YouTube Playlist HTML -> ytInitialData -> playlistVideoRenderer
     try:
-        out = subprocess.check_output(cmd, stderr=subprocess.PIPE, text=True, timeout=90)
-        data = json.loads(out)
-    except Exception as e:
-        log_cmd(f"[WARNING] Quet nhanh --flat-playlist bi loi ({str(e)[:90]}), xu ly nhu 1 video don.")
-        m_v = re.search(r"(?:v=|youtu\.be/)([A-Za-z0-9_\-]{11})", url)
-        return ("", "YouTube", [{"id": (m_v.group(1) if m_v else ""), "url": url, "title": url, "duration": 0, "channel": "YouTube"}])
+        r = requests.get(f"https://www.youtube.com/playlist?list={pid}", headers=headers, timeout=20)
+        if r.status_code == 200 and r.text:
+            html_s = r.text
+            pl_title = ""
+            m_og = re.search(r'<meta\s+property="og:title"\s+content="([^"]{1,200})"', html_s, re.I)
+            if m_og:
+                pl_title = m_og.group(1).strip()
+            out_items: List[Dict[str, Any]] = []
+            seen_ids = set()
+            m_init = re.search(r"var\s+ytInitialData\s*=\s*(\{.*?\});\s*</script>", html_s, re.S)
+            if not m_init:
+                m_init = re.search(r"ytInitialData\"\s*\]\s*=\s*(\{.*?\});", html_s, re.S)
+            if m_init:
+                try:
+                    jdata = json.loads(m_init.group(1))
+                    if not pl_title:
+                        pl_title = str(
+                            (((jdata.get("metadata") or {}).get("playlistMetadataRenderer") or {}).get("title"))
+                            or ""
+                        ).strip()
 
-    pl_title = str(data.get("title") or "").strip()
-    pl_channel = str(data.get("uploader") or data.get("channel") or "").strip()
-    entries = data.get("entries")
-    if isinstance(entries, list) and len(entries) > 0:
-        out_list: List[Dict[str, Any]] = []
-        for idx, e in enumerate(entries):
-            if not isinstance(e, dict):
-                continue
-            vid = str(e.get("id") or "").strip()
-            vurl = str(e.get("webpage_url") or e.get("url") or "").strip()
-            if vurl and not vurl.startswith("http") and vid and "youtube" in url.lower():
-                vurl = f"https://www.youtube.com/watch?v={vid}"
-            if not vurl and vid:
-                vurl = f"https://www.youtube.com/watch?v={vid}"
-            if not vurl:
-                continue
-            vtitle = str(e.get("title") or f"Video #{idx + 1}").strip()
-            if vtitle in ("[Private video]", "[Deleted video]"):
-                continue
-            out_list.append({
+                    def _walk_pl(node: Any) -> None:
+                        if isinstance(node, dict):
+                            pvr = node.get("playlistVideoRenderer")
+                            if isinstance(pvr, dict):
+                                vid = str(pvr.get("videoId") or "").strip()
+                                if vid and len(vid) == 11 and vid not in seen_ids:
+                                    t_obj = pvr.get("title") or {}
+                                    t_txt = str(t_obj.get("simpleText") or "").strip()
+                                    if not t_txt and isinstance(t_obj.get("runs"), list):
+                                        t_txt = "".join(str(x.get("text") or "") for x in t_obj["runs"] if isinstance(x, dict)).strip()
+                                    if t_txt not in ("[Private video]", "[Deleted video]"):
+                                        seen_ids.add(vid)
+                                        ch_obj = pvr.get("shortBylineText") or {}
+                                        ch_txt = ""
+                                        if isinstance(ch_obj.get("runs"), list) and ch_obj["runs"]:
+                                            ch_txt = str(ch_obj["runs"][0].get("text") or "").strip()
+                                        dur_s = 0
+                                        try:
+                                            dur_s = int(pvr.get("lengthSeconds") or 0)
+                                        except Exception:
+                                            dur_s = 0
+                                        out_items.append({
+                                            "id": vid,
+                                            "url": f"https://www.youtube.com/watch?v={vid}",
+                                            "title": t_txt or f"Video {vid}",
+                                            "duration": dur_s,
+                                            "channel": ch_txt or "YouTube",
+                                        })
+                                return
+                            for v in node.values():
+                                _walk_pl(v)
+                        elif isinstance(node, list):
+                            for v in node:
+                                _walk_pl(v)
+
+                    _walk_pl(jdata)
+                except Exception:
+                    pass
+            if out_items:
+                log_cmd(f"[PLAYLIST-HTML] Quet thanh cong {len(out_items)} video tu ytInitialData ('{pl_title[:45]}') ✓")
+                return (pl_title or url, "YouTube", out_items)
+    except Exception as e_ht:
+        log_cmd(f"[PLAYLIST-HTML WARN] {str(e_ht)[:80]}")
+
+    # Tier 4: YouTube Public RSS Feed (luon song 99.9%)
+    try:
+        r_rss = requests.get(f"https://www.youtube.com/feeds/videos.xml?playlist_id={pid}", headers=headers, timeout=15)
+        if r_rss.status_code == 200 and r_rss.text:
+            xml_s = r_rss.text
+            m_pt = re.search(r"<title>([^<]{1,200})</title>", xml_s)
+            pl_t = m_pt.group(1).strip() if m_pt else ""
+            entries_rss: List[Dict[str, Any]] = []
+            for m_ent in re.finditer(r"<entry>(.*?)</entry>", xml_s, re.S):
+                blk = m_ent.group(1)
+                m_vid = re.search(r"<yt:videoId>([A-Za-z0-9_-]{11})</yt:videoId>", blk)
+                if not m_vid:
+                    continue
+                vid = m_vid.group(1)
+                m_vt = re.search(r"<title>([^<]+)</title>", blk)
+                m_au = re.search(r"<name>([^<]+)</name>", blk)
+                vt = (m_vt.group(1).strip() if m_vt else f"Video {vid}")
+                vt = vt.replace("&amp;", "&").replace("&quot;", '"').replace("&#39;", "'").replace("&lt;", "<").replace("&gt;", ">")
+                entries_rss.append({
+                    "id": vid,
+                    "url": f"https://www.youtube.com/watch?v={vid}",
+                    "title": vt,
+                    "duration": 0,
+                    "channel": (m_au.group(1).strip() if m_au else "YouTube"),
+                })
+            if entries_rss:
+                log_cmd(f"[PLAYLIST-RSS] Quet thanh cong {len(entries_rss)} video tu RSS feed ('{pl_t[:45]}') ✓")
+                return (pl_t or url, "YouTube", entries_rss)
+    except Exception as e_rss:
+        log_cmd(f"[PLAYLIST-RSS WARN] {str(e_rss)[:80]}")
+
+    return ("", "YouTube", [])
+
+
+def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
+    # V16.7 BULLETPROOF 4-TIER PROBE:
+    # - Loai bo &si=... rac tren URL playlist
+    # - Dung subprocess.run (KHONG dung check_output -> 1 video bi an/xoa khong lam hong ca JSON playlist!)
+    # - Thu KHONG cookie truoc (tranh cookie het han tren IP GitHub lam hong playlist cong khai), roi thu CO cookie, roi HTML ytInitialData, roi RSS!
+    # - CAM TUYET DOI tra ve link /playlist?list=... nhu 1 video don!
+    clean_url = str(url or "").strip()
+    is_playlist_url = bool(re.search(r"[?&]list=PL|/playlist\?|/@|/channel/", clean_url, re.I))
+    m_pl_clean = re.search(r"[?&]list=([A-Za-z0-9_-]{10,})", clean_url)
+    if is_playlist_url and m_pl_clean and "/playlist" in clean_url.lower():
+        clean_url = f"https://www.youtube.com/playlist?list={m_pl_clean.group(1)}"
+
+    log_cmd(f"[PLAYLIST] Dang quet nhanh danh sach video tu: {clean_url[:80]}")
+
+    def _run_ytdlp_probe(use_cookie: bool) -> Optional[Dict[str, Any]]:
+        cmd = get_ytdlp_cmd() + ["--no-warnings", "--ignore-errors", "--flat-playlist", "-J", "--socket-timeout", "25"]
+        if use_cookie and COOKIE_PATH and os.path.isfile(COOKIE_PATH):
+            cmd += ["--cookies", str(COOKIE_PATH)]
+        cmd.append(clean_url)
+        try:
+            proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=75)
+            raw_out = (proc.stdout or "").strip()
+            if raw_out:
+                # Tim dong JSON hop le (phong truong hop co dong warning truoc JSON)
+                j_pos = raw_out.find("{")
+                if j_pos >= 0:
+                    return json.loads(raw_out[j_pos:])
+            if proc.stderr:
+                log_cmd(f"[PROBE {'CK' if use_cookie else 'NO-CK'} ERR] {proc.stderr.strip().splitlines()[-1][:110]}")
+        except Exception as e_p:
+            log_cmd(f"[PROBE {'CK' if use_cookie else 'NO-CK'} EXC] {str(e_p)[:100]}")
+        return None
+
+    data = _run_ytdlp_probe(use_cookie=False)
+    if (not data) or (is_playlist_url and not isinstance(data.get("entries"), list)):
+        if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
+            data_ck = _run_ytdlp_probe(use_cookie=True)
+            if data_ck:
+                data = data_ck
+
+    if isinstance(data, dict):
+        pl_title = str(data.get("title") or "").strip()
+        pl_channel = str(data.get("uploader") or data.get("channel") or "").strip()
+        entries = data.get("entries")
+        if isinstance(entries, list) and len(entries) > 0:
+            out_list: List[Dict[str, Any]] = []
+            for idx, e in enumerate(entries):
+                if not isinstance(e, dict):
+                    continue
+                vid = str(e.get("id") or "").strip()
+                vurl = str(e.get("webpage_url") or e.get("url") or "").strip()
+                if vurl and not vurl.startswith("http") and vid and "youtube" in clean_url.lower():
+                    vurl = f"https://www.youtube.com/watch?v={vid}"
+                if not vurl and vid:
+                    vurl = f"https://www.youtube.com/watch?v={vid}"
+                if not vurl or "/playlist?" in vurl.lower():
+                    continue
+                vtitle = str(e.get("title") or f"Video #{idx + 1}").strip()
+                if vtitle in ("[Private video]", "[Deleted video]"):
+                    continue
+                out_list.append({
+                    "id": vid,
+                    "url": vurl,
+                    "title": vtitle,
+                    "duration": e.get("duration") or 0,
+                    "channel": str(e.get("uploader") or e.get("channel") or pl_channel or "YouTube").strip(),
+                })
+            if out_list:
+                log_cmd(f"[PLAYLIST] Quet thanh cong {len(out_list)} video tu yt-dlp ('{pl_title[:45]}') ✓")
+                return (pl_title or clean_url, pl_channel or "YouTube", out_list)
+
+        if not is_playlist_url:
+            vid = str(data.get("id") or "").strip()
+            vurl = str(data.get("webpage_url") or clean_url).strip()
+            vtitle = str(data.get("title") or clean_url).strip()
+            ch = str(data.get("uploader") or data.get("channel") or "YouTube").strip()
+            return (vtitle, ch, [{
                 "id": vid,
                 "url": vurl,
                 "title": vtitle,
-                "duration": e.get("duration") or 0,
-                "channel": str(e.get("uploader") or e.get("channel") or pl_channel or "YouTube").strip(),
-            })
-        return (pl_title or url, pl_channel or "YouTube", out_list)
+                "duration": data.get("duration") or 0,
+                "upload_date": str(data.get("upload_date") or ""),
+                "channel": ch,
+            }])
 
-    vid = str(data.get("id") or "").strip()
-    vurl = str(data.get("webpage_url") or url).strip()
-    vtitle = str(data.get("title") or url).strip()
-    ch = str(data.get("uploader") or data.get("channel") or "YouTube").strip()
-    return (vtitle, ch, [{
-        "id": vid,
-        "url": vurl,
-        "title": vtitle,
-        "duration": data.get("duration") or 0,
-        "upload_date": str(data.get("upload_date") or ""),
-        "channel": ch,
-    }])
+    # Tier 3 & 4 cho Playlist YouTube: Quet thang ytInitialData + RSS feed!
+    if is_playlist_url:
+        t_fb, ch_fb, list_fb = _extract_yt_playlist_http_fallback(clean_url)
+        if list_fb:
+            return (t_fb, ch_fb, list_fb)
+        log_cmd("[PLAYLIST ERR] Khong doc duoc danh sach video tu Playlist (co the Playlist dang de Rieng tu hoac da bi xoa).")
+        return ("", "YouTube", [])
+
+    # Chi cho phep fallback 1 video don khi DAY LA LINK VIDEO DON (KHONG phai /playlist?list=!)
+    m_v = re.search(r"(?:v=|youtu\.be/|/shorts/)([A-Za-z0-9_\-]{11})", clean_url)
+    return ("", "YouTube", [{"id": (m_v.group(1) if m_v else ""), "url": clean_url, "title": clean_url, "duration": 0, "channel": "YouTube"}])
 
 
 def _parse_size_mb(val_str: str, unit_str: str) -> float:
@@ -1509,7 +1661,8 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
     cached_entries: List[Dict[str, Any]] = []
     try:
         prev_raw_arr = json.loads(str(task.get("PlaylistItemsJson") or "[]"))
-        if isinstance(prev_raw_arr, list) and len(prev_raw_arr) >= 2:
+        is_poisoned_prev = any(isinstance(pi, dict) and "/playlist?" in str(pi.get("url") or "").lower() for pi in (prev_raw_arr if isinstance(prev_raw_arr, list) else []))
+        if isinstance(prev_raw_arr, list) and len(prev_raw_arr) >= 2 and not is_poisoned_prev:
             has_done = any(isinstance(pi, dict) and pi.get("status") in ("DONE", "SKIPPED") for pi in prev_raw_arr)
             has_pend = any(isinstance(pi, dict) and pi.get("status") not in ("DONE", "SKIPPED") for pi in prev_raw_arr)
             if has_done and has_pend:
@@ -1555,7 +1708,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
         prev_arr = json.loads(str(task.get("PlaylistItemsJson") or "[]"))
         if isinstance(prev_arr, list):
             for pi in prev_arr:
-                if isinstance(pi, dict) and pi.get("id"):
+                if isinstance(pi, dict) and pi.get("id") and "/playlist?" not in str(pi.get("url") or "").lower():
                     prev_by_id[str(pi["id"])] = pi
     except Exception:
         pass
