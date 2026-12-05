@@ -62,8 +62,9 @@ HOME_POLL_SEC = min(4, max(2, int(os.environ.get("HOME_POLL_SEC") or "3"))) if I
 HOME_PARALLEL_DL = max(1, min(4, int(os.environ.get("HOME_PARALLEL_DL") or ("3" if IS_HOME_WORKER else "1"))))
 MAX_RUNTIME_SEC = int(os.environ.get("CLOUD_MAX_RUNTIME_SEC") or ("86400" if IS_HOME_WORKER else "2700"))
 POT_SERVER_URL = (os.environ.get("POT_SERVER_URL") or "http://127.0.0.1:4416").strip()
-CLOUD_PACING_SEC = min(0.3, float(os.environ.get("CLOUD_PACING_SEC") or "0.2")) if IS_HOME_WORKER else float(os.environ.get("CLOUD_PACING_SEC") or "2.0")
-AI_EXECUTOR = ThreadPoolExecutor(max_workers=3, thread_name_prefix="mf_ai")
+CLOUD_PACING_SEC = min(0.3, float(os.environ.get("CLOUD_PACING_SEC") or "0.2")) if IS_HOME_WORKER else float(os.environ.get("CLOUD_PACING_SEC") or "1.2")
+CLOUD_WARM_STANDBY_SEC = max(0, min(300, int(os.environ.get("CLOUD_WARM_STANDBY_SEC") or "180"))) if not IS_HOME_WORKER else 0
+AI_EXECUTOR = ThreadPoolExecutor(max_workers=5, thread_name_prefix="mf_ai")
 UPLOAD_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="mf_up")
 AI_FUTURES: List[Any] = []
 AI_FUTURES_LOCK = threading.Lock()
@@ -117,6 +118,7 @@ HEARTBEAT_STATE: Dict[str, Any] = {
     "jsRuntime": "node",
     "baseDir": ("Android Termux (IP Viet Nam 24/7)" if IS_TERMUX else ("Home PC (IP Viet Nam 24/7)" if IS_HOME_WORKER else "GitHub Actions Cloud Runner (Ubuntu)")),
     "isBusy": False,
+    "isWarmStandby": False,
     "activeQueueUuid": "",
     "activeQueueOwnerUid": "",
     "activePhase": f"Khoi dong Worker {WORKER_VERSION}...",
@@ -1957,12 +1959,74 @@ def main() -> None:
                             pass
                     time.sleep(HOME_POLL_SEC)
                     continue
-                log_cmd("[HE THONG] Hang doi Video dang trong (0 PENDING) -> Hoan tat phien Cloud sach se!")
-                break
+                if CLOUD_WARM_STANDBY_SEC > 0 and remaining_runtime_sec() > 320 and not CANCEL_REQUESTED and not SYSTEM_PAUSED:
+                    standby_until = time.time() + CLOUD_WARM_STANDBY_SEC
+                    log_cmd(f"[WARM-STANDBY] Hang doi tam trong -> Giu may nong {CLOUD_WARM_STANDBY_SEC}s (them Playlist moi se tai sau ~3s)...")
+                    found_in_standby = False
+                    last_sb_ai_ts = 0.0
+                    while time.time() < standby_until and not CANCEL_REQUESTED and not SYSTEM_PAUSED and remaining_runtime_sec() > 260:
+                        rem_sb = max(1, int(standby_until - time.time()))
+                        set_hb(
+                            isBusy=False,
+                            isWarmStandby=True,
+                            activeQueueUuid="",
+                            activeQueueOwnerUid="",
+                            activePhase=f"🔥 Đang trực nóng (Warm Standby còn {rem_sb}s — thêm Playlist mới sẽ tải liền sau ~3s!)",
+                            activePercent=100,
+                            activeEta=f"Trực nóng {rem_sb}s",
+                        )
+                        # Quet nhanh xem nguoi dung vua dan Playlist #2 chua
+                        for st_sb in ("STREAM_1_AI", "STREAM_2_ARCHIVE"):
+                            rsb = call_gas(
+                                {
+                                    "action": "claimPendingVideoTask",
+                                    "streamType": st_sb,
+                                    "workerRole": "MEDFLOW_CLOUD_WORKER",
+                                    "workerInstanceId": WORKER_INSTANCE_ID,
+                                    "isCloudWorker": True,
+                                    "isHomeWorker": False,
+                                },
+                                timeout=25,
+                                retries=1,
+                            )
+                            if rsb.get("paused"):
+                                SYSTEM_PAUSED = True
+                                break
+                            if rsb.get("claimed") and rsb.get("task"):
+                                claimed_task = rsb["task"]
+                                found_in_standby = True
+                                set_hb(isWarmStandby=False)
+                                log_cmd("[WARM-STANDBY HIT!] Nhan ngay Playlist moi trong ~3s (0s khoi dong lai)!")
+                                break
+                        if found_in_standby or SYSTEM_PAUSED:
+                            break
+                        # Trong luc truc nong, moi 35s bom nhe 1 luot AI 11 Khoi cho bai dang cho cua Playlist #1!
+                        if time.time() - last_sb_ai_ts >= 35:
+                            last_sb_ai_ts = time.time()
+                            try:
+                                ai_sb = call_gas({"action": "runAutoAiBatchNow"}, timeout=65, retries=1)
+                                if ai_sb.get("ok") and ai_sb.get("processed", 0) > 0:
+                                    log_cmd(f"[WARM-AI] Tu xong +{ai_sb.get('processed')} bai AI 11K (con cho: {ai_sb.get('remaining', 0)}) ✓")
+                            except Exception:
+                                pass
+                        for _ in range(5):
+                            if CANCEL_REQUESTED or SYSTEM_PAUSED or time.time() >= standby_until:
+                                break
+                            time.sleep(1)
+                    set_hb(isWarmStandby=False)
+                    if found_in_standby and claimed_task:
+                        pass
+                    else:
+                        log_cmd("[WARM-STANDBY] Het 3 phut truc nong (0 PENDING moi) -> Ket thuc phien sach se!")
+                        break
+                else:
+                    log_cmd("[HE THONG] Hang doi Video dang trong (0 PENDING) -> Hoan tat phien Cloud sach se!")
+                    break
 
             # Refresh Cookie & Groq key moi nhat truoc khi tai playlist moi!
             if IS_HOME_WORKER:
                 prepare_cookies()
+            set_hb(isWarmStandby=False)
             processed_tasks += 1
             hit_limit = False
             try:
@@ -2021,6 +2085,7 @@ def main() -> None:
     finally:
         set_hb(
             isBusy=False,
+            isWarmStandby=False,
             activeQueueUuid="",
             activePhase=f"{mode_lbl} tam nghi (Vua xong {processed_tasks} hang doi)",
             activePercent=100,
