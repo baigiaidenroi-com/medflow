@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v16-7-pro-bulletproof-playlist-no-wake-open-ocr';
+const CACHE_NAME = 'medflow-full-v16-8-pro-2opt-audio-1080p-newest-done-topic-fix';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

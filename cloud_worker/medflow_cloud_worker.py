@@ -1244,7 +1244,7 @@ def process_single_video(
         if need_media_file:
             if want_mp4:
                 log_cmd(f"[download] Tai MP4 1080p cho #{order_idx}/{total_cnt}: {vtitle[:55]}")
-                fmt = "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080][ext=mp4]/bv*[height<=1080]+ba/best"
+                fmt = "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080][ext=mp4]/bv*[height<=1080]+ba/b[height<=1080]/best"
                 cmd_dl = base_ytdlp_flags() + [
                     "-f", fmt,
                     "--merge-output-format", "mp4",
@@ -1385,6 +1385,13 @@ def process_single_video(
                 Path(gen_sub_path).write_text(transcript, encoding="utf-8")
                 if not sub_file:
                     sub_file = gen_sub_path
+            if (not want_mp4) and (not want_drive_upload) and media_file and os.path.isfile(media_file):
+                try:
+                    os.remove(media_file)
+                    media_file = None
+                    log_cmd("[CLEANUP] Da tu dong xoa sach file Audio tam sau khi boc bang (Option 1 — 0MB Drive) ✓")
+                except Exception:
+                    pass
 
         # 3. Upload MP4 / M4A & Phu de len Google Drive
         # V9.8.4 ASYNC UPLOAD PIPELINE: Luong 1 day file media nang sang luong up ngam -> 3 luong tai KHONG phai ngoi cho!
