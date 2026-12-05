@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v16-2-pro-live-video-smooth-ocr';
+const CACHE_NAME = 'medflow-full-v16-2-pro-smart-429-bypass-all18keys';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
