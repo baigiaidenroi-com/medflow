@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v16-9-pro-clean-video-shield-ocr-18key';
+const CACHE_NAME = 'medflow-full-v17-0-pro-full-blackbox-guide-18key';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

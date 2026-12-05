@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V16.9 PRO — Video Gọn Sạch &amp; OCR Tự Hoãn Khi Tắt Màn Hình</title>
+  <title>MedFlow Studio V17.0 PRO — Hộp Đen RECORD Ghi Lỗi Tự Động, Video Gọn &amp; OCR Bất Tử</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8076,6 +8076,51 @@
     .v168-dl-opt input[type="radio"] { margin-top: 2px; accent-color: #2563eb; flex-shrink: 0; }
     .v168-dl-opt-title { font-size: 12.5px; font-weight: 800; color: var(--text-main, #0f172a); line-height: 1.3; }
     .v168-dl-opt-sub { font-size: 11px; color: var(--text-sub, #64748b); line-height: 1.35; margin-top: 2px; }
+    /* === V17.0 PRO: UNIVERSAL BLACKBOX AUTO ERROR RECORDER (ALL ACCOUNTS) === */
+    #v170ErrorRecorderBar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      padding: 7px 12px; background: linear-gradient(90deg, #fff1f2 0%, #f8fafc 100%);
+      border-bottom: 1.5px solid #fecdd3; flex-shrink: 0;
+    }
+    #v170ErrorRecorderBar.is-paused {
+      background: var(--bg-soft, #f8fafc); border-bottom-color: var(--border, #e2e8f0);
+    }
+    body.theme-dark #v170ErrorRecorderBar {
+      background: linear-gradient(90deg, #4c0519 0%, #0f172a 100%); border-bottom-color: #9f1239;
+    }
+    body.theme-dark #v170ErrorRecorderBar.is-paused {
+      background: #0f172a; border-bottom-color: #334155;
+    }
+    .v170-rec-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      border: 1.5px solid #e11d48; background: #e11d48; color: #ffffff;
+      font-size: 11.5px; font-weight: 900; cursor: pointer; white-space: nowrap; letter-spacing: 0.2px;
+    }
+    .v170-rec-btn.paused {
+      background: var(--bg-card, #ffffff); color: var(--text-sub, #475569); border-color: var(--border-strong, #cbd5e1);
+    }
+    .v170-rec-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #ffffff; display: inline-block;
+      animation: mfRecPulseV170 1.2s ease-in-out infinite;
+    }
+    .v170-rec-btn.paused .v170-rec-dot { background: #94a3b8; animation: none; }
+    @keyframes mfRecPulseV170 {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+    .v170-rec-acts { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .v170-rec-row {
+      padding: 8px 9px; border-radius: 9px; border: 1px solid var(--border, #e2e8f0);
+      border-left: 4px solid #dc2626; background: var(--bg-card, #ffffff); margin-bottom: 6px;
+      font-size: 12px; line-height: 1.45; word-break: break-word;
+    }
+    .v170-rec-row.lv-warn { border-left-color: #d97706; }
+    .v170-rec-row.lv-info { border-left-color: #2563eb; }
+    .v170-rec-meta {
+      margin-top: 4px; padding: 4px 6px; border-radius: 6px;
+      background: var(--bg-soft, #f1f5f9); font-family: monospace; font-size: 11px;
+      color: var(--text-sub, #334155); white-space: pre-wrap; word-break: break-word;
+    }
     .v165-sec-lbl {
       font-size: 11px; font-weight: 900; letter-spacing: 0.3px; text-transform: uppercase;
       margin: 6px 0 4px; display: flex; align-items: center; justify-content: space-between;
@@ -8357,7 +8402,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V16.9</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V17.0</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8389,7 +8434,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V16.9 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V17.0 PRO</span></div>
         </div>
       </div>
     </div>
@@ -10012,12 +10057,27 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V16.9 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V17.0 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
           <button type="button" class="btn btn-sm" id="btnToggleSysFullscreen" title="Phóng to toàn màn hình">Toàn MH</button>
           <button type="button" class="v992-x-btn" id="btnCloseSysCenter" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+      <!-- V17.0 PRO: THANH HOP DEN RECORD TU DONG GHI MOI LOI (HIEN TREN CAI DAT CUA MOI TAI KHOAN) -->
+      <div id="v170ErrorRecorderBar">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">
+          <button type="button" class="v170-rec-btn" id="btnV170ToggleRecord" title="Tự động ghi lại toàn bộ lỗi hiển thị lẫn lỗi chạy ngầm để gửi AI xử lý chuẩn xác">
+            <span class="v170-rec-dot"></span>
+            <span id="v170RecStateTxt">RECORD: ĐANG GHI</span>
+          </button>
+          <span class="pill pill-green" id="v170RecCountPill" style="font-size:11px;font-weight:800;">0 sự cố</span>
+        </div>
+        <div class="v170-rec-acts">
+          <button type="button" class="btn btn-sm btn-green" id="btnV170CopyAiLog" style="font-weight:900;">📋 Copy Log AI</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btnV170ViewRecLog" style="font-weight:800;">🔍 Xem Log</button>
+          <button type="button" class="btn btn-sm btn-red" id="btnV170ClearRecLog" title="Xóa nhật ký lỗi đã ghi">🗑️ Xóa</button>
         </div>
       </div>
       <div id="v8UserSysPortal" style="display:none;overflow-y:auto;flex:1;">
@@ -10880,7 +10940,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V16.9 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V17.0 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10927,7 +10987,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V16.9_PRO_CLEAN_VIDEO_SHIELD_OCR_18KEY',
+      BUILD_ID: 'MEDFLOW_V17.0_PRO_FULL_BLACKBOX_GUIDE_18KEY',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -11086,6 +11146,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var el = document.createElement('div');
         el.className = 'toast ' + (type || 'info');
         el.textContent = String(msg || '');
+        if ((type === 'err' || type === 'warn') && window.MF_ERROR_RECORDER_V170) {
+          window.MF_ERROR_RECORDER_V170.record(type === 'err' ? 'ERR' : 'WARN', 'TOAST', 'UI', String(msg || ''), '');
+        }
         el.onclick = function () { if (el.parentNode) el.parentNode.removeChild(el); };
         wrap.appendChild(el);
         var ttl = isMob ? (type === 'err' ? 3200 : 2100) : 4200;
@@ -11134,12 +11197,354 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         close: function () { var mbx = document.getElementById('modalBody'); if (mbx) mbx.classList.remove('v135-pod-modal-body'); document.getElementById('modalBg').classList.remove('open'); }
       };
 
+      /* === V17.0 PRO: BLACKBOX AUTO ERROR RECORDER (ALL ACCOUNTS — VISIBLE & HIDDEN ERRORS) === */
+      var MF_REC_LS_ON = 'mf170_err_rec_enabled';
+      var MF_REC_LS_ITEMS = 'mf170_err_rec_items_v1';
+      var _v170RecInProgress = false;
+      var _v170RecItems = [];
+      try {
+        var _rawRecInit = localStorage.getItem(MF_REC_LS_ITEMS);
+        _v170RecItems = _rawRecInit ? JSON.parse(_rawRecInit) : [];
+        if (!Array.isArray(_v170RecItems)) _v170RecItems = [];
+      } catch (eRi) { _v170RecItems = []; }
+
+      function v170ScrubDeep(raw) {
+        var s = scrub(raw);
+        s = s.replace(/\b(?:ghp|gho|ghu|ghs|ghr)_[0-9A-Za-z_]{16,}\b/g, '[REDACTED_GH_TOKEN]');
+        s = s.replace(/\bgithub_pat_[0-9A-Za-z_]{18,}\b/g, '[REDACTED_GH_PAT]');
+        s = s.replace(/\bgsk_[0-9A-Za-z_]{16,}\b/g, '[REDACTED_GROQ_KEY]');
+        s = s.replace(/\bsk-[0-9A-Za-z_-]{16,}\b/g, '[REDACTED_API_KEY]');
+        s = s.replace(/(Bearer\s+)[0-9A-Za-z._\-]{12,}/gi, '$1[REDACTED]');
+        s = s.replace(/("(?:authToken|adminPin|password|oldPassword|newPassword|cookiesB64|cookiesText|ghToken|apiKey)"\s*:\s*")[^"]*(")/gi, '$1[REDACTED]$2');
+        s = s.replace(/data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]{40,}/gi, '[REDACTED_IMG_B64]');
+        return s;
+      }
+
+      function v170GetActiveScreenLabel() {
+        try {
+          if (document.body && document.body.classList.contains('v10-mob-home')) return 'Home(Mob)';
+          var actP = document.querySelector('.tab-panel.active');
+          var pid = actP ? actP.id : '';
+          var mapP = { tab1: 'Nạp/Video', tab2: 'Nạp/Facebook', tab3: 'Kho Phác Đồ', tab4: 'Nạp/Tài Liệu(OCR)', tab5: 'Chat AI', tab6: 'Trực Đêm', tab7: 'Nhóm/PWA' };
+          var base = mapP[pid] || pid || 'App';
+          if (pid === 'tab1' && window.st && window.st.videoSubTab) base += '/' + window.st.videoSubTab;
+          return base;
+        } catch (eSc) { return 'App'; }
+      }
+
+      function v170IsRecEnabled() {
+        try {
+          var v = localStorage.getItem(MF_REC_LS_ON);
+          return v === null ? true : (v !== '0' && v !== 'false');
+        } catch (eEn) { return true; }
+      }
+
+      function v170SetRecEnabled(on) {
+        try { localStorage.setItem(MF_REC_LS_ON, on ? '1' : '0'); } catch (eSe) {}
+        if (window.MF_ERROR_RECORDER_V170 && typeof window.MF_ERROR_RECORDER_V170.syncBarUi === 'function') {
+          window.MF_ERROR_RECORDER_V170.syncBarUi();
+        }
+      }
+
+      function v170PersistRec() {
+        try {
+          if (_v170RecItems.length > 200) _v170RecItems = _v170RecItems.slice(-200);
+          localStorage.setItem(MF_REC_LS_ITEMS, JSON.stringify(_v170RecItems));
+        } catch (ePs) {
+          try {
+            _v170RecItems = _v170RecItems.slice(-90);
+            localStorage.setItem(MF_REC_LS_ITEMS, JSON.stringify(_v170RecItems));
+          } catch (ePs2) {}
+        }
+      }
+
+      function v170RecordEvent(level, cat, src, msg, metaObj) {
+        if (_v170RecInProgress || !v170IsRecEnabled()) return;
+        _v170RecInProgress = true;
+        try {
+          var lv = String(level || 'ERR').toUpperCase();
+          if (lv === 'ERROR') lv = 'ERR';
+          if (lv === 'WARNING') lv = 'WARN';
+          var cleanCat = String(cat || 'APP').toUpperCase().slice(0, 24);
+          var cleanSrc = v170ScrubDeep(src || '').slice(0, 80);
+          var cleanMsg = v170ScrubDeep(msg instanceof Error ? (msg.message || String(msg)) : (typeof msg === 'object' && msg !== null ? JSON.stringify(msg) : String(msg || ''))).trim().slice(0, 520);
+          if (!cleanMsg) return;
+
+          var metaStr = '';
+          if (metaObj !== undefined && metaObj !== null && metaObj !== '') {
+            try {
+              metaStr = v170ScrubDeep(typeof metaObj === 'string' ? metaObj : JSON.stringify(metaObj)).slice(0, 460);
+            } catch (eMs) { metaStr = v170ScrubDeep(String(metaObj)).slice(0, 320); }
+          }
+          var nowMs = Date.now();
+          var scr = v170GetActiveScreenLabel();
+          var usr = '';
+          try { usr = (ls.getActiveUser && ls.getActiveUser()) || ''; } catch (eU) {}
+
+          var last = _v170RecItems.length ? _v170RecItems[_v170RecItems.length - 1] : null;
+          if (last && last.lv === lv && last.cat === cleanCat && last.src === cleanSrc && last.msg === cleanMsg && (nowMs - Number(last.lastMs || last.tsMs || 0)) <= 60000) {
+            last.cnt = Number(last.cnt || 1) + 1;
+            last.lastMs = nowMs;
+            last.lastIso = new Date(nowMs).toISOString();
+            if (metaStr && !last.meta) last.meta = metaStr;
+          } else {
+            _v170RecItems.push({
+              tsMs: nowMs,
+              lastMs: nowMs,
+              tsIso: new Date(nowMs).toISOString(),
+              lv: lv,
+              cat: cleanCat,
+              src: cleanSrc,
+              msg: cleanMsg,
+              meta: metaStr,
+              scr: scr,
+              usr: usr,
+              hid: Boolean(typeof document !== 'undefined' && document.hidden),
+              cnt: 1
+            });
+          }
+          v170PersistRec();
+          if (window.MF_ERROR_RECORDER_V170 && typeof window.MF_ERROR_RECORDER_V170.syncBarUi === 'function') {
+            window.MF_ERROR_RECORDER_V170.syncBarUi();
+          }
+        } catch (eRec) {} finally {
+          _v170RecInProgress = false;
+        }
+      }
+
+      window.MF_ERROR_RECORDER_V170 = {
+        isEnabled: v170IsRecEnabled,
+        setEnabled: v170SetRecEnabled,
+        record: v170RecordEvent,
+        getItems: function () { return _v170RecItems.slice(); },
+        clear: function () {
+          _v170RecItems = [];
+          try { localStorage.removeItem(MF_REC_LS_ITEMS); } catch (eCl) {}
+          this.syncBarUi();
+        },
+        syncBarUi: function () {
+          var on = v170IsRecEnabled();
+          var bar = document.getElementById('v170ErrorRecorderBar');
+          var btn = document.getElementById('btnV170ToggleRecord');
+          var txt = document.getElementById('v170RecStateTxt');
+          var pill = document.getElementById('v170RecCountPill');
+          if (bar) bar.classList.toggle('is-paused', !on);
+          if (btn) btn.classList.toggle('paused', !on);
+          if (txt) txt.textContent = on ? 'RECORD: ĐANG GHI' : 'RECORD: ĐANG TẮT';
+          if (pill) {
+            var errN = _v170RecItems.filter(function (x) { return x && x.lv === 'ERR'; }).length;
+            var totN = _v170RecItems.length;
+            pill.textContent = totN ? (errN ? (errN + ' lỗi • ' + totN + ' sự kiện') : (totN + ' cảnh báo')) : '0 sự cố';
+            pill.className = 'pill ' + (errN > 0 ? 'pill-red' : (totN > 0 ? 'pill-amber' : 'pill-green'));
+          }
+        },
+        buildAiReport: function () {
+          var lines = [];
+          var nowLocal = '';
+          try { nowLocal = new Date().toLocaleString('vi-VN', { hour12: false }); } catch (eD) { nowLocal = nowIso(); }
+          var appSt = window.__mfAppStateRefV170 || null;
+          var gasU = '';
+          try { gasU = String(ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || '').trim(); } catch (eG) {}
+          var gasSuf = gasU ? ('...' + gasU.slice(-28)) : '(chưa cấu hình)';
+          var curUser = null;
+          try { curUser = (typeof window.__mfGetCurrentUserV170 === 'function') ? window.__mfGetCurrentUserV170() : null; } catch (eCu) {}
+          var srvBuild = (appSt && (appSt._lastServerBuildFull || appSt._lastServerBuildShort)) || 'Chưa ping';
+
+          lines.push('=== MEDFLOW STUDIO BLACKBOX ERROR LOG (AUTO RECORD V17.0) ===');
+          lines.push('Thoi diem xuat : ' + nowLocal + ' | RECORD: ' + (v170IsRecEnabled() ? 'DANG GHI' : 'TAM DUNG') + ' | Tong su kien: ' + _v170RecItems.length);
+          lines.push('Frontend Build : ' + (MOD_00_CONFIG && MOD_00_CONFIG.BUILD_ID ? MOD_00_CONFIG.BUILD_ID : 'V17.0'));
+          lines.push('Backend Server : ' + srvBuild + ' | GAS /exec: ' + gasSuf);
+          lines.push('Tai khoan      : ' + ((curUser && curUser.username) || (ls.getActiveUser && ls.getActiveUser()) || 'chua dang nhap') + ' (' + ((curUser && curUser.role) || 'USER') + ')');
+          lines.push('Thiet bi/Mang  : ' + (window.innerWidth <= 860 ? 'Mobile' : 'PC') + ' ' + window.innerWidth + 'x' + window.innerHeight + ' | Online=' + (navigator.onLine !== false) + ' | ManHinh=' + v170GetActiveScreenLabel());
+
+          if (appSt) {
+            var autoObj = appSt.automation || {};
+            var kSt = Array.isArray(autoObj.keyStatuses) ? autoObj.keyStatuses : [];
+            var kOk = kSt.filter(function (k) { return k && k.state === 'OK'; }).length;
+            var kErr = kSt.filter(function (k) { return k && k.state === 'ERROR'; }).length;
+            var cw = appSt.pcWorker || {};
+            lines.push('AI Keys        : Tong=' + (autoObj.savedServerKeyCount || kSt.length) + ' | OK=' + kOk + ' | DIE=' + kErr + ' | Model=' + (autoObj.model || 'auto'));
+            lines.push('Cloud Worker   : online=' + Boolean(cw.online) + ' | busy=' + Boolean(cw.isBusy) + ' | warm=' + Boolean(cw.isWarmStandby) + ' | ageSec=' + (cw.ageSec !== undefined ? cw.ageSec : '?') + ' | cookie=' + (cw.cookieState || '?') + ' | phase=' + v170ScrubDeep(cw.activePhase || '').slice(0, 110));
+            var vqAll = (appSt.videoQueue || []).filter(function (q) { return q && !q.IsDeleted; });
+            var vqProc = vqAll.filter(function (q) { return String(q.Status || '').toUpperCase() === 'PROCESSING'; }).length;
+            var vqPend = vqAll.filter(function (q) { return String(q.Status || '').toUpperCase() === 'PENDING'; }).length;
+            var vqErr = vqAll.filter(function (q) { return /ERROR/i.test(String(q.Status || '')); }).length;
+            var vqDone = vqAll.filter(function (q) { return String(q.Status || '').toUpperCase() === 'DONE'; }).length;
+            lines.push('Video Queue    : Tong=' + vqAll.length + ' (PROCESSING=' + vqProc + ', PENDING=' + vqPend + ', ERROR=' + vqErr + ', DONE=' + vqDone + ') | Cards=' + ((appSt.cards || []).length));
+            if (Array.isArray(cw.liveCmdLines) && cw.liveCmdLines.length) {
+              lines.push('--- CLOUD WORKER LIVE CMD (6 DONG CUOI) ---');
+              cw.liveCmdLines.slice(-6).forEach(function (cl) { lines.push('  ' + v170ScrubDeep(cl).slice(0, 180)); });
+            }
+          }
+
+          var bgAll = Object.keys(window._v115BgTasks || {}).map(function (k) { return window._v115BgTasks[k]; }).filter(function (x) { return x && !x.dismissed; });
+          if (bgAll.length) {
+            lines.push('--- TIEN TRINH OCR / VIET BAI HIEN TAI (' + bgAll.length + ') ---');
+            bgAll.slice(0, 10).forEach(function (t) {
+              var bArr = Array.isArray(t.batches) ? t.batches : [];
+              var bDone = bArr.filter(function (b) { return b && b.status === 'done'; }).length;
+              var bErrs = bArr.map(function (b, idx) { return (b && b.status === 'error') ? ('M' + (idx + 1) + '(' + (b.rangeShort || '') + ':' + v170ScrubDeep(b.errorMsg || 'err').slice(0, 45) + ')') : ''; }).filter(Boolean);
+              lines.push('  * [' + String(t.status || '').toUpperCase() + ' ' + Math.round(t.pct || 0) + '%] ' + String(t.title || '').slice(0, 65) + ' | Model=' + (t.model || '?') + (bArr.length ? (' | Me=' + bDone + '/' + bArr.length) : '') + (bErrs.length ? (' | MeLOI=' + bErrs.slice(0, 6).join(', ')) : '') + ' | Step=' + v170ScrubDeep(t.stepText || '').slice(0, 110));
+            });
+          }
+
+          lines.push('--- DANH SACH SU CO DA GHI (MOI NHAT -> CU NHAT) ---');
+          if (!_v170RecItems.length) {
+            lines.push('(Chua ghi nhan su co nao ke tu lan xoa gan nhat.)');
+          } else {
+            var rev = _v170RecItems.slice().reverse();
+            rev.forEach(function (it, idx) {
+              var tStr = '';
+              try {
+                var dt = new Date(it.lastMs || it.tsMs || Date.now());
+                var hh = (dt.getHours() < 10 ? '0' : '') + dt.getHours();
+                var mm = (dt.getMinutes() < 10 ? '0' : '') + dt.getMinutes();
+                var ss = (dt.getSeconds() < 10 ? '0' : '') + dt.getSeconds();
+                var dd = (dt.getDate() < 10 ? '0' : '') + dt.getDate();
+                var mo = (dt.getMonth() + 1 < 10 ? '0' : '') + (dt.getMonth() + 1);
+                tStr = dd + '/' + mo + ' ' + hh + ':' + mm + ':' + ss;
+              } catch (eT) { tStr = String(it.tsIso || '').slice(11, 19); }
+              lines.push('#' + (idx + 1) + ' [' + tStr + '] [' + it.lv + '] [' + it.cat + (it.src ? (':' + it.src) : '') + '] [Tab:' + (it.scr || '?') + ']' + (it.usr ? (' [Acc:' + it.usr + ']') : '') + (it.hid ? ' [BACKGROUND]' : '') + (it.cnt > 1 ? (' (x' + it.cnt + ')') : ''));
+              lines.push('   Msg : ' + it.msg);
+              if (it.meta) lines.push('   Meta: ' + it.meta);
+            });
+          }
+          return lines.join('\n');
+        },
+        openViewerModal: function () {
+          var self = this;
+          var renderModalList = function (flt, q) {
+            var listEl = document.getElementById('v170RecModalList');
+            if (!listEl) return;
+            var qLow = String(q || '').trim().toLowerCase();
+            var items = _v170RecItems.slice().reverse().filter(function (it) {
+              if (!it) return false;
+              if (flt === 'ERR' && it.lv !== 'ERR') return false;
+              if (flt === 'WARN' && it.lv !== 'WARN') return false;
+              if (flt === 'NET' && it.cat !== 'GAS' && it.cat !== 'FETCH' && it.cat !== 'SERVER_VER') return false;
+              if (flt === 'OCR_VID' && it.cat !== 'OCR' && it.cat !== 'VIDEO' && it.cat !== 'TOPIC' && it.cat !== 'IDB') return false;
+              if (qLow) {
+                var hay = (it.cat + ' ' + it.src + ' ' + it.msg + ' ' + it.meta + ' ' + it.scr).toLowerCase();
+                if (hay.indexOf(qLow) === -1) return false;
+              }
+              return true;
+            });
+            if (!items.length) {
+              listEl.innerHTML = '<div class="muted" style="text-align:center;padding:18px;">Không có sự cố nào khớp bộ lọc này.</div>';
+              return;
+            }
+            listEl.innerHTML = items.map(function (it) {
+              var dt = new Date(it.lastMs || it.tsMs || Date.now());
+              var tLbl = dt.toLocaleTimeString('vi-VN', { hour12: false }) + ' ' + dt.getDate() + '/' + (dt.getMonth() + 1);
+              var rowCls = 'v170-rec-row' + (it.lv === 'WARN' ? ' lv-warn' : (it.lv === 'INFO' ? ' lv-info' : ''));
+              var lvPill = it.lv === 'ERR' ? 'pill-red' : (it.lv === 'WARN' ? 'pill-amber' : 'pill-blue');
+              return '<div class="' + rowCls + '">' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;margin-bottom:3px;">' +
+                  '<div><span class="pill ' + lvPill + '" style="font-size:10px;font-weight:900;">' + esc(it.lv) + '</span> <strong>' + esc(it.cat + (it.src ? (' • ' + it.src) : '')) + '</strong>' + (it.cnt > 1 ? (' <span class="pill pill-amber" style="font-size:10px;">×' + it.cnt + '</span>') : '') + '</div>' +
+                  '<span class="muted" style="font-size:10.5px;">' + esc(tLbl + ' • ' + (it.scr || '')) + (it.hid ? ' • 🌙Nền' : '') + '</span>' +
+                '</div>' +
+                '<div>' + esc(it.msg) + '</div>' +
+                (it.meta ? ('<div class="v170-rec-meta">' + esc(it.meta) + '</div>') : '') +
+              '</div>';
+            }).join('');
+          };
+
+          var bodyHtml =
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">' +
+              '<button type="button" class="btn btn-sm btn-green" id="btnV170ModalCopyAi" style="font-weight:900;">📋 Copy Full Log Cho AI</button>' +
+              '<button type="button" class="btn btn-sm btn-primary" id="btnV170ModalDlTxt">⬇️ Tải .TXT</button>' +
+              '<button type="button" class="btn btn-sm btn-red" id="btnV170ModalClear">🗑️ Xóa sạch</button>' +
+            '</div>' +
+            '<div class="v164-hist-sortbar" id="v170RecFilterBar">' +
+              '<button type="button" class="v164-sort-btn active" data-recflt="ALL">Tất cả (' + _v170RecItems.length + ')</button>' +
+              '<button type="button" class="v164-sort-btn" data-recflt="ERR">🔴 Lỗi nặng</button>' +
+              '<button type="button" class="v164-sort-btn" data-recflt="WARN">🟠 Cảnh báo</button>' +
+              '<button type="button" class="v164-sort-btn" data-recflt="NET">🌐 API / Mạng</button>' +
+              '<button type="button" class="v164-sort-btn" data-recflt="OCR_VID">📄 OCR &amp; Video</button>' +
+            '</div>' +
+            '<input type="search" id="inpV170RecSearch" class="input" style="margin-bottom:8px;font-size:12.5px;" placeholder="🔍 Lọc nhanh theo mã lỗi (429, OCR, Video, Drive, Timeout...)">' +
+            '<div id="v170RecModalList" style="max-height:56vh;overflow-y:auto;"></div>';
+
+          modal.open('🔴 Hộp Đen RECORD — Nhật Ký Toàn Bộ Lỗi Hiển Thị & Chạy Ngầm', bodyHtml);
+          setTimeout(function () {
+            var curF = 'ALL';
+            var sInp = document.getElementById('inpV170RecSearch');
+            renderModalList(curF, '');
+            var fBar = document.getElementById('v170RecFilterBar');
+            if (fBar) {
+              Array.prototype.forEach.call(fBar.querySelectorAll('[data-recflt]'), function (fb) {
+                fb.onclick = function () {
+                  curF = this.getAttribute('data-recflt') || 'ALL';
+                  Array.prototype.forEach.call(fBar.querySelectorAll('[data-recflt]'), function (x) { x.classList.toggle('active', x.getAttribute('data-recflt') === curF); });
+                  renderModalList(curF, sInp ? sInp.value : '');
+                };
+              });
+            }
+            if (sInp) sInp.oninput = function () { renderModalList(curF, this.value); };
+            var bCp = document.getElementById('btnV170ModalCopyAi');
+            if (bCp) bCp.onclick = function () {
+              copyText(self.buildAiReport(), '📋 Đã copy Full Log AI (' + _v170RecItems.length + ' sự kiện) — dán ngay vào chat AI!');
+            };
+            var bDl = document.getElementById('btnV170ModalDlTxt');
+            if (bDl) bDl.onclick = function () {
+              downloadFile('MedFlow_BlackBox_Log_' + nowIso().slice(0, 16).replace(/[:T]/g, '-') + '.txt', self.buildAiReport(), 'text/plain;charset=utf-8');
+              toast('⬇️ Đã tải tệp Nhật Ký Lỗi .TXT!', 'ok');
+            };
+            var bClr = document.getElementById('btnV170ModalClear');
+            if (bClr) bClr.onclick = function () {
+              if (!confirm('Xóa sạch toàn bộ nhật ký lỗi trong Hộp Đen RECORD?')) return;
+              self.clear();
+              renderModalList(curF, '');
+              toast('🗑️ Đã xóa sạch Nhật Ký RECORD.', 'info');
+            };
+          }, 30);
+        }
+      };
+
+      // Tự động bắt lỗi toàn cục ngay từ mili-giây đầu tiên (JS runtime + Promise rejection + console.error)
+      try {
+        window.addEventListener('error', function (ev) {
+          if (!ev) return;
+          var target = ev.target || ev.srcElement;
+          if (target && target !== window && (target.tagName === 'SCRIPT' || target.tagName === 'LINK' || target.tagName === 'IMG')) {
+            v170RecordEvent('ERR', 'RESOURCE', target.tagName, 'Không tải được tài nguyên: ' + (target.src || target.href || ''), {});
+            return;
+          }
+          var errObj = ev.error;
+          v170RecordEvent('ERR', 'JS_RUNTIME', (ev.filename ? String(ev.filename).split('/').pop() : 'index.html') + ':' + (ev.lineno || 0) + ':' + (ev.colno || 0), ev.message || (errObj && errObj.message) || 'Uncaught JS Error', errObj && errObj.stack ? String(errObj.stack).slice(0, 380) : '');
+        }, true);
+        window.addEventListener('unhandledrejection', function (ev) {
+          var rsn = ev && ev.reason;
+          var msgR = rsn instanceof Error ? rsn.message : (typeof rsn === 'object' && rsn !== null ? JSON.stringify(rsn) : String(rsn || 'Unhandled Promise Rejection'));
+          v170RecordEvent('ERR', 'PROMISE', 'unhandledrejection', msgR, rsn && rsn.stack ? String(rsn.stack).slice(0, 380) : '');
+        });
+        if (window.console && typeof window.console.error === 'function' && !window.console.__mfV170Wrapped) {
+          window.console.__mfV170Wrapped = true;
+          var _origConErr = window.console.error.bind(window.console);
+          window.console.error = function () {
+            try {
+              var parts = Array.prototype.slice.call(arguments).map(function (a) {
+                if (a instanceof Error) return a.message + (a.stack ? (' | ' + String(a.stack).slice(0, 180)) : '');
+                if (typeof a === 'object' && a !== null) { try { return JSON.stringify(a); } catch (eJ) { return String(a); } }
+                return String(a);
+              });
+              v170RecordEvent('ERR', 'CONSOLE', 'console.error', parts.join(' ').slice(0, 480), '');
+            } catch (eCe) {}
+            return _origConErr.apply(window.console, arguments);
+          };
+        }
+      } catch (eHook) {}
+
       var logs = safeJson(ls.get(MOD_00_CONFIG.LS.LOGS, '[]'), []);
       function log(level, src, detail) {
         var msg = detail instanceof Error ? detail.message : (typeof detail === 'object' ? JSON.stringify(detail) : String(detail || ''));
         logs.push({ ts: nowIso(), level: level, src: scrub(src), detail: scrub(msg).substring(0, 420) });
         if (logs.length > 180) logs = logs.slice(-180);
         ls.set(MOD_00_CONFIG.LS.LOGS, JSON.stringify(logs));
+        var lvUp = String(level || '').toUpperCase();
+        if (lvUp === 'ERROR' || lvUp === 'WARN') {
+          v170RecordEvent(lvUp === 'ERROR' ? 'ERR' : 'WARN', 'LOG', src, msg, '');
+        }
         var errCnt = logs.filter(function (x) { return x.level === 'ERROR'; }).length;
         var b = document.getElementById('logErrBadge');
         if (b) { b.textContent = String(errCnt); b.className = errCnt > 0 ? 'pill pill-red' : 'pill'; }
@@ -11397,7 +11802,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             });
           };
           req.onsuccess = function (ev) { dbInst = ev.target.result; resolve(dbInst); };
-          req.onerror = function (ev) { reject(ev.target.error || new Error('Lỗi mở IndexedDB')); };
+          req.onerror = function (ev) { var er = ev.target.error || new Error('Lỗi mở IndexedDB'); if (window.MF_ERROR_RECORDER_V170) window.MF_ERROR_RECORDER_V170.record('ERR', 'IDB', 'open', er, { db: activeDbName }); reject(er); };
         });
       }
 
@@ -11464,12 +11869,47 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           MOD_01_UTILS.log('INFO', 'GAS', 'action=' + body.action);
         }
 
+        var _tGasStart = Date.now();
+        var _gasSummary = {
+          action: String(body.action || ''),
+          cardUuid: body.cardUuid ? String(body.cardUuid).slice(0, 36) : undefined,
+          queueUuid: body.queueUuid ? String(body.queueUuid).slice(0, 36) : undefined,
+          keyword: body.keyword ? String(body.keyword).slice(0, 60) : undefined,
+          model: body.model ? String(body.model).slice(0, 40) : undefined,
+          imagesCount: Array.isArray(body.images) ? body.images.length : undefined
+        };
+
         var checkAuthResp = function (res) {
+          var elapsedMs = Date.now() - _tGasStart;
+          if (res && res.buildId && window.__mfAppStateRefV170) {
+            window.__mfAppStateRefV170._lastServerBuildFull = String(res.buildId);
+          }
           if (res && res.canonicalGasUrl && typeof window.__mfApplySyncedGasUrlV125 === 'function') {
             window.__mfApplySyncedGasUrlV125(res.canonicalGasUrl, Number(res.canonicalGasTs || 0), 'server', false);
           }
           if (res && res.authRequired && body.action !== 'authLogin' && body.action !== 'authStatus') {
             if (typeof window.__mfOpenLoginGate === 'function') window.__mfOpenLoginGate(false);
+          }
+          if (window.MF_ERROR_RECORDER_V170) {
+            if (res && res.ok === false) {
+              var errTxtG = String(res.error || res.message || 'Server returned ok=false');
+              window.MF_ERROR_RECORDER_V170.record(
+                'ERR',
+                'GAS',
+                String(body.action || 'unknown'),
+                errTxtG,
+                Object.assign({}, _gasSummary, { ms: elapsedMs, status: res.status || res.code || 0, serverBuild: res.buildId || '' })
+              );
+              if (errTxtG.indexOf('Đã xoay độc quyền') !== -1) {
+                if (window.__mfAppStateRefV170) window.__mfAppStateRefV170._detectedStaleGasV170 = true;
+                window.MF_ERROR_RECORDER_V170.record('ERR', 'SERVER_VER', 'Code.gs', 'Phat hien may chu Apps Script dang chay Code.gs BAN CU (co chuoi "Da xoay doc quyen") -> can dan Code.gs V17.0 vao dung du an khop link /exec & chon Phien ban moi khi Trien khai!', { action: body.action, serverBuild: (window.__mfAppStateRefV170 && window.__mfAppStateRefV170._lastServerBuildFull) || '' });
+              }
+            } else if (res && res.buildId) {
+              var mvSrv = String(res.buildId).match(/V(\d+(?:\.\d+)?)/i);
+              if (mvSrv && parseFloat(mvSrv[1]) < 16.2) {
+                window.MF_ERROR_RECORDER_V170.record('WARN', 'SERVER_VER', 'ping', 'May chu Apps Script dang chay ban cu: ' + String(res.buildId), { ms: elapsedMs });
+              }
+            }
           }
           return res;
         };
@@ -11477,8 +11917,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (isInsideGas()) {
           return new Promise(function (resolve, reject) {
             window.google.script.run
-              .withSuccessHandler(function (raw) { try { resolve(checkAuthResp(typeof raw === 'string' ? JSON.parse(raw) : raw)); } catch (e) { reject(e); } })
-              .withFailureHandler(function (err) { reject(new Error(err && err.message ? err.message : String(err))); })
+              .withSuccessHandler(function (raw) { try { resolve(checkAuthResp(typeof raw === 'string' ? JSON.parse(raw) : raw)); } catch (e) { if (window.MF_ERROR_RECORDER_V170) window.MF_ERROR_RECORDER_V170.record('ERR', 'GAS', String(body.action || ''), 'JSON parse error: ' + (e && e.message), _gasSummary); reject(e); } })
+              .withFailureHandler(function (err) {
+                var eMsg = err && err.message ? err.message : String(err);
+                if (window.MF_ERROR_RECORDER_V170) window.MF_ERROR_RECORDER_V170.record('ERR', 'GAS', String(body.action || ''), eMsg, Object.assign({}, _gasSummary, { ms: Date.now() - _tGasStart }));
+                reject(new Error(eMsg));
+              })
               .medflowApiCall(JSON.stringify(body));
           });
         }
@@ -11498,8 +11942,18 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           return r.json().then(checkAuthResp);
         }).catch(function (e) {
           if (tmr) clearTimeout(tmr);
-          if (e && e.name === 'AbortError') throw new Error('Quá thời gian phản hồi (' + Math.round(msLim / 1000) + 's) — Máy chủ đang bận, hãy thử bấm lại.');
-          throw e;
+          var isAbt = Boolean(e && e.name === 'AbortError');
+          var finalErr = isAbt ? new Error('Quá thời gian phản hồi (' + Math.round(msLim / 1000) + 's) — Máy chủ đang bận, hãy thử bấm lại.') : e;
+          if (window.MF_ERROR_RECORDER_V170) {
+            window.MF_ERROR_RECORDER_V170.record(
+              'ERR',
+              'FETCH',
+              String(body.action || 'unknown'),
+              (finalErr && finalErr.message) ? finalErr.message : String(finalErr),
+              Object.assign({}, _gasSummary, { ms: Date.now() - _tGasStart, timeoutMs: msLim, online: navigator.onLine !== false })
+            );
+          }
+          throw finalErr;
         });
       }
 
@@ -12294,6 +12748,24 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           st.duplicateLogs = (r[5] || []).sort(function (a, b) { return String(b.DetectedAt || '').localeCompare(String(a.DetectedAt || '')); });
           var dupB = document.getElementById('dupLogBadge');
           if (dupB) dupB.textContent = String(st.duplicateLogs.length);
+          window.__mfAppStateRefV170 = st;
+          window.__mfGetCurrentUserV170 = typeof getCurrentLoggedUser === 'function' ? getCurrentLoggedUser : null;
+          if (window.MF_ERROR_RECORDER_V170 && Array.isArray(st.videoQueue)) {
+            if (!window._v170SeenVidErrKeys) window._v170SeenVidErrKeys = {};
+            st.videoQueue.forEach(function (q) {
+              if (!q || q.IsDeleted) return;
+              var plA = MOD_01_UTILS.safeJson(q.PlaylistItemsJson, []);
+              if (Array.isArray(plA)) {
+                plA.forEach(function (it, idx) {
+                  if (!it || (it.status !== 'ERROR' && it.status !== 'MEMBERS_ONLY')) return;
+                  var sigV = q.QueueUUID + '::' + (it.id || idx) + '::' + String(it.note || '').slice(0, 60);
+                  if (window._v170SeenVidErrKeys[sigV]) return;
+                  window._v170SeenVidErrKeys[sigV] = true;
+                  window.MF_ERROR_RECORDER_V170.record(it.status === 'MEMBERS_ONLY' ? 'WARN' : 'ERR', 'VIDEO', '#' + (idx + 1) + ' ' + String(it.title || it.id || '').slice(0, 48), String(it.note || 'Lỗi tải video'), { playlist: String(q.PlaylistTitle || '').slice(0, 50), status: it.status });
+                });
+              }
+            });
+          }
           if (typeof reconcileBgTasksWithVaultV165 === 'function') reconcileBgTasksWithVaultV165();
           renderAll();
           if (typeof scheduleSearchPreIndexV107 === 'function') scheduleSearchPreIndexV107();
@@ -12929,8 +13401,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           chips.push('<button type="button" class="v148-gs-chip c-err" data-gs-jump="keys">🔑 ' + info.deadKeys + ' Key DIE</button>');
         }
         var srvVerNum169 = parseFloat(String(st._lastServerBuildShort || '').replace(/^V/i, '')) || 0;
-        if (srvVerNum169 > 0 && srvVerNum169 < 16.2) {
-          chips.unshift('<button type="button" class="v148-gs-chip c-err" data-gs-jump="old_gas_ver">⚠️ Code.gs cũ (' + MOD_01_UTILS.esc(st._lastServerBuildShort) + ')</button>');
+        var isServerOutdatedV170 = Boolean(st._detectedStaleGasV170 || (srvVerNum169 > 0 && srvVerNum169 < 17.0));
+        if (isServerOutdatedV170) {
+          chips.unshift('<button type="button" class="v148-gs-chip c-err" data-gs-jump="old_gas_ver">⚠️ Code.gs cũ (' + MOD_01_UTILS.esc(st._lastServerBuildShort || 'Cũ') + ' → Cần V17.0)</button>');
         }
         if (info.ghTokDays !== null && info.ghTokDays <= 14 && isCurrentUserVerifiedAdmin()) {
           chips.push(info.ghTokDays <= 0
@@ -12957,10 +13430,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               MOD_01_UTILS.modal.open(
                 '⚠️ Máy chủ Apps Script đang chạy bản cũ (' + MOD_01_UTILS.esc(st._lastServerBuildShort || 'V16.1') + ')',
                 '<div style="font-size:13.5px;line-height:1.6;">' +
-                  '<p>Giao diện web đã lên <strong>V16.9</strong>, nhưng đường link máy chủ Apps Script <code>...' + MOD_01_UTILS.esc(sufGas) + '</code> vẫn đang chạy <strong>Code.gs bản cũ</strong> nên Chat AI, Viết Bài và OCR vẫn bị lỗi 429 trên <code>gemini-3-flash-preview</code>.</p>' +
+                  '<p>Giao diện web đã lên <strong>V17.0 PRO</strong>, nhưng đường link máy chủ Apps Script <code>...' + MOD_01_UTILS.esc(sufGas) + '</code> vẫn đang chạy <strong>Code.gs bản cũ</strong> (<code>' + MOD_01_UTILS.esc(st._lastServerBuildFull || st._lastServerBuildShort || 'Cũ') + '</code>) nên Chat AI, Viết Bài và OCR vẫn dính lỗi 429 trên <code>gemini-3-flash-preview</code>.</p>' +
                   '<ol style="padding-left:18px;margin:8px 0;">' +
-                    '<li>Mở đúng dự án Apps Script có link triển khai khớp đuôi <code>...' + MOD_01_UTILS.esc(sufGas) + '</code>.</li>' +
-                    '<li>Dán đè toàn bộ tệp <code>2_COPY_VAO_APPS_SCRIPT/Code.gs</code> bản <strong>V16.9</strong> rồi bấm <strong>Lưu (Ctrl+S)</strong>.</li>' +
+                    '<li>Mở đúng dự án Apps Script (Gmail <code>dotranganh001@gmail.com</code>) có link triển khai khớp đuôi <code>...' + MOD_01_UTILS.esc(sufGas) + '</code>.</li>' +
+                    '<li>Dán đè toàn bộ tệp <code>2_COPY_VAO_APPS_SCRIPT/Code.gs</code> bản <strong>V17.0 PRO</strong> rồi bấm <strong>Lưu (Ctrl+S)</strong>.</li>' +
                     '<li>Bấm <strong>Triển khai → Quản lý các bản triển khai → biểu tượng cây bút chì (Chỉnh sửa)</strong> → tại ô <strong>Phiên bản</strong> bắt buộc chọn <strong>Phiên bản mới</strong> → bấm <strong>Triển khai</strong>.</li>' +
                   '</ol>' +
                 '</div>'
@@ -22234,96 +22707,127 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
       function buildHiddenUserGuideHtmlV963() {
         return (
-          /* ===================== PHẦN 1 (CHUẨN HÓA V14.1 PRO): HƯỚNG DẪN SỬ DỤNG CHO BÁC SĨ ===================== */
-          '<div class="v964-senior-banner">' +
+          '<div class="v963-guide-hero">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
-              '<strong style="font-size:16px;color:#065f46;">HƯỚNG DẪN SỬ DỤNG MEDFLOW STUDIO (CHUẨN HÓA V14.1 PRO)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V14.1 PRO</span>' +
+              '<strong style="font-size:16px;color:#065f46;">HƯỚNG DẪN SỬ DỤNG MEDFLOW STUDIO A–Z (BẢN MỚI NHẤT V17.0 PRO)</strong>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V17.0 PRO</span>' +
             '</div>' +
-            '<div style="font-size:13px;">Tài liệu này tóm lược đúng toàn bộ giao diện &amp; tính năng mới nhất (từ Giai đoạn 1 đến V14.1 PRO) để bác sĩ dùng thành thạo trên cả điện thoại và máy tính.</div>' +
+            '<div style="font-size:13px;">Cẩm nang đầy đủ từng thanh công cụ, từng tab, từng nút chức năng và ví dụ minh họa thực tế trên cả <strong>Điện thoại</strong> lẫn <strong>Máy tính (PC)</strong> — dành cho bác sĩ dùng ngay không cần biết kỹ thuật.</div>' +
             '<div class="v964-senior-tips">' +
-              '<div class="v964-senior-tip-card"><strong>1. Chỉnh cỡ chữ &amp; Nền tối?</strong><br>Trên điện thoại chạm <strong>Tên tài khoản</strong> ở thanh đỉnh → chọn chữ <strong>Chuẩn / To / Lớn</strong> hoặc bật <strong>Nền tối</strong> trực đêm.</div>' +
-              '<div class="v964-senior-tip-card"><strong>2. Tìm bệnh siêu tốc?</strong><br>Gõ thẳng <strong>từ viết tắt y khoa</strong> (SXH, THA, NKQ, NMCT, TBMMN...), chạm chip lịch sử 8 từ khóa gần nhất, hoặc bấm <strong>Dán</strong> / Micro <strong>🎙️</strong>.</div>' +
-              '<div class="v964-senior-tip-card"><strong>3. Đi buồng gấp trong 10 giây?</strong><br>Trong bài đọc bấm <strong>3 Khối</strong> để chỉ xem Chẩn đoán (K5), Phác đồ Liều (K6) và Cờ đỏ (K7); bấm <strong>Copy K6</strong> / <strong>Copy K8</strong> dán nhanh vào ghi chú.</div>' +
+              '<div class="v964-senior-tip-card"><strong>1. Gặp lỗi hoặc bài bị kẹt?</strong><br>Bấm <strong>⚡ FIX ALL</strong> 1 chạm trên thanh đỉnh (hoặc trong Tab Video) để tự động nối lại tải Video, chạy AI 11 Khối song song 5 luồng và tự OCR bù các mẻ PDF đang đỏ.</div>' +
+              '<div class="v964-senior-tip-card"><strong>2. Gửi lỗi cho AI sửa cực chuẩn?</strong><br>Vào <strong>Cài đặt → thanh 🔴 RECORD</strong> (luôn tự ghi ngầm) → bấm <strong>📋 Copy Log AI</strong> dán thẳng vào khung chat AI — không cần mô tả lại.</div>' +
+              '<div class="v964-senior-tip-card"><strong>3. Đi buồng gấp trong 10 giây?</strong><br>Gõ viết tắt (<code>SXH</code>, <code>THA</code>, <code>NKQ</code>, <code>NMCT</code>...) trên Home → mở bài bấm <strong>3 Khối</strong> (K5–K6–K7) hoặc <strong>Copy K6 / K8</strong> dán ngay vào hồ sơ.</div>' +
             '</div>' +
           '</div>' +
 
-          '<div style="margin-bottom:10px;"><input type="search" id="v963GuideSearchInp" class="input" style="font-size:14px;padding:9px 12px;" placeholder="Tìm nhanh trong hướng dẫn (VD: đa drive, podcast, ocr, 4 đèn, mới nhất, video)..."></div>' +
+          '<div style="margin-bottom:10px;"><input type="search" id="v963GuideSearchInp" class="input" style="font-size:14px;padding:9px 12px;" placeholder="🔍 Tìm nhanh trong Cẩm nang V17.0 (VD: record, fix all, video 3 tab, audio tự xóa, 1080p, ocr, đa drive, podcast, lịch sử)..."></div>' +
 
-          /* --- MỤC 1: THANH TRÊN CÙNG & ĐỒNG BỘ TỰ ĐỘNG --- */
+          /* --- MỤC 1: THANH CÔNG CỤ ĐỈNH, MÀN HÌNH HOME & FIX ALL --- */
           '<details class="v963-guide-sec" open>' +
-            '<summary><span>1. THANH ĐIỀU KHIỂN TRÊN CÙNG, ĐỒNG BỘ TỰ ĐỘNG &amp; CÀI ĐẶT 4 KHỐI</span><span class="pill pill-blue">V13.7 – V14.0</span></summary>' +
+            '<summary><span>1. THANH CÔNG CỤ ĐỈNH, THANH TRẠNG THÁI LIVE, FIX ALL &amp; MÀN HÌNH HOME</span><span class="pill pill-blue">V17.0 PRO</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Vị trí / Nút</th><th style="width:28%;">Chức năng</th><th style="width:50%;">Cách dùng thực tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>Đồng bộ tự động &amp; Kéo xuống làm mới</strong></td><td>Tự cập nhật phiên bản máy chủ (Code.gs) &amp; dữ liệu mới nhất.</td><td>Mỗi khi đăng nhập, mở lại ứng dụng (hoặc quay lại tab sau hơn 5 phút), app tự đồng bộ ngầm. Trên điện thoại có thể <strong>kéo màn hình xuống</strong> (Home, Tủ Hồ Sơ, Tab Video) hoặc bấm nút <strong>Cập nhật</strong> ở thanh đỉnh.</td></tr>' +
-                '<tr><td><strong>Tên Tài Khoản (Thanh đỉnh)</strong></td><td>Đổi tài khoản nhanh &amp; chỉnh giao diện hiển thị.</td><td>Chạm vào tên tài khoản để chuyển nhanh giữa các Acc trên máy, đổi cỡ chữ <strong>Chuẩn / To / Lớn</strong>, bật/tắt <strong>Nền tối</strong> hoặc vào Cài đặt.</td></tr>' +
-                '<tr><td><strong>Cài đặt (4 khối tinh gọn)</strong></td><td>Quản lý Lưu trữ Đa Drive, Hỗ trợ, Phản hồi &amp; Đổi mật khẩu.</td><td>Không còn nút trùng lặp. Có sẵn <strong>Kiểm tra hệ thống (4 đèn)</strong>, <strong>Hướng dẫn 60s</strong>, <strong>Sao lưu JSON</strong> (cũng tự chạy ngầm 1 lần/ngày) và <strong>Xuất gọn</strong> mang sang máy mới trong 2 giây.</td></tr>' +
-                '<tr><td><strong>Hàng đợi ngoại tuyến</strong></td><td>Chống mất ghi chú, ghim bài, tag khi rớt sóng 4G/Wi-Fi.</td><td>Khi mất mạng, thay đổi được giữ tạm và báo ngay trên màn hình Home kèm nút <strong>Đẩy ngay</strong>; có mạng lại hệ thống tự đẩy bù lên Google Sheets.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Thanh / Nút</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
+                '<tr><td><strong>Thanh đỉnh Điện thoại &amp; PC</strong></td><td>Hiển thị phiên bản <code>V17.0</code>, tên tài khoản, nút <strong>Cập nhật</strong>, trạng thái dàn Key (<code>18K ✓</code>) &amp; <strong>Cài đặt</strong>.</td><td>Chạm <strong>Tên Tài Khoản</strong> để đổi Acc, chỉnh cỡ chữ <strong>Chuẩn / To / Lớn</strong> hoặc bật <strong>Nền tối</strong> trực đêm. Trên PC có thêm 3 nút sáng/tối/BS Lớn Tuổi, ô Tìm nhanh (<code>Ctrl+K</code>), <strong>Bản Đồ Kho</strong>, <strong>Drive</strong> và <strong>Hệ Thống</strong> (tách biệt hoàn toàn, không chồng thanh).</td></tr>' +
+                '<tr><td><strong>Thanh trạng thái Live + ⚡ FIX ALL</strong></td><td>Thanh xanh đậm 1 dòng báo ngay mọi việc đang chạy hoặc bị lỗi toàn app.</td><td>Hiện chip <code>⬇️ Tải 65%</code>, <code>⚙️ AI 24%</code>, <code>📥 1 list chờ tải</code>, <code>🤖 3 chờ AI</code>, <code>📄 1 OCR dở</code>, hoặc cảnh báo đỏ <code>⚠️ Code.gs cũ</code>. <strong>Ví dụ:</strong> Sáng mở app thấy <em>"2 list chờ tải + 1 OCR dở"</em> → bấm <strong>⚡ FIX ALL</strong> 1 lần duy nhất: ứng dụng tự nhảy sang Tab Video bật Cloud kéo Video + chạy AI 11 Khối 5 luồng + tự reset &amp; chạy ngầm các mẻ OCR đỏ.</td></tr>' +
+                '<tr><td><strong>Màn hình Home gọn sạch</strong></td><td>Tìm bệnh tức thì, Hồ sơ ca đang khám, <strong>Full Cloud ▸</strong>, Gần đây/Ghim &amp; 6 nút tác chiến.</td><td>Mảng Tag Cloud dài đã được ẩn gọn thành đúng 1 thanh mỏng <strong>🏷️ Tag Cloud (N tag) → Full Cloud ▸</strong> giúp Home thoáng sạch. Nhập <strong>Tuổi / Cân nặng (kg) / eGFR</strong> 1 lần trên thanh Hồ sơ ca khám để mọi máy tính liều tự nhân sẵn.</td></tr>' +
+                '<tr><td><strong>Kéo làm mới &amp; Hàng đợi ngoại tuyến</strong></td><td>Đồng bộ dữ liệu 1 chạm và bảo vệ dữ liệu khi rớt 4G/Wi-Fi.</td><td>Kéo nhẹ từ đỉnh màn hình xuống (Pull-to-Refresh) hoặc bấm <strong>Cập nhật</strong>. Khi mất mạng ở phòng trực hầm, mọi ghi chú/ghim bài/tag vẫn được giữ an toàn và tự đẩy bù khi có sóng lại.</td></tr>' +
+              '</tbody></table></div>' +
+              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế buổi sáng:</strong> Mở MedFlow trên điện thoại → thấy chip <code>📥 1 list chờ tải</code> và <code>🤖 4 chờ AI</code> → chạm <strong>⚡ FIX ALL</strong> 1 phát rồi cất máy hoặc đọc bài ở Kho Phác Đồ, toàn bộ Video &amp; AI tự chạy song song hoàn toàn.</div>' +
+            '</div>' +
+          '</details>' +
+
+          /* --- MỤC 2: XƯỞNG NẠP VIDEO 3 TAB & 2 CHẾ ĐỘ AUDIO / 1080P --- */
+          '<details class="v963-guide-sec">' +
+            '<summary><span>2. XƯỞNG NẠP VIDEO: 2 CHẾ ĐỘ (AUDIO TỰ XÓA / MP4 1080P) &amp; 3 TAB ĐANG TẢI / CHỜ / ĐÃ XONG</span><span class="pill pill-green">Cloud 0đ • Warm Standby</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Chế độ / Tab</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
+                '<tr><td><strong>Option 1 (Mặc định): 🎧 Chỉ Audio → AI 11 Khối</strong></td><td>Không tải Video MP4 • Bóc băng tạo phác đồ 11 Khối xong <strong>tự xóa sạch Audio</strong> (0 MB rác Drive).</td><td>Tự động tích sẵn mỗi lần mở Tab Video. Phù hợp nạp các Playlist bài giảng dài 15–50 video để lấy trọn kiến thức 11 Khối vào Kho mà không tốn dung lượng Google Drive.</td></tr>' +
+                '<tr><td><strong>Option 2: 🎬 Tải Video MP4 + AI 11 Khối</strong></td><td>Tải luôn Video MP4 lưu vào Drive + viết đủ 11 Khối AI.</td><td>Khóa trần tự động <strong>Max 1080p</strong>: video gốc 2K/4K tự hạ xuống 1080p cho gọn nhẹ, video gốc 720p tải đúng 720p. Tự lưu vào nhánh <code>01_YOUTUBE</code> trên Kho Đa Drive.</td></tr>' +
+                '<tr><td><strong>Tab 1: 📡 Đang tải</strong></td><td>Hiển thị Playlist #1 đang kéo với đầy đủ danh sách video bên trong.</td><td>Mở sẵn toàn bộ tên video không cắt cụt. Video đang kéo hiển thị khung xanh dương lớn gồm: <strong>số video tải song song (2 luồng)</strong>, <strong>thanh progress bar dày</strong>, <strong>%</strong>, <strong>MB đã tải / tổng MB</strong>, <strong>tốc độ</strong> và <strong>ETA</strong>. Video lỗi ghim khung đỏ trên cùng kèm nút <strong>🔄 Thử lại</strong> riêng từng video.</td></tr>' +
+                '<tr><td><strong>Tab 2: 📥 Đang chờ</strong></td><td>Chứa các Playlist #2, #3... đang xếp hàng nối tiếp.</td><td>Dán thêm Playlist #2 khi Playlist #1 đang chạy → Playlist #2 nằm gọn tại đây. Tải xong hoàn chỉnh Playlist #1, Cloud Worker lập tức nhảy sang kéo Playlist #2 trong cùng phiên (0 giây đợi khởi động lại) trong khi AI 11 Khối chạy song song cho Playlist #1. Bấm <strong>⬆️ Ưu tiên tải trước</strong> nếu muốn đổi thứ tự.</td></tr>' +
+                '<tr><td><strong>Tab 3: ✅ Đã xong (NEW)</strong></td><td>Ẩn sạch các Playlist đã hoàn tất khỏi 2 tab làm việc chính.</td><td>Một Playlist chỉ tự chuyển vào đây khi <strong>cả Tải Video lẫn AI 11 Khối đều xong 100%</strong>. Xếp chuẩn <strong>Mới nhất → Cũ nhất</strong> kèm ngày giờ hoàn tất và nhãn <strong>NEW</strong> nổi bật.</td></tr>' +
+                '<tr><td><strong>Chạy xuyên đêm 0đ (Turbo Cache + Warm Standby)</strong></td><td>Tự khởi động khi bấm <strong>Tải ngay</strong> (không còn nút Đánh thức thủ công).</td><td>Nhờ bộ nhớ đệm GitHub Actions (Turbo Cache), lượt đầu mở máy mất ~10–15 giây; sau khi xong, máy giữ nóng <strong>Warm Standby 3 phút</strong> nên dán thêm Playlist mới sẽ tải liền sau ~3 giây. Có thể dán 5 Playlist rồi <strong>tắt điện thoại/PC đi ngủ</strong>, sáng dậy nhận đủ bài trong Kho.</td></tr>' +
+              '</tbody></table></div>' +
+              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Dán link Playlist <em>"Định hướng Nhi Y6 (16 bài)"</em> → giữ nguyên mặc định <strong>🎧 Chỉ Audio → AI 11 Khối</strong> → bấm <strong>Tải ngay</strong>. Dán tiếp Playlist thứ 2 → nó tự vào tab <strong>📥 Đang chờ</strong>. Nếu bài #08 bị lỗi mạng, bấm đúng nút <strong>🔄 Thử lại</strong> trên bài #08 mà không cần tải lại 15 bài kia.</div>' +
+            '</div>' +
+          '</details>' +
+
+          /* --- MỤC 3: XƯỞNG NẠP TÀI LIỆU, OCR BẤT TỬ, VIẾT CHỦ ĐỀ & BẢNG LỊCH SỬ --- */
+          '<details class="v963-guide-sec">' +
+            '<summary><span>3. XƯỞNG NẠP TÀI LIỆU: OCR PDF/ẢNH BẤT TỬ, VIẾT CHỦ ĐỀ &amp; BẢNG LỊCH SỬ</span><span class="pill pill-purple">Mở đủ mẻ • Chống tắt MH • Sắp xếp</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Tính năng / Nút</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
+                '<tr><td><strong>📂 Chọn File &amp; 📷 Chụp Sách</strong></td><td>Nạp PDF (tới 250MB / 1.000+ trang), Word (.docx), Text và Ảnh chụp điện thoại.</td><td>Ảnh chụp điện thoại được nhận diện theo mọi định dạng, nén chuẩn 1600px chống tràn RAM và <strong>khóa lưu ngay vào bộ nhớ máy (IndexedDB) trước khi nối Drive</strong> nên không bao giờ bị mất tác vụ khi đổi tab hay F5.</td></tr>' +
+                '<tr><td><strong>Lưới mẻ luôn mở (M1..M46+) &amp; OCR Bất Tử</strong></td><td>Cắt mẻ 15 trang/lần, lưu 2 lớp (Máy + Drive) và tự tách 2→1 ảnh khi nghẽn.</td><td>Toàn bộ lưới mẻ <strong>luôn mở sẵn mặc định</strong> để theo dõi từng mẻ xanh/đỏ (chỉ thu gọn khi bạn chủ động bấm <strong>▾ Ẩn X mẻ</strong>). Chạm bất kỳ chip <code>✅ M3</code> hoặc <code>🔴 M12</code> nào để xem/copy văn bản OCR gốc hoặc bấm <strong>🔄 OCR lại riêng mẻ này</strong>.</td></tr>' +
+                '<tr><td><strong>Chống lỗi tắt màn hình (Foreground Shield) &amp; Chống tụt 100%</strong></td><td>Không đánh đỏ mẻ khi khóa màn hình và không báo 100% ảo trước khi lưu xong Kho.</td><td>Chuyển tab bên trong MedFlow vẫn OCR bình thường. Khi khóa màn hình hoặc chuyển sang Zalo/FB, hệ thống tự <strong>tạm hoãn an toàn</strong> và chạy tiếp ngay khi mở lại MedFlow. Thanh tiến độ giữ ở <strong>96%</strong> cho đến khi lưu xong thật vào Kho &amp; Drive mới bật <strong>100%</strong>; tự đối chiếu với Kho khi mở lại app nên không bao giờ tụt phần trăm.</td></tr>' +
+                '<tr><td><strong>✍️ Viết Chủ Đề (0 file)</strong></td><td>AI biên soạn trọn bộ Phác đồ 11 Khối EBM trong ~15–25 giây.</td><td>Bấm tab <strong>Viết Chủ Đề</strong> → gõ tên bệnh (VD: <em>"Người già đau xương khớp"</em> hoặc <em>"Xử trí Sốc sốt xuất huyết Dengue"</em>) → chọn Chuyên khoa → bấm <strong>Viết bài</strong>. Tự quét song song 18 Key ưu tiên <code>gemini-2.5-flash</code> / <code>2.5-flash-lite</code> / <code>gemma-3-27b-it</code>.</td></tr>' +
+                '<tr><td><strong>📋 Bảng Lịch Sử (Thẻ gọn + 3 kiểu sắp xếp)</strong></td><td>Tra lại toàn bộ bài đã tạo ở Xưởng Nạp &amp; NotebookLM PC.</td><td>Trên điện thoại tự đổi sang dạng <strong>Thẻ (Card)</strong> rộng thoáng hết bị bẻ dọc chữ. Bấm 3 nút sắp xếp 1 chạm: <strong>🕒 Gần nhất → Cũ nhất</strong>, <strong>📅 Cũ → Gần nhất</strong>, hoặc <strong>🔤 A → Z</strong>.</td></tr>' +
+              '</tbody></table></div>' +
+              '<div class="v963-guide-ex">💡 <strong>Ví dụ chạy sách 600 trang:</strong> Chọn file PDF sách <em>EEG Primer (46 mẻ)</em> → bấm <strong>Tạo bài</strong>. Màn hình tự giữ sáng; nếu bận bấm <strong>Tạm dừng</strong> an toàn giữa 2 mẻ (hoặc tắt màn hình). Lần sau mở lại bấm <strong>Làm tiếp</strong> hoặc <strong>⚡ FIX ALL</strong>, hệ thống bỏ qua 100% mẻ xanh đã lưu trên Drive và chạy tiếp đúng mẻ còn thiếu.</div>' +
+            '</div>' +
+          '</details>' +
+
+          /* --- MỤC 4: KHO PHÁC ĐỒ, TAG CLOUD KHÔNG LẶP & ĐỌC NHANH GIƯỜNG BỆNH --- */
+          '<details class="v963-guide-sec">' +
+            '<summary><span>4. KHO PHÁC ĐỒ, TỦ HỒ SƠ, TAG CLOUD KHÔNG LẶP &amp; AI GOM PHẢN BIỆN</span><span class="pill pill-blue">18 Khoa • 5 Nguồn • 3 Khối</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Chế độ / Nút</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
+                '<tr><td><strong>Chuyên khoa &amp; Mới nhất (5 nguồn)</strong></td><td>Duyệt kho theo 18 Chuyên khoa hoặc lọc riêng từng loại nguồn từ mới → cũ.</td><td>Mặc định mở theo <strong>Chuyên khoa</strong>. Bấm <strong>Mới nhất</strong> để chọn riêng 1 trong 5 nguồn (<em>PDF/OCR &amp; Word</em>, <em>YouTube</em>, <em>TikTok</em>, <em>Facebook</em>, <em>Viết Chủ Đề &amp; Sổ Tay</em>). Bài mới trong 7 ngày chưa mở có <strong>chấm xanh</strong> ở đầu tên.</td></tr>' +
+                '<tr><td><strong>Tìm viết tắt y khoa &amp; Bản Đồ Kho</strong></td><td>Hiểu 30+ từ viết tắt VN (<code>SXH</code>, <code>THA</code>, <code>DTD</code>, <code>NKQ</code>, <code>NMCT</code>, <code>TBMMN</code>...) &amp; xem tổng quan 3 tầng.</td><td>Gõ trực tiếp viết tắt hoặc bấm Micro <strong>🎙️</strong> để tìm bằng giọng nói; bấm <strong>🗺️ Bản Đồ Kho</strong> xem tỷ trọng từng nguồn &amp; nhảy thẳng tới từng kênh/bài.</td></tr>' +
+                '<tr><td><strong>Trình đọc 11–12 Khối &amp; 3 Khối sống còn</strong></td><td>Đọc phẳng tràn viền, đối chiếu <code>[Tr.XX]</code> và sao chép nhanh liều thuốc.</td><td>Trong bài đọc: bấm <strong>3 Khối</strong> để chỉ giữ K5 (Chẩn đoán) – K6 (Phác đồ &amp; Liều) – K7 (CCĐ &amp; Cờ đỏ); nhập cân nặng BN ở Khối 6 để tự nhân liều <code>mg/kg</code>; bấm <strong>Copy K6</strong> / <strong>Copy K8</strong>; bấm thẳng vào thẻ <code>[Tr.12]</code> để mở ảnh trang sách gốc kiểm chứng; dùng <strong>← Bài trước / Bài sau →</strong> để đọc liên mạch.</td></tr>' +
+                '<tr><td><strong>🏷️ Full Tag Cloud (Không lặp Tag Tự Tạo)</strong></td><td>Ghim riêng Tag Tự Tạo trên đỉnh và lọc sạch khỏi Tag AI bên dưới.</td><td>Bấm <strong>Full Cloud ▸</strong> trên Home hoặc nút <strong>Tag</strong> trong Kho: nhóm <strong>⭐ Tag Tự Thêm Của Bác Sĩ</strong> chỉ hiện <strong>đúng 1 lần duy nhất ở đỉnh</strong>, tách bạch hoàn toàn với 2 tab <strong>🇻🇳 Tag AI Tiếng Việt</strong> và <strong>🇬🇧 Tag AI Tiếng Anh</strong> bên dưới.</td></tr>' +
+                '<tr><td><strong>☑️ Chọn Nhiều → 🧠 AI Gom &amp; 📘 Sổ Tay</strong></td><td>Gộp 2–10 bài cùng chủ đề thành 1 bản đối chiếu phản biện 11 Khối hoặc Sổ Tay HTML.</td><td>Tick chọn nhiều bài trong Tag Cloud / Tìm kiếm Toàn MH → bấm <strong>🧠 AI Gom</strong> (ra bảng So sánh Giống/Khác + trích <code>[Nguồn #N]</code> bấm nhảy ngược được) hoặc <strong>📘 Sổ Tay</strong> để tải file HTML đọc ngoại tuyến.</td></tr>' +
+              '</tbody></table></div>' +
+              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Cần đối chiếu phác đồ <em>Viêm phổi trẻ em</em> giữa bài giảng YouTube và sách PDF → gõ <code>viem phoi</code> trong Toàn MH → bấm <strong>☑️ Chọn</strong> tick 3 bài → bấm <strong>🧠 AI Gom</strong> để AI tổng hợp bảng so sánh liều Amoxicillin &amp; cờ đỏ chuyển tuyến.</div>' +
+            '</div>' +
+          '</details>' +
+
+          /* --- MỤC 5: PODCAST Y KHOA TIẾNG VIỆT HD --- */
+          '<details class="v963-guide-sec">' +
+            '<summary><span>5. PODCAST Y KHOA TIẾNG VIỆT HD (GIAO DIỆN SIÊU TINH GỌN)</span><span class="pill pill-purple">1.0x–2.5x • Hẹn tắt • Tải MP3</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Cụm điều khiển</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
+                '<tr><td><strong>Thanh phát ghim đỉnh 3 dòng</strong></td><td>Gọn tối đa để danh sách bài bên dưới rộng thoáng gấp 3 lần.</td><td>Gồm tên bài đang phát, cụm 5 nút <code>⏮ | ▶ Phát | ⏸ | ⏹ | ⏭</code> và 4 nút ngăn kéo 1 chạm: <strong>Tốc độ</strong>, <strong>Hẹn tắt</strong>, <strong>Tải MP3</strong>, <strong>Tùy chọn</strong>. Phụ đề tự hiện khi đang phát.</td></tr>' +
+                '<tr><td><strong>Tốc độ 7 mức &amp; Hẹn giờ tắt</strong></td><td>Nghe nhanh 1.0x → 2.5x và tự tắt khi ngủ.</td><td>Chạm <strong>Tốc độ</strong> chọn <code>1.5x</code> / <code>2.0x</code> khi lái xe; chạm <strong>Hẹn tắt</strong> chọn <code>15p</code>, <code>30p</code> hoặc <code>Hết bài hiện tại</code> khi nghe trước lúc ngủ.</td></tr>' +
+                '<tr><td><strong>Nghe tiếp đúng câu &amp; Tải MP3</strong></td><td>Tự nhớ vị trí nghe dở và tải âm thanh ngoại tuyến.</td><td>Lần sau mở Podcast sẽ hiện thanh xanh <strong>Nghe tiếp (Câu X) → Tiếp tục</strong>. Chạm <strong>Tải MP3</strong> để đặt tên file âm thanh lưu về máy (hỗ trợ điều khiển từ màn hình khóa).</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
-          /* --- MỤC 2: KHO PHÁC ĐỒ & ĐỌC NHANH GIƯỜNG BỆNH --- */
+          /* --- MỤC 6: TRỢ LÝ AI SUPER BRAIN, CÔNG CỤ TRỰC, SIÊU ÂM PRO & LUYỆN THI --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>2. KHO PHÁC ĐỒ, TỦ HỒ SƠ &amp; ĐỌC NHANH GIƯỜNG BỆNH</span><span class="pill pill-purple">Chuyên khoa • Mới nhất 5 nguồn • 3 Khối</span></summary>' +
+            '<summary><span>6. TRỢ LÝ AI SUPER BRAIN, CÔNG CỤ TRỰC OFFLINE, SIÊU ÂM PRO &amp; LUYỆN THI</span><span class="pill pill-amber">Offline &lt;50ms • 20 Phiếu Zalo</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Chế độ / Nút</th><th style="width:28%;">Chức năng</th><th style="width:50%;">Cách dùng thực tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>Chuyên khoa (Mặc định)</strong></td><td>Duyệt toàn kho theo 18 Chuyên khoa &amp; Phân khoa.</td><td>Luôn là chế độ mở mặc định của Tủ Hồ Sơ. Chạm Chuyên khoa để mở danh sách bài (tự cuộn nạp thêm từng 25 bài nhẹ RAM).</td></tr>' +
-                '<tr><td><strong>Mới nhất (5 loại nguồn cố định)</strong></td><td>Xem bài mới nhất đến cũ nhất tách riêng từng loại nguồn.</td><td>Bấm <strong>Mới nhất</strong> cạnh Chuyên khoa → chọn riêng 1 trong 5 nguồn (<em>Tài liệu PDF/OCR &amp; Word</em>, <em>Video YouTube</em>, <em>Video TikTok</em>, <em>Facebook &amp; FB Saved</em>, <em>Viết Chủ Đề &amp; Sổ Tay AI</em>) để xem đủ bài của nguồn đó theo ngày giờ mới nhất.</td></tr>' +
-                '<tr><td><strong>Chấm xanh bài mới &amp; Tìm viết tắt</strong></td><td>Nhận biết bài mới về &amp; tìm nhanh bằng từ viết tắt VN.</td><td>Bài mới tạo trong 7 ngày chưa mở xem có <strong>chấm xanh nhỏ</strong> ở đầu tên (tự tắt khi mở). Ô tìm kiếm hiểu hơn 30 viết tắt (SXH, THA, DTD, DTN, NKQ, NKH, NMCT, SPV, TBMMN...) và nhớ 8 từ khóa tìm gần nhất.</td></tr>' +
-                '<tr><td><strong>3 Khối • Copy K6/K8 • Bài trước/sau</strong></td><td>Tra cứu nhanh 10 giây và đọc liên mạch nhiều bài.</td><td>Trong bài đọc: bấm <strong>3 Khối</strong> để ẩn phần dài, chỉ giữ K5–K6–K7; bấm <strong>Copy K6 Liều</strong> hoặc <strong>Copy K8 Checklist</strong> để dán nhanh; dùng <strong>← Bài trước / Bài sau →</strong> để chuyển bài liền kề; ứng dụng tự nhớ vị trí đang cuộn dở.</td></tr>' +
-                '<tr><td><strong>Tag Cloud • AI Gom • Post FB</strong></td><td>Gộp nhiều bài thành Sổ tay / Đối chiếu &amp; viết bài chia sẻ.</td><td>Chọn nhiều bài trong <strong>Toàn MH</strong> hoặc <strong>Tag</strong> để tạo Sổ tay HTML, AI Gom phản biện 11 Khối, hoặc mở <strong>Công cụ → Xuất bản Post FB</strong>.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Phân khu</th><th style="width:27%;">Tính năng chính</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
+                '<tr><td><strong>🧠 Trợ Lý AI (Tab AI)</strong></td><td>Hỏi đáp bám sát chính kho phác đồ Super Brain + bổ sung Internet khi thiếu + Hội chẩn 2 AI.</td><td>Gõ câu hỏi (VD: <em>"Bé 5 tuổi 18kg bị béo phì cấp độ 1 xử trí thế nào?"</em>) hoặc bấm chip nhanh <strong>Tính liều Nhi / CĐPB nhanh / Bẫy &amp; CCĐ / Tư vấn 60s / Đố trực đêm</strong>. Bấm <strong>Drive</strong> lưu trọn phiên hỏi đáp.</td></tr>' +
+                '<tr><td><strong>⚡ Công Cụ Trực (Tab Trực — 100% Offline)</strong></td><td>Tính liều thực tế (mL si-rô/gói/viên/ống), Cấp cứu Broselow 10s, ABG Winter, Bơm tiêm điện, Tương kỵ IV, Sổ trực 24h &amp; 20 Phiếu Zalo.</td><td>Chạy tức thì không cần Internet. Trong <strong>Sổ trực 24h</strong>: thêm giường bệnh ẩn danh, bật hẹn giờ 30p/1h có chuông và bấm <strong>Xuất SBAR</strong> gửi bàn giao tua trực.</td></tr>' +
+                '<tr><td><strong>🩻 Siêu Âm Pro (5-in-1)</strong></td><td>Phân độ TI-RADS, BI-RADS, O-RADS, LI-RADS, Doppler, Sản khoa, Z-Score Tim Nhi &amp; Tạng.</td><td>Mở ngay từ nút <strong>Siêu Âm Pro</strong> trên Home, chọn thông số để tính điểm &amp; sao chép câu kết luận mẫu.</td></tr>' +
+                '<tr><td><strong>🎓 Luyện Thi FSRS &amp; Brand Studio</strong></td><td>Flashcard 1 tay 3 mức (Quên/Khó/Nhớ), Đề thi OSCE AI, Xuất Anki <code>.TSV</code> &amp; 50 khuôn bài Facebook/LinkedIn.</td><td>Vào <strong>Mở rộng</strong> luyện 3 phút mỗi ngày hoặc mở <strong>Công cụ bài viết → Xuất bản Post FB</strong> để tạo bài chia sẻ kiến thức chống sến.</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
-          /* --- MỤC 3: XƯỞNG NẠP TRÀN VIỀN (TÀI LIỆU, VIDEO, FACEBOOK) --- */
+          /* --- MỤC 7: CÀI ĐẶT, HỘP ĐEN RECORD GHI LỖI TỰ ĐỘNG & KHO ĐA DRIVE --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>3. XƯỞNG NẠP TRÀN VIỀN (PDF/OCR CHỤP SÁCH, VIẾT CHỦ ĐỀ, VIDEO &amp; FB)</span><span class="pill pill-green">Wake Lock • Tạm dừng • Dọn xong</span></summary>' +
+            '<summary><span>7. CÀI ĐẶT, HỘP ĐEN 🔴 RECORD GHI LỖI TỰ ĐỘNG, 4 ĐÈN &amp; KHO ĐA DRIVE</span><span class="pill pill-red">Mới V17.0 • Mọi tài khoản</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Phân khu</th><th style="width:28%;">Tính năng nổi bật</th><th style="width:50%;">Cách dùng thực tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>Nạp File / Ảnh &amp; Chụp Sách</strong></td><td>OCR tuần tự 1 PDF nặng, giữ sáng màn hình &amp; lưu 2 lớp.</td><td>Chọn PDF/Word/Ảnh hoặc bấm <strong>Chụp ảnh</strong> (tự nén 1600px nhẹ RAM). Màn hình điện thoại tự giữ sáng (Wake Lock), hiện ước tính thời gian còn lại (ETA), có nút <strong>Tạm dừng</strong> an toàn giữa 2 mẻ và <strong>Thử lại mẻ lỗi</strong> 1 chạm. Có cảnh báo chống nạp trùng PDF đã xử lý và tự dọn checkpoint đã xong quá 7 ngày.</td></tr>' +
-                '<tr><td><strong>Viết Chủ Đề (0 file)</strong></td><td>Biên soạn 11 Khối Y khoa tốc độ cao (~15 giây).</td><td>Chuyển sang tab <strong>Viết Chủ Đề</strong>, gõ tên bệnh/chủ đề rồi bấm <strong>Viết bài</strong> — hệ thống chạy thẳng luồng Flash tốc độ cao và tự lưu vào Kho + Drive.</td></tr>' +
-                '<tr><td><strong>Tab Video (YouTube / TikTok)</strong></td><td>Giao diện phẳng tràn viền, Dán link &amp; Resume thông minh.</td><td>Bấm <strong>Dán link</strong> → <strong>Tải ngay</strong>. Theo dõi 3 khu rõ ràng: <em>Đang làm</em> (%, MB, tốc độ, ETA), <em>Chưa xong / Bị lỗi</em> (tách rõ lỗi Cookie tải lại được với Hội viên/Link chết), và <em>Đã xong 100%</em> (1 chạm Ẩn/Hiện). Bấm <strong>Dọn xong</strong> để làm sạch bảng hàng đợi mà vẫn giữ 100% bài 11 Khối trong Kho.</td></tr>' +
-                '<tr><td><strong>Tab Facebook</strong></td><td>Gom bài Y khoa hay và tách riêng tin rác.</td><td>Tự đồng bộ hoặc dán bài thủ công → bấm <strong>Lưu kho</strong> để phân loại Bài hay, Tài liệu và Rác.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Mục / Nút</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
+                '<tr><td><strong>🔴 Thanh Hộp Đen RECORD (Đỉnh Cài đặt)</strong></td><td>Tự động ghi lại <strong>100% mọi lỗi hiển thị lẫn lỗi chạy ngầm</strong> trên mọi tài khoản (User &amp; Admin).</td><td>Mặc định luôn <strong>BẬT (<code>RECORD: ĐANG GHI</code>)</strong> và tự lưu qua F5. Tự động bắt lỗi JS, lỗi mạng/timeout, mọi phản hồi lỗi từ Apps Script, cảnh báo <code>Code.gs</code> cũ, lỗi từng mẻ OCR và lỗi video; tự che sạch API Key/Token/Mật khẩu. Khi cần nhờ AI sửa lỗi, chỉ việc bấm <strong>📋 Copy Log AI</strong> rồi dán thẳng vào chat AI (hoặc bấm <strong>🔍 Xem Log</strong> để lọc &amp; tải <code>.TXT</code>).</td></tr>' +
+                '<tr><td><strong>Kho Đa Drive Tuần Tự (#1 → #N)</strong></td><td>Gộp nhiều Gmail 15GB thành 1 kho chung không giới hạn, tự tràn sang kho sau khi đầy.</td><td>Bấm <strong>+ Drive</strong> thêm Gmail mới. Hệ thống luôn ghi vào kho <strong>#1</strong> trước; chỉ khi #1 còn dưới 500 MB mới tự tạo thư mục trên kho #2 rồi ghi tiếp. Dùng <strong>Quản lý</strong> để đổi thứ tự (<code>Lên / Xuống / Đặt #1</code>) hoặc đặt tên gợi nhớ.</td></tr>' +
+                '<tr><td><strong>Kiểm tra hệ thống (4 đèn) &amp; Sao lưu</strong></td><td>Soi sức khỏe 4 mắt xích: Máy chủ, 18 Khóa AI, Kho Đa Drive và Cloud Worker.</td><td>Mở <strong>Cài đặt → Kiểm tra hệ thống</strong>: cả 4 đèn xanh là hệ thống đạt chuẩn. Dùng <strong>Sao lưu</strong> lưu JSON lên Drive hoặc <strong>Xuất gọn</strong> mang cấu hình sang máy mới trong 2 giây.</td></tr>' +
               '</tbody></table></div>' +
+              '<div class="v963-guide-ex">💡 <strong>Quy trình báo lỗi siêu tốc cho AI (0 cần gõ mô tả):</strong> Gặp bất kỳ trục trặc nào → mở <strong>Cài đặt</strong> → bấm <strong>📋 Copy Log AI</strong> trên thanh <strong>🔴 RECORD</strong> → dán thẳng vào khung chat AI. AI đọc được ngay bản Frontend/Server, đuôi link <code>/exec</code>, trạng thái 18 Key, Cloud Worker, mẻ OCR lỗi và toàn bộ chuỗi lỗi ngầm để sửa trúng đích 1 lần.</div>' +
             '</div>' +
           '</details>' +
 
-          /* --- MỤC 4: PODCAST Y KHOA TINH GỌN (V14.1 PRO) --- */
+          /* --- MỤC 8: QUẢN TRỊ HỆ THỐNG (ADMIN) & NGUYÊN TẮC CẬP NHẬT CHUẨN --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>4. PODCAST Y KHOA TIẾNG VIỆT HD (GIAO DIỆN SIÊU TINH GỌN V14.1)</span><span class="pill pill-purple">Hẹn giờ • Nghe tiếp • Tải MP3</span></summary>' +
+            '<summary><span>8. QUẢN TRỊ HỆ THỐNG (ADMIN 8 TAB), 18 API KEY &amp; QUY TRÌNH CẬP NHẬT CHUẨN</span><span class="pill pill-amber">Chỉ Admin</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Cụm điều khiển</th><th style="width:28%;">Chức năng</th><th style="width:50%;">Cách dùng thực tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>Thanh phát ghim đỉnh 3 dòng</strong></td><td>Tối giản tối đa để danh sách bài bên dưới rộng gấp 3 lần.</td><td>Gồm tên bài + trạng thái, 5 nút gọn (⏮ | ▶ Phát | ⏸ | ⏹ | ⏭) và 4 nút ngăn kéo 1 chạm (<strong>Tốc độ</strong>, <strong>Hẹn tắt</strong>, <strong>Tải MP3</strong>, <strong>Tùy chọn</strong>). Phụ đề chỉ tự hiện khi đang phát.</td></tr>' +
-                '<tr><td><strong>Tốc độ 1 chạm &amp; Hẹn giờ tắt</strong></td><td>Chỉnh 7 mức 1.0x–2.5x và tự tắt khi ngủ.</td><td>Chạm <strong>Tốc độ</strong> để chọn 1.0x đến 2.5x; chạm <strong>Hẹn tắt</strong> để chọn 15 phút, 30 phút hoặc Hết bài hiện tại (có đếm ngược trực tiếp).</td></tr>' +
-                '<tr><td><strong>Tự nhớ vị trí nghe dở &amp; Tải MP3</strong></td><td>Mở lại nghe tiếp đúng câu cũ hoặc tải tệp âm thanh.</td><td>Lần sau mở Podcast sẽ hiện thanh <strong>Nghe tiếp (Câu X) → Tiếp tục</strong>. Chạm <strong>Tải MP3</strong> để đặt tên và ghép tệp âm thanh tải về máy nghe ngoại tuyến.</td></tr>' +
-                '<tr><td><strong>Tìm &amp; Lọc danh sách bài</strong></td><td>Chọn nhanh nhiều bài nghe liên tiếp.</td><td>Gõ tìm bài ngay trên thanh tìm kiếm, bấm <strong>Lọc ▾</strong> khi cần lọc theo Chuyên khoa/Nguồn/Bộ sưu tập; chạm <strong>Chọn hết / 5 đầu / Bỏ chọn</strong> rồi bấm <strong>▶ Phát</strong>.</td></tr>' +
-              '</tbody></table></div>' +
-            '</div>' +
-          '</details>' +
-
-          /* --- MỤC 5: KHO ĐA DRIVE TUẦN TỰ #1 -> #N --- */
-          '<details class="v963-guide-sec">' +
-            '<summary><span>5. KHO ĐA DRIVE TUẦN TỰ (#1 → #N) &amp; SAO LƯU AN TOÀN</span><span class="pill pill-green">Tuần tự • Thư mục lười • 0 tốn Admin</span></summary>' +
-            '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Cơ chế / Nút</th><th style="width:28%;">Cách hoạt động</th><th style="width:50%;">Hướng dẫn thao tác</th></tr></thead><tbody>' +
-                '<tr><td><strong>Xếp hàng tuần tự #1 → #N</strong></td><td>Luôn ghi vào kho #1 trên cùng trước, đầy mới sang #2.</td><td>Vào <strong>Cài đặt → Quản lý</strong> (Kho Đa Drive), bấm <strong>+ Drive</strong> để gắn thêm Gmail. Kho mới tự xếp cuối hàng dự phòng, không cướp quyền kho #1. Dùng nút <strong>Lên / Xuống / Đặt #1</strong> để đảo thứ tự và nút <strong>Tên</strong> để đặt tên gợi nhớ.</td></tr>' +
-                '<tr><td><strong>Khởi tạo thư mục lười</strong></td><td>Không tạo thư mục thừa trên kho dự phòng chưa dùng tới.</td><td>Chỉ khi kho #1 còn dưới 500 MB (hoặc lỗi token), hệ thống mới tự tạo thư mục <code>MedFlow_Cua_Toi</code> và 10 nhánh con trên kho #2 rồi ghi tiếp; tương tự cho #3 đến #N. Dữ liệu cũ ở kho #1 vẫn mở đọc bình thường.</td></tr>' +
-                '<tr><td><strong>Kiểm tra kết nối &amp; Cảnh báo &lt;2 GB</strong></td><td>Phát hiện sớm Drive hết hạn quyền hoặc sắp hết chỗ.</td><td>Bấm <strong>Kiểm tra kết nối</strong> trong Quản lý Kho Đa Drive (hoặc <strong>Kiểm tra hệ thống 4 đèn</strong>) để rà soát đồng loạt toàn bộ tài khoản Drive.</td></tr>' +
-              '</tbody></table></div>' +
-            '</div>' +
-          '</details>' +
-
-          /* --- MỤC 6: CÔNG CỤ TRỰC, AI SUPER BRAIN, LUYỆN THI & QUẢN TRỊ --- */
-          '<details class="v963-guide-sec">' +
-            '<summary><span>6. CÔNG CỤ TRỰC, TRỢ LÝ AI, LUYỆN THI &amp; TIỆN ÍCH ADMIN</span><span class="pill pill-amber">Siêu âm • Tính liều • Kiểm tra 4 đèn</span></summary>' +
-            '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:22%;">Phân khu</th><th style="width:28%;">Tính năng chính</th><th style="width:50%;">Cách dùng thực tế</th></tr></thead><tbody>' +
-                '<tr><td><strong>Công cụ Trực &amp; Siêu âm Pro</strong></td><td>100% ngoại tuyến: TI/BI/O-RADS, Doppler, Sản, Z-Score, Tính liều Nhi, Sổ trực 24h.</td><td>Nhập <strong>Hồ sơ ca khám</strong> (Tuổi, kg, eGFR) 1 lần trên Home để tự tính liều toàn app. Dùng <strong>Sổ trực 24h</strong> để theo dõi giường bệnh ẩn danh có hẹn giờ và xuất SBAR.</td></tr>' +
-                '<tr><td><strong>Trợ Lý AI Super Brain</strong></td><td>Hỏi đáp bám sát chính kho phác đồ đã duyệt &amp; Hội chẩn 2 AI.</td><td>Gõ hoặc nói câu hỏi lâm sàng, khóa đúng Chuyên khoa/Đối tượng để loại nhiễu và lưu phiên hội chẩn lên Google Drive.</td></tr>' +
-                '<tr><td><strong>Luyện thi, FSRS &amp; Anki Pro</strong></td><td>Flashcard 1 tay 3 mức (Quên/Khó/Nhớ), Đề AI &amp; Sổ bẫy.</td><td>Mở trong <strong>Mở rộng</strong> để ôn thi 3 phút mỗi ngày, xem Bản đồ nhiệt 18 khoa và xuất thẻ <code>.TSV</code> sang Anki.</td></tr>' +
-                '<tr><td><strong>Quản trị (Admin)</strong></td><td>Kiểm tra 4 đèn, Link mời 1 chạm &amp; Khóa AI tự nghỉ 30 phút.</td><td>Trong <strong>Quản lý tài khoản</strong>, bấm <strong>Link mời</strong> để gửi User mới link tự điền máy chủ và tên đăng nhập. Khóa Gemini API bị lỗi tự động nghỉ 30 phút xuống cuối hàng để không làm chậm hệ thống.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Tab Admin / Quy trình</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng chuẩn không sai sót</th></tr></thead><tbody>' +
+                '<tr><td><strong>Tab 1–2: Tổng Quan &amp; Tài Khoản</strong></td><td>Xem phiếu báo lỗi Users, khóa Drive gốc, tạo tài khoản &amp; tạo <strong>Link mời 1 chạm</strong>.</td><td>Bấm <strong>Link mời</strong> gửi User mới link tự điền sẵn máy chủ &amp; tên đăng nhập. Bấm <strong>Nâng Max (9999)</strong> để mở giới hạn bài cho các User.</td></tr>' +
+                '<tr><td><strong>Tab 3: API Keys &amp; AI (18+ Key)</strong></td><td>Quét song song 18 Key, ưu tiên model hạn mức lớn (<code>2.5-flash</code> → <code>2.5-flash-lite</code> → <code>gemma-3-27b-it</code>).</td><td>Mỗi Key nên tạo trên 1 Gmail/Google Cloud Project riêng để không bị Google gộp chung hạn mức 429. Bấm <strong>Xả Cooldown &amp; Lease</strong> + <strong>Test Nhanh Toàn Bộ Dàn Key</strong> để lọc Key sống.</td></tr>' +
+                '<tr><td><strong>Tab 5: Drive, Cookie 1-Click &amp; Cloud</strong></td><td>Gắn link <code>/exec</code> đồng bộ toàn bộ Users, nạp file <code>.json</code> Google Cloud OAuth &amp; nạp Cookie YouTube 18+.</td><td>Bấm <strong>Kiểm Tra Ping</strong> để xác nhận đúng bản <code>MEDFLOW_V17.0_PRO...</code>. Khi cập nhật <code>Code.gs</code> trên Google Apps Script: dán code → bấm <strong>Lưu (Ctrl+S)</strong> → <strong>Triển khai → Quản lý các bản triển khai → Chỉnh sửa (✏️) → BẮT BUỘC chọn "Phiên bản mới" → Triển khai</strong> (giữ nguyên link <code>/exec</code> cũ!).</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
@@ -22331,16 +22835,21 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           /* ===================== PHẦN 2 (MẶC ĐỊNH ẨN — UNHIDE ĐỂ XEM): KỸ THUẬT & NHẬT KÝ PHIÊN BẢN ===================== */
           '<div class="v964-tech-toggle-bar">' +
             '<div>' +
-              '<strong style="font-size:13.5px;color:#334155;">Nhật Ký Cập Nhật Phiên Bản &amp; Kiến Trúc Kỹ Thuật (V14.1 PRO)</strong>' +
+              '<strong style="font-size:13.5px;color:#334155;">Nhật Ký Cập Nhật Phiên Bản &amp; Kiến Trúc Kỹ Thuật (V17.0 PRO)</strong>' +
               '<div class="muted" style="font-size:12px;">Đang ẩn gọn để tập trung vào hướng dẫn sử dụng phía trên.</div>' +
             '</div>' +
             '<button type="button" class="btn btn-sm btn-purple" id="btnV964ToggleTechGuide" style="font-weight:800;">Hiện Nhật Ký &amp; Kỹ Thuật</button>' +
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (CẬP NHẬT ĐẾN V14.1 PRO)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (CẬP NHẬT ĐẾN V17.0 PRO)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V14.1</span> <strong>Podcast Y Khoa Siêu Tinh Gọn &amp; Chuẩn Hóa Toàn Bộ Hướng Dẫn:</strong> Nén thanh phát Podcast ghim đỉnh còn 3 dòng gọn (~130px), gom Tốc độ 7 mức / Hẹn tắt / Tải MP3 / Tùy chọn vào 4 nút ngăn kéo 1 chạm, ẩn phụ đề khi chưa phát và thu gọn bộ lọc bài vào nút <code>Lọc ▾</code> giúp khung danh sách bài rộng gấp 3 lần; đồng thời viết lại toàn bộ Cẩm nang Hướng dẫn trong app chuẩn hóa đến V14.1 PRO.</li>' +
+                '<li><span class="v963-new-badge">NEW V17.0</span> <strong>Hộp Đen 🔴 RECORD Ghi Lỗi Tự Động (Mọi Tài Khoản) + Cẩm Nang A–Z V17.0 PRO + Miễn Dịch 429 Đa Model:</strong> Gắn thanh <strong>🔴 RECORD</strong> ngay đỉnh Cài đặt của mọi User &amp; Admin (mặc định bật, tự bắt 100% lỗi hiển thị lẫn lỗi chạy ngầm JS/Fetch/Apps Script/OCR/Video, tự che sạch Key/Token/Mật khẩu, nút <strong>📋 Copy Log AI</strong> 1 chạm &amp; trình xem/lọc/tải <code>.TXT</code>); nâng cấp bộ dò <code>Code.gs</code> cũ chính xác tuyệt đối; đưa <code>gemma-3-27b-it</code> lên trước <code>gemini-3-flash-preview</code> cho Chat/Viết Bài cùng 8 đợt quét song song 18 Key; và viết lại toàn bộ Cẩm nang Hướng dẫn A–Z V17.0 PRO kèm ví dụ minh họa.</li>' +
+                '<li><span class="v963-new-badge b-green">V16.8 – V16.9</span> <strong>2 Chế Độ Tải Video (Chỉ Audio Tự Xóa / MP4 Max 1080p) + Xóa Khung Đường Ống AI + OCR Foreground Shield:</strong> Hiển thị 2 lựa chọn ngay trên nút Tải ngay (mặc định tick sẵn <em>Chỉ Audio → AI 11 Khối → tự xóa Audio</em>; Option 2 tải MP4 trần 1080p); Tab <strong>✅ Đã xong</strong> xếp Mới nhất → Cũ nhất kèm nhãn <strong>NEW</strong>; xóa hộp Đường ống AI rối mắt ở Tab Video; và bổ sung <strong>OCR Foreground Shield</strong> tự tạm hoãn an toàn khi khóa màn hình điện thoại rồi tự chạy tiếp khi mở lại.</li>' +
+                '<li><span class="v963-new-badge b-green">V16.5 – V16.7</span> <strong>Turbo Cloud 0đ (Cache ~10–15s + Warm Standby 3 Phút) + Video 3 Tab (Đang tải / Đang chờ / Đã xong) + Quét Playlist 4 Tầng + Lưới OCR Luôn Mở:</strong> Thêm bộ nhớ đệm Python venv &amp; PO Token trên GitHub Actions, giữ nóng 3 phút nối Playlist #2 trong ~3s, tải song song 2 video; tách gọn 3 tab Video (0 trộn OCR), xóa nút Đánh thức thủ công; thay quét Playlist 4 tầng bất tử; lưới 46+ mẻ OCR mặc định luôn mở và chống tụt 100% khi thoát app.</li>' +
+                '<li><span class="v963-new-badge b-green">V16.2 – V16.4</span> <strong>Quét Song Song Đủ 18 API Key Vượt 429 + OCR Tự Tách 2→1 Ảnh + Bảng Lịch Sử Dạng Thẻ Có Sắp Xếp + Home Gọn &amp; Tag Cloud Không Lặp:</strong> Đảo thang model sang <code>gemini-2.5-flash</code> / <code>2.5-flash-lite</code> quét song song qua <code>UrlFetchApp.fetchAll</code>; tự tách 2→1 ảnh khi OCR nghẽn &amp; gỡ khóa ma; đổi Bảng Lịch Sử sang Card trên di động kèm 3 nút sắp xếp (Gần nhất / Cũ nhất / A→Z); ẩn mảng Tag Cloud trên Home và lọc trùng 100% Tag Tự Tạo trong Full Cloud.</li>' +
+                '<li><span class="v963-new-badge b-green">V14.2 – V16.1</span> <strong>Nền Tảng 18 Key Xoay Vòng Độc Quyền + AI 11 Khối Song Song 2 Key + Chuyển Máy Chủ Hạn Mức Cao + OAuth Production:</strong> Mở rộng pool 18 API Key, chia song song Khối 1–5 và Khối 6–11 chạy cùng lúc (~15–20s), lưu sớm ảnh nguồn xuống IndexedDB chống F5 và chuẩn hóa Google Drive OAuth chế độ Production.</li>' +
+                '<li><span class="v963-new-badge b-green">V14.1</span> <strong>Podcast Y Khoa Siêu Tinh Gọn &amp; Chuẩn Hóa Toàn Bộ Hướng Dẫn:</strong> Nén thanh phát Podcast ghim đỉnh còn 3 dòng gọn (~130px), gom Tốc độ 7 mức / Hẹn tắt / Tải MP3 / Tùy chọn vào 4 nút ngăn kéo 1 chạm, ẩn phụ đề khi chưa phát và thu gọn bộ lọc bài vào nút <code>Lọc ▾</code> giúp khung danh sách bài rộng gấp 3 lần; đồng thời viết lại toàn bộ Cẩm nang Hướng dẫn trong app chuẩn hóa đến V14.1 PRO.</li>' +
                 '<li><span class="v963-new-badge b-green">V14.0 (GĐ4)</span> <strong>Bảng Kiểm Tra 4 Đèn, Khóa AI Nghỉ 30 Phút, Hàng Đợi Ngoại Tuyến &amp; Link Mời 1 Chạm:</strong> Kiểm tra nhanh Máy chủ, Khóa AI, Toàn bộ Kho Đa Drive và Worker bằng 4 đèn Xanh/Vàng/Đỏ; khóa Gemini API lỗi tự nghỉ 30 phút xuống cuối hàng; hiện thanh Hàng đợi ngoại tuyến trên Home; thêm nút Xuất sao lưu gọn cho máy mới, Link mời cấu hình sẵn cho Admin, xác nhận xóa 2 phạm vi rõ ràng, Hướng dẫn nhanh 60s và thông báo Có gì mới 1 lần.</li>' +
                 '<li><span class="v963-new-badge b-green">V13.9 (GĐ3)</span> <strong>OCR Wake Lock / Tạm Dừng / ETA, Nén Ảnh Camera 1600px, Tab Video Dọn Xong &amp; Podcast Hẹn Giờ:</strong> Giữ sáng màn hình khi chạy OCR PDF, thêm Tạm dừng an toàn giữa 2 mẻ, tính ETA thực tế, Thử lại riêng mẻ lỗi, chống nạp trùng PDF, tự dọn checkpoint 7 ngày; nén ảnh chụp sách về 1600px; thêm nút Dọn xong (giữ 100% bài trong Kho) và Resume thông minh bỏ qua link chết/Hội viên ở Tab Video; thêm hẹn giờ tắt (15p/30p/Hết bài) và nhớ câu nghe dở ở Podcast.</li>' +
                 '<li><span class="v963-new-badge b-green">V13.8 (GĐ2)</span> <strong>Đọc &amp; Tra Cứu Nhanh Giường Bệnh:</strong> Kéo xuống làm mới (Pull-to-Refresh), cuộn phân trang tự động 25 bài (IntersectionObserver), nhớ vị trí cuộn dở từng bài, thanh Bài trước/Bài sau, nút 1 chạm 3 Khối sống còn, Copy K6/K8, từ điển 30+ viết tắt y khoa Việt Nam (SXH, THA, NKQ...), lịch sử 8 từ khóa, chấm xanh bài mới chưa đọc và nút Dán nhanh.</li>' +
@@ -30701,14 +31210,53 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         };
       }
 
+      function bindV170RecorderBarButtons() {
+        var rec = window.MF_ERROR_RECORDER_V170;
+        if (!rec) return;
+        rec.syncBarUi();
+        var bTog = document.getElementById('btnV170ToggleRecord');
+        if (bTog && !bTog._v170Bound) {
+          bTog._v170Bound = true;
+          bTog.onclick = function () {
+            var next = !rec.isEnabled();
+            rec.setEnabled(next);
+            MOD_01_UTILS.toast(next ? '🔴 Đã BẬT RECORD — tự động ghi lại mọi lỗi hiển thị & chạy ngầm!' : '⏸ Đã tạm dừng RECORD ghi lỗi.', next ? 'ok' : 'info');
+          };
+        }
+        var bCp = document.getElementById('btnV170CopyAiLog');
+        if (bCp && !bCp._v170Bound) {
+          bCp._v170Bound = true;
+          bCp.onclick = function () {
+            var txt = rec.buildAiReport();
+            var cnt = rec.getItems().length;
+            MOD_01_UTILS.copyText(txt, '📋 Đã copy Full Log AI (' + cnt + ' sự kiện) — dán thẳng vào chat AI để xử lý!');
+          };
+        }
+        var bVw = document.getElementById('btnV170ViewRecLog');
+        if (bVw && !bVw._v170Bound) {
+          bVw._v170Bound = true;
+          bVw.onclick = function () { rec.openViewerModal(); };
+        }
+        var bClr = document.getElementById('btnV170ClearRecLog');
+        if (bClr && !bClr._v170Bound) {
+          bClr._v170Bound = true;
+          bClr.onclick = function () {
+            if (!confirm('Xóa sạch toàn bộ nhật ký lỗi trong Hộp Đen RECORD?')) return;
+            rec.clear();
+            MOD_01_UTILS.toast('🗑️ Đã xóa sạch Nhật Ký RECORD.', 'info');
+          };
+        }
+      }
+
       function openSysCenter(tabKey) {
         var ov = document.getElementById('sysCenterOverlay');
         if (!ov) return;
         ov.classList.add('open');
+        bindV170RecorderBarButtons();
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V16.9 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V17.0 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -35061,6 +35609,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           st._serverSyncedOnce = true;
           pill.textContent = 'Sheets: ONLINE'; pill.className = 'pill pill-green';
           diag.textContent = 'Kết nối trực tiếp Apps Script (' + (r.buildId || '') + ') + Gemini Proxy 0-CORS SẴN SÀNG';
+          st._lastServerBuildFull = String(r.buildId || '');
           var mSrvV = String(r.buildId || '').match(/V\d+(?:\.\d+)?/i);
           st._lastServerBuildShort = mSrvV ? mSrvV[0].toUpperCase() : String(r.buildId || 'ONLINE').slice(0, 14);
           updateTopAccountChipUI();
@@ -35610,23 +36159,23 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var steps = [
           {
             tab: '1. Tra bài',
-            title: 'Tra cứu nhanh trong 10 giây tại giường bệnh',
-            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Gõ thẳng từ viết tắt y khoa trên thanh tìm kiếm (ví dụ: <strong>SXH, THA, NKQ, NMCT, TBMMN</strong>).</li><li>Trong Tủ Hồ Sơ: mặc định là <strong>Chuyên khoa</strong>; bấm <strong>Mới nhất</strong> để chọn riêng 1 trong 5 loại nguồn cố định xếp từ mới đến cũ.</li><li>Trong bài phác đồ: bấm <strong>3 Khối</strong> để chỉ xem Chẩn đoán (K5), Liều thuốc (K6) và Cờ đỏ (K7); bấm <strong>Copy K6 / K8</strong> để dán nhanh.</li></ul>'
+            title: 'Tra cứu giường bệnh 10 giây & Home gọn sạch',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Gõ thẳng <strong>từ viết tắt y khoa</strong> trên thanh tìm kiếm Home (VD: <strong>SXH, THA, NKQ, NMCT, TBMMN</strong>) hoặc bấm <strong>Full Cloud ▸</strong> xem Tag Tự Tạo riêng ở đỉnh (không lặp).</li><li>Trong Tủ Hồ Sơ: mặc định là <strong>Chuyên khoa</strong>; bấm <strong>Mới nhất</strong> để lọc riêng 5 loại nguồn từ mới → cũ.</li><li>Trong bài phác đồ: bấm <strong>3 Khối</strong> (K5–K6–K7), nhập cân nặng ở K6 tự nhân liều <code>mg/kg</code>, hoặc bấm <strong>Copy K6 / K8</strong>.</li></ul>'
           },
           {
             tab: '2. Nạp bài',
-            title: 'Nạp PDF chụp tay, Ảnh sách, Viết Chủ Đề & Video',
-            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li><strong>Tài liệu:</strong> Chọn PDF/Word/Ảnh hoặc bấm Chụp ảnh (tự nén 1600px nhẹ RAM). Khi chạy OCR PDF, màn hình tự giữ sáng và có nút <strong>Tạm dừng</strong> an toàn giữa 2 mẻ.</li><li><strong>Viết Chủ Đề:</strong> Gõ chủ đề rồi bấm <strong>Viết bài</strong> để AI biên soạn 11 Khối trong khoảng 15 giây.</li><li><strong>Video:</strong> Bấm <strong>Dán link</strong> rồi tải; dùng <strong>Dọn xong</strong> để làm sạch hàng đợi mà vẫn giữ nguyên bài 11 Khối trong Kho.</li></ul>'
+            title: 'Video 3 Tab (Audio tự xóa / 1080p) & OCR PDF Bất Tử',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li><strong>Video:</strong> Mặc định tích sẵn <strong>🎧 Chỉ Audio → AI 11 Khối (tự xóa Audio)</strong>, hoặc chọn <strong>🎬 Video MP4 Max 1080p</strong>. Quản lý gọn 3 tab <strong>Đang tải | Đang chờ | Đã xong (NEW)</strong>; tự chạy xuyên đêm không cần bật máy.</li><li><strong>Tài liệu OCR:</strong> Lưới mẻ (M1..M46+) luôn mở sẵn để quản lý; tự tạm hoãn an toàn khi khóa màn hình điện thoại và tự tách 2→1 ảnh chống nghẽn.</li><li><strong>Viết Chủ Đề:</strong> Gõ tên bệnh → bấm <strong>Viết bài</strong> ra đủ 11 Khối trong ~20 giây; tra lại gọn trong <strong>Bảng Lịch Sử</strong> có sắp xếp Mới/Cũ/A–Z.</li></ul>'
           },
           {
-            tab: '3. Đa Drive',
-            title: 'Gộp nhiều Google Drive chạy tuần tự #1 → #N',
-            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Vào <strong>Cài đặt → Quản lý Kho Đa Drive</strong> để bấm <strong>+ Drive</strong> thêm nhiều tài khoản Gmail.</li><li>Dùng nút <strong>Lên / Xuống / Đặt #1</strong> để chọn thứ tự ưu tiên và nút <strong>Tên</strong> để đặt tên gợi nhớ.</li><li>Hệ thống luôn ghi vào kho <strong>#1</strong> trước; chỉ khi #1 còn dưới 500 MB mới tự dựng thư mục và chuyển sang kho <strong>#2</strong> bên dưới.</li></ul>'
+            tab: '3. FIX ALL',
+            title: '1 chạm FIX ALL & Hộp Đen 🔴 RECORD gửi lỗi cho AI',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Mở app thấy có bài chờ hoặc lỗi → bấm <strong>⚡ FIX ALL</strong> 1 chạm duy nhất để tự chạy song song Video + AI 11 Khối (5 luồng) + tự sửa ngầm các mẻ OCR đỏ.</li><li>Gặp bất kỳ lỗi nào → vào <strong>Cài đặt → thanh 🔴 RECORD</strong> (luôn tự ghi cả lỗi hiển thị lẫn lỗi ngầm) → bấm <strong>📋 Copy Log AI</strong> rồi dán thẳng vào chat AI, không cần mô tả lại.</li><li>Vào <strong>Cài đặt → Kiểm tra hệ thống (4 đèn)</strong> để soi nhanh Máy chủ, 18 Key, Kho Đa Drive và Cloud Worker.</li></ul>'
           },
           {
-            tab: '4. Podcast',
-            title: 'Nghe Podcast rảnh mắt & Đồng bộ tự động',
-            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Trong <strong>Podcast Y Khoa (V14.1)</strong>: thanh phát gọn 3 dòng trên đỉnh nhường chỗ cho danh sách bài; chạm 4 nút ngăn kéo để chỉnh <strong>Tốc độ</strong>, <strong>Hẹn tắt</strong>, <strong>Tải MP3</strong> hoặc <strong>Tùy chọn</strong>.</li><li>Lần sau mở lại Podcast, bấm <strong>Tiếp tục</strong> để nghe tiếp đúng bài và đúng câu cũ.</li><li>Mỗi lần đăng nhập hoặc kéo màn hình xuống, ứng dụng tự đồng bộ máy chủ và dữ liệu mới nhất; bản sao lưu JSON tự chạy ngầm mỗi ngày 1 lần.</li></ul>'
+            tab: '4. Đa Drive',
+            title: 'Kho Đa Drive (#1 → #N) & Podcast rảnh mắt',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Vào <strong>Cài đặt → Quản lý Kho Đa Drive</strong> bấm <strong>+ Drive</strong> gộp nhiều Gmail 15GB chạy tuần tự từ #1 → #N (đầy dưới 500 MB tự tràn sang kho sau).</li><li>Trong <strong>Podcast Y Khoa HD</strong>: thanh phát gọn 3 dòng, chỉnh <strong>Tốc độ 1.0x–2.5x</strong>, <strong>Hẹn giờ tắt</strong>, <strong>Tải MP3</strong> và tự nhớ đúng câu đang nghe dở.</li><li>Mọi bài đã hoàn tất trong <strong>Kho</strong> được đồng bộ 2 lớp (Máy + Drive) và tự sao lưu JSON mỗi ngày.</li></ul>'
           }
         ];
         var activeIdx = 0;
@@ -35647,7 +36196,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '<span class="muted" style="font-size:12px;font-weight:800;">Bước ' + (activeIdx + 1) + '/4</span>' +
               '<button type="button" class="btn btn-sm btn-primary" id="btnV140QgNext">' + (activeIdx === 3 ? 'Hoàn tất' : 'Tiếp →') + '</button>' +
             '</div>';
-          MOD_01_UTILS.modal.open('Hướng dẫn nhanh 60 giây', h);
+          MOD_01_UTILS.modal.open('Hướng dẫn nhanh 60 giây — V17.0 PRO', h);
           setTimeout(function () {
             Array.prototype.forEach.call(document.querySelectorAll('[data-qg-idx]'), function (b) {
               b.onclick = function () { activeIdx = Number(this.getAttribute('data-qg-idx') || 0); renderStep(); };
@@ -35665,24 +36214,21 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function maybeShowWhatsNewOnceV140() {
-        var verKey = 'V14.1';
+        var verKey = 'V17.0';
         try {
           if (MOD_01_UTILS.ls.get('mf_whats_new_seen_ver', '') === verKey) return;
           MOD_01_UTILS.ls.set('mf_whats_new_seen_ver', verKey, true);
           var h =
             '<div style="font-size:13px;line-height:1.6;">' +
-              '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản <strong>MedFlow V14.1 PRO</strong> (tích hợp trọn bộ 4 giai đoạn):</p>' +
+              '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản <strong>MedFlow Studio V17.0 PRO</strong>:</p>' +
               '<ul style="margin:0 0 10px 18px;padding:0;">' +
-                '<li><strong>Podcast Y Khoa siêu tinh gọn:</strong> Giảm 65% chiều cao cụm điều khiển, gom Tốc độ / Hẹn tắt / Tải MP3 / Lọc bài thành nút mở gọn giúp danh sách bài rộng gấp 3 lần.</li>' +
-                '<li><strong>Chuẩn hóa toàn bộ Hướng dẫn trong app:</strong> Cập nhật đầy đủ Cẩm nang chi tiết và Hướng dẫn nhanh 60 giây đến bản V14.1 PRO.</li>' +
-                '<li><strong>Đầy đủ 4 giai đoạn nâng cấp:</strong> Kho Đa Drive tuần tự #1→#N, Kiểm tra 4 đèn, Mới nhất 5 nguồn cố định, OCR Wake Lock/Tạm dừng, 3 Khối sống còn &amp; Tìm viết tắt y khoa.</li>' +
+                '<li><strong>Hộp Đen 🔴 RECORD (Mọi tài khoản):</strong> Tự động ghi lại toàn bộ lỗi hiển thị &amp; lỗi chạy ngầm trong Cài đặt, bấm <strong>📋 Copy Log AI</strong> 1 chạm gửi AI chẩn đoán chuẩn 100%.</li>' +
+                '<li><strong>Video 3 Tab + 2 Chế độ + Turbo Cloud 0đ:</strong> Mặc định Chỉ Audio tự xóa sau AI 11K (hoặc MP4 Max 1080p), 3 tab <em>Đang tải | Đang chờ | Đã xong (NEW)</em>, xóa khung Đường ống AI rối mắt.</li>' +
+                '<li><strong>OCR Bất Tử &amp; Home Gọn Sạch:</strong> Chống lỗi khi tắt màn hình điện thoại, luôn mở sẵn lưới đủ mẻ, Bảng Lịch Sử dạng Thẻ có sắp xếp, ẩn Tag Cloud Home &amp; lọc trùng Tag Tự Tạo.</li>' +
+                '<li><strong>Cẩm Nang A–Z V17.0 PRO:</strong> Cập nhật đầy đủ mọi thanh công cụ, tab, nút chức năng kèm ví dụ minh họa.</li>' +
               '</ul>' +
             '</div>';
-          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V14.1 PRO', h, '<button type="button" class="btn btn-sm btn-purple" id="btnV140WnGuide">Xem Hướng dẫn 60s</button>');
-          setTimeout(function () {
-            var bg = document.getElementById('btnV140WnGuide');
-            if (bg) bg.onclick = openQuick60sGuideModalV140;
-          }, 30);
+          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V17.0 PRO', h, [{ label: 'Xem Hướng dẫn 60s', cls: 'btn btn-sm btn-purple', onClick: openQuick60sGuideModalV140 }, { label: 'Đóng', cls: 'btn btn-sm', onClick: MOD_01_UTILS.modal.close }]);
         } catch (eWn) {}
       }
 
@@ -39699,6 +40245,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               }, function (batchErr) {
                 batch.status = 'error';
                 batch.errorMsg = String((batchErr && batchErr.message) || 'Lỗi OCR');
+                if (window.MF_ERROR_RECORDER_V170 && batch.errorMsg !== '__USER_PAUSED_SAFE__') {
+                  window.MF_ERROR_RECORDER_V170.record('ERR', 'OCR', 'M' + (bi + 1) + '/' + totalB + ' (' + batch.rangeShort + ')', batch.errorMsg, { file: task.keyword, failCount: (batch._failCount || 0) + 1, hidden: Boolean(document.hidden), model: activeMod });
+                }
                 batch._failCount = (batch._failCount || 0) + 1;
                 cpState.batches = serializableBatches();
                 cpState.updatedAt = Date.now();
@@ -41052,7 +41601,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (tObj.cancelled) return;
           tObj.status = 'error';
           var rawErrTop = String((e && e.message) || 'Thử lại');
-          if (rawErrTop.indexOf('Đã xoay độc quyền') !== -1) rawErrTop += ' [MÁY CHỦ APPS SCRIPT ĐANG CHẠY BẢN CŨ V16.1 — hãy dán Code.gs V16.8 & chọn Phiên bản mới khi Triển khai!]';
+          if (rawErrTop.indexOf('Đã xoay độc quyền') !== -1) { st._detectedStaleGasV170 = true; rawErrTop += ' [MÁY CHỦ APPS SCRIPT ĐANG CHẠY CODE.GS CŨ — hãy dán Code.gs V17.0 vào đúng dự án Apps Script khớp đuôi /exec & chọn Phiên bản mới khi Triển khai!]'; }
           tObj.stepText = 'Lỗi: ' + rawErrTop;
           tObj.finishedAt = Date.now();
           renderV115AllBgUi();
