@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v16-8-pro-2opt-audio-1080p-newest-done-topic-fix';
+const CACHE_NAME = 'medflow-full-v16-9-pro-clean-video-shield-ocr-18key';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

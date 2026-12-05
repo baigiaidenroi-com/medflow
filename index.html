@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V16.8 PRO — 2 Chế Độ Audio/1080p, Đang Tải/Chờ/Đã Xong NEW &amp; Viết Bài</title>
+  <title>MedFlow Studio V16.9 PRO — Video Gọn Sạch &amp; OCR Tự Hoãn Khi Tắt Màn Hình</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8357,7 +8357,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V16.8</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V16.9</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8389,7 +8389,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V16.8 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V16.9 PRO</span></div>
         </div>
       </div>
     </div>
@@ -10012,7 +10012,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V16.8 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V16.9 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -10880,7 +10880,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V16.8 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V16.9 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10927,7 +10927,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V16.8_PRO_2OPT_AUDIO_1080P_NEWEST_DONE_TOPIC_FIX',
+      BUILD_ID: 'MEDFLOW_V16.9_PRO_CLEAN_VIDEO_SHIELD_OCR_18KEY',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -12928,6 +12928,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (info.deadKeys > 0 && isCurrentUserVerifiedAdmin()) {
           chips.push('<button type="button" class="v148-gs-chip c-err" data-gs-jump="keys">🔑 ' + info.deadKeys + ' Key DIE</button>');
         }
+        var srvVerNum169 = parseFloat(String(st._lastServerBuildShort || '').replace(/^V/i, '')) || 0;
+        if (srvVerNum169 > 0 && srvVerNum169 < 16.2) {
+          chips.unshift('<button type="button" class="v148-gs-chip c-err" data-gs-jump="old_gas_ver">⚠️ Code.gs cũ (' + MOD_01_UTILS.esc(st._lastServerBuildShort) + ')</button>');
+        }
         if (info.ghTokDays !== null && info.ghTokDays <= 14 && isCurrentUserVerifiedAdmin()) {
           chips.push(info.ghTokDays <= 0
             ? '<button type="button" class="v148-gs-chip c-err" data-gs-jump="cloud_token">🔑 GH Token HẾT HẠN</button>'
@@ -12947,6 +12951,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         Array.prototype.forEach.call(host.querySelectorAll('[data-gs-jump]'), function (btn) {
           btn.onclick = function () {
             var tgt = this.getAttribute('data-gs-jump');
+            if (tgt === 'old_gas_ver') {
+              var curGasU = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '').trim();
+              var sufGas = curGasU ? curGasU.slice(-26) : '(chưa có)';
+              MOD_01_UTILS.modal.open(
+                '⚠️ Máy chủ Apps Script đang chạy bản cũ (' + MOD_01_UTILS.esc(st._lastServerBuildShort || 'V16.1') + ')',
+                '<div style="font-size:13.5px;line-height:1.6;">' +
+                  '<p>Giao diện web đã lên <strong>V16.9</strong>, nhưng đường link máy chủ Apps Script <code>...' + MOD_01_UTILS.esc(sufGas) + '</code> vẫn đang chạy <strong>Code.gs bản cũ</strong> nên Chat AI, Viết Bài và OCR vẫn bị lỗi 429 trên <code>gemini-3-flash-preview</code>.</p>' +
+                  '<ol style="padding-left:18px;margin:8px 0;">' +
+                    '<li>Mở đúng dự án Apps Script có link triển khai khớp đuôi <code>...' + MOD_01_UTILS.esc(sufGas) + '</code>.</li>' +
+                    '<li>Dán đè toàn bộ tệp <code>2_COPY_VAO_APPS_SCRIPT/Code.gs</code> bản <strong>V16.9</strong> rồi bấm <strong>Lưu (Ctrl+S)</strong>.</li>' +
+                    '<li>Bấm <strong>Triển khai → Quản lý các bản triển khai → biểu tượng cây bút chì (Chỉnh sửa)</strong> → tại ô <strong>Phiên bản</strong> bắt buộc chọn <strong>Phiên bản mới</strong> → bấm <strong>Triển khai</strong>.</li>' +
+                  '</ol>' +
+                '</div>'
+              );
+              return;
+            }
             if (tgt === 'keys') { openSysCenter('keys'); return; }
             if (tgt === 'cloud_token') {
               openSysCenter('drive');
@@ -13302,26 +13322,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>';
         };
 
-        // Helper: Dải AI 11 Khối song song cho Video (chi hien Video AI, 0 OCR!)
-        var buildVideoAiPipeHtml = function () {
-          if (!waitAiCards.length) return '';
-          return '<div class="v165-ai-strip">' +
-            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
-              '<strong style="font-size:12.5px;color:#5b21b6;">🤖 Đường ống AI 11 Khối Video: ' + waitAiCards.length + ' bài đã tải xong đang tự nạp Tủ Hồ Sơ</strong>' +
-              '<button type="button" class="btn btn-sm btn-purple" id="btnV165RunAllWaitAi" style="padding:2px 9px;font-size:11px;font-weight:800;">⚡ Chạy AI ngay (5 luồng)</button>' +
-            '</div>' +
-            '<details><summary style="font-size:11.5px;font-weight:700;color:#6d28d9;cursor:pointer;">Xem danh sách ' + waitAiCards.length + ' video đang chờ AI ▾</summary>' +
-              '<div style="margin-top:5px;">' +
-              waitAiCards.slice(0, 15).map(function (c) {
-                return '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px dashed #ddd6fe;">' +
-                  '<div style="font-size:12px;font-weight:700;min-width:0;flex:1;word-break:break-word;">' + MOD_01_UTILS.esc(c.Title || 'Bài chờ AI') + '</div>' +
-                  '<button type="button" class="btn btn-sm btn-purple" data-v147-run-card-ai="' + MOD_01_UTILS.esc(c.CardUUID) + '"' + (window._v161RunningAiCards && window._v161RunningAiCards[c.CardUUID] ? ' disabled' : '') + ' style="flex-shrink:0;padding:2px 8px;font-size:11px;">' + MOD_01_UTILS.esc((window._v161RunningAiCards && window._v161RunningAiCards[c.CardUUID]) || 'Chạy AI') + '</button>' +
-                '</div>';
-              }).join('') +
-              (waitAiCards.length > 15 ? ('<div class="muted" style="font-size:11px;margin-top:4px;">+ còn ' + (waitAiCards.length - 15) + ' video khác...</div>') : '') +
-              '</div></details>' +
-          '</div>';
-        };
+        // V16.9: Da xoa khung 'Duong ong AI 11 Khoi Video' du thua cho giao dien Tab Video gon sach!
 
         var bodyHtml = '';
         var isWarmNow = Boolean(st.pcWorker && st.pcWorker.online && st.pcWorker.isWarmStandby);
@@ -13345,7 +13346,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '<span>🚀 Cloud Worker đang tự động khởi động để kéo <strong>' + waitingList.length + '</strong> Playlist chờ — tự nhảy sang tab <strong>📡 Đang chạy</strong> ngay khi bắt đầu tải!</span>' +
             '</div>';
           }
-          bodyHtml = waitTopBanner + buildVideoAiPipeHtml() +
+          bodyHtml = waitTopBanner +
             '<div class="v147-zone" style="border-bottom:none;">' +
               '<div class="v147-zone-hdr z-fifo"><span>📥 HÀNG ĐỢI ĐANG CHỜ TẢI &amp; XỬ LÝ (' + waitingList.length + ')</span><span>Tự nối tiếp</span></div>' +
               (waitingList.length
@@ -13397,7 +13398,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '</div>';
           }
 
-          bodyHtml = runBanner + buildVideoAiPipeHtml() + zoneRunHtml;
+          bodyHtml = runBanner + zoneRunHtml;
         }
 
         wrap.innerHTML = masterBarHtml + subTabsHtml + bodyHtml;
@@ -13410,10 +13411,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             renderTab1Queue(false);
           };
         });
-        var bRunAiStrip = document.getElementById('btnV165RunAllWaitAi');
-        if (bRunAiStrip) {
-          bRunAiStrip.onclick = function () { runGlobalFixAllV148(this); };
-        }
+
 
         if (typeof renderGlobalStatusStripV148 === 'function') renderGlobalStatusStripV148();
         var bMasterRes = document.getElementById('btnV147MasterResumeAll');
@@ -25970,7 +25968,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }
         var srvM = (st && st.automation && st.automation.model) ? String(st.automation.model).trim() : '';
         var lsM = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.MODEL, '').trim();
-        return srvM || lsM || 'gemini-3-flash-preview';
+        var picked = srvM || lsM || 'gemini-2.5-flash';
+        return (/^gemini-3-flash-preview$/i.test(picked) ? 'gemini-2.5-flash' : picked);
       }
 
       function syncGeminiEngineLabelsV996() {
@@ -30709,7 +30708,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V16.8 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V16.9 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -38908,18 +38907,39 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var yieldFrame = function () { return new Promise(function (res) { setTimeout(res, 16); }); };
         var sleepMs = function (ms) { return new Promise(function (res) { setTimeout(res, ms); }); };
 
-        // V16.4 PRO ROCK-SOLID VISION OCR CALLER: 75s timeout + 3 luot backoff + TU TACH 2->1 ANH KHI NGHEN (0 BAO GIO CHET CHUM!)
+        // V16.9 FOREGROUND SHIELD: Khi tat man hinh / chuyen sang app khac tren dien thoai -> TAM HOAN AN TOAN & TU CHAY TIEP NGAY KHI MO LAI (0 danh do me!)
+        var waitForVisibleForegroundV169 = function (reasonLabel) {
+          if (typeof document === 'undefined' || !document.hidden) return Promise.resolve();
+          tObj.stepText = '⏸ ' + (reasonLabel || 'Màn hình đang tắt / chuyển app') + ' — giữ nguyên tiến độ, sẽ tự OCR tiếp ngay khi mở lại MedFlow...';
+          updateV121BgTaskInPlace(cpFingerprint);
+          return new Promise(function (resolve) {
+            var onVis = function () {
+              if (!document.hidden) {
+                document.removeEventListener('visibilitychange', onVis);
+                acquireOcrWakeLockV139();
+                setTimeout(resolve, 1400);
+              }
+            };
+            document.addEventListener('visibilitychange', onVis);
+          });
+        };
+
+        // V16.9 PRO ROCK-SOLID VISION OCR CALLER: Foreground Shield + 75s timeout + 3 luot backoff + TU TACH 2->1 ANH!
         var runVisionBatchStrictV124 = function (slice, bi, isSplitSingle) {
-          var callSliceOnce = function (subSlice, subIdx, tryNo) {
-            var kbEst = Math.max(1, Math.round(subSlice.reduce(function (s, x) { return s + ((x && x.base64) ? x.base64.length * 0.75 : 0); }, 0) / 1024));
-            tObj.stepText = '🔬 Mẻ ' + (bi + 1) + ': Đang gửi ' + subSlice.length + ' ảnh (' + kbEst + ' KB) tới Gemini Vision' + (tryNo > 0 ? (' (thử lần ' + (tryNo + 1) + ')') : '') + '...';
-            updateV121BgTaskInPlace(cpFingerprint);
-            return MOD_03_STORAGE.callGas({
-              action: 'medNlmQuickVisionOcr',
-              images: subSlice,
-              keyOffset: seq + bi + subIdx * 3 + tryNo * 5,
-              model: activeMod
-            }, 75000).then(function (vr) {
+          var callSliceOnce = function (subSlice, subIdx, tryNo, bgRecoverCnt) {
+            bgRecoverCnt = Number(bgRecoverCnt || 0);
+            return waitForVisibleForegroundV169('Màn hình đang tắt trước khi gửi Mẻ ' + (bi + 1)).then(function () {
+              if (tObj.cancelled) throw new Error('Đã hủy');
+              var kbEst = Math.max(1, Math.round(subSlice.reduce(function (s, x) { return s + ((x && x.base64) ? x.base64.length * 0.75 : 0); }, 0) / 1024));
+              tObj.stepText = '🔬 Mẻ ' + (bi + 1) + ': Đang gửi ' + subSlice.length + ' ảnh (' + kbEst + ' KB) tới Gemini Vision' + (tryNo > 0 ? (' (thử lần ' + (tryNo + 1) + ')') : '') + '...';
+              updateV121BgTaskInPlace(cpFingerprint);
+              return MOD_03_STORAGE.callGas({
+                action: 'medNlmQuickVisionOcr',
+                images: subSlice,
+                keyOffset: seq + bi + subIdx * 3 + tryNo * 5,
+                model: activeMod
+              }, 75000);
+            }).then(function (vr) {
               if (vr && vr.ok) {
                 var txt = String(vr.text || '').trim();
                 var ntCnt = Number(vr.noTextCount || 0);
@@ -38930,17 +38950,25 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               }
               var errMsg = String((vr && vr.error) || 'Lỗi Vision OCR máy chủ');
               if (/Action không được hỗ trợ|medNlmQuickVisionOcr/i.test(errMsg)) {
-                throw new Error('Apps Script đang chạy bản cũ — hãy cập nhật Code.gs V16.4!');
+                throw new Error('Apps Script đang chạy bản cũ — hãy cập nhật Code.gs V16.9!');
               }
               throw new Error(errMsg);
             }).catch(function (err) {
               var msgE = String((err && err.message) || '');
+              var isNetAbort = /Failed to fetch|NetworkError|AbortError|Load failed|Quá thời gian|mất kết nối/i.test(msgE);
+              if (isNetAbort && (document.hidden || bgRecoverCnt < 2) && !tObj.cancelled) {
+                tObj.stepText = '⏸ Mạng tạm ngắt do tắt màn hình / chuyển app — tự OCR lại Mẻ ' + (bi + 1) + ' ngay khi mở lại...';
+                updateV121BgTaskInPlace(cpFingerprint);
+                return waitForVisibleForegroundV169('Mạng tạm ngắt khi chuyển app').then(function () {
+                  return sleepMs(1600).then(function () { return callSliceOnce(subSlice, subIdx, tryNo, bgRecoverCnt + 1); });
+                });
+              }
               var maxTries = isSplitSingle ? 2 : 1;
               if (tryNo < maxTries && !tObj.cancelled && !/Apps Script đang chạy bản cũ/i.test(msgE)) {
                 var waitMs = (tryNo === 0) ? 2500 : 4500;
                 tObj.stepText = '♻️ Mẻ ' + (bi + 1) + ' tạm nghẽn (' + msgE.slice(0, 46) + ') — tự đổi Key sau ' + (waitMs / 1000).toFixed(1) + 's...';
                 updateV121BgTaskInPlace(cpFingerprint);
-                return sleepMs(waitMs).then(function () { return callSliceOnce(subSlice, subIdx, tryNo + 1); });
+                return sleepMs(waitMs).then(function () { return callSliceOnce(subSlice, subIdx, tryNo + 1, bgRecoverCnt); });
               }
               throw err;
             });
