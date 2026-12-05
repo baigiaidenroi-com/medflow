@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V16.5 PRO — Turbo Cloud 0đ, Video 2 Tab &amp; Đồng Bộ 100% Kho</title>
+  <title>MedFlow Studio V16.6 PRO — Video 3 Tab Trực Quan, Auto-Wake &amp; FIX ALL Chuẩn</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8001,14 +8001,19 @@
       background: var(--bg-soft, #f1f5f9); border-bottom: 1px solid var(--border, #e2e8f0);
     }
     .v165-vtab-btn {
-      flex: 1 1 0; height: 34px; border-radius: 9px; border: 1.5px solid var(--border-strong, #cbd5e1);
+      flex: 1 1 0; min-width: 0; height: 35px; padding: 0 6px; border-radius: 9px;
+      border: 1.5px solid var(--border-strong, #cbd5e1);
       background: var(--bg-card, #ffffff); color: var(--text-sub, #475569);
-      font-size: 12.5px; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
     .v165-vtab-btn.active {
       background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: #1d4ed8; color: #ffffff;
       box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+    .v165-vtab-btn.tab-wait.active {
+      background: linear-gradient(135deg, #d97706, #b45309); border-color: #b45309;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25);
     }
     .v165-vtab-btn.tab-done.active {
       background: linear-gradient(135deg, #059669, #047857); border-color: #047857;
@@ -8332,7 +8337,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V16.5</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V16.6</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8364,7 +8369,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V16.5 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V16.6 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9977,7 +9982,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V16.5 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V16.6 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -10845,7 +10850,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V16.5 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V16.6 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -10892,7 +10897,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V16.5_PRO_GD2_FAST_CLOUD_2TAB_VIDEO_SYNC100',
+      BUILD_ID: 'MEDFLOW_V16.6_PRO_FIX_YTDLP_3TAB_VIDEO_CLEAN_FIXALL',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -12626,7 +12631,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         var waitAiCards = (st.cards || []).filter(function (c) { return c && !c.IsDeleted && (c.Status === 'READY_FOR_AI' || c.Status === 'RETRY_AI'); });
         var allBg = Object.keys(window._v115BgTasks || {}).map(function (k) { return window._v115BgTasks[k]; }).filter(function (t) { return t && !t.dismissed; });
-        var errOcrDocs = allBg.filter(function (t) { return t.status === 'error' && t.kind === 'FILE'; });
+        var errOcrDocs = allBg.filter(function (t) {
+          if (t.kind !== 'FILE' || t.status === 'done' || t.status === 'cancelled') return false;
+          if (t.status === 'error') return true;
+          if (t.status === 'pending') return true;
+          var hasRedB = Array.isArray(t.batches) && t.batches.some(function (b) { return b && b.status === 'error'; });
+          return hasRedB;
+        });
         var errTopics = allBg.filter(function (t) { return t.status === 'error' && t.kind === 'TOPIC'; });
         var runBg = allBg.filter(function (t) { return t.status === 'running'; });
 
@@ -12658,7 +12669,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
       function runGlobalFixAllV148(triggerBtn) {
         if (window._v152FixAllRunning) {
-          MOD_01_UTILS.toast('FIX ALL đang chạy song song Video + AI + OCR — vui lòng chờ!', 'info');
+          MOD_01_UTILS.toast('FIX ALL đang chạy đồng thời Video + AI + OCR ngầm — vui lòng chờ!', 'info');
           return;
         }
         window._v152FixAllRunning = true;
@@ -12675,13 +12686,21 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var docsToResume = (info.errOcrDocs || []).slice();
         var topicsToResume = (info.errTopics || []).slice();
 
+        // V16.6: Bam FIX ALL -> tu dong nhay ngay sang Tab VIDEO de theo doi Video & dong bo AI (KHONG tron OCR vao Video!)
+        st.videoSubTab = hasVidWork ? 'RUNNING' : (cardsToRun.length ? 'WAITING' : 'RUNNING');
+        st._lastTab1RenderSig = '';
+        try {
+          if (window.innerWidth <= 860 && typeof enterV10MobTier2 === 'function') enterV10MobTier2('ws_ingest', 'tab1');
+          else if (typeof activateV8Workspace === 'function') activateV8Workspace('ws_ingest', 'tab1');
+        } catch (eNavFix) {}
+
         var srvKeyCount = Math.max(
           Number((st.automation && Array.isArray(st.automation.keyStatuses) && st.automation.keyStatuses.length) || 0),
           Number((typeof getActiveClientApiKeysList === 'function' ? getActiveClientApiKeysList().length : 0) || 0)
         );
         var MAX_VIDEO_AI_SLOTS = srvKeyCount >= 12 ? 5 : 3;
 
-        setBtnLbl('⚡ Kích hoạt đồng thời Video + AI + OCR...');
+        setBtnLbl('⚡ Đang kích hoạt Video + AI + OCR ngầm...');
         var doneAiOk = 0, doneAiFail = 0, inFlightVid = 0;
         var pendingQueue = cardsToRun.slice();
         var vidWokeOk = false;
@@ -12699,26 +12718,31 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var parts = [];
           if (hasVidWork) parts.push(vidWokeOk ? 'Video ✓' : 'Video...');
           if (cardsToRun.length) parts.push('AI ' + inFlightVid + '/' + MAX_VIDEO_AI_SLOTS + ' (' + doneAiOk + '/' + cardsToRun.length + ')');
-          if (docsToResume.length) parts.push('OCR ' + docsToResume.length);
+          if (docsToResume.length) parts.push('OCR ngầm ' + docsToResume.length);
           setBtnLbl(parts.length ? ('⚡ ' + parts.join(' • ')) : '⚡ Đang đồng bộ...');
         };
 
-        // NHÁNH 1 (CHẠY NGAY TỨC THÌ — 0 CHỜ AI 11K!): Mở khóa & đánh thức Cloud Worker tải toàn bộ list đang chờ/lỗi!
+        // NHÁNH 1 (VIDEO DOWNLOAD — CHẠY NGAY TỨC THÌ, 0 CHỜ AI 11K!)
         var track1VideoPr = hasVidWork
-          ? MOD_03_STORAGE.callGas({ action: 'auditAndResumeAll', forceResume: true }, 40000)
+          ? (window._v165WakeRequestedAt = Date.now(), renderTab1Queue(false),
+             MOD_03_STORAGE.callGas({ action: 'auditAndResumeAll', forceResume: true }, 40000)
               .catch(function () { return null; })
               .then(function () {
-                return (window._v165WakeRequestedAt = Date.now(), MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'fix_all_parallel_v163' }, 30000))
+                return MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'fix_all_parallel_v166' }, 30000)
                   .then(function (rW) {
                     vidWokeOk = Boolean(rW && rW.ok);
-                    if (vidWokeOk) MOD_01_UTILS.toast('🚀 Đã đánh thức Cloud Worker tải ngay các Playlist đang chờ (song song với AI)!', 'ok');
+                    if (vidWokeOk) {
+                      window._v165WakeRequestedAt = Date.now();
+                      MOD_01_UTILS.toast('🚀 Đã đánh thức Cloud Worker tải ngay Video (~10–20s bắt đầu kéo 2 luồng)!', 'ok');
+                    }
                     updateParallelLbl();
+                    renderTab1Queue(false);
                     return rW;
                   }).catch(function () { return null; });
-              })
+              }))
           : Promise.resolve(null);
 
-        // NHÁNH 2 (CHẠY SONG SONG TỐI ĐA 5 LUỒNG KHI CÓ >=12 KEY): Xả khóa treo nhanh rồi bắn song song AI 11 Khối!
+        // NHÁNH 2 (AI 11 KHỐI SONG SONG 5 LUỒNG KHI CÓ >=12 KEY)
         var track2AiPr = cardsToRun.length
           ? MOD_03_STORAGE.callGas({ action: 'clearAiKeyCooldowns', keepDaily429: true }, 10000)
               .catch(function () {})
@@ -12766,18 +12790,53 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               })
           : MOD_03_STORAGE.callGas({ action: 'clearAiKeyCooldowns', keepDaily429: true }, 10000).catch(function () {});
 
-        // NHÁNH 3 (CHẠY SONG SONG LUÔN — KHÔNG CHỜ AI VIDEO & KHÔNG BỎ QUA DÙ ĐANG Ở TAB NÀO!):
+        // NHÁNH 3 (TỰ RÀ SOÁT & CHẠY LẠI NGẦM TOÀN BỘ PDF/OCR & MẺ ĐỎ BỊ LỖI — KHÔNG HIỆN LẪN TRONG TAB VIDEO!)
+        var ocrAutoStarted = 0, ocrResetBatches = 0;
         var track3OcrTopicPr = new Promise(function (resolve) {
           topicsToResume.forEach(function (t, idxT) {
             if (t && typeof t.retryFn === 'function') {
               setTimeout(function () { try { t.retryFn(); } catch (eT) {} }, idxT * 500);
             }
           });
-          docsToResume.forEach(function (t, idxD) {
-            if (t && typeof t.retryFn === 'function') {
-              setTimeout(function () { try { t.retryFn(); } catch (eD) {} }, 300 + idxD * 800);
-            }
-          });
+          var triggerDocsList = function (listDocs) {
+            (listDocs || []).forEach(function (t, idxD) {
+              if (!t || t.dismissed || t.status === 'done') return;
+              // Bo qua file dang that su chay (khong bi loi va khong co me do bi ket)
+              var redBatches = Array.isArray(t.batches) ? t.batches.filter(function (b) { return b && b.status === 'error'; }) : [];
+              if (t.status === 'running' && redBatches.length === 0) return;
+              // Reset sach cac me do ve pending de chay lai tu dong!
+              if (redBatches.length > 0) {
+                t.batches.forEach(function (bt) {
+                  if (bt && bt.status === 'error') { bt.status = 'pending'; bt.errorMsg = ''; bt.ocrText = ''; ocrResetBatches++; }
+                });
+                if (t._cpRef && Array.isArray(t._cpRef.batches)) {
+                  t._cpRef.batches.forEach(function (bt) {
+                    if (bt && bt.status === 'error') { bt.status = 'pending'; bt.errorMsg = ''; bt.ocrText = ''; }
+                  });
+                  t._cpRef.fullOcrText = '';
+                  t._cpRef.completedAll = false;
+                  try { v123IdbSaveCheckpoint(t._cpRef); } catch (eSvFix) {}
+                }
+              }
+              if (t.status === 'running') {
+                // Neu file dang chay ma co me do -> da reset me do ve pending de vong backfill cuoi Buoc 2 tu chay bu, khong khoi tao song song trung file!
+                return;
+              }
+              ocrAutoStarted++;
+              setTimeout(function () {
+                try {
+                  if (typeof window.__mfReleaseHeavyPdfLockV135 === 'function') window.__mfReleaseHeavyPdfLockV135(t.cpId || t.id);
+                  if (t._cpRef && typeof resumeFromV124CheckpointAsync === 'function') resumeFromV124CheckpointAsync(t._cpRef);
+                  else if (typeof t.retryFn === 'function') t.retryFn();
+                } catch (eD) {}
+              }, 350 + idxD * 700);
+            });
+          };
+
+          triggerDocsList(docsToResume);
+          if (ocrAutoStarted > 0 || ocrResetBatches > 0) {
+            MOD_01_UTILS.toast('📄 Đã tự động chạy lại ngầm ' + Math.max(ocrAutoStarted, 1) + ' PDF' + (ocrResetBatches ? (' (' + ocrResetBatches + ' mẻ lỗi)') : '') + ' — mở Tab Tài Liệu để theo dõi!', 'info');
+          }
           resolve();
         });
 
@@ -12788,8 +12847,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var summaryParts = [];
           if (hasVidWork) summaryParts.push(vidWokeOk ? 'Đã bật Cloud tải Video ngay' : 'Đã kiểm tra hàng đợi Video');
           if (cardsToRun.length) summaryParts.push('AI 11K xong ' + doneAiOk + '/' + cardsToRun.length);
-          if (docsToResume.length) summaryParts.push('Đã chạy tiếp ' + docsToResume.length + ' OCR');
-          if (topicsToResume.length) summaryParts.push('Đã chạy tiếp ' + topicsToResume.length + ' Chủ đề');
+          if (ocrAutoStarted > 0) summaryParts.push('Đang tự chạy ngầm ' + ocrAutoStarted + ' PDF (xem ở Tab Tài Liệu)');
+          if (topicsToResume.length) summaryParts.push('Đang chạy tiếp ' + topicsToResume.length + ' Chủ đề');
           MOD_01_UTILS.toast('⚡ FIX ALL hoàn tất: ' + (summaryParts.length ? summaryParts.join(' • ') : 'toàn bộ hệ thống ổn định!'), doneAiFail > 0 ? 'warn' : 'ok');
         }).catch(function (e) {
           MOD_01_UTILS.toast(humanizeErrorV137(e), 'err');
@@ -12886,7 +12945,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       function renderTab1Queue(isSoftHeartbeat) {
         var wrap = document.getElementById('videoQueueTableWrap');
         if (!wrap) return;
-        if (!st.videoSubTab) st.videoSubTab = 'ACTIVE';
+        if (!st.videoSubTab || st.videoSubTab === 'ACTIVE') st.videoSubTab = 'RUNNING';
         if (!st.expandedDoneSubs) st.expandedDoneSubs = {};
         if (!st.expandedQueues) st.expandedQueues = {};
 
@@ -12981,7 +13040,6 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var updMs = q.UpdatedAt ? Date.parse(q.UpdatedAt) : 0;
           var isRecentAct = updMs > 0 && (Date.now() - updMs) <= 240000 && qst === 'PROCESSING';
 
-          // V16.5 STRICT DONE RULE: Chi chuyen sang Tab "Da xong" khi CA Tai Video LAN AI 11 Khoi deu XONG 100%!
           var bucket = 'PENDING';
           if (isLiveMatch || qst === 'PROCESSING' || runV > 0 || isRecentAct) bucket = 'ACTIVE';
           else if (qst === 'DONE' && totalErr === 0 && waitAiV === 0) bucket = 'DONE_100';
@@ -12997,8 +13055,6 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
 
         var waitAiCards = (st.cards || []).filter(function (c) { return c && !c.IsDeleted && (c.Status === 'READY_FOR_AI' || c.Status === 'RETRY_AI'); });
-        var unfinishedBgDocs = Object.keys(window._v115BgTasks || {}).map(function (k) { return window._v115BgTasks[k]; })
-          .filter(function (t) { return t && !t.dismissed && t.status === 'error'; });
 
         var activeList = analyzed.filter(function (a) { return a.bucket === 'ACTIVE'; })
           .sort(function (a, b) { return Number(a.q.QueueOrder || 999999) - Number(b.q.QueueOrder || 999999); });
@@ -13011,33 +13067,33 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var doneList = analyzed.filter(function (a) { return a.bucket === 'DONE_100'; })
           .sort(function (a, b) { return String(b.q.UpdatedAt || '').localeCompare(String(a.q.UpdatedAt || '')); });
 
-        var activeTabCount = activeList.length + waitingList.length;
-        var totalIssues = flatErrVideos.length + waitAiCards.length + unfinishedBgDocs.length;
+        var globalInfoV166 = (typeof collectGlobalAppIssuesV148 === 'function') ? collectGlobalAppIssuesV148() : { totalFixable: flatErrVideos.length + waitAiCards.length };
+        var fixAllBadgeCnt = Number(globalInfoV166.totalFixable || 0);
 
         var masterBarHtml =
           '<div class="v147-master-bar">' +
-            '<button type="button" class="v147-resume-all-btn" id="btnV147MasterResumeAll">⚡ FIX ALL' + (totalIssues > 0 ? (' (' + totalIssues + ')') : '') + '</button>' +
+            '<button type="button" class="v147-resume-all-btn" id="btnV147MasterResumeAll">⚡ FIX ALL' + (fixAllBadgeCnt > 0 ? (' (' + fixAllBadgeCnt + ')') : '') + '</button>' +
             (hasCookieErrGlobal ? ('<button type="button" class="btn btn-sm btn-amber" id="btnV136QuickCookieFix" style="height:36px;font-weight:800;">' + (isCurrentUserVerifiedAdmin() ? 'Cookie' : 'Báo Cookie') + '</button>') : '') +
             '<button type="button" class="btn btn-sm" id="btnV147RefreshTab1" style="height:36px;" title="Cập nhật trạng thái">🔄</button>' +
           '</div>';
 
-        // 2-TAB SWITCHER (Đang chạy & Chờ | Đã xong)
+        // V16.6: 3 TAB VIDEO RIÊNG BIỆT (ĐANG CHẠY | ĐANG CHỜ | ĐÃ XONG) — 0 TRỘN OCR!
+        var runningCnt = activeList.length || (actVidsList.length > 0 ? 1 : 0);
+        var waitingCnt = waitingList.length;
         var subTabsHtml =
           '<div class="v165-vid-subtabs">' +
-            '<button type="button" class="v165-vtab-btn' + (st.videoSubTab !== 'DONE' ? ' active' : '') + '" data-v165-vtab="ACTIVE">⚡ Đang chạy &amp; Chờ (' + activeTabCount + ')</button>' +
+            '<button type="button" class="v165-vtab-btn' + (st.videoSubTab === 'RUNNING' ? ' active' : '') + '" data-v165-vtab="RUNNING">📡 Đang chạy (' + runningCnt + ')</button>' +
+            '<button type="button" class="v165-vtab-btn tab-wait' + (st.videoSubTab === 'WAITING' ? ' active' : '') + '" data-v165-vtab="WAITING">📥 Đang chờ (' + waitingCnt + ')</button>' +
             '<button type="button" class="v165-vtab-btn tab-done' + (st.videoSubTab === 'DONE' ? ' active' : '') + '" data-v165-vtab="DONE">✅ Đã xong (' + doneList.length + ')</button>' +
           '</div>';
 
-        // Helper: Build visual Playlist Card (with Error -> Active -> Waiting -> Collapsed Done ordering!)
         var buildPlaylistCardV165 = function (a, orderIdx, modeTag) {
           var q = a.q;
           var totalPl = a.plItems.length;
           var isDoneMode = (modeTag === 'DONE');
           var isPrimaryActive = (modeTag === 'ACTIVE');
           var pct = isDoneMode ? 100 : (totalPl > 0 ? Math.max(4, Math.min(99, Math.round((a.doneV / totalPl) * 100))) : Math.max(4, Number(q.ProgressPercent || 5)));
-          var fillCls = isDoneMode ? ' is-done' : (a.totalErr > 0 ? ' is-err' : (isPrimaryActive ? '' : ' is-wait'));
 
-          // Auto-expand active downloading playlist (or playlist with errors) unless user explicitly collapsed it!
           var userToggled = (st.expandedQueues[q.QueueUUID] !== undefined);
           var isExp = userToggled ? Boolean(st.expandedQueues[q.QueueUUID]) : Boolean(isPrimaryActive || a.totalErr > 0);
 
@@ -13127,10 +13183,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var waitOutHtml = '';
             if (waitRows.length) {
               waitOutHtml =
-                '<div class="v165-sec-lbl" style="color:#475569;"><span>🕒 Đang chờ tải tiếp (' + waitRows.length + ')</span></div>' +
-                (waitRows.length > 8
-                  ? (waitRows.slice(0, 8).join('') + '<details style="margin-top:4px;"><summary style="font-size:11.5px;font-weight:800;color:#2563eb;cursor:pointer;">Xem thêm ' + (waitRows.length - 8) + ' video chờ ▾</summary><div style="margin-top:4px;">' + waitRows.slice(8).join('') + '</div></details>')
-                  : waitRows.join(''));
+                '<div class="v165-sec-lbl" style="color:#475569;"><span>🕒 Video chờ tải ngay bên dưới (' + waitRows.length + ')</span></div>' +
+                waitRows.join('');
             }
             subHtml = '<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border-strong);">' +
               (errRows.length ? ('<div class="v165-sec-lbl" style="color:#dc2626;"><span>🔴 Video bị lỗi cần xử lý (' + errRows.length + ')</span></div>' + errRows.join('')) : '') +
@@ -13165,7 +13219,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '</div>' +
             '<div class="v163-live-bar-track" style="margin:6px 0;"><div class="v163-live-bar-fill" style="width:' + pct + '%;' + (isDoneMode ? 'background:#10b981;' : (a.totalErr > 0 ? 'background:#ef4444;' : '')) + '"></div></div>' +
             '<div class="v147-fifo-acts">' +
-              (totalPl > 0 ? ('<button type="button" class="btn btn-sm ' + (isExp ? 'btn-primary' : '') + '" data-toggle-pl="' + MOD_01_UTILS.esc(q.QueueUUID) + '">' + (isExp ? '▲ Thu gọn' : ('▾ Xem danh sách (' + totalPl + ')')) + '</button>') : '') +
+              (totalPl > 0 ? ('<button type="button" class="btn btn-sm ' + (isExp ? 'btn-primary' : '') + '" data-toggle-pl="' + MOD_01_UTILS.esc(q.QueueUUID) + '">' + (isExp ? '▲ Thu gọn' : ('▾ Xem full (' + totalPl + ' video)')) + '</button>') : '') +
               (q.ResultCardUUID && isDoneMode ? ('<button type="button" class="btn btn-sm btn-primary" data-open-plcard="' + MOD_01_UTILS.esc(q.ResultCardUUID) + '">📖 Đọc bài</button>') : '') +
               (!isDoneMode && !isPrimaryActive && a.bucket !== 'AI_ONLY' ? ('<button type="button" class="btn btn-sm btn-amber" data-retryq="' + MOD_01_UTILS.esc(q.QueueUUID) + '" title="Đưa Playlist này lên vị trí ưu tiên tải trước">⬆️ Ưu tiên tải trước</button>') : '') +
               '<button type="button" class="btn btn-sm btn-red" data-delq="' + MOD_01_UTILS.esc(q.QueueUUID) + '">Xóa</button>' +
@@ -13174,9 +13228,32 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '</div>';
         };
 
+        // Helper: Dải AI 11 Khối song song cho Video (chi hien Video AI, 0 OCR!)
+        var buildVideoAiPipeHtml = function () {
+          if (!waitAiCards.length) return '';
+          return '<div class="v165-ai-strip">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
+              '<strong style="font-size:12.5px;color:#5b21b6;">🤖 Đường ống AI 11 Khối Video: ' + waitAiCards.length + ' bài đã tải xong đang tự nạp Tủ Hồ Sơ</strong>' +
+              '<button type="button" class="btn btn-sm btn-purple" id="btnV165RunAllWaitAi" style="padding:2px 9px;font-size:11px;font-weight:800;">⚡ Chạy AI ngay (5 luồng)</button>' +
+            '</div>' +
+            '<details><summary style="font-size:11.5px;font-weight:700;color:#6d28d9;cursor:pointer;">Xem danh sách ' + waitAiCards.length + ' video đang chờ AI ▾</summary>' +
+              '<div style="margin-top:5px;">' +
+              waitAiCards.slice(0, 15).map(function (c) {
+                return '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px dashed #ddd6fe;">' +
+                  '<div style="font-size:12px;font-weight:700;min-width:0;flex:1;word-break:break-word;">' + MOD_01_UTILS.esc(c.Title || 'Bài chờ AI') + '</div>' +
+                  '<button type="button" class="btn btn-sm btn-purple" data-v147-run-card-ai="' + MOD_01_UTILS.esc(c.CardUUID) + '"' + (window._v161RunningAiCards && window._v161RunningAiCards[c.CardUUID] ? ' disabled' : '') + ' style="flex-shrink:0;padding:2px 8px;font-size:11px;">' + MOD_01_UTILS.esc((window._v161RunningAiCards && window._v161RunningAiCards[c.CardUUID]) || 'Chạy AI') + '</button>' +
+                '</div>';
+              }).join('') +
+              (waitAiCards.length > 15 ? ('<div class="muted" style="font-size:11px;margin-top:4px;">+ còn ' + (waitAiCards.length - 15) + ' video khác...</div>') : '') +
+              '</div></details>' +
+          '</div>';
+        };
+
         var bodyHtml = '';
+        var isWarmNow = Boolean(st.pcWorker && st.pcWorker.online && st.pcWorker.isWarmStandby);
+
         if (st.videoSubTab === 'DONE') {
-          // TAB 2: ĐÃ XONG (Chi hien thi khi nguoi dung chu dong bam vao tab nay!)
+          // TAB 3: ĐÃ XONG (Chỉ hiện khi bấm vào tab Đã xong!)
           bodyHtml = '<div class="v147-zone" style="border-bottom:none;">' +
             '<div class="v147-zone-hdr z-done">' +
               '<span>✅ ĐÃ TẢI &amp; AI 11 KHỐI XONG 100% (' + doneList.length + ' playlist/video)</span>' +
@@ -13186,53 +13263,46 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               ? doneList.map(function (a, i) { return buildPlaylistCardV165(a, i, 'DONE'); }).join('')
               : '<div class="muted" style="padding:18px 12px;text-align:center;font-size:13px;">Chưa có Playlist nào hoàn tất cả Tải + AI 11 Khối.</div>') +
           '</div>';
+        } else if (st.videoSubTab === 'WAITING') {
+          // TAB 2: ĐANG CHỜ (Playlist #2, #3..., Video lỗi cần thử lại, Bài chờ AI 11K)
+          var waitTopBanner = '';
+          if (waitingList.some(function (x) { return x.bucket === 'PENDING' || x.bucket === 'HAS_ERROR'; }) && runningCnt === 0) {
+            waitTopBanner = '<div class="v165-boot-banner">' +
+              '<span>📥 Có ' + waitingList.length + ' Playlist đang chờ lượt tải</span>' +
+              '<button type="button" class="btn btn-sm btn-primary" id="btnV160WakeCloudNow" style="padding:3px 9px;font-size:11.5px;font-weight:800;">🚀 Đánh thức tải ngay</button>' +
+            '</div>';
+          }
+          bodyHtml = waitTopBanner + buildVideoAiPipeHtml() +
+            '<div class="v147-zone" style="border-bottom:none;">' +
+              '<div class="v147-zone-hdr z-fifo"><span>📥 HÀNG ĐỢI ĐANG CHỜ TẢI &amp; XỬ LÝ (' + waitingList.length + ')</span><span>Tự nối tiếp</span></div>' +
+              (waitingList.length
+                ? waitingList.map(function (a, i) { return buildPlaylistCardV165(a, i, 'WAIT'); }).join('')
+                : '<div class="muted" style="padding:18px 12px;text-align:center;font-size:13px;">Không có Playlist nào đang nằm chờ.</div>') +
+            '</div>';
         } else {
-          // TAB 1: ĐANG CHẠY & CHỜ (Sạch 100% — KHÔNG lẫn các Playlist đã xong!)
-          var statusBannerHtml = '';
-          var isWarmNow = Boolean(st.pcWorker && st.pcWorker.online && st.pcWorker.isWarmStandby);
+          // TAB 1: ĐANG CHẠY (Chỉ tập trung Playlist đang tải + thanh Live % / MB / speed / ETA + AI Video song song — 0 OCR!)
+          var runBanner = '';
           if (isWarmNow) {
-            statusBannerHtml = '<div class="v165-warm-banner"><span>' + MOD_01_UTILS.esc(st.pcWorker.activePhase || '🔥 Cloud Worker đang trực nóng (Warm Standby) — thêm Playlist mới sẽ tải liền sau ~3 giây!') + '</span></div>';
-          } else if (isBootingCloudNow && activeList.length === 0 && waitingList.length > 0) {
-            var bootStage = wakeAgeSec < 8 ? 'Bước 1/3: Đang cấp máy chủ GitHub Actions...' : (wakeAgeSec < 18 ? 'Bước 2/3: Đang bung bộ nhớ đệm (Cache) yt-dlp & PO Token...' : 'Bước 3/3: Đang kết nối & quét danh sách video...');
-            statusBannerHtml = '<div class="v165-boot-banner"><span>🚀 ' + bootStage + ' (' + wakeAgeSec + 's)</span><span class="pill pill-blue">Turbo Cache ~10–15s</span></div>';
-          } else if (activeList.length === 0 && waitingList.some(function (x) { return x.bucket === 'PENDING' || x.bucket === 'HAS_ERROR'; })) {
-            var nxtW = waitingList.find(function (x) { return x.bucket === 'PENDING' || x.bucket === 'HAS_ERROR'; });
-            statusBannerHtml = '<div class="v165-boot-banner">' +
-              '<span>⏳ Sẵn sàng tải: <strong>' + MOD_01_UTILS.esc((nxtW && nxtW.q && (nxtW.q.PlaylistTitle || nxtW.q.Url)) || 'Playlist chờ') + '</strong></span>' +
+            runBanner = '<div class="v165-warm-banner"><span>' + MOD_01_UTILS.esc(st.pcWorker.activePhase || '🔥 Cloud Worker đang trực nóng (Warm Standby) — dán Playlist mới là tải liền sau ~3 giây!') + '</span></div>';
+          } else if (isBootingCloudNow && runningCnt === 0) {
+            var bootStage = wakeAgeSec < 8 ? 'Bước 1/3: Đang cấp máy chủ GitHub Actions...' : (wakeAgeSec < 18 ? 'Bước 2/3: Đang bung Cache yt-dlp & PO Token...' : 'Bước 3/3: Đang quét toàn bộ danh sách video trong Playlist...');
+            runBanner = '<div class="v165-boot-banner"><span>🚀 ' + bootStage + ' (' + wakeAgeSec + 's)</span><span class="pill pill-blue">Turbo Cache ~10–15s</span></div>';
+          } else if (runningCnt === 0 && waitingCnt > 0) {
+            var firstW = waitingList[0];
+            runBanner = '<div class="v165-boot-banner">' +
+              '<span>⏳ Đang chờ khởi chạy: <strong>' + MOD_01_UTILS.esc((firstW && firstW.q && (firstW.q.PlaylistTitle || firstW.q.Url)) || 'Playlist chờ') + '</strong></span>' +
               '<button type="button" class="btn btn-sm btn-primary" id="btnV160WakeCloudNow" style="padding:3px 9px;font-size:11.5px;font-weight:800;">🚀 Đánh thức tải ngay</button>' +
             '</div>';
           }
 
-          // Dải trạng thái đường ống AI 11 Khối song song (Tách biệt hoàn toàn khỏi tải video!)
-          var aiPipeHtml = '';
-          if (waitAiCards.length > 0) {
-            aiPipeHtml = '<div class="v165-ai-strip">' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
-                '<strong style="font-size:12.5px;color:#5b21b6;">🤖 Đường ống AI 11 Khối song song: ' + waitAiCards.length + ' video đã tải xong đang chờ tự nạp Tủ Hồ Sơ</strong>' +
-                '<button type="button" class="btn btn-sm btn-purple" id="btnV165RunAllWaitAi" style="padding:2px 9px;font-size:11px;font-weight:800;">⚡ Chạy AI ngay (5 luồng)</button>' +
-              '</div>' +
-              '<details><summary style="font-size:11.5px;font-weight:700;color:#6d28d9;cursor:pointer;">Xem danh sách ' + waitAiCards.length + ' bài đang chờ AI ▾</summary>' +
-                '<div style="margin-top:5px;">' +
-                waitAiCards.slice(0, 12).map(function (c) {
-                  return '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px dashed #ddd6fe;">' +
-                    '<div style="font-size:12px;font-weight:700;min-width:0;flex:1;word-break:break-word;">' + MOD_01_UTILS.esc(c.Title || 'Bài chờ AI') + '</div>' +
-                    '<button type="button" class="btn btn-sm btn-purple" data-v147-run-card-ai="' + MOD_01_UTILS.esc(c.CardUUID) + '"' + (window._v161RunningAiCards && window._v161RunningAiCards[c.CardUUID] ? ' disabled' : '') + ' style="flex-shrink:0;padding:2px 8px;font-size:11px;">' + MOD_01_UTILS.esc((window._v161RunningAiCards && window._v161RunningAiCards[c.CardUUID]) || 'Chạy AI') + '</button>' +
-                  '</div>';
-                }).join('') +
-                (waitAiCards.length > 12 ? ('<div class="muted" style="font-size:11px;margin-top:4px;">+ còn ' + (waitAiCards.length - 12) + ' bài khác...</div>') : '') +
-                '</div></details>' +
-            '</div>';
-          }
-
-          // KHU A: ĐANG TẢI (1 Playlist chính + thẻ Live từng video đang kéo)
-          var zoneActiveHtml = '';
+          var zoneRunHtml = '';
           if (activeList.length > 0) {
-            zoneActiveHtml = '<div class="v147-zone">' +
+            zoneRunHtml = '<div class="v147-zone" style="border-bottom:none;">' +
               '<div class="v147-zone-hdr"><span>📡 ĐANG TẢI TRỰC TIẾP' + (actVidsList.length ? (' • ' + actVidsList.length + ' VIDEO CÙNG LÚC') : '') + '</span><span>Live</span></div>' +
               activeList.map(function (a, i) { return buildPlaylistCardV165(a, i, 'ACTIVE'); }).join('') +
             '</div>';
           } else if (actVidsList.length > 0) {
-            zoneActiveHtml = '<div class="v147-zone">' +
+            zoneRunHtml = '<div class="v147-zone" style="border-bottom:none;">' +
               '<div class="v147-zone-hdr"><span>📡 ĐANG TẢI TRỰC TIẾP • ' + actVidsList.length + ' VIDEO CÙNG LÚC</span><span>Live</span></div>' +
               '<div class="v163-live-grid">' +
               actVidsList.map(function (v) {
@@ -13247,34 +13317,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 '</div>';
               }).join('') +
               '</div></div>';
-          }
-
-          // KHU B: CHỜ TẢI / ĐANG HOÀN TẤT AI / CÓ VIDEO LỖI
-          var zoneWaitHtml = '';
-          if (waitingList.length > 0) {
-            zoneWaitHtml = '<div class="v147-zone">' +
-              '<div class="v147-zone-hdr z-fifo"><span>📥 HÀNG ĐỢI CHỜ TẢI &amp; XỬ LÝ (' + waitingList.length + ')</span><span>Tự nối tiếp</span></div>' +
-              waitingList.map(function (a, i) { return buildPlaylistCardV165(a, i, 'WAIT'); }).join('') +
-            '</div>';
-          } else if (activeList.length === 0 && actVidsList.length === 0) {
-            zoneWaitHtml = '<div class="muted" style="padding:20px 12px;text-align:center;font-size:13px;">✅ Không có Playlist nào đang chờ — dán link YouTube/Playlist mới ở trên để tải ngay' + (doneList.length ? (' (xem ' + doneList.length + ' playlist đã hoàn tất ở tab <strong>✅ Đã xong</strong>)') : '') + '.</div>';
-          }
-
-          // Nhắc gọn OCR PDF đang dở nếu có
-          var ocrRemHtml = '';
-          if (unfinishedBgDocs.length > 0) {
-            ocrRemHtml = '<div class="v147-zone">' +
-              '<div class="v147-zone-hdr z-err"><span>📄 TÀI LIỆU OCR / CHỦ ĐỀ ĐANG DỞ (' + unfinishedBgDocs.length + ')</span><span>Bấm Làm tiếp</span></div>' +
-              unfinishedBgDocs.map(function (t) {
-                return '<div class="v147-triage-row" style="flex-direction:row;align-items:center;justify-content:space-between;gap:8px;">' +
-                  '<div style="min-width:0;flex:1;"><div style="font-size:12.5px;font-weight:800;word-break:break-word;">' + MOD_01_UTILS.esc(t.title) + ' (' + Math.round(t.pct || 0) + '%)</div><div class="muted" style="font-size:11px;">' + MOD_01_UTILS.esc(t.stepText || '') + '</div></div>' +
-                  '<button type="button" class="btn btn-sm btn-green" data-v147-resume-bg="' + MOD_01_UTILS.esc(t.id) + '" style="flex-shrink:0;">Làm tiếp</button>' +
-                '</div>';
-              }).join('') +
+          } else if (!isBootingCloudNow) {
+            zoneRunHtml = '<div class="muted" style="padding:18px 12px;text-align:center;font-size:13px;">' +
+              (waitingCnt > 0
+                ? ('Hiện chưa có Playlist nào đang kéo — có <strong>' + waitingCnt + '</strong> Playlist ở tab <strong>📥 Đang chờ</strong> (bấm <strong>⚡ FIX ALL</strong> hoặc <strong>🚀 Đánh thức tải ngay</strong> để kéo liền).')
+                : ('Hiện không có Video nào đang tải — dán link Playlist YouTube ở trên và bấm <strong>Tải ngay</strong> để tự động chạy liền!' + (doneList.length ? (' (xem ' + doneList.length + ' playlist hoàn tất ở tab <strong>✅ Đã xong</strong>)') : ''))) +
             '</div>';
           }
 
-          bodyHtml = statusBannerHtml + aiPipeHtml + zoneActiveHtml + zoneWaitHtml + ocrRemHtml;
+          bodyHtml = runBanner + buildVideoAiPipeHtml() + zoneRunHtml;
         }
 
         wrap.innerHTML = masterBarHtml + subTabsHtml + bodyHtml;
@@ -13282,7 +13333,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         Array.prototype.forEach.call(wrap.querySelectorAll('[data-v165-vtab]'), function (tb) {
           tb.onclick = function () {
-            st.videoSubTab = this.getAttribute('data-v165-vtab') || 'ACTIVE';
+            st.videoSubTab = this.getAttribute('data-v165-vtab') || 'RUNNING';
             st._lastTab1RenderSig = '';
             renderTab1Queue(false);
           };
@@ -13322,6 +13373,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bWake160) bWake160.onclick = function () {
           var b = this; b.disabled = true; b.textContent = 'Đang mở Cloud...';
           window._v165WakeRequestedAt = Date.now();
+          st.videoSubTab = 'RUNNING'; st._lastTab1RenderSig = ''; renderTab1Queue(false);
           MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'tab1_manual_wake' }, 35000).then(function (r) {
             if (r && r.ok) {
               var lr = r.latestRun || null;
@@ -30605,7 +30657,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V16.5 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V16.6 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -34310,11 +34362,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             }
             if (r.addedCount > 0) {
               var cd = r.cloudDispatch || null;
+              window._v165WakeRequestedAt = Date.now();
+              // Neu dang co Playlist khac chay -> sang tab DANG CHO de thay Playlist #2; neu ranh -> sang DANG CHAY xem boot truc tiep!
+              var hasAlreadyRunningPl = (st.videoQueue || []).some(function (qq) { return qq && !qq.IsDeleted && String(qq.Status || '').toUpperCase() === 'PROCESSING'; });
+              st.videoSubTab = hasAlreadyRunningPl ? 'WAITING' : 'RUNNING';
+              st._lastTab1RenderSig = '';
               if (cd && cd.ok) {
-                MOD_01_UTILS.toast('✅ Đã xếp ' + r.addedCount + ' link & ĐÁNH THỨC CLOUD WORKER chạy ngay (~25–40 giây bắt đầu tải)!', 'ok');
+                MOD_01_UTILS.toast('🚀 Đã thêm ' + r.addedCount + ' link & TỰ ĐỘNG ĐÁNH THỨC CLOUD chạy liền (~10–20 giây bắt đầu tải)!', 'ok');
               } else {
-                var cdWhy = (cd && cd.error) ? (' (' + String(cd.error).slice(0, 90) + ')') : '';
-                MOD_01_UTILS.toast('✅ Đã xếp ' + r.addedCount + ' link vào hàng đợi! Cloud sẽ chạy theo lịch' + cdWhy, cdWhy ? 'warn' : 'ok');
+                // Neu enqueue dispatch bi nghen -> ban them 1 nhip triggerCloudWorkerNow du phong ngam ngay lap tuc!
+                MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'enqueue_auto_fallback' }, 25000).catch(function () {});
+                MOD_01_UTILS.toast('🚀 Đã thêm ' + r.addedCount + ' link & gửi lệnh đánh thức Cloud Worker chạy liền!', 'ok');
               }
               var realAdded = Array.isArray(r.added) ? r.added : [];
               var putPrs = realAdded.map(function (it) {

@@ -59,7 +59,19 @@ IS_TERMUX = os.path.exists("/data/data/com.termux")
 WORKER_MODE = (os.environ.get("WORKER_MODE") or ("CLOUD_ONCE" if IS_GITHUB_ACTIONS else "HOME_DAEMON")).strip().upper()
 IS_HOME_WORKER = (WORKER_MODE == "HOME_DAEMON") or IS_TERMUX or (not IS_GITHUB_ACTIONS)
 HOME_POLL_SEC = min(4, max(2, int(os.environ.get("HOME_POLL_SEC") or "3"))) if IS_HOME_WORKER else 5
-HOME_PARALLEL_DL = max(1, min(4, int(os.environ.get("HOME_PARALLEL_DL") or ("3" if IS_HOME_WORKER else "1"))))
+HOME_PARALLEL_DL = max(1, min(4, int(os.environ.get("HOME_PARALLEL_DL") or ("3" if IS_HOME_WORKER else "2"))))
+CLOUD_PARALLEL_DL = max(1, min(3, int(os.environ.get("CLOUD_PARALLEL_DL") or "2")))
+
+
+def get_ytdlp_cmd() -> List[str]:
+    """V16.6 BULLETPROOF: Tu dong tim yt-dlp trong PATH, trong venv cung sys.executable, hoac chay python -m yt_dlp (0 bao gio dinh FileNotFoundError!)."""
+    venv_bin = os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "yt-dlp")
+    if os.path.isfile(venv_bin) and os.access(venv_bin, os.X_OK):
+        return [venv_bin]
+    found = shutil.which("yt-dlp")
+    if found:
+        return [found]
+    return [sys.executable, "-m", "yt_dlp"]
 MAX_RUNTIME_SEC = int(os.environ.get("CLOUD_MAX_RUNTIME_SEC") or ("86400" if IS_HOME_WORKER else "2700"))
 POT_SERVER_URL = (os.environ.get("POT_SERVER_URL") or "http://127.0.0.1:4416").strip()
 CLOUD_PACING_SEC = min(0.3, float(os.environ.get("CLOUD_PACING_SEC") or "0.2")) if IS_HOME_WORKER else float(os.environ.get("CLOUD_PACING_SEC") or "1.2")
@@ -424,7 +436,7 @@ def prepare_cookies() -> None:
 
 def get_ytdlp_version() -> str:
     try:
-        out = subprocess.check_output(["yt-dlp", "--version"], text=True, timeout=15).strip()
+        out = subprocess.check_output(get_ytdlp_cmd() + ["--version"], text=True, timeout=15).strip()
         return out
     except Exception:
         return "unknown"
@@ -701,8 +713,7 @@ def upload_file_to_drive_resumable(
 # -----------------------------------------------------------------------------
 def base_ytdlp_flags(client_profile: str = "default", use_cookie: bool = True) -> List[str]:
     is_fallback = client_profile != "default"
-    flags = [
-        "yt-dlp",
+    flags = get_ytdlp_cmd() + [
         "--no-warnings",
         "--ignore-errors",
         "--geo-bypass",
@@ -781,7 +792,7 @@ def is_permanent_dead_youtube_error(err_msg: str) -> bool:
 
 def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
     # V9.8.4 FAST FLAT PROBE: Khong chay JS solver khi chi liet ke danh sach -> xong trong 2-3 giay!
-    cmd = ["yt-dlp", "--no-warnings", "--ignore-errors", "--flat-playlist", "-J", "--socket-timeout", "25"]
+    cmd = get_ytdlp_cmd() + ["--no-warnings", "--ignore-errors", "--flat-playlist", "-J", "--socket-timeout", "25"]
     if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
         cmd += ["--cookies", str(COOKIE_PATH)]
     cmd.append(url)
@@ -1615,8 +1626,9 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
         else:
             pending_indices.append(i)
 
-    batch_sz = HOME_PARALLEL_DL if IS_HOME_WORKER else 1
-    slice_cap = (6 if IS_HOME_WORKER else 5) if total > 6 else len(pending_indices)
+    batch_sz = HOME_PARALLEL_DL if IS_HOME_WORKER else CLOUD_PARALLEL_DL
+    # V16.6: Tai XONG HOAN CHINH Playlist hien tai roi moi chuyen sang Playlist #2 (chi cat phien khi Playlist > 60 video hoac sap het 45p!)
+    slice_cap = 60 if total > 60 else len(pending_indices)
 
     def _run_one_slot(idx_slot: int) -> Tuple[int, Dict[str, Any]]:
         ent = entries[idx_slot]
@@ -1633,7 +1645,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
         if CANCEL_REQUESTED or SYSTEM_PAUSED:
             log_cmd("[HE THONG] Nhan lenh Tam Dung / Huy tu Web App -> Dung an toan!")
             break
-        if total > 6 and processed_this_slice >= slice_cap:
+        if total > 60 and processed_this_slice >= slice_cap:
             log_cmd(f"[FAIR-QUEUE] Da xong lo {processed_this_slice} video cua playlist lon -> Chuyen luot cong bang sang playlist/User khac (tu quay lai)...")
             timed_out_gracefully = True
             break
@@ -1642,7 +1654,7 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
             timed_out_gracefully = True
             break
 
-        remain_slice = slice_cap - processed_this_slice if total > 6 else batch_sz
+        remain_slice = (slice_cap - processed_this_slice) if total > 60 else batch_sz
         take_n = max(1, min(batch_sz, remain_slice, len(pending_indices) - ptr))
         cur_batch = pending_indices[ptr : ptr + take_n]
         ptr += take_n
