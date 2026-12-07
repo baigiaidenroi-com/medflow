@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V17.6 PRO (Full) — Đồ Thị Tri Thức, Soi Mâu Thuẫn, Radar PubMed/BYT &amp; Cẩm Nang A–Z</title>
+  <title>MedFlow Studio V17.7 PRO — OCR 3 Luồng Siêu Tốc, 0 Văng Login &amp; Đồng Bộ 1 Chạm</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8187,8 +8187,8 @@
 
     /* Universal Voice Floating Mic FAB */
     #v174UniversalVoiceFab {
-      position: fixed; right: 14px; bottom: 72px; z-index: 9850;
-      display: none; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px;
+      position: fixed; right: 12px; bottom: 128px; z-index: 9850;
+      display: none; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px;
       border: 2px solid #2563eb; background: #ffffff; color: #1d4ed8;
       font-size: 12.5px; font-weight: 900; cursor: pointer;
       box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
@@ -8564,7 +8564,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V17.6</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V17.7</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8596,7 +8596,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V17.6 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V17.7 PRO</span></div>
         </div>
       </div>
     </div>
@@ -10244,7 +10244,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V17.6 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V17.7 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -11129,7 +11129,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V17.6 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V17.7 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -11176,7 +11176,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V17.6_PRO_GD4_FINAL_FULL_GRAPH_CONFLICT_WATCHDOG_GUIDE',
+      BUILD_ID: 'MEDFLOW_V17.7_PRO_TURBO_OCR_ZERO_LOGOUT_FIX_HTTP0_CHAT',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -12069,6 +12069,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           imagesCount: Array.isArray(body.images) ? body.images.length : undefined
         };
 
+        var _reqAuthEpoch177 = Number(window._mfAuthEpochV177 || 0);
+        var _sentAuthTok177 = String((body && body.authToken) || '').trim();
         var checkAuthResp = function (res) {
           var elapsedMs = Date.now() - _tGasStart;
           if (res && res.buildId && window.__mfAppStateRefV170) {
@@ -12077,8 +12079,25 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (res && res.canonicalGasUrl && typeof window.__mfApplySyncedGasUrlV125 === 'function') {
             window.__mfApplySyncedGasUrlV125(res.canonicalGasUrl, Number(res.canonicalGasTs || 0), 'server', false);
           }
+          // V17.7 ZERO-LOGOUT GUARD: Tuyet doi KHONG vang ra man hinh dang nhap do request cu/song song hoac vua moi dang nhap < 20s!
           if (res && res.authRequired && body.action !== 'authLogin' && body.action !== 'authStatus') {
-            if (typeof window.__mfOpenLoginGate === 'function') window.__mfOpenLoginGate(false);
+            var curEpoch = Number(window._mfAuthEpochV177 || 0);
+            var curTokNow = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim();
+            var sinceLoginMs = Date.now() - Number(window._mfLastLoginMsV177 || 0);
+            var isStaleReq = (_reqAuthEpoch177 !== curEpoch) || (_sentAuthTok177 !== curTokNow) || (sinceLoginMs < 20000);
+            if (!isStaleReq && !window._mfAuthRecheckBusyV177) {
+              window._mfAuthRecheckBusyV177 = true;
+              setTimeout(function () {
+                callGas({ action: 'authStatus' }, 15000).then(function (asRes) {
+                  window._mfAuthRecheckBusyV177 = false;
+                  var curEp2 = Number(window._mfAuthEpochV177 || 0);
+                  if (curEp2 !== curEpoch) return;
+                  if (asRes && asRes.ok && asRes.authenticated === false && (Date.now() - Number(window._mfLastLoginMsV177 || 0) >= 20000)) {
+                    if (typeof window.__mfOpenLoginGate === 'function') window.__mfOpenLoginGate(false);
+                  }
+                }).catch(function () { window._mfAuthRecheckBusyV177 = false; });
+              }, 400);
+            }
           }
           if (window.MF_ERROR_RECORDER_V170) {
             if (res && res.ok === false) {
@@ -12116,7 +12135,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               .medflowApiCall(JSON.stringify(body));
           });
         }
-        var url = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec').trim();
+        var url = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt7T2tc_7iyEX8--1wUPHKCXAEMJngkzff1tfJ_N9-vXBbloVBaUpL/exec').trim();
         if (!url) return Promise.reject(new Error('Chưa nhập Link Web App GAS (/exec) trong Phòng Máy.'));
         var msLim = Number(optTimeoutMs || 65000);
         var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -13665,7 +13684,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var srvVerNum169 = parseFloat(String(st._lastServerBuildShort || '').replace(/^V/i, '')) || 0;
         var isServerOutdatedV170 = Boolean(st._detectedStaleGasV170 || (srvVerNum169 > 0 && srvVerNum169 < 17.0));
         if (isServerOutdatedV170) {
-          chips.unshift('<button type="button" class="v148-gs-chip c-err" data-gs-jump="old_gas_ver">⚠️ Code.gs cũ (' + MOD_01_UTILS.esc(st._lastServerBuildShort || 'Cũ') + ' → Cần V17.0)</button>');
+          chips.unshift('<button type="button" class="v148-gs-chip c-err" data-gs-jump="old_gas_ver">⚠️ Code.gs cũ (' + MOD_01_UTILS.esc(st._lastServerBuildShort || 'Cũ') + ' → Cần V17.7)</button>');
         }
         if (info.ghTokDays !== null && info.ghTokDays <= 14 && isCurrentUserVerifiedAdmin()) {
           chips.push(info.ghTokDays <= 0
@@ -23005,8 +23024,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         return (
           '<div class="v963-guide-hero">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
-              '<strong style="font-size:16px;color:#065f46;">HƯỚNG DẪN SỬ DỤNG MEDFLOW STUDIO A–Z (BẢN HOÀN THIỆN MỚI NHẤT V17.6 PRO)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V17.6 PRO • Full 4 GĐ</span>' +
+              '<strong style="font-size:16px;color:#065f46;">HƯỚNG DẪN SỬ DỤNG MEDFLOW STUDIO A–Z (BẢN MỚI NHẤT V17.7 PRO)</strong>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V17.7 PRO • Turbo</span>' +
             '</div>' +
             '<div style="font-size:13px;">Cẩm nang đầy đủ từng thanh công cụ, từng tab, từng nút chức năng và ví dụ minh họa thực tế trên cả <strong>Điện thoại</strong> lẫn <strong>Máy tính (PC)</strong> — dành cho bác sĩ dùng ngay không cần biết kỹ thuật.</div>' +
             '<div class="v964-senior-tips">' +
@@ -23123,7 +23142,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Tab Admin / Quy trình</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng chuẩn không sai sót</th></tr></thead><tbody>' +
                 '<tr><td><strong>Tab 1–2: Tổng Quan &amp; Tài Khoản</strong></td><td>Xem phiếu báo lỗi Users, khóa Drive gốc, tạo tài khoản &amp; tạo <strong>Link mời 1 chạm</strong>.</td><td>Bấm <strong>Link mời</strong> gửi User mới link tự điền sẵn máy chủ &amp; tên đăng nhập. Bấm <strong>Nâng Max (9999)</strong> để mở giới hạn bài cho các User.</td></tr>' +
                 '<tr><td><strong>Tab 3: 20-Key Smart Pool &amp; Quét Trùng Project</strong> <span class="v963-new-badge">NEW</span></td><td>Quét song song 18 Key, ưu tiên model hạn mức lớn (<code>2.5-flash</code> → <code>2.5-flash-lite</code> → <code>gemma-3-27b-it</code>).</td><td>Mỗi Key nên tạo trên 1 Gmail/Google Cloud Project riêng để không bị Google gộp chung hạn mức 429. Bấm <strong>Xả Cooldown &amp; Lease</strong> + <strong>Test Nhanh Toàn Bộ Dàn Key</strong> để lọc Key sống.</td></tr>' +
-                '<tr><td><strong>Tab 5: Drive, Cookie 1-Click &amp; Cloud</strong></td><td>Gắn link <code>/exec</code> đồng bộ toàn bộ Users, nạp file <code>.json</code> Google Cloud OAuth &amp; nạp Cookie YouTube 18+.</td><td>Bấm <strong>Kiểm Tra Ping</strong> để xác nhận đúng bản <code>MEDFLOW_V17.6_PRO...</code>. Khi cập nhật <code>Code.gs</code> trên Google Apps Script: dán code → bấm <strong>Lưu (Ctrl+S)</strong> → <strong>Triển khai → Quản lý các bản triển khai → Chỉnh sửa (✏️) → BẮT BUỘC chọn "Phiên bản mới" → Triển khai</strong> (giữ nguyên link <code>/exec</code> cũ!).</td></tr>' +
+                '<tr><td><strong>Tab 5: Drive, Cookie 1-Click &amp; Cloud</strong></td><td>Gắn link <code>/exec</code> đồng bộ toàn bộ Users, nạp file <code>.json</code> Google Cloud OAuth &amp; nạp Cookie YouTube 18+.</td><td>Bấm <strong>Kiểm Tra Ping</strong> để xác nhận đúng bản <code>MEDFLOW_V17.7_PRO...</code>. Khi cập nhật <code>Code.gs</code> trên Google Apps Script: dán code → bấm <strong>Lưu (Ctrl+S)</strong> → <strong>Triển khai → Quản lý các bản triển khai → Chỉnh sửa (✏️) → BẮT BUỘC chọn "Phiên bản mới" → Triển khai</strong> (giữ nguyên link <code>/exec</code> cũ!).</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
@@ -23159,7 +23178,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div class="v963-guide-hero" style="margin-top:0;">' +
               '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (CẬP NHẬT ĐẾN V17.6 PRO — FULL 4 GĐ)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V17.6</span> <strong>GĐ4 Hoàn Thiện Toàn Diện (Đồ Thị Tri Thức + Soi Mâu Thuẫn + Radar PubMed/BYT 0đ + Full Cẩm Nang A–Z):</strong> Bổ sung <strong>🕸️ Đồ Thị Tri Thức Liên Kết Chéo</strong> trên Canvas 2D (0 gọi API, chạm 1 thuốc/triệu chứng/CLS thấy ngay mọi phác đồ liên kết); <strong>⚠️ Phát Hiện Mâu Thuẫn Tự Động Trong Kho</strong> (gắn cả nút <code>⚠️ Soi mâu thuẫn</code> trong bài đọc, có kiểm soát quota tối đa 4 bài/cụm); <strong>📡 Radar Quét PubMed &amp; Bộ Y Tế Định Kỳ Hàng Tuần</strong> chạy 0đ trên GitHub Actions kèm nút 1 chạm nạp vào Xuyên Đêm; và cập nhật trọn bộ <strong>Cẩm Nang FULL V17.6 PRO</strong>.</li>' +
+                '<li><span class="v963-new-badge">NEW V17.7</span> <strong>Turbo OCR 3 Luồng × 6 Key + 0 Văng Login (HMAC 180 Ngày) + Tự Đẩy <code>gas_config.json</code> Vào Kho Vercel + Video 3×:</strong> Sửa triệt để lỗi tự văng đăng nhập bằng Token ký số HMAC-SHA256 (không phụ thuộc 9KB PropertiesService) + tự đồng bộ server trước khi login; nút Broadcast tự ghi thẳng <code>baigiaidenroi-com/medflow/gas_config.json</code> và khóa sẵn link <code>...VBaUpL/exec</code> trong toàn bộ app; OCR chạy song song <strong>3 luồng × 2 ảnh = 6 trang cùng lúc</strong>, hiển thị live <code>X/15 tr (Y%)</code> ngay trên chip mẻ, sửa lỗi hiện <code>Mẻ 102</code> và chặn treo 691s (giới hạn rescue 18s/42s); tăng tốc Cloud Worker lên <strong>3 Video song song + <code>--concurrent-fragments 4</code> + 6 luồng AI 11K</strong>.</li>' +
+                '<li><span class="v963-new-badge b-green">V17.6</span> <strong>GĐ4 Hoàn Thiện Toàn Diện (Đồ Thị Tri Thức + Soi Mâu Thuẫn + Radar PubMed/BYT 0đ + Full Cẩm Nang A–Z):</strong> Bổ sung <strong>🕸️ Đồ Thị Tri Thức Liên Kết Chéo</strong> trên Canvas 2D (0 gọi API, chạm 1 thuốc/triệu chứng/CLS thấy ngay mọi phác đồ liên kết); <strong>⚠️ Phát Hiện Mâu Thuẫn Tự Động Trong Kho</strong> (gắn cả nút <code>⚠️ Soi mâu thuẫn</code> trong bài đọc, có kiểm soát quota tối đa 4 bài/cụm); <strong>📡 Radar Quét PubMed &amp; Bộ Y Tế Định Kỳ Hàng Tuần</strong> chạy 0đ trên GitHub Actions kèm nút 1 chạm nạp vào Xuyên Đêm; và cập nhật trọn bộ <strong>Cẩm Nang FULL V17.6 PRO</strong>.</li>' +
                 '<li><span class="v963-new-badge b-green">V17.5</span> <strong>GĐ3 Phân Tích Sâu &amp; Quản Trị Phác Đồ (Gom gọn trong 🧰 Mở Rộng Pro):</strong> Thêm <strong>⚖️ Bảng Đối Chiếu 2 Phác Đồ Song Song (Guideline Diff)</strong> 2 cột tô xanh/đỏ điểm đổi ngưỡng &amp; thuốc đầu tay; <strong>🕘 Lịch Sử Phiên Bản &amp; Diff + Khôi Phục 1 Chạm</strong> gắn thẳng trong bài đọc; <strong>📈 Quota Telemetry Dashboard</strong> vẽ biểu đồ đường Request/phút (Canvas 2D), tỷ lệ thành công theo Model &amp; dự báo giờ chạm trần ngày từng Key; <strong>🏆 Tự Động Gộp Bài Trùng → Golden Protocol</strong>; và <strong>🔤 Từ Điển Thuật Ngữ &amp; Viết Tắt Riêng Từng Chuyên Khoa</strong> (tự trích từ sách PDF &amp; đồng bộ PC ↔ Mobile).</li>' +
                 '<li><span class="v963-new-badge b-green">V17.4</span> <strong>Trung Tâm Mở Rộng Pro (Đồng Nhất PC ↔ Mobile) &amp; 5 Công Cụ GĐ2:</strong> Gom toàn bộ tính năng mở rộng vào 1 màn hình <strong>🧰 Mở Rộng Pro</strong> có tìm kiếm &amp; lọc nhóm trên cả PC lẫn Điện thoại; bổ sung <strong>🎙️ Giọng Nói Toàn App</strong> (chỗ nào nhập được là nói được) + <strong>🚗 Lái Xe Rảnh Tay 2 Chiều</strong>, <strong>💊 Quét Nhãn Thuốc / Vỏ Hộp Camera</strong> (cảnh báo đỏ trùng hoạt chất), <strong>🔀 Sơ Đồ Quy Trình Mermaid K5–K6–K7</strong> (tải PNG/SVG), <strong>📝 Mẫu Ghi Chú /phím tắt</strong> (<code>/sieuam</code>, <code>/thankinh</code>... đồng bộ PC ↔ Mobile) và <strong>🔺 Tháp Bằng Chứng 4 Tầng</strong>.</li>' +
                 '<li><span class="v963-new-badge b-green">V17.3</span> <strong>Nhóm Bắt Buộc Hoàn Thiện (GĐ1):</strong> Diệt 100% popup <em>Change your password</em> của Chrome; <strong>Delta Sync PC ↔ Mobile 100%</strong> trong 2–3 giây cho 890→3.000 bài + tắt spam 45s (bảo toàn <code>urlfetch</code>) + hợp nhất cấp trường Workspace; <strong>OCR nhanh gấp 2,5–3×</strong> (4 ảnh song song + lưu Drive bất đồng bộ + tự tách 4→2→1) &amp; <strong>Checkpoint Bất Tử 3 lớp</strong> (F5 không bao giờ làm lại từ đầu); bổ sung nút <strong>🔎 Quét Key Trùng Project</strong> trong Admin mục 3 và nút <strong>📘 Xem Cẩm Nang Đầy Đủ</strong> ngay trong popup Có gì mới.</li>' +
@@ -28643,7 +28663,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var rawVal = String(document.getElementById('selNlmSpawnCount').value || 'same:2');
           var parts = rawVal.split(':');
           var mode = parts[0];
-          var gasUrl = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec').trim();
+          var gasUrl = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt7T2tc_7iyEX8--1wUPHKCXAEMJngkzff1tfJ_N9-vXBbloVBaUpL/exec').trim();
           var appSec = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.SECRET, '').trim();
           var hashCfg = '#mf_gas=' + encodeURIComponent(gasUrl) + (appSec ? ('&mf_sec=' + encodeURIComponent(appSec)) : '');
 
@@ -30480,7 +30500,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function getShortGasSuffixV128() {
-        var u = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec').trim();
+        var u = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt7T2tc_7iyEX8--1wUPHKCXAEMJngkzff1tfJ_N9-vXBbloVBaUpL/exec').trim();
         var m = u.match(/\/s\/([A-Za-z0-9_-]+)\/exec/i);
         return m ? ('...' + m[1].slice(-6) + '/exec') : '(mặc định)';
       }
@@ -31251,7 +31271,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (!MOD_03_STORAGE.isInsideGas() && window.location && /^https?:\/\//i.test(window.location.origin)) {
           return window.location.origin + '/';
         }
-        return (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec').trim();
+        return (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt7T2tc_7iyEX8--1wUPHKCXAEMJngkzff1tfJ_N9-vXBbloVBaUpL/exec').trim();
       }
 
       function startUserOwnDriveOAuthFlow(btnEl, opts) {
@@ -31464,11 +31484,16 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (errB) { errB.style.display = 'block'; errB.textContent = 'Hãy nhập đầy đủ Tên đăng nhập và Mật khẩu!'; }
             return;
           }
-          btn.disabled = true; btn.textContent = '⏳ Đang xác thực...';
+          btn.disabled = true; btn.textContent = '⏳ Đang kết nối máy chủ chuẩn & xác thực...';
           if (errB) errB.style.display = 'none';
-          MOD_03_STORAGE.callGas({ action: 'authLogin', username: un, password: pw }, 20000).then(function (r) {
+          // V17.7 ZERO-LOGOUT: Luon dong bo dung link may chu moi nhat TRUOC khi gui authLogin (tranh dang nhap vao server cu roi bi vang!)
+          hydrateCentralGasUrlV125(false).catch(function () {}).then(function () {
+            return MOD_03_STORAGE.callGas({ action: 'authLogin', username: un, password: pw }, 25000);
+          }).then(function (r) {
             btn.disabled = false; btn.textContent = '🔐 Đăng Nhập Vào Kho Riêng Của Tôi';
             if (!r || !r.ok || !r.authToken) throw new Error((r && r.error) || 'Đăng nhập thất bại!');
+            window._mfAuthEpochV177 = Number(window._mfAuthEpochV177 || 0) + 1;
+            window._mfLastLoginMsV177 = Date.now();
             clearAllInMemoryAccountStateV127();
             MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.AUTH_TOKEN, r.authToken);
             MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.AUTH_USER, JSON.stringify(r.user));
@@ -31772,7 +31797,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V17.6 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V17.7 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -36754,7 +36779,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '<span class="muted" style="font-size:12px;font-weight:800;">Bước ' + (activeIdx + 1) + '/4</span>' +
               '<button type="button" class="btn btn-sm btn-primary" id="btnV140QgNext">' + (activeIdx === 3 ? 'Hoàn tất' : 'Tiếp →') + '</button>' +
             '</div>';
-          MOD_01_UTILS.modal.open('Hướng dẫn nhanh 60 giây — V17.6 PRO', h);
+          MOD_01_UTILS.modal.open('Hướng dẫn nhanh 60 giây — V17.7 PRO', h);
           setTimeout(function () {
             Array.prototype.forEach.call(document.querySelectorAll('[data-qg-idx]'), function (b) {
               b.onclick = function () { activeIdx = Number(this.getAttribute('data-qg-idx') || 0); renderStep(); };
@@ -36772,7 +36797,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function maybeShowWhatsNewOnceV140() {
-        var verKey = 'V17.6';
+        var verKey = 'V17.7';
         try {
           if (MOD_01_UTILS.ls.get('mf_whats_new_seen_ver', '') === verKey) return;
           MOD_01_UTILS.ls.set('mf_whats_new_seen_ver', verKey, true);
@@ -36786,7 +36811,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 '<li><span class="v173-star-badge">⭐ QUAN TRỌNG</span> <strong>Delta Sync 2–3s + OCR 3× + Xuyên Đêm 0đ (100 PDF / 100 Chủ Đề):</strong> Đồng bộ PC ↔ Mobile 100%, Checkpoint bất tử qua F5 &amp; diệt hoàn toàn popup đổi mật khẩu Chrome.</li>' +
               '</ul>' +
             '</div>';
-          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V17.6 PRO', h, [
+          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V17.7 PRO', h, [
             { label: '📘 Xem Cẩm Nang Đầy Đủ', cls: 'btn btn-sm btn-green', onClick: function () { if (typeof window.openFullUserGuideModalV173 === 'function') window.openFullUserGuideModalV173(); } },
             { label: '⚡ Hướng dẫn 60s', cls: 'btn btn-sm btn-purple', onClick: openQuick60sGuideModalV140 },
             { label: 'Đóng', cls: 'btn btn-sm', onClick: MOD_01_UTILS.modal.close }
@@ -40074,20 +40099,21 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         };
 
         // V16.9 PRO ROCK-SOLID VISION OCR CALLER: Foreground Shield + 75s timeout + 3 luot backoff + TU TACH 2->1 ANH!
-        var runVisionBatchStrictV124 = function (slice, bi, isSplitSingle) {
+        // V17.7 TURBO OCR CALLER: Timeout gon 42s (0 treo 691s!), hien DUNG so Me that (`realBatchIdx + 1`), chi doi foreground khi man hinh that su tat!
+        var runVisionBatchStrictV124 = function (slice, realBatchIdx, isSplitSingle, keySalt) {
+          var dispM = (Number(realBatchIdx) >= 0 ? (Number(realBatchIdx) + 1) : 1);
+          var saltN = Number(keySalt || 0);
           var callSliceOnce = function (subSlice, subIdx, tryNo, bgRecoverCnt) {
             bgRecoverCnt = Number(bgRecoverCnt || 0);
-            return waitForVisibleForegroundV169('Màn hình đang tắt trước khi gửi Mẻ ' + (bi + 1)).then(function () {
+            return waitForVisibleForegroundV169('Màn hình đang tắt trước khi gửi Mẻ ' + dispM).then(function () {
               if (tObj.cancelled) throw new Error('Đã hủy');
-              var kbEst = Math.max(1, Math.round(subSlice.reduce(function (s, x) { return s + ((x && x.base64) ? x.base64.length * 0.75 : 0); }, 0) / 1024));
-              tObj.stepText = '🔬 Mẻ ' + (bi + 1) + ': Đang gửi ' + subSlice.length + ' ảnh (' + kbEst + ' KB) tới Gemini Vision' + (tryNo > 0 ? (' (thử lần ' + (tryNo + 1) + ')') : '') + '...';
-              updateV121BgTaskInPlace(cpFingerprint);
+              var pgHint = subSlice.map(function (x) { return x && x.pageNo ? ('Tr.' + x.pageNo) : ''; }).filter(Boolean).join(',');
               return MOD_03_STORAGE.callGas({
                 action: 'medNlmQuickVisionOcr',
                 images: subSlice,
-                keyOffset: seq + bi + subIdx * 3 + tryNo * 5,
+                keyOffset: (seq * 3 + dispM * 2 + saltN * 2 + subIdx * 3 + tryNo * 5) % 18,
                 model: activeMod
-              }, 75000);
+              }, 42000);
             }).then(function (vr) {
               if (vr && vr.ok) {
                 var txt = String(vr.text || '').trim();
@@ -40099,24 +40125,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               }
               var errMsg = String((vr && vr.error) || 'Lỗi Vision OCR máy chủ');
               if (/Action không được hỗ trợ|medNlmQuickVisionOcr/i.test(errMsg)) {
-                throw new Error('Apps Script đang chạy bản cũ — hãy cập nhật Code.gs V16.9!');
+                throw new Error('Apps Script đang chạy bản cũ — hãy cập nhật Code.gs V17.7!');
               }
               throw new Error(errMsg);
             }).catch(function (err) {
               var msgE = String((err && err.message) || '');
-              var isNetAbort = /Failed to fetch|NetworkError|AbortError|Load failed|Quá thời gian|mất kết nối/i.test(msgE);
-              if (isNetAbort && (document.hidden || bgRecoverCnt < 2) && !tObj.cancelled) {
-                tObj.stepText = '⏸ Mạng tạm ngắt do tắt màn hình / chuyển app — tự OCR lại Mẻ ' + (bi + 1) + ' ngay khi mở lại...';
+              var isNetAbort = /Failed to fetch|NetworkError|AbortError|Load failed|mất kết nối/i.test(msgE);
+              if (isNetAbort && document.hidden && bgRecoverCnt < 2 && !tObj.cancelled) {
+                tObj.stepText = '⏸ Màn hình đang tắt — tự OCR lại Mẻ ' + dispM + ' ngay khi mở lại...';
                 updateV121BgTaskInPlace(cpFingerprint);
-                return waitForVisibleForegroundV169('Mạng tạm ngắt khi chuyển app').then(function () {
-                  return sleepMs(1600).then(function () { return callSliceOnce(subSlice, subIdx, tryNo, bgRecoverCnt + 1); });
+                return waitForVisibleForegroundV169('Mạng tạm ngắt khi tắt màn hình').then(function () {
+                  return sleepMs(900).then(function () { return callSliceOnce(subSlice, subIdx, tryNo, bgRecoverCnt + 1); });
                 });
               }
-              var maxTries = isSplitSingle ? 2 : 1;
+              var maxTries = isSplitSingle ? 1 : 0;
               if (tryNo < maxTries && !tObj.cancelled && !/Apps Script đang chạy bản cũ/i.test(msgE)) {
-                var waitMs = (tryNo === 0) ? 2500 : 4500;
-                tObj.stepText = '♻️ Mẻ ' + (bi + 1) + ' tạm nghẽn (' + msgE.slice(0, 46) + ') — tự đổi Key sau ' + (waitMs / 1000).toFixed(1) + 's...';
-                updateV121BgTaskInPlace(cpFingerprint);
+                var waitMs = 1500;
                 return sleepMs(waitMs).then(function () { return callSliceOnce(subSlice, subIdx, tryNo + 1, bgRecoverCnt); });
               }
               throw err;
@@ -40127,38 +40151,27 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (isSplitSingle || !Array.isArray(slice) || slice.length <= 1 || tObj.cancelled || /Apps Script đang chạy bản cũ/i.test(String((errPair && errPair.message) || ''))) {
               throw errPair;
             }
-            // V17.3 AUTO 4->2->1 SPLIT FALLBACK: 4 anh nghen -> tu tach doi (2+2) roi tach le (1+1) -> nhanh & 0 chet chum!
-            var subGroups = [];
-            if (slice.length >= 4) {
-              var midIdx = Math.ceil(slice.length / 2);
-              subGroups.push(slice.slice(0, midIdx));
-              subGroups.push(slice.slice(midIdx));
-            } else {
-              slice.forEach(function (oneIm) { subGroups.push([oneIm]); });
-            }
-            tObj.stepText = '🧩 Mẻ ' + (bi + 1) + ' tự chia nhỏ (' + subGroups.map(function (g) { return g.length; }).join('+') + ' ảnh) chống nghẽn...';
-            updateV121BgTaskInPlace(cpFingerprint);
+            // V17.7 FAST 2->1 PARALLEL SPLIT: Tach doi thanh tung anh le chay song song tren 2 Key khac nhau!
+            var subGroups = slice.map(function (oneIm) { return [oneIm]; });
             var mergedItems = [], mergedTexts = [], ntTotal = 0, qS = 0, qC = 0, okCnt = 0;
-            return subGroups.reduce(function (pS, subGrp, idxOne) {
-              return pS.then(function () {
-                if (tObj.cancelled) return;
-                return sleepMs(idxOne > 0 ? 450 : 200).then(function () {
-                  return runVisionBatchStrictV124(subGrp, bi + idxOne + 1, subGrp.length <= 1).then(function (r1) {
+            return Promise.all(subGroups.map(function (subGrp, idxOne) {
+              if (tObj.cancelled) return Promise.resolve({ text: '', score: 0, noText: false, truncated: false, _failedSingle: true });
+              return runVisionBatchStrictV124(subGrp, realBatchIdx, true, saltN + idxOne + 3).then(function (r1) {
                     okCnt++;
                     if (r1.text) mergedTexts.push(r1.text);
                     if (r1.noTextCount) ntTotal += Number(r1.noTextCount || 0);
                     if (r1.avgQuality) { qS += r1.avgQuality; qC++; }
-                    if (Array.isArray(r1.items) && r1.items.length === subGrp.length) {
-                      r1.items.forEach(function (itG) { mergedItems.push(itG); });
-                    } else {
-                      subGrp.forEach(function () { mergedItems.push({ text: r1.text || '', score: r1.avgQuality || 90, noText: Boolean(r1.noTextCount), truncated: false }); });
-                    }
-                  }).catch(function () {
-                    subGrp.forEach(function () { mergedItems.push({ text: '', score: 0, noText: false, truncated: false, _failedSingle: true }); });
-                  });
-                });
+                okCnt++;
+                if (r1.text) mergedTexts.push(r1.text);
+                if (r1.noTextCount) ntTotal += Number(r1.noTextCount || 0);
+                if (r1.avgQuality) { qS += r1.avgQuality; qC++; }
+                if (Array.isArray(r1.items) && r1.items[0]) return r1.items[0];
+                return { text: r1.text || '', score: r1.avgQuality || 90, noText: Boolean(r1.noTextCount), truncated: false };
+              }).catch(function () {
+                return { text: '', score: 0, noText: false, truncated: false, _failedSingle: true };
               });
-            }, Promise.resolve()).then(function () {
+            })).then(function (resArr) {
+              mergedItems = resArr;
               if (okCnt > 0) {
                 return { ok: true, text: mergedTexts.join('\n\n'), items: mergedItems, noTextCount: ntTotal, avgQuality: qC ? Math.round(qS / qC) : 90 };
               }
@@ -40328,7 +40341,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             return runtimeBatches.map(function (b) {
               return {
                 kind: b.kind, rangeShort: b.rangeShort, sP: b.sP || 0, eP: b.eP || 0,
-                status: b.status, ocrText: b.ocrText || '', quality: b.quality || 0, errorMsg: b.errorMsg || '',
+                status: b.status, ocrText: b.ocrText || '', quality: b.quality || 0, donePages: b.donePages || 0, totalPages: b.totalPages || 0, errorMsg: b.errorMsg || '',
                 driveTxtId: b.driveTxtId || '', driveTxtUrl: b.driveTxtUrl || '', drivePdfUrl: b.drivePdfUrl || '', stats: b.stats || null
               };
             });
@@ -40585,7 +40598,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                     if (tObj.cancelled) return;
                     tObj.stepText = '🔬 Mẻ ' + (bi + 1) + '/' + totalB + ': Vision OCR ảnh ' + (si * 2 + 1) + '–' + Math.min(batch.images.length, (si + 1) * 2) + '/' + batch.images.length + '...';
                     updateV121BgTaskInPlace(cpFingerprint);
-                    return runVisionBatchStrictV124(sl, bi * 5 + si).then(function (vr) {
+                    return runVisionBatchStrictV124(sl, bi, false, si * 3).then(function (vr) {
                       if (vr.text) imgTxts.push(vr.text);
                       if (vr.avgQuality) { qSum += vr.avgQuality; qCnt++; }
                       return (si < imgSlices.length - 1) ? sleepMs(1200) : null;
@@ -40602,23 +40615,44 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 var pageMap = {}, pageOrder = [], visQueue = [];
                 var bStats = { textPages: 0, hybridPages: 0, scanPages: 0, multiColPages: 0 };
                 var vQSum = 0, vQCnt = 0, visFlushSeq = 0, noTextPagesSeen = 0;
+                var totalBatchPages177 = Math.max(1, (batch.eP - batch.sP + 1));
+                var doneBatchPages177 = 0;
+                batch.totalPages = totalBatchPages177;
+                batch.donePages = 0;
+                var updateBatchPageProgressV177 = function (deltaP, activePagesStr) {
+                  if (deltaP > 0) doneBatchPages177 = Math.min(totalBatchPages177, doneBatchPages177 + deltaP);
+                  batch.donePages = doneBatchPages177;
+                  var bPct = Math.min(99, Math.round((doneBatchPages177 / totalBatchPages177) * 100));
+                  var secEl = Math.max(1, Math.round((Date.now() - _bT0) / 1000));
+                  var secPerPg = doneBatchPages177 > 0 ? (secEl / doneBatchPages177).toFixed(1) : '—';
+                  tObj.batches = serializableBatches();
+                  tObj.pct = Math.min(64, 10 + Math.round(((bi + (doneBatchPages177 / totalBatchPages177)) / Math.max(1, totalB)) * 52));
+                  tObj.stepText = '⚡ Mẻ ' + (bi + 1) + '/' + totalB + ' (' + doneBatchPages177 + '/' + totalBatchPages177 + ' tr • ' + bPct + '% • ' + secPerPg + 's/tr)' + (activePagesStr ? (' — đang đọc Tr.' + activePagesStr) : '');
+                  updateV121BgTaskInPlace(cpFingerprint);
+                  // Cap nhat live ngay len nut chip Me dang chay!
+                  try {
+                    var chipRunEl = document.querySelector('[data-v123-view-batch="' + tObj.id + '::' + bi + '"]');
+                    if (chipRunEl) chipRunEl.textContent = '🔵 M' + (bi + 1) + ' (' + doneBatchPages177 + '/' + totalBatchPages177 + ' tr • ' + bPct + '%)';
+                  } catch (eChUp) {}
+                };
 
-                // V17.3 TURBO 4-KEY STREAMING VISION FLUSH: Gui 4 anh song song/luot (nhanh gap 2.5-3x, giu nguyen 100% prompt chuan!)
+                // V17.7 TURBO 3-LANE PARALLEL VISION POOL: 3 luong dong thoi x 2 anh/luong = 6 trang song song tren 6 API Key rieng (nhanh gap 4-6x, 0 treo 691s!)
                 var flushStreamingVisQueueV135 = function (forceAll) {
                   if (tObj.cancelled || !visQueue.length) return Promise.resolve();
-                  if (!forceAll && visQueue.length < 4) return Promise.resolve();
+                  if (!forceAll && visQueue.length < 6) return Promise.resolve();
                   var slices = [];
-                  while (visQueue.length >= 4 || (forceAll && visQueue.length > 0)) {
-                    slices.push(visQueue.splice(0, 4));
+                  while (visQueue.length >= 2 || (forceAll && visQueue.length > 0)) {
+                    slices.push(visQueue.splice(0, 2));
+                    if (!forceAll && slices.length >= 3) break;
                   }
-                  return slices.reduce(function (pv, sl) {
-                    return pv.then(function () {
-                      if (tObj.cancelled) return;
-                      var fNo = ++visFlushSeq;
-                      var pgTag = sl.map(function (x) { return x.pageNo || '?'; }).join(', ');
-                      tObj.stepText = 'Mẻ ' + (bi + 1) + '/' + totalB + ': Vision OCR trang ' + pgTag + (bStats.splitSpreads ? ' (tách 2 mặt)...' : '...');
-                      updateV121BgTaskInPlace(cpFingerprint);
-                      return runVisionBatchStrictV124(sl, bi * 7 + fNo).then(function (vr) {
+                  if (!slices.length) return Promise.resolve();
+                  var allPgTag = slices.map(function (s) { return s.map(function (x) { return x.pageNo || '?'; }).join('-'); }).join(' | ');
+                  updateBatchPageProgressV177(0, allPgTag + ' [3 luồng×6 Key]');
+
+                  var runOneSliceV177 = function (sl, laneIdx) {
+                    if (tObj.cancelled) return Promise.resolve();
+                    var fNo = ++visFlushSeq;
+                    return runVisionBatchStrictV124(sl, bi, false, laneIdx * 3 + fNo).then(function (vr) {
                         if (vr.avgQuality) { vQSum += vr.avgQuality; vQCnt++; }
                         if (vr.noTextCount) noTextPagesSeen += Number(vr.noTextCount || 0);
                         var itemsArr = Array.isArray(vr.items) ? vr.items : null;
@@ -40669,7 +40703,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                             updateV121BgTaskInPlace(cpFingerprint);
                             return paddleSplitBase64TopBottomV126(trItem.ref.base64, Object.assign({}, trItem.ref, { _isTopBotRetry: true })).then(function (halves) {
                               if (!halves || halves.length < 2) return;
-                              return runVisionBatchStrictV124(halves, bi * 11 + fNo + 3).then(function (rH) {
+                              return runVisionBatchStrictV124(halves, bi, false, fNo + 7).then(function (rH) {
                                 if (rH && Array.isArray(rH.items) && rH.items.length >= 2) {
                                   var mergedH = v126MergeOverlapTexts(rH.items[0].text, rH.items[1].text);
                                   if (mergedH.length > trItem.origText.length) {
@@ -40689,7 +40723,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                               var mHdr = mRef.customPageHeader || ('TRANG ' + mRef.pageNo);
                               tObj.stepText = '🔁 OCR bù ' + mHdr + ' (không bỏ sót trang)...';
                               updateV121BgTaskInPlace(cpFingerprint);
-                              return runVisionBatchStrictV124([mRef], bi * 17 + fNo + 5).then(function (rOne) {
+                              return runVisionBatchStrictV124([mRef], bi, true, fNo + 11).then(function (rOne) {
                                 var it0 = (rOne && Array.isArray(rOne.items) && rOne.items[0]) ? rOne.items[0] : null;
                                 var tOne = String((it0 && it0.text) || (rOne && rOne.text) || '').trim();
                                 if (tOne) {
@@ -40712,9 +40746,24 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                             });
                           }, Promise.resolve());
                         }).then(function () {
-                          sl.forEach(function (refC) { if (refC) refC.base64 = ''; });
-                          return sleepMs(180);
+                          var uniqPgs = {};
+                          sl.forEach(function (refC) {
+                            if (refC && !refC.isHybridAddon) uniqPgs[refC.pageNo] = true;
+                            if (refC) refC.base64 = '';
+                          });
+                          updateBatchPageProgressV177(Object.keys(uniqPgs).length || sl.length, '');
                         });
+                      });
+                  };
+
+                  // Chay song song toi da 3 luong (moi dot 3 luong x 2 anh = 6 trang cung luc!)
+                  var waveGroups = [];
+                  for (var wi = 0; wi < slices.length; wi += 3) waveGroups.push(slices.slice(wi, wi + 3));
+                  return waveGroups.reduce(function (pW, grp) {
+                    return pW.then(function () {
+                      if (tObj.cancelled) return;
+                      return Promise.all(grp.map(function (sl, li) { return runOneSliceV177(sl, li); })).then(function () {
+                        return sleepMs(120);
                       });
                     });
                   }, Promise.resolve());
@@ -41801,9 +41850,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var bCls = b.status === 'done' ? ' st-done' : (b.status === 'running' ? ' st-run' : (b.status === 'error' ? ' st-err' : ''));
             var bIc = b.status === 'done' ? '✅' : (b.status === 'running' ? '🔵' : (b.status === 'error' ? '🔴' : '⬜'));
             var qTag = (b.status === 'done' && b.quality) ? (' ' + b.quality + 'đ') : '';
+            var runTag = (b.status === 'running' && b.totalPages > 0) ? (' ' + Number(b.donePages || 0) + '/' + b.totalPages + 'tr (' + Math.min(99, Math.round((Number(b.donePages || 0) / b.totalPages) * 100)) + '%)') : '';
             var drvIc = b.driveTxtUrl ? '☁️' : '';
             return '<button type="button" class="v123-bchip' + bCls + '" data-v123-view-batch="' + MOD_01_UTILS.esc(t.id) + '::' + bi + '" title="Bấm xem OCR Mẻ ' + (bi + 1) + '">' +
-              bIc + ' M' + (bi + 1) + ' (' + MOD_01_UTILS.esc(b.rangeShort || '') + ')' + qTag + drvIc +
+              bIc + ' M' + (bi + 1) + ' (' + MOD_01_UTILS.esc(b.rangeShort || '') + ')' + runTag + qTag + drvIc +
             '</button>';
           };
           var linksTail =
@@ -42570,8 +42620,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var curUsr = (typeof getCurrentLoggedUser === 'function') ? getCurrentLoggedUser() : null;
         var isAdminLocal = Boolean(curUsr && String(curUsr.role || '').toUpperCase() === 'ADMIN');
 
-        // User thuong LUON theo link chuan cua Admin; Admin chi tu cap nhat khi timestamp moi hon hoac forceApply!
-        var shouldUpdate = Boolean(forceApply) || (!curU) || (!isAdminLocal && cleanU !== curU) || (newTs > curTs && cleanU !== curU);
+        // V17.7: Neu may van dinh link may chu cu da nghi huu (`XBfvQ`) -> LUON tu dong chuyen sang link moi ngay lap tuc (cho ca Admin lan User)!
+        var isRetiredOldUrl = curU.indexOf('XBfvQ/exec') !== -1 && cleanU !== curU;
+        var shouldUpdate = Boolean(forceApply) || (!curU) || isRetiredOldUrl || (!isAdminLocal && cleanU !== curU) || (newTs > curTs && cleanU !== curU);
         if (!shouldUpdate) return false;
 
         MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.GAS_URL, cleanU);
@@ -42869,7 +42920,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         MOD_01_UTILS.initTooltipSystem();
         document.getElementById('inpGeminiKeys').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.KEYS, '');
         document.getElementById('inpModelName').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.MODEL, 'gemini-3-flash-preview');
-        document.getElementById('inpGasUrl').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || (!MOD_03_STORAGE.isInsideGas() ? 'https://script.google.com/macros/s/AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec' : '');
+        document.getElementById('inpGasUrl').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || (!MOD_03_STORAGE.isInsideGas() ? 'https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt7T2tc_7iyEX8--1wUPHKCXAEMJngkzff1tfJ_N9-vXBbloVBaUpL/exec' : '');
         document.getElementById('inpAppSecret').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.SECRET, '');
         st.autoSyncFb = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTO_SYNC_FB, 'true') !== 'false';
         MOD_04_AI.loadPool();
@@ -43200,6 +43251,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isEligibleInput = function (el) {
           if (!el || el.readOnly || el.disabled) return false;
           if (el.id === 'inpLoginUsername' || el.id === 'inpLoginPassword') return false;
+          if (el.id === 'inpChatMessage' || el.id === 'v10MobSearchInp' || el.id === 'v8TopSearchInp') return false;
           if (el.classList && el.classList.contains('v173-masked-pass')) return false;
           if (el.tagName === 'TEXTAREA') return true;
           if (el.tagName === 'INPUT') {

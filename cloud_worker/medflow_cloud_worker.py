@@ -38,16 +38,13 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V16.0 PRO"
+WORKER_VERSION = "V17.7 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
 ]
 WORKER_RAW_URL = "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/cloud_worker/medflow_cloud_worker.py"
-DEFAULT_GAS_URL = (
-    "https://script.google.com/macros/s/"
-    "AKfycbykkaH0jGq1qlCaEArErIitNOQjiAUmmoecLiOLVswvpxuIGcCCMcpVz0DWR5hnbXBfvQ/exec"
-)
+DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt7T2tc_7iyEX8--1wUPHKCXAEMJngkzff1tfJ_N9-vXBbloVBaUpL/exec"
 GAS_URL = (os.environ.get("GAS_EXEC_URL") or "").strip() or DEFAULT_GAS_URL
 APP_SECRET = (os.environ.get("APP_SECRET") or "").strip()
 GROQ_API_KEY = (os.environ.get("GROQ_API_KEY") or "").strip()
@@ -60,7 +57,7 @@ WORKER_MODE = (os.environ.get("WORKER_MODE") or ("CLOUD_ONCE" if IS_GITHUB_ACTIO
 IS_HOME_WORKER = (WORKER_MODE == "HOME_DAEMON") or IS_TERMUX or (not IS_GITHUB_ACTIONS)
 HOME_POLL_SEC = min(4, max(2, int(os.environ.get("HOME_POLL_SEC") or "3"))) if IS_HOME_WORKER else 5
 HOME_PARALLEL_DL = max(1, min(4, int(os.environ.get("HOME_PARALLEL_DL") or ("3" if IS_HOME_WORKER else "2"))))
-CLOUD_PARALLEL_DL = max(1, min(3, int(os.environ.get("CLOUD_PARALLEL_DL") or "2")))
+CLOUD_PARALLEL_DL = max(3, min(4, int(os.environ.get("CLOUD_PARALLEL_DL") or "3")))
 
 
 def get_ytdlp_cmd() -> List[str]:
@@ -74,9 +71,9 @@ def get_ytdlp_cmd() -> List[str]:
     return [sys.executable, "-m", "yt_dlp"]
 MAX_RUNTIME_SEC = int(os.environ.get("CLOUD_MAX_RUNTIME_SEC") or ("86400" if IS_HOME_WORKER else "2700"))
 POT_SERVER_URL = (os.environ.get("POT_SERVER_URL") or "http://127.0.0.1:4416").strip()
-CLOUD_PACING_SEC = min(0.3, float(os.environ.get("CLOUD_PACING_SEC") or "0.2")) if IS_HOME_WORKER else float(os.environ.get("CLOUD_PACING_SEC") or "1.2")
+CLOUD_PACING_SEC = min(0.3, float(os.environ.get("CLOUD_PACING_SEC") or "0.2")) if IS_HOME_WORKER else min(0.4, float(os.environ.get("CLOUD_PACING_SEC") or "0.4"))
 CLOUD_WARM_STANDBY_SEC = max(0, min(300, int(os.environ.get("CLOUD_WARM_STANDBY_SEC") or "180"))) if not IS_HOME_WORKER else 0
-AI_EXECUTOR = ThreadPoolExecutor(max_workers=5, thread_name_prefix="mf_ai")
+AI_EXECUTOR = ThreadPoolExecutor(max_workers=6, thread_name_prefix="mf_ai")
 UPLOAD_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="mf_up")
 AI_FUTURES: List[Any] = []
 AI_FUTURES_LOCK = threading.Lock()
@@ -1592,7 +1589,7 @@ def process_single_video(
             with AI_FUTURES_LOCK:
                 AI_FUTURES.append(ufut)
 
-        fut = AI_EXECUTOR.submit(_run_bg_ai, card_uuid, queue_uuid, (order_idx - 1), vtitle[:45])
+        fut = AI_EXECUTOR.submit(_run_bg_ai, card_uuid, queue_uuid, ((order_idx - 1) * 3) % 18, vtitle[:45])
         with AI_FUTURES_LOCK:
             AI_FUTURES.append(fut)
             if len(AI_FUTURES) > 30:
@@ -2262,6 +2259,25 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
 
     try:
         import fitz  # PyMuPDF
+    except ImportError:
+        try:
+            log_cmd("[CLOUD-PDF] Tu dong cai nhanh PyMuPDF (0 can sua file .yml)...")
+            subprocess.run(
+                [sys.executable, "-m", "pip", "install", "--quiet", "--prefer-binary", "pymupdf"],
+                check=True,
+                timeout=120,
+            )
+            import fitz  # type: ignore
+        except Exception as e_im:
+            call_gas({
+                "action": "updateCloudBatchTaskProgress",
+                "workerRole": "MEDFLOW_CLOUD_WORKER",
+                "batchUuid": bid,
+                "status": "ERROR",
+                "progressPercent": 5,
+                "currentStep": f"Không tự cài được PyMuPDF ({e_im})",
+            }, retries=1)
+            return False
     except Exception as e_im:
         call_gas({
             "action": "updateCloudBatchTaskProgress",
@@ -2269,7 +2285,7 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
             "batchUuid": bid,
             "status": "ERROR",
             "progressPercent": 5,
-            "currentStep": f"Thiếu thư viện PyMuPDF trên Worker ({e_im})",
+            "currentStep": f"Lỗi PyMuPDF ({e_im})",
         }, retries=1)
         return False
 
