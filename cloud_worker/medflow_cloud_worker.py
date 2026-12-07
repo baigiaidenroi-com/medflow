@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V17.8 PRO"
+WORKER_VERSION = "V18.0 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -54,6 +54,7 @@ YT_COOKIES_TXT = (os.environ.get("YT_COOKIES_TXT") or "").strip()
 IS_GITHUB_ACTIONS = str(os.environ.get("GITHUB_ACTIONS") or "").lower() == "true"
 IS_TERMUX = os.path.exists("/data/data/com.termux")
 WORKER_MODE = (os.environ.get("WORKER_MODE") or ("CLOUD_ONCE" if IS_GITHUB_ACTIONS else "HOME_DAEMON")).strip().upper()
+WORKER_SCOPE = (os.environ.get("WORKER_SCOPE") or "ALL").strip().upper()
 IS_HOME_WORKER = (WORKER_MODE == "HOME_DAEMON") or IS_TERMUX or (not IS_GITHUB_ACTIONS)
 HOME_POLL_SEC = min(4, max(2, int(os.environ.get("HOME_POLL_SEC") or "3"))) if IS_HOME_WORKER else 5
 HOME_PARALLEL_DL = max(1, min(4, int(os.environ.get("HOME_PARALLEL_DL") or ("3" if IS_HOME_WORKER else "2"))))
@@ -276,7 +277,13 @@ def send_heartbeat(ack_cancel: bool = False) -> None:
         payload["freeDiskGb"] = get_free_disk_gb()
     payload["action"] = "pcWorkerHeartbeat"
     payload["workerRole"] = "MEDFLOW_CLOUD_WORKER"
+    payload["workerScope"] = WORKER_SCOPE
     payload["isCloudWorker"] = True
+    try:
+        if "CLOUD_KEY_POOL" in globals() and CLOUD_KEY_POOL.keys:
+            payload["liveKeys"] = CLOUD_KEY_POOL.get_live_snapshot()
+    except Exception:
+        pass
     payload["isHomeWorker"] = IS_HOME_WORKER
     if ack_cancel:
         payload["ackCancel"] = True
@@ -1554,6 +1561,7 @@ def process_single_video(
                         max_tokens=16384,
                         temperature=0.22,
                         timeout_sec=110,
+                        task_label=f"Video AI: {_vtitle_for_py_ai[:22]}",
                     )
                     if ok_v11 and len(md_v11) >= 200:
                         det_sp_v = ""
@@ -1962,7 +1970,8 @@ def trigger_self_continuation() -> None:
     chained_ok = False
     if gh_tok and gh_repo:
         try:
-            url = f"https://api.github.com/repos/{gh_repo}/actions/workflows/medflow-cloud-worker.yml/dispatches"
+            wf_chain = "medflow-doc-worker.yml" if WORKER_SCOPE == "DOCS" else "medflow-cloud-worker.yml"
+            url = f"https://api.github.com/repos/{gh_repo}/actions/workflows/{wf_chain}/dispatches"
             r = requests.post(
                 url,
                 headers={
@@ -2053,6 +2062,29 @@ class Smart20KeyPool:
         self.key_endpoint: Dict[int, str] = {}
         self.rr_cursor: int = 0
         self.loaded_at: float = 0.0
+        self.active_tasks: Dict[int, Dict[str, Any]] = {}
+        self.usage_cnt: Dict[int, int] = {}
+
+    def get_live_snapshot(self) -> List[Dict[str, Any]]:
+        now_t = time.time()
+        out: List[Dict[str, Any]] = []
+        with self.lock:
+            for idx in range(len(self.keys)):
+                act = self.active_tasks.get(idx)
+                if act:
+                    out.append({"i": idx + 1, "st": "RUN", "m": act.get("m", ""), "t": act.get("t", "Đang chạy"), "u": self.usage_cnt.get(idx, 0), "cd": 0})
+                elif idx in self.dead_keys:
+                    out.append({"i": idx + 1, "st": "ERR", "m": "", "t": "Lỗi 403/Auth", "u": self.usage_cnt.get(idx, 0), "cd": 0})
+                else:
+                    max_cd = 0
+                    for (ki, _mn), until_t in self.cooldown_until.items():
+                        if ki == idx and until_t > now_t:
+                            max_cd = max(max_cd, int(until_t - now_t))
+                    if max_cd > 0:
+                        out.append({"i": idx + 1, "st": "429", "m": "", "t": f"Nghỉ 429 ({max_cd}s)", "u": self.usage_cnt.get(idx, 0), "cd": max_cd})
+                    else:
+                        out.append({"i": idx + 1, "st": "OK", "m": "", "t": "Sẵn sàng", "u": self.usage_cnt.get(idx, 0), "cd": 0})
+        return out
 
     def ensure_loaded(self, force: bool = False) -> bool:
         if self.keys and not force and (time.time() - self.loaded_at < 600):
@@ -2106,6 +2138,7 @@ class Smart20KeyPool:
         temperature: float = 0.22,
         json_mode: bool = False,
         timeout_sec: int = 90,
+        task_label: str = "",
     ) -> Tuple[bool, str, str, int]:
         if not self.ensure_loaded():
             return (False, "Khong lay duoc danh sach Gemini API Key tu Server.", "", 0)
@@ -2113,84 +2146,96 @@ class Smart20KeyPool:
         if task_kind == "VISION_OCR":
             base_models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3-flash-preview"]
         else:
-            base_models = ["gemini-2.5-pro", "gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemma-3-27b-it"]
+            # V18.0-P1 ANTI-429: Uu tien gemini-2.5-flash (thinking 1536, 16K) -> 3-flash -> 2.5-flash-lite -> 2.5-pro -> gemma!
+            base_models = ["gemini-2.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash-lite", "gemini-2.5-pro", "gemma-3-27b-it"]
             if json_mode:
                 base_models = [m for m in base_models if not m.startswith("gemma-")]
 
-        ladder = self._get_ordered_models(base_models)
         last_err = "Het API Key kha dung"
+        total_passes = 2 if task_kind == "DEEP_CLINICAL" else 1
 
-        for model_nm in ladder:
-            tried_keys: set = set()
-            is_gemma = model_nm.startswith("gemma-")
-            max_tries_on_model = min(len(self.keys), 6)
-            for _ in range(max_tries_on_model):
-                k_idx = self._claim_key_index(model_nm, tried_keys)
-                if k_idx < 0:
-                    break
-                tried_keys.add(k_idx)
-                api_key = self.keys[k_idx]
-                is_aq = api_key.startswith("AQ.")
-                ep_modes = (
-                    [self.key_endpoint[k_idx], ("aistudio" if self.key_endpoint[k_idx] == "vertex" else "vertex")]
-                    if (is_aq and k_idx in self.key_endpoint)
-                    else (["aistudio", "vertex"] if is_aq else ["aistudio"])
-                )
-
-                gen_cfg: Dict[str, Any] = {
-                    "temperature": temperature,
-                    "maxOutputTokens": min(8192, max_tokens) if is_gemma else max_tokens,
-                }
-                if json_mode and not is_gemma:
-                    gen_cfg["responseMimeType"] = "application/json"
-                if model_nm == "gemini-2.5-flash":
-                    if task_kind == "VISION_OCR":
-                        gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
-                    elif task_kind == "DEEP_CLINICAL":
-                        gen_cfg["thinkingConfig"] = {"thinkingBudget": 1536}
-
-                body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": gen_cfg}
-
-                for ep_m in ep_modes:
-                    if ep_m == "vertex" and is_gemma:
-                        continue
-                    try:
-                        r = requests.post(self._build_url(model_nm, api_key, ep_m), json=body, timeout=timeout_sec)
-                        code = r.status_code
-                        if code == 200:
-                            data = r.json()
-                            cands = data.get("candidates") or []
-                            pts = (((cands[0].get("content") or {}).get("parts")) if cands else []) or []
-                            txt = "".join(str(p.get("text") or "") for p in pts if isinstance(p, dict) and not p.get("thought")).strip()
-                            if txt:
-                                with self.lock:
-                                    self.key_endpoint[k_idx] = ep_m
-                                return (True, txt, model_nm, k_idx + 1)
-                            last_err = f"Key #{k_idx + 1} ({model_nm}) tra ve rong"
-                            break
-                        b_txt = (r.text or "")[:240]
-                        last_err = f"Key #{k_idx + 1} HTTP {code} ({model_nm})"
-                        if code == 429:
-                            is_daily = bool(re.search(r"per[_\s-]?day|daily|limit:\s*0|RequestsPerDay", b_txt, re.I))
-                            with self.lock:
-                                self.cooldown_until[(k_idx, model_nm)] = time.time() + (3600.0 if is_daily else 65.0)
-                                self.model_429_cnt[model_nm] = self.model_429_cnt.get(model_nm, 0) + 1
-                            break
-                        if code == 400 and "thinking" in b_txt.lower() and "thinkingConfig" in gen_cfg:
-                            gen_cfg.pop("thinkingConfig", None)
-                            continue
-                        if code in (401, 403):
-                            if is_aq and ep_m == ep_modes[0] and len(ep_modes) > 1:
-                                continue
-                            if re.search(r"api_key_invalid|api key not valid|expired|suspended", b_txt, re.I):
-                                with self.lock:
-                                    self.dead_keys.add(k_idx)
-                            break
-                        if code == 404:
-                            break
-                    except Exception as e_req:
-                        last_err = f"Key #{k_idx + 1} ({model_nm}): {str(e_req)[:80]}"
+        for pass_no in range(total_passes):
+            if pass_no > 0:
+                log_cmd(f"[20-KEY POOL] Tam nghi 22s cho cua so TPM/RPM phuc hoi roi thu vong 2 du {len(self.keys)} Key...")
+                time.sleep(22)
+            ladder = self._get_ordered_models(base_models)
+            for model_nm in ladder:
+                tried_keys: set = set()
+                is_gemma = model_nm.startswith("gemma-")
+                max_tries_on_model = len(self.keys) if task_kind == "DEEP_CLINICAL" else min(len(self.keys), 8)
+                for _ in range(max_tries_on_model):
+                    k_idx = self._claim_key_index(model_nm, tried_keys)
+                    if k_idx < 0:
                         break
+                    tried_keys.add(k_idx)
+                    api_key = self.keys[k_idx]
+                    is_aq = api_key.startswith("AQ.")
+                    ep_modes = (
+                        [self.key_endpoint[k_idx], ("aistudio" if self.key_endpoint[k_idx] == "vertex" else "vertex")]
+                        if (is_aq and k_idx in self.key_endpoint)
+                        else (["aistudio", "vertex"] if is_aq else ["aistudio"])
+                    )
+                    gen_cfg: Dict[str, Any] = {
+                        "temperature": temperature,
+                        "maxOutputTokens": min(8192, max_tokens) if is_gemma else max_tokens,
+                    }
+                    if json_mode and not is_gemma:
+                        gen_cfg["responseMimeType"] = "application/json"
+                    if model_nm == "gemini-2.5-flash":
+                        if task_kind == "VISION_OCR":
+                            gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
+                        elif task_kind == "DEEP_CLINICAL":
+                            gen_cfg["thinkingConfig"] = {"thinkingBudget": 1536}
+
+                    body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": gen_cfg}
+                    lbl_live = task_label or ("OCR Ảnh" if task_kind == "VISION_OCR" else "AI 11 Khối")
+                    with self.lock:
+                        self.active_tasks[k_idx] = {"m": model_nm, "t": lbl_live[:36]}
+                    try:
+                        for ep_m in ep_modes:
+                            if ep_m == "vertex" and is_gemma:
+                                continue
+                            try:
+                                r = requests.post(self._build_url(model_nm, api_key, ep_m), json=body, timeout=timeout_sec)
+                                code = r.status_code
+                                if code == 200:
+                                    data = r.json()
+                                    cands = data.get("candidates") or []
+                                    pts = (((cands[0].get("content") or {}).get("parts")) if cands else []) or []
+                                    txt = "".join(str(p.get("text") or "") for p in pts if isinstance(p, dict) and not p.get("thought")).strip()
+                                    if txt:
+                                        with self.lock:
+                                            self.key_endpoint[k_idx] = ep_m
+                                            self.usage_cnt[k_idx] = self.usage_cnt.get(k_idx, 0) + 1
+                                        return (True, txt, model_nm, k_idx + 1)
+                                    last_err = f"Key #{k_idx + 1} ({model_nm}) tra ve rong"
+                                    break
+                                b_txt = (r.text or "")[:240]
+                                last_err = f"Key #{k_idx + 1} HTTP {code} ({model_nm})"
+                                if code == 429:
+                                    is_daily = bool(re.search(r"per[_\s-]?day|daily|limit:\s*0|RequestsPerDay", b_txt, re.I))
+                                    with self.lock:
+                                        self.cooldown_until[(k_idx, model_nm)] = time.time() + (3600.0 if is_daily else 65.0)
+                                        self.model_429_cnt[model_nm] = self.model_429_cnt.get(model_nm, 0) + 1
+                                    break
+                                if code == 400 and "thinking" in b_txt.lower() and "thinkingConfig" in gen_cfg:
+                                    gen_cfg.pop("thinkingConfig", None)
+                                    continue
+                                if code in (401, 403):
+                                    if is_aq and ep_m == ep_modes[0] and len(ep_modes) > 1:
+                                        continue
+                                    if re.search(r"api_key_invalid|api key not valid|expired|suspended", b_txt, re.I):
+                                        with self.lock:
+                                            self.dead_keys.add(k_idx)
+                                    break
+                                if code == 404:
+                                    break
+                            except Exception as e_req:
+                                last_err = f"Key #{k_idx + 1} ({model_nm}): {str(e_req)[:80]}"
+                                break
+                    finally:
+                        with self.lock:
+                            self.active_tasks.pop(k_idx, None)
         return (False, last_err, "", 0)
 
 
@@ -2218,9 +2263,46 @@ def process_cloud_topic_batch(task: Dict[str, Any]) -> bool:
         "currentStep": "Đang biên soạn 11 Khối Y khoa bằng Best Model (20-Key Pool)...",
     }, retries=1)
 
+    is_text_doc = str(task.get("TaskType") or "").upper() == "TEXT_CLOUD_11K"
+    doc_raw_text = ""
+    doc_file_url = ""
+    if is_text_doc:
+        cp_t: Dict[str, Any] = {}
+        try:
+            cp_t = json.loads(str(task.get("CheckpointJson") or "{}"))
+        except Exception:
+            cp_t = {}
+        doc_file_url = str(cp_t.get("fileUrl") or "")
+        doc_raw_text = str(cp_t.get("inlinePreview") or "")
+        fid_t = str(task.get("DriveFileId") or "").strip()
+        if fid_t and not doc_raw_text:
+            dl_t = call_gas({"action": "getCloudPdfDownloadAuth", "workerRole": "MEDFLOW_CLOUD_WORKER", "ownerUserId": owner_uid, "fileId": fid_t}, timeout=35, retries=2)
+            tok_t = str(dl_t.get("accessToken") or "").strip() if dl_t.get("ok") else ""
+            if tok_t:
+                try:
+                    rt = requests.get(f"https://www.googleapis.com/drive/v3/files/{fid_t}?alt=media", headers={"Authorization": f"Bearer {tok_t}"}, timeout=60)
+                    if rt.status_code == 200:
+                        doc_raw_text = rt.text
+                except Exception:
+                    pass
+        if len(doc_raw_text) > 36000:
+            chunks_t = [doc_raw_text[i:i + 28000] for i in range(0, min(len(doc_raw_text), 196000), 28000)]
+            dist_t: List[str] = []
+            for ci_t, ch_t in enumerate(chunks_t):
+                ok_dt, d_tx, _, _ = CLOUD_KEY_POOL.generate(
+                    [{"text": f'Trích xuất ĐẦY ĐỦ 100% định lượng, phân độ, liều thuốc mg/kg, tiêu chuẩn chẩn đoán, CCĐ, cờ đỏ từ PHẦN {ci_t + 1}/{len(chunks_t)} của tài liệu "{title}":\n\n{ch_t}'}],
+                    task_kind="DEEP_CLINICAL",
+                    max_tokens=6144,
+                    temperature=0.15,
+                    timeout_sec=95,
+                )
+                dist_t.append(f"=== CHẶNG {ci_t + 1}/{len(chunks_t)} ===\n" + (d_tx if ok_dt else ch_t[:4500]))
+            doc_raw_text = "\n\n".join(dist_t)[:42000]
+
     prompt = "\n".join([
         "Bạn là Giáo sư Bác sĩ Lâm sàng Cấp cao chuyên biên soạn Phác đồ & Giáo trình Y khoa chuẩn chứng cứ (BYT VN, WHO, ESC, AAP, AHA, ASE, UpToDate).",
-        f'NHIỆM VỤ: Biên soạn trọn bộ GIÁO TRÌNH THỰC CHIẾN 11 KHỐI Y KHOA siêu sâu, dài, chi tiết, định lượng cụ thể cho chủ đề: "{title}".',
+        (f'NHIỆM VỤ: Tổng hợp TOÀN BỘ tài liệu Word/Văn bản "{title}" dưới đây thành trọn bộ GIÁO TRÌNH THỰC CHIẾN 11 KHỐI Y KHOA siêu sâu, giữ chính xác mọi định lượng/phác đồ trong nguồn.' if is_text_doc else f'NHIỆM VỤ: Biên soạn trọn bộ GIÁO TRÌNH THỰC CHIẾN 11 KHỐI Y KHOA siêu sâu, dài, chi tiết, định lượng cụ thể cho chủ đề: "{title}".'),
+        (f"\n=== VĂN BẢN TÀI LIỆU GỐC ({len(doc_raw_text)} ký tự) ===\n{doc_raw_text[:38000]}\n" if doc_raw_text else ""),
         (f"CHUYÊN KHOA GỢI Ý: {spec}" if spec else "CHUYÊN KHOA: Tự xác định chuyên khoa tiếng Việt chuẩn nhất (tự đặt chuyên khoa mới nếu chưa có trong 18 khoa cơ bản)."),
         (f"TRỌNG TÂM YÊU CẦU THÊM: {req}" if req else ""),
         "",
@@ -2248,6 +2330,7 @@ def process_cloud_topic_batch(task: Dict[str, Any]) -> bool:
         max_tokens=16384,
         temperature=0.22,
         timeout_sec=110,
+        task_label=f"{'Word/TXT' if is_text_doc else 'Chủ đề'}: {title[:22]}",
     )
     if not ok:
         call_gas({
@@ -2272,12 +2355,14 @@ def process_cloud_topic_batch(task: Dict[str, Any]) -> bool:
         "action": "pushCompletedCloudBatchCard",
         "workerRole": "MEDFLOW_CLOUD_WORKER",
         "batchUuid": bid,
-        "taskType": "TOPIC_BATCH",
+        "taskType": "TEXT_CLOUD_11K" if is_text_doc else "TOPIC_BATCH",
         "ownerUserId": owner_uid,
         "title": title,
         "specialty": detected_spec,
+        "sourceDriveUrl": doc_file_url,
         "modelUsed": f"{mod_used} • Key #{key_no}",
         "reportMarkdown": txt,
+        "rawOcrText": doc_raw_text[:45000] if is_text_doc else "",
     }, timeout=90, retries=2)
     if push_r.get("ok"):
         log_cmd(f"[CLOUD-TOPIC OK] Xong '{title[:45]}' ({mod_used} • Key #{key_no} • {push_r.get('specialty', '')}) ✓")
@@ -2386,9 +2471,11 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
         except Exception:
             cp_obj = {}
         start_page = int(cp_obj.get("donePages") or 0)
-        partial_drive_id = str(cp_obj.get("partialOcrFileId") or "")
+        partial_drive_id = str(cp_obj.get("fullOcrFileId") or cp_obj.get("partialOcrFileId") or "")
         accumulated_pages: List[str] = []
 
+        if start_page > 0 and not partial_drive_id:
+            start_page = 0
         if start_page > 0 and partial_drive_id:
             try:
                 r_prev = requests.get(
@@ -2448,6 +2535,7 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
                 max_tokens=8192,
                 temperature=0.0,
                 timeout_sec=75,
+                task_label=f"OCR Tr.{p_idx + 1}: {title[:16]}",
             )
             if ok_v and txt_v:
                 return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{txt_v}", 96)
@@ -2538,6 +2626,18 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
             }, retries=1)
             return True
 
+        # V18.0-P1 CHECKPOINT: Luu 100% OCR Master len Drive TRUOC buoc 4 -> neu thu lai AI 11K se bo qua OCR 100%!
+        if full_ocr and not cp_obj.get("fullOcrFileId"):
+            try:
+                tmp_m = os.path.join(work_dir, "full_ocr_master.txt")
+                Path(tmp_m).write_text(full_ocr, encoding="utf-8")
+                m_url = upload_file_to_drive_resumable(tmp_m, f"00_OCR_MASTER_{sanitize_filename(title, 42)}.txt", "PDF_OCR", "00_CLOUD_OCR_PARTIAL", "SUB", owner_uid=owner_uid)
+                m_fid = re.search(r"/d/([A-Za-z0-9_-]{15,})", m_url or "")
+                if m_fid:
+                    cp_obj["fullOcrFileId"] = m_fid.group(1)
+                    cp_obj["fullOcrUrl"] = m_url
+            except Exception:
+                pass
         cp_obj["stage"] = 4
         call_gas({
             "action": "updateCloudBatchTaskProgress",
@@ -2545,7 +2645,7 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
             "batchUuid": bid,
             "status": "PROCESSING",
             "progressPercent": 78,
-            "currentStep": f"🧠 Bước 4/5: Đã xong 100% OCR ({total_pages} trang) — AI Best Model đang viết 11 Khối...",
+            "currentStep": f"🧠 Bước 4/5: Đã khóa lưu 100% OCR ({total_pages} trang) — AI đang viết 11 Khối...",
             "checkpointJson": json.dumps(cp_obj, ensure_ascii=False),
         }, retries=1)
 
@@ -2581,7 +2681,18 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
             max_tokens=16384,
             temperature=0.2,
             timeout_sec=120,
+            task_label=f"PDF 11K: {title[:22]}",
         )
+        if not ok_s and len(synth_source) > 22000:
+            log_cmd("[CLOUD-PDF] Thu rut gon ngu canh con 22k ky tu de vuot tran TPM...")
+            short_prompt = synth_prompt.replace(synth_source, synth_source[:22000])
+            ok_s, md_out, mod_s, key_s = CLOUD_KEY_POOL.generate(
+                [{"text": short_prompt}],
+                task_kind="DEEP_CLINICAL",
+                max_tokens=12288,
+                temperature=0.2,
+                timeout_sec=120,
+            )
         if not ok_s:
             raise RuntimeError(f"AI 11 Khối thất bại: {md_out}")
 
@@ -2902,38 +3013,39 @@ def main() -> None:
                     cleanup_stale_temp_dirs(6.0)
                     last_cleanup_ts = time.time()
 
-            # Uu tien nhan Luong 1 (AI + Drive) truoc, sau do den Luong 2 (Luu tru MP4 Drive)
+            # V18.0-P1: Tach doc lap VIDEO Worker & DOCS Worker de chay song song 2 may ao!
             claimed_task = None
-            for st_want in ("STREAM_1_AI", "STREAM_2_ARCHIVE"):
-                res = call_gas(
-                    {
-                        "action": "claimPendingVideoTask",
-                        "streamType": st_want,
-                        "workerRole": "MEDFLOW_CLOUD_WORKER",
-                        "workerInstanceId": WORKER_INSTANCE_ID,
-                        "isCloudWorker": True,
-                        "isHomeWorker": IS_HOME_WORKER,
-                    },
-                    timeout=45,
-                    retries=2,
-                )
-                if res.get("paused"):
-                    if IS_HOME_WORKER:
-                        SYSTEM_PAUSED = True
-                        break
-                    log_cmd("[HE THONG] He thong dang PAUSE tren Web App -> Dung phien Cloud.")
-                    return
-                if res.get("claimed") and res.get("task"):
-                    claimed_task = res["task"]
-                    break
+            if WORKER_SCOPE != "DOCS":
+              for st_want in ("STREAM_1_AI", "STREAM_2_ARCHIVE"):
+                  res = call_gas(
+                      {
+                          "action": "claimPendingVideoTask",
+                          "streamType": st_want,
+                          "workerRole": "MEDFLOW_CLOUD_WORKER",
+                          "workerInstanceId": WORKER_INSTANCE_ID,
+                          "isCloudWorker": True,
+                          "isHomeWorker": IS_HOME_WORKER,
+                      },
+                      timeout=45,
+                      retries=2,
+                  )
+                  if res.get("paused"):
+                      if IS_HOME_WORKER:
+                          SYSTEM_PAUSED = True
+                          break
+                      log_cmd("[HE THONG] He thong dang PAUSE tren Web App -> Dung phien Cloud.")
+                      return
+                  if res.get("claimed") and res.get("task"):
+                      claimed_task = res["task"]
+                      break
 
             if not claimed_task:
-                # V17.2 PHASE 2: Khi Video Queue tam trong -> Tu dong xu ly hang doi Xuyen Dem (100 Chu De / 100 PDF)!
+                # V18.0-P1: Chi DOCS Worker (hoac ALL) moi nhan viec PDF OCR / 100 Chu De!
                 batch_claim = call_gas(
                     {"action": "claimPendingCloudBatchTask", "workerRole": "MEDFLOW_CLOUD_WORKER"},
                     timeout=35,
                     retries=1,
-                )
+                ) if WORKER_SCOPE != "VIDEO" else {"ok": True, "claimed": False}
                 if batch_claim.get("claimed") and batch_claim.get("task"):
                     b_task = batch_claim["task"]
                     b_type = str(b_task.get("TaskType") or "TOPIC_BATCH").upper()
@@ -2995,7 +3107,7 @@ def main() -> None:
                             activeEta=f"Trực nóng {rem_sb}s",
                         )
                         # Quet nhanh xem nguoi dung vua dan Playlist #2 chua
-                        for st_sb in ("STREAM_1_AI", "STREAM_2_ARCHIVE"):
+                        for st_sb in (("STREAM_1_AI", "STREAM_2_ARCHIVE") if WORKER_SCOPE != "DOCS" else ()):
                             rsb = call_gas(
                                 {
                                     "action": "claimPendingVideoTask",
@@ -3018,7 +3130,7 @@ def main() -> None:
                                 log_cmd("[WARM-STANDBY HIT!] Nhan ngay Playlist moi trong ~3s (0s khoi dong lai)!")
                                 break
                         if not found_in_standby and not SYSTEM_PAUSED:
-                            rb_sb = call_gas({"action": "claimPendingCloudBatchTask", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=25, retries=1)
+                            rb_sb = call_gas({"action": "claimPendingCloudBatchTask", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=25, retries=1) if WORKER_SCOPE != "VIDEO" else {"ok": True, "claimed": False}
                             if rb_sb.get("claimed") and rb_sb.get("task"):
                                 set_hb(isWarmStandby=False)
                                 bt_sb = rb_sb["task"]
@@ -3114,7 +3226,7 @@ def main() -> None:
             ai_tick = call_gas({"action": "runAutoAiBatchNow"}, timeout=180, retries=1)
             if ai_tick.get("ok"):
                 log_cmd(f"[HE THONG] Auto-AI Server xong: +{ai_tick.get('processed', 0)} bai, con cho: {ai_tick.get('remaining', 0)}.")
-            if remaining_runtime_sec() > 140:
+            if WORKER_SCOPE != "VIDEO" and remaining_runtime_sec() > 140:
                 run_weekly_guideline_watchdog_if_due()
     except KeyboardInterrupt:
         log_cmd("[HE THONG] Da dung Home Worker an toan theo lenh nguoi dung (Ctrl+C).")

@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V17.9 PRO — Video Đúng Tab &amp; Xuyên Đêm 3 Tab Khoa Học</title>
+  <title>MedFlow Studio V18.0 PRO — 2 Cloud Worker Tự Động 24/7, Auto-Ingest 250MB &amp; Radar 20 Key LIVE</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8607,6 +8607,67 @@
       white-space: nowrap !important;
       flex-shrink: 0 !important;
     }
+
+    .v180-boot-pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2563eb; animation: mfRecPulseV170 1.0s infinite; margin-right: 5px; }
+
+    #nlmDropZone.drag-over, #v941DocsUploadSection.drag-over {
+      border-color: #2563eb !important; background: #dbeafe !important; box-shadow: 0 0 0 3px rgba(37,99,235,0.22) !important; transform: scale(1.005);
+    }
+    #v180AutoUploadProgBox {
+      display: none; padding: 8px 10px; margin-bottom: 8px; border-radius: 9px;
+      border: 1.5px solid #3b82f6; background: #eff6ff; font-size: 12px; font-weight: 800; color: #1e3a8a;
+    }
+
+    /* === V18.0 PRO (PHASE 3): ULTRA-THIN FIXED LIVE 20-KEY TELEMETRY STRIP === */
+    #v180LiveKeyStrip {
+      position: sticky; top: var(--v8-topbar-h, 40px); z-index: 158;
+      height: 27px; min-height: 27px; padding: 0 8px;
+      background: #0f172a; color: #e2e8f0; border-bottom: 1px solid #334155;
+      display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
+      overflow: hidden;
+    }
+    @media (max-width: 860px) {
+      #v180LiveKeyStrip { top: 44px; height: 25px; min-height: 25px; padding: 0 6px; gap: 4px; font-size: 10px; }
+      body.v10-mob-hdr-hide #v180LiveKeyStrip { top: 0; }
+    }
+    #v180LiveKeyStrip.is-hidden,
+    body.v99-mob-reader-open #v180LiveKeyStrip,
+    body.v97-focus-reading #v180LiveKeyStrip {
+      display: none !important;
+    }
+    .v180-ks-pills {
+      display: flex; align-items: center; gap: 3px; flex: 1; min-width: 0;
+      overflow-x: auto; scrollbar-width: none; padding: 1px 0;
+    }
+    .v180-ks-pills::-webkit-scrollbar { display: none; }
+    .v180-kpill {
+      min-width: 19px; height: 17px; padding: 0 4px; border-radius: 999px; border: 1px solid transparent;
+      font-size: 9.5px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+    }
+    .v180-kpill.st-ok { background: #1e3a8a; color: #bfdbfe; border-color: #3b82f6; }
+    .v180-kpill.st-run { background: #16a34a; color: #ffffff; border-color: #86efac; animation: mfRecPulseV170 0.85s infinite; }
+    .v180-kpill.st-429 { background: #b45309; color: #fef3c7; border-color: #f59e0b; }
+    .v180-kpill.st-err { background: #991b1b; color: #fecaca; border-color: #ef4444; }
+    .v180-ks-wk {
+      font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 5px;
+      background: #1e293b; border: 1px solid #334155; color: #94a3b8; flex-shrink: 0; white-space: nowrap;
+    }
+    .v180-ks-wk.on { background: #064e3b; border-color: #10b981; color: #6ee7b7; }
+    .v180-ks-btn {
+      background: #1e293b; color: #cbd5e1; border: 1px solid #475569; border-radius: 5px;
+      padding: 1px 6px; font-size: 10px; font-weight: 800; cursor: pointer; flex-shrink: 0; white-space: nowrap;
+    }
+    .v180-ks-btn:hover { background: #334155; color: #ffffff; }
+    #v180ShowKeyStripFab {
+      position: fixed; left: 10px; bottom: 68px; z-index: 9810; display: none;
+      padding: 3px 8px; border-radius: 999px; border: 1.5px solid #3b82f6;
+      background: #0f172a; color: #93c5fd; font-size: 10.5px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.35); opacity: 0.9;
+    }
+    #v180ShowKeyStripFab.show { display: inline-flex; align-items: center; gap: 3px; }
+    body.v99-mob-reader-open #v180ShowKeyStripFab,
+    body.v97-focus-reading #v180ShowKeyStripFab { display: none !important; }
   </style>
 </head>
 <body>
@@ -8615,7 +8676,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V17.9</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V18.0</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8647,7 +8708,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V17.9 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V18.0 PRO</span></div>
         </div>
       </div>
     </div>
@@ -8695,6 +8756,16 @@
       </button>
     </div>
   </header>
+  <!-- V18.0 PRO (PHASE 3): THANH GIÁM SÁT 20 API KEY LIVE SIÊU MỎNG CỐ ĐỊNH + NÚT ẨN -->
+  <div id="v180LiveKeyStrip" role="region" aria-label="Giám sát 20 API Key theo thời gian thực">
+    <span id="v180KsSummary" style="white-space:nowrap;flex-shrink:0;color:#93c5fd;cursor:pointer;" title="Chạm xem bảng chi tiết 20 API Key LIVE">🔑 18K</span>
+    <span class="v180-ks-wk" id="v180KsVidBadge" title="Video Cloud Worker">🎬</span>
+    <span class="v180-ks-wk" id="v180KsDocBadge" title="Document & Topic Cloud Worker">📄</span>
+    <div class="v180-ks-pills" id="v180KsPills"></div>
+    <button type="button" class="v180-ks-btn" id="btnV180KsDetail">Chi tiết</button>
+    <button type="button" class="v180-ks-btn" id="btnV180KsHide" title="Ẩn thanh giám sát 20 Key">Ẩn ✕</button>
+  </div>
+  <button type="button" id="v180ShowKeyStripFab" title="Hiện lại thanh giám sát 20 API Key LIVE">🔑 20K</button>
 
   <!-- V14.8 PRO: THANH TRANG THAI TAC VU 1 DONG SIEU MONG + NUT FIX ALL -->
   <div id="v148GlobalStatusBar" role="status" aria-live="polite">
@@ -9867,9 +9938,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <!-- ==================== TAB 3: TÀI LIỆU / ẢNH / CHỦ ĐỀ (SIÊU TINH GỌN 3 CHẠM) ==================== -->
           <section id="tab4" class="tab-panel active">
             <div class="v102-mode-pills" id="nlmDualModeSwitch">
-              <button type="button" class="v102-mode-btn active" id="btnNlmModeDocs" data-nlm-mode="DOCS_NLM">📂 Nạp File / Ảnh</button>
-              <button type="button" class="v102-mode-btn" id="btnNlmModeKeyword" data-nlm-mode="KEYWORD_CLOUD">✍️ Viết Chủ Đề</button>
-              <button type="button" class="v102-mode-btn" id="btnNlmModeCloudNight" data-nlm-mode="CLOUD_OVERNIGHT">🌙 Xuyên Đêm 0đ</button>
+              <button type="button" class="v102-mode-btn active" id="btnNlmModeDocs" data-nlm-mode="DOCS_NLM">📄 Nạp Tài Liệu (Cloud 24/7)</button>
+              <button type="button" class="v102-mode-btn" id="btnNlmModeKeyword" data-nlm-mode="KEYWORD_CLOUD">✍️ Viết Chủ Đề (1–100 bài)</button>
+              <button type="button" class="v102-mode-btn" id="btnNlmModeCloudNight" data-nlm-mode="DOCS_NLM" style="display:none;"></button>
             </div>
 
             <div class="v102-studio-card mode-docs-box" id="v941DocStudioCard">
@@ -9883,7 +9954,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               </div>
 
               <div id="v942TopicInputBox" style="display:none;margin-bottom:9px;">
-                <input id="nlmKeywordInp" class="input" style="font-size:15px;font-weight:700;padding:10px 12px;margin-bottom:7px;" placeholder="✍️ Nhập chủ đề cần viết (VD: Xử trí Sốc sốt xuất huyết trẻ em)...">
+                <textarea id="nlmKeywordInp" class="textarea" rows="3" style="font-size:14px;font-weight:700;padding:9px 11px;margin-bottom:7px;" placeholder="✍️ Nhập 1 chủ đề hoặc dán danh sách tối đa 100 chủ đề (mỗi dòng 1 bài) — chạy Cloud 24/7 (0 lỗi urlfetch)...&#10;VD: Béo phì cấp độ 1 ở trẻ em"></textarea>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                   <input id="nlmSpecSel" list="nlmSpecDatalist" class="input" style="font-size:13px;" placeholder="Chuyên khoa (để trống = tự nhận)" autocomplete="off">
                   <datalist id="nlmSpecDatalist"></datalist>
@@ -9895,8 +9966,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 <div class="v102-big-pick-grid">
                   <div id="nlmDropZone" class="v102-big-pick" role="button" tabindex="0">
                     <span class="v102-big-pick-ic">📂</span>
-                    <span>Chọn File</span>
-                    <span style="font-size:11px;font-weight:600;opacity:0.75;">PDF • Word • Ảnh</span>
+                    <span>Kéo Thả / Chọn File</span>
+                    <span style="font-size:11px;font-weight:600;opacity:0.8;">PDF (tới 250MB) • Word • TXT • Ảnh</span>
                   </div>
                   <button type="button" class="v102-big-pick is-cam" id="btnV101CameraScan">
                     <span class="v102-big-pick-ic">📷</span>
@@ -9914,8 +9985,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
               <label id="v178CloudDefaultToggleBar" style="display:flex;align-items:center;gap:7px;padding:7px 10px;margin-bottom:8px;border-radius:9px;border:1.5px solid #93c5fd;background:linear-gradient(90deg,#eff6ff,#f0fdf4);font-size:12px;font-weight:800;color:#1e3a8a;cursor:pointer;">
                 <input type="checkbox" id="chkV178PdfCloudDefault" checked style="width:16px;height:16px;accent-color:#2563eb;flex-shrink:0;">
-                <span>☁️ PDF tự chạy trên Cloud 0đ (Mặc định — tắt máy vẫn chạy, 0 tốn hạn mức Google &amp; hiện đủ lưới mẻ)</span>
+                <span>☁️ Tự động chạy Cloud 24/7 (Mặc định — PDF tới 250MB đẩy thẳng Drive, Ảnh tự đóng PDF, Word/TXT đều tắt máy vẫn chạy!)</span>
               </label>
+              <div id="v180AutoUploadProgBox"><div id="v180AutoUploadProgTxt">☁️ Đang chuẩn bị...</div><div class="v163-live-bar-track" style="height:6px;margin-top:5px;"><div class="v163-live-bar-fill" id="v180AutoUploadProgFill" style="width:10%;"></div></div></div>
               <button type="button" class="btn btn-green v102-go-btn" id="btnNlmStartPipeline">Tạo bài</button>
 
               <details class="v102-opt-box" id="v942AdvDetails">
@@ -10310,7 +10382,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V17.9 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V18.0 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -11195,7 +11267,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V17.9 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V18.0 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -11242,7 +11314,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V17.9_PRO_CLEAN_3TAB_OVERNIGHT_REAL_VIDEO_TABS',
+      BUILD_ID: 'MEDFLOW_V18.0_PRO_FINAL_FULL_2WORKERS_AUTO_CLOUD_LIVE20KEY',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -13147,6 +13219,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
       function renderPcWorkerStatus(pc) {
         st.pcWorker = pc || { online: false };
+        try { if (typeof renderV180LiveKeyStrip === 'function') renderV180LiveKeyStrip(st.pcWorker); } catch (eKs180) {}
         var banner = document.getElementById('pcWorkerBanner'), title = document.getElementById('pcBannerTitle'), sub = document.getElementById('pcBannerSub'), pill = document.getElementById('pcTopPill');
         if (!st.pcWorker.online) {
           banner.classList.remove('online');
@@ -14129,7 +14202,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div class="v147-fifo-acts">' +
               (totalPl > 0 ? ('<button type="button" class="btn btn-sm ' + (isExp ? 'btn-primary' : '') + '" data-toggle-pl="' + MOD_01_UTILS.esc(q.QueueUUID) + '">' + (isExp ? '▲ Thu gọn' : ('▾ Xem full (' + totalPl + ' video)')) + '</button>') : '') +
               (q.ResultCardUUID && isDoneMode ? ('<button type="button" class="btn btn-sm btn-primary" data-open-plcard="' + MOD_01_UTILS.esc(q.ResultCardUUID) + '">📖 Đọc bài</button>') : '') +
-              (!isDoneMode && !isPrimaryActive && a.bucket !== 'AI_ONLY' ? ('<button type="button" class="btn btn-sm btn-amber" data-retryq="' + MOD_01_UTILS.esc(q.QueueUUID) + '" title="Đưa Playlist này lên vị trí ưu tiên tải trước">⬆️ Ưu tiên tải trước</button>') : '') +
+              '' +
               '<button type="button" class="btn btn-sm btn-red" data-delq="' + MOD_01_UTILS.esc(q.QueueUUID) + '">Xóa</button>' +
             '</div>' +
             subHtml +
@@ -14157,7 +14230,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var waitTopBanner = '';
           if (waitingList.some(function (x) { return x.bucket === 'PENDING' || x.bucket === 'HAS_ERROR'; }) && runningCnt === 0) {
             waitTopBanner = '<div class="v165-boot-banner">' +
-              '<span>🚀 Cloud Worker đang tự động khởi động để kéo <strong>' + waitingList.length + '</strong> Playlist chờ — tự nhảy sang tab <strong>📡 Đang chạy</strong> ngay khi bắt đầu tải!</span>' +
+              '<span><span class="v180-boot-pulse"></span>🚀 <strong>Video Worker đang khởi động (~20s–2p)</strong> để tải tuần tự FIFO <strong>' + waitingList.length + '</strong> Playlist chờ • Tự kiểm tra sau <strong data-v180-boot-cd="1">15s</strong> (App KHÔNG treo — tắt máy vẫn chạy!)</span>' +
             '</div>';
           }
           bodyHtml = waitTopBanner +
@@ -23084,8 +23157,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         return (
           '<div class="v963-guide-hero">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
-              '<strong style="font-size:16px;color:#065f46;">HƯỚNG DẪN SỬ DỤNG MEDFLOW STUDIO A–Z (BẢN MỚI NHẤT V17.7 PRO)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V17.7 PRO • Turbo</span>' +
+              '<strong style="font-size:16px;color:#065f46;">HƯỚNG DẪN SỬ DỤNG MEDFLOW STUDIO A–Z (BẢN MỚI NHẤT V18.0 PRO)</strong>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V18.0 PRO • Full Auto Cloud</span>' +
             '</div>' +
             '<div style="font-size:13px;">Cẩm nang đầy đủ từng thanh công cụ, từng tab, từng nút chức năng và ví dụ minh họa thực tế trên cả <strong>Điện thoại</strong> lẫn <strong>Máy tính (PC)</strong> — dành cho bác sĩ dùng ngay không cần biết kỹ thuật.</div>' +
             '<div class="v964-senior-tips">' +
@@ -23119,7 +23192,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 '<tr><td><strong>Option 1 (Mặc định): 🎧 Chỉ Audio → AI 11 Khối</strong> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Không tải Video MP4 • Bóc băng tạo phác đồ 11 Khối xong <strong>tự xóa sạch Audio</strong> (0 MB rác Drive).</td><td>Tự động tích sẵn mỗi lần mở Tab Video. Phù hợp nạp các Playlist bài giảng dài 15–50 video để lấy trọn kiến thức 11 Khối vào Kho mà không tốn dung lượng Google Drive.</td></tr>' +
                 '<tr><td><strong>Option 2: 🎬 Tải Video MP4 + AI 11 Khối</strong></td><td>Tải luôn Video MP4 lưu vào Drive + viết đủ 11 Khối AI.</td><td>Khóa trần tự động <strong>Max 1080p</strong>: video gốc 2K/4K tự hạ xuống 1080p cho gọn nhẹ, video gốc 720p tải đúng 720p. Tự lưu vào nhánh <code>01_YOUTUBE</code> trên Kho Đa Drive.</td></tr>' +
                 '<tr><td><strong>Tab 1: 📡 Đang tải</strong></td><td>Hiển thị Playlist #1 đang kéo với đầy đủ danh sách video bên trong.</td><td>Mở sẵn toàn bộ tên video không cắt cụt. Video đang kéo hiển thị khung xanh dương lớn gồm: <strong>số video tải song song (2 luồng)</strong>, <strong>thanh progress bar dày</strong>, <strong>%</strong>, <strong>MB đã tải / tổng MB</strong>, <strong>tốc độ</strong> và <strong>ETA</strong>. Video lỗi ghim khung đỏ trên cùng kèm nút <strong>🔄 Thử lại</strong> riêng từng video.</td></tr>' +
-                '<tr><td><strong>Tab 2: 📥 Đang chờ</strong></td><td>Chứa các Playlist #2, #3... đang xếp hàng nối tiếp.</td><td>Dán thêm Playlist #2 khi Playlist #1 đang chạy → Playlist #2 nằm gọn tại đây. Tải xong hoàn chỉnh Playlist #1, Cloud Worker lập tức nhảy sang kéo Playlist #2 trong cùng phiên (0 giây đợi khởi động lại) trong khi AI 11 Khối chạy song song cho Playlist #1. Bấm <strong>⬆️ Ưu tiên tải trước</strong> nếu muốn đổi thứ tự.</td></tr>' +
+                '<tr><td><strong>Tab 2: 📥 Đang chờ</strong></td><td>Chứa các Playlist #2, #3... đang xếp hàng nối tiếp.</td><td>Dán thêm Playlist #2 khi Playlist #1 đang chạy → Playlist #2 nằm gọn tại đây. Tải xong hoàn chỉnh Playlist #1, Cloud Worker lập tức nhảy sang kéo Playlist #2 trong cùng phiên (0 giây đợi khởi động lại) trong khi AI 11 Khối chạy song song cho Playlist #1. Bấm <strong>⬆️ Tự chạy tuần tự FIFO</strong> nếu muốn đổi thứ tự.</td></tr>' +
                 '<tr><td><strong>Tab 3: ✅ Đã xong (NEW)</strong></td><td>Ẩn sạch các Playlist đã hoàn tất khỏi 2 tab làm việc chính.</td><td>Một Playlist chỉ tự chuyển vào đây khi <strong>cả Tải Video lẫn AI 11 Khối đều xong 100%</strong>. Xếp chuẩn <strong>Mới nhất → Cũ nhất</strong> kèm ngày giờ hoàn tất và nhãn <strong>NEW</strong> nổi bật.</td></tr>' +
                 '<tr><td><strong>Chạy xuyên đêm 0đ (Turbo Cache + Warm Standby)</strong></td><td>Tự khởi động khi bấm <strong>Tải ngay</strong> (không còn nút Đánh thức thủ công).</td><td>Nhờ bộ nhớ đệm GitHub Actions (Turbo Cache), lượt đầu mở máy mất ~10–15 giây; sau khi xong, máy giữ nóng <strong>Warm Standby 3 phút</strong> nên dán thêm Playlist mới sẽ tải liền sau ~3 giây. Có thể dán 5 Playlist rồi <strong>tắt điện thoại/PC đi ngủ</strong>, sáng dậy nhận đủ bài trong Kho.</td></tr>' +
               '</tbody></table></div>' +
@@ -23202,7 +23275,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Tab Admin / Quy trình</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng chuẩn không sai sót</th></tr></thead><tbody>' +
                 '<tr><td><strong>Tab 1–2: Tổng Quan &amp; Tài Khoản</strong></td><td>Xem phiếu báo lỗi Users, khóa Drive gốc, tạo tài khoản &amp; tạo <strong>Link mời 1 chạm</strong>.</td><td>Bấm <strong>Link mời</strong> gửi User mới link tự điền sẵn máy chủ &amp; tên đăng nhập. Bấm <strong>Nâng Max (9999)</strong> để mở giới hạn bài cho các User.</td></tr>' +
                 '<tr><td><strong>Tab 3: 20-Key Smart Pool &amp; Quét Trùng Project</strong> <span class="v963-new-badge">NEW</span></td><td>Quét song song 18 Key, ưu tiên model hạn mức lớn (<code>2.5-flash</code> → <code>2.5-flash-lite</code> → <code>gemma-3-27b-it</code>).</td><td>Mỗi Key nên tạo trên 1 Gmail/Google Cloud Project riêng để không bị Google gộp chung hạn mức 429. Bấm <strong>Xả Cooldown &amp; Lease</strong> + <strong>Test Nhanh Toàn Bộ Dàn Key</strong> để lọc Key sống.</td></tr>' +
-                '<tr><td><strong>Tab 5: Drive, Cookie 1-Click &amp; Cloud</strong></td><td>Gắn link <code>/exec</code> đồng bộ toàn bộ Users, nạp file <code>.json</code> Google Cloud OAuth &amp; nạp Cookie YouTube 18+.</td><td>Bấm <strong>Kiểm Tra Ping</strong> để xác nhận đúng bản <code>MEDFLOW_V17.7_PRO...</code>. Khi cập nhật <code>Code.gs</code> trên Google Apps Script: dán code → bấm <strong>Lưu (Ctrl+S)</strong> → <strong>Triển khai → Quản lý các bản triển khai → Chỉnh sửa (✏️) → BẮT BUỘC chọn "Phiên bản mới" → Triển khai</strong> (giữ nguyên link <code>/exec</code> cũ!).</td></tr>' +
+                '<tr><td><strong>Tab 5: Drive, Cookie 1-Click &amp; Cloud</strong></td><td>Gắn link <code>/exec</code> đồng bộ toàn bộ Users, nạp file <code>.json</code> Google Cloud OAuth &amp; nạp Cookie YouTube 18+.</td><td>Bấm <strong>Kiểm Tra Ping</strong> để xác nhận đúng bản <code>MEDFLOW_V18.0_PRO...</code>. Khi cập nhật <code>Code.gs</code> trên Google Apps Script: dán code → bấm <strong>Lưu (Ctrl+S)</strong> → <strong>Triển khai → Quản lý các bản triển khai → Chỉnh sửa (✏️) → BẮT BUỘC chọn "Phiên bản mới" → Triển khai</strong> (giữ nguyên link <code>/exec</code> cũ!).</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
@@ -23229,16 +23302,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           /* ===================== PHẦN 2 (MẶC ĐỊNH ẨN — UNHIDE ĐỂ XEM): KỸ THUẬT & NHẬT KÝ PHIÊN BẢN ===================== */
           '<div class="v964-tech-toggle-bar">' +
             '<div>' +
-              '<strong style="font-size:13.5px;color:#334155;">Nhật Ký Cập Nhật Phiên Bản &amp; Kiến Trúc Kỹ Thuật (V17.6 PRO — Full 4 GĐ)</strong>' +
+              '<strong style="font-size:13.5px;color:#334155;">Nhật Ký Cập Nhật Phiên Bản &amp; Kiến Trúc Kỹ Thuật (V18.0 PRO — Full)</strong>' +
               '<div class="muted" style="font-size:12px;">Đang ẩn gọn để tập trung vào hướng dẫn sử dụng phía trên.</div>' +
             '</div>' +
             '<button type="button" class="btn btn-sm btn-purple" id="btnV964ToggleTechGuide" style="font-weight:800;">Hiện Nhật Ký &amp; Kỹ Thuật</button>' +
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (CẬP NHẬT ĐẾN V17.6 PRO — FULL 4 GĐ)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (CẬP NHẬT ĐẾN V18.0 PRO — FULL)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V17.7</span> <strong>Turbo OCR 3 Luồng × 6 Key + 0 Văng Login (HMAC 180 Ngày) + Tự Đẩy <code>gas_config.json</code> Vào Kho Vercel + Video 3×:</strong> Sửa triệt để lỗi tự văng đăng nhập bằng Token ký số HMAC-SHA256 (không phụ thuộc 9KB PropertiesService) + tự đồng bộ server trước khi login; nút Broadcast tự ghi thẳng <code>baigiaidenroi-com/medflow/gas_config.json</code> và khóa sẵn link <code>...VBaUpL/exec</code> trong toàn bộ app; OCR chạy song song <strong>3 luồng × 2 ảnh = 6 trang cùng lúc</strong>, hiển thị live <code>X/15 tr (Y%)</code> ngay trên chip mẻ, sửa lỗi hiện <code>Mẻ 102</code> và chặn treo 691s (giới hạn rescue 18s/42s); tăng tốc Cloud Worker lên <strong>3 Video song song + <code>--concurrent-fragments 4</code> + 6 luồng AI 11K</strong>.</li>' +
+                '<li><span class="v963-new-badge">NEW V18.0</span> <strong>2 Cloud Worker Song Song Độc Lập + 100% Auto-Ingest Mọi Loại File (PDF 250MB • Ảnh • Word/TXT) + Thanh Giám Sát 20 API Key LIVE:</strong> Tách riêng <strong>🎬 Video Worker</strong> (Strict FIFO, bỏ nút Ưu tiên, 3× tải song song + 6× AI 11K Python 0-urlfetch) và <strong>📄 Document &amp; Topic Worker</strong> (OCR 6× + lưu khóa <code>00_OCR_MASTER</code> trước Bước 4 + 18-Key 2 vòng chống 429); gộp gọn Tab Tài Liệu còn đúng <strong>2 ngăn sạch sẽ</strong> (<em>Nạp Tài Liệu Cloud 24/7</em> hỗ trợ kéo thả PDF tới 250 MB đẩy thẳng Drive, ảnh tự đóng gói PDF, Word/TXT tự rút chữ đẩy Cloud; <em>Viết Chủ Đề 1–100 bài</em> tách bạch 100% không lẫn thẻ PDF); bổ sung <strong>🔑 Thanh Giám Sát 20 API Key LIVE siêu mỏng cố định trên đỉnh</strong> (chấm màu thời gian thực + bảng chi tiết + nút Ẩn/Hiện) và đồng hồ đếm ngược lúc khởi động Worker.</li>' +
+                '<li><span class="v963-new-badge b-green">V17.7 – V17.9</span> <strong>Turbo OCR 3 Luồng × 6 Key + 0 Văng Login (HMAC 180 Ngày) + Tự Đẩy <code>gas_config.json</code> Vào Kho Vercel + Video 3×:</strong> Sửa triệt để lỗi tự văng đăng nhập bằng Token ký số HMAC-SHA256 (không phụ thuộc 9KB PropertiesService) + tự đồng bộ server trước khi login; nút Broadcast tự ghi thẳng <code>baigiaidenroi-com/medflow/gas_config.json</code> và khóa sẵn link <code>...VBaUpL/exec</code> trong toàn bộ app; OCR chạy song song <strong>3 luồng × 2 ảnh = 6 trang cùng lúc</strong>, hiển thị live <code>X/15 tr (Y%)</code> ngay trên chip mẻ, sửa lỗi hiện <code>Mẻ 102</code> và chặn treo 691s (giới hạn rescue 18s/42s); tăng tốc Cloud Worker lên <strong>3 Video song song + <code>--concurrent-fragments 4</code> + 6 luồng AI 11K</strong>.</li>' +
                 '<li><span class="v963-new-badge b-green">V17.6</span> <strong>GĐ4 Hoàn Thiện Toàn Diện (Đồ Thị Tri Thức + Soi Mâu Thuẫn + Radar PubMed/BYT 0đ + Full Cẩm Nang A–Z):</strong> Bổ sung <strong>🕸️ Đồ Thị Tri Thức Liên Kết Chéo</strong> trên Canvas 2D (0 gọi API, chạm 1 thuốc/triệu chứng/CLS thấy ngay mọi phác đồ liên kết); <strong>⚠️ Phát Hiện Mâu Thuẫn Tự Động Trong Kho</strong> (gắn cả nút <code>⚠️ Soi mâu thuẫn</code> trong bài đọc, có kiểm soát quota tối đa 4 bài/cụm); <strong>📡 Radar Quét PubMed &amp; Bộ Y Tế Định Kỳ Hàng Tuần</strong> chạy 0đ trên GitHub Actions kèm nút 1 chạm nạp vào Xuyên Đêm; và cập nhật trọn bộ <strong>Cẩm Nang FULL V17.6 PRO</strong>.</li>' +
                 '<li><span class="v963-new-badge b-green">V17.5</span> <strong>GĐ3 Phân Tích Sâu &amp; Quản Trị Phác Đồ (Gom gọn trong 🧰 Mở Rộng Pro):</strong> Thêm <strong>⚖️ Bảng Đối Chiếu 2 Phác Đồ Song Song (Guideline Diff)</strong> 2 cột tô xanh/đỏ điểm đổi ngưỡng &amp; thuốc đầu tay; <strong>🕘 Lịch Sử Phiên Bản &amp; Diff + Khôi Phục 1 Chạm</strong> gắn thẳng trong bài đọc; <strong>📈 Quota Telemetry Dashboard</strong> vẽ biểu đồ đường Request/phút (Canvas 2D), tỷ lệ thành công theo Model &amp; dự báo giờ chạm trần ngày từng Key; <strong>🏆 Tự Động Gộp Bài Trùng → Golden Protocol</strong>; và <strong>🔤 Từ Điển Thuật Ngữ &amp; Viết Tắt Riêng Từng Chuyên Khoa</strong> (tự trích từ sách PDF &amp; đồng bộ PC ↔ Mobile).</li>' +
                 '<li><span class="v963-new-badge b-green">V17.4</span> <strong>Trung Tâm Mở Rộng Pro (Đồng Nhất PC ↔ Mobile) &amp; 5 Công Cụ GĐ2:</strong> Gom toàn bộ tính năng mở rộng vào 1 màn hình <strong>🧰 Mở Rộng Pro</strong> có tìm kiếm &amp; lọc nhóm trên cả PC lẫn Điện thoại; bổ sung <strong>🎙️ Giọng Nói Toàn App</strong> (chỗ nào nhập được là nói được) + <strong>🚗 Lái Xe Rảnh Tay 2 Chiều</strong>, <strong>💊 Quét Nhãn Thuốc / Vỏ Hộp Camera</strong> (cảnh báo đỏ trùng hoạt chất), <strong>🔀 Sơ Đồ Quy Trình Mermaid K5–K6–K7</strong> (tải PNG/SVG), <strong>📝 Mẫu Ghi Chú /phím tắt</strong> (<code>/sieuam</code>, <code>/thankinh</code>... đồng bộ PC ↔ Mobile) và <strong>🔺 Tháp Bằng Chứng 4 Tầng</strong>.</li>' +
@@ -27271,95 +27345,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           spec = custSp || autoG.specialty || (document.getElementById('nlmSpecSel') && document.getElementById('nlmSpecSel').value) || 'Đa Khoa';
           req = custRq;
 
-          // V17.8 UNIFIED CLOUD-DEFAULT PDF OCR: Chon file PDF la mac dinh day len Cloud 0d (tat may van chay, 0 ton urlfetch GAS!)
+          // V18.0-P2 100% AUTO CLOUD INGESTION: Moi loai file (PDF 1MB-250MB + Anh chup tu dong PDF + Word .docx / TXT) deu tu dong len Cloud 24/7!
           var useCloudDef = Boolean(document.getElementById('chkV178PdfCloudDefault') && document.getElementById('chkV178PdfCloudDefault').checked);
-          var allPdfs = nlmSt.files.length > 0 && nlmSt.files.every(function (f) { return /\.pdf$/i.test(String(f && f.name || '')) || String(f && f.type || '').indexOf('pdf') !== -1; });
-          if (useCloudDef && allPdfs && !isResume) {
-            var bigFiles = nlmSt.files.filter(function (f) { return Number(f.size || 0) > 18 * 1024 * 1024; });
-            if (bigFiles.length > 0) {
-              var ibHref = (document.getElementById('lnkV172OpenPdfInbox') && document.getElementById('lnkV172OpenPdfInbox').href) || 'https://drive.google.com';
-              MOD_01_UTILS.modal.open(
-                '☁️ File PDF lớn (>18 MB) — Nạp Cloud Xuyên Đêm 0đ trong 2 chạm',
-                '<div style="font-size:13px;line-height:1.55;">' +
-                  '<p>File <strong>' + MOD_01_UTILS.esc(bigFiles[0].name) + '</strong> nặng <strong>' + (bigFiles[0].size / 1048576).toFixed(1) + ' MB</strong> (vượt mức đẩy trực tiếp 18 MB của trình duyệt).</p>' +
-                  '<ol style="padding-left:18px;margin:8px 0;">' +
-                    '<li>Bấm <strong>📁 Mở Thư Mục Inbox Drive ↗</strong> để thả file PDF vào <code>05_PDF_VA_TAI_LIEU / 00_CLOUD_PDF_INBOX</code>.</li>' +
-                    '<li>Quay lại đây bấm <strong>🔍 Quét &amp; Chạy Cloud Ngay</strong> — tắt máy đi ngủ vẫn OCR xong đủ 100% với lưới mẻ trực quan!</li>' +
-                  '</ol>' +
-                  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">' +
-                    '<a class="btn btn-amber" href="' + MOD_01_UTILS.esc(ibHref) + '" target="_blank" rel="noopener" style="font-weight:800;">📁 Mở Thư Mục Inbox Drive ↗</a>' +
-                    '<button type="button" class="btn btn-purple" id="btnV178ModalScanNow" style="font-weight:900;">🔍 Quét &amp; Chạy Cloud Ngay</button>' +
-                    '<button type="button" class="btn" id="btnV178ModalRunLocal">📱 Chạy trực tiếp trên máy</button>' +
-                  '</div>' +
-                '</div>'
-              );
-              setTimeout(function () {
-                var bSc = document.getElementById('btnV178ModalScanNow');
-                if (bSc) bSc.onclick = function () {
-                  MOD_01_UTILS.modal.close();
-                  var realSc = document.getElementById('btnV172ScanDriveInbox');
-                  if (realSc) realSc.click();
-                };
-                var bLoc = document.getElementById('btnV178ModalRunLocal');
-                if (bLoc) bLoc.onclick = function () {
-                  MOD_01_UTILS.modal.close();
-                  var ck = document.getElementById('chkV178PdfCloudDefault');
-                  if (ck) ck.checked = false;
-                  nlmEnqueueMultitaskJob(false);
-                };
-              }, 30);
-              return;
-            }
-            var pdfListToUp = nlmSt.files.slice();
+          if (useCloudDef && nlmSt.files.length > 0 && !isResume) {
+            var pickedFiles = nlmSt.files.slice();
             nlmSt.files = [];
             nlmRenderSelectedFiles();
-            MOD_01_UTILS.toast('☁️ Đang đẩy ' + pdfListToUp.length + ' PDF lên Cloud 0đ (tắt máy vẫn chạy)...', 'info');
-            var okUpN = 0;
-            pdfListToUp.reduce(function (pr, f, idx) {
-              return pr.then(function () {
-                return new Promise(function (resolve, reject) {
-                  var fr = new FileReader();
-                  fr.onload = function () {
-                    var rs = String(fr.result || '');
-                    resolve(rs.indexOf(',') !== -1 ? rs.split(',')[1] : rs);
-                  };
-                  fr.onerror = function () { reject(new Error('Không đọc được ' + f.name)); };
-                  fr.readAsDataURL(f);
-                }).then(function (b64) {
-                  return MOD_03_STORAGE.callGas({
-                    action: 'uploadCloudPdfToInbox',
-                    fileName: f.name,
-                    title: (idx === 0 && custT) ? custT : f.name.replace(/\.pdf$/i, ''),
-                    specialty: spec,
-                    requirement: req,
-                    base64: b64,
-                    triggerNow: (idx === pdfListToUp.length - 1)
-                  }, 75000).then(function (ur) {
-                    if (ur && ur.ok) okUpN++;
-                    else MOD_01_UTILS.toast('❌ "' + f.name + '": ' + ((ur && ur.error) || 'Lỗi đẩy Cloud'), 'err');
-                  });
-                });
-              });
-            }, Promise.resolve()).then(function () {
-              if (okUpN) {
-                MOD_01_UTILS.toast('🚀 Đã xếp ' + okUpN + ' PDF lên Cloud 0đ! Xem tiến độ từng mẻ ngay bên dưới (tắt máy đi ngủ vẫn chạy).', 'ok');
-                if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178();
-              }
-            });
+            runAutoCloudDocumentIngestionV180(pickedFiles, custT, spec, req);
             return;
-          }
-          if (!isResume) {
-            var f0Chk = nlmSt.files[0];
-            var f0Sig = String(f0Chk.name || '').toLowerCase() + '::' + Number(f0Chk.size || 0);
-            var doneSigs = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get('mf139_done_file_sigs', '{}'), {});
-            var normKwChk = normViSearchStr(kw);
-            var dupCard = (st.cards || []).find(function (c) {
-              return c && c.Status === 'COMPLETED' && normViSearchStr(c.Title || '') === normKwChk;
-            });
-            if (doneSigs[f0Sig] || dupCard) {
-              var okAgain = confirm('Cảnh báo trùng tài liệu: Tệp "' + f0Chk.name + '" đã từng được xử lý xong trong Kho Phác Đồ.\n\nBấm OK để vẫn chạy OCR & tạo bản mới, hoặc bấm Hủy để tránh tốn lượt OCR.');
-              if (!okAgain) return;
-            }
           }
         } else {
           // PHÂN KHU 2: VIẾT BÀI THEO CHỦ ĐỀ + NGUỒN DATA (CÓ FILE => CẮT 15TR -> OCR -> NOTEBOOKLM/CLOUD DEEP; 0 FILE => CLOUD DEEP!)
@@ -27377,11 +27370,28 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             }
           }
           req = (document.getElementById('nlmReqInp') && document.getElementById('nlmReqInp').value || '').trim();
-          if (!nlmSt.files.length) {
-            var engSel0 = document.getElementById('nlmEngineModeSel');
-            if (engSel0) engSel0.value = 'CLOUD_DEEP';
-            var engTop0 = document.getElementById('nlmEngineModeTopSel');
-            if (engTop0) engTop0.value = 'CLOUD_DEEP';
+          // V18.0-P1: Viet Chu De (1 hoac 100 dong) chay thang len Cloud Doc Worker 24/7 (0 bao gio dinh tran 20.000 urlfetch GAS!)
+          if (kw) {
+            var kwLines = kw.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+            var btnStartK = document.getElementById('btnNlmStartPipeline');
+            if (btnStartK) { btnStartK.disabled = true; btnStartK.textContent = '⏳ Đang đẩy ' + kwLines.length + ' chủ đề lên Cloud 24/7...'; }
+            MOD_03_STORAGE.callGas({
+              action: 'enqueueCloudTopicsBatch',
+              topicsText: kwLines.join('\n'),
+              specialty: (spec === 'Đa Khoa' ? '' : spec),
+              requirement: req
+            }, 35000).then(function (r) {
+              if (btnStartK) { btnStartK.disabled = false; btnStartK.textContent = 'Viết bài'; }
+              if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi xếp hàng chủ đề');
+              var kInp = document.getElementById('nlmKeywordInp');
+              if (kInp) kInp.value = '';
+              MOD_01_UTILS.toast('🚀 Đã đẩy ' + (r.added || kwLines.length) + ' chủ đề lên Cloud 24/7 (tắt máy vẫn viết xong 11 Khối)!', 'ok');
+              if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178();
+            }).catch(function (e) {
+              if (btnStartK) { btnStartK.disabled = false; btnStartK.textContent = 'Viết bài'; }
+              MOD_01_UTILS.toast('❌ ' + e.message, 'err');
+            });
+            return;
           }
         }
 
@@ -28878,6 +28888,18 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         dz.ondragover = function (e) { e.preventDefault(); dz.classList.add('drag-over'); };
         dz.ondragleave = function () { dz.classList.remove('drag-over'); };
         dz.ondrop = function (e) { e.preventDefault(); dz.classList.remove('drag-over'); if (e.dataTransfer && e.dataTransfer.files) nlmAddFiles(e.dataTransfer.files); };
+        var upWrap180 = document.getElementById('v941DocsUploadSection');
+        if (upWrap180) {
+          upWrap180.ondragover = function (e) { e.preventDefault(); upWrap180.classList.add('drag-over'); };
+          upWrap180.ondragleave = function () { upWrap180.classList.remove('drag-over'); };
+          upWrap180.ondrop = function (e) {
+            e.preventDefault(); upWrap180.classList.remove('drag-over');
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+              nlmAddFiles(e.dataTransfer.files);
+              MOD_01_UTILS.toast('📂 Đã nhận ' + e.dataTransfer.files.length + ' tệp — bấm "Tạo bài" để tự đẩy lên Cloud 24/7!', 'ok');
+            }
+          };
+        }
         fi.onchange = function () { if (this.files) nlmAddFiles(this.files); this.value = ''; };
 
         document.getElementById('nlmChunkPagesInp').onchange = nlmRenderSelectedFiles;
@@ -28941,7 +28963,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           return '<div class="' + cardCls + '" style="border-left:4px solid #7c3aed;">' +
             '<div class="v102-jc-top">' +
               '<span style="font-size:13px;flex-shrink:0;">' + dotIc + '</span>' +
-              '<div class="v102-jc-title">' + (isPdf ? '☁️ PDF Cloud: ' : '☁️ Chủ Đề Cloud: ') + MOD_01_UTILS.esc(it.Title || '') + '</div>' +
+              '<div class="v102-jc-title">' + (isPdf ? '☁️ PDF Cloud: ' : (String(it.TaskType || '') === 'TEXT_CLOUD_11K' ? '☁️ Word/TXT Cloud: ' : '☁️ Chủ Đề Cloud: ')) + MOD_01_UTILS.esc(it.Title || '') + '</div>' +
               '<span class="v102-jc-pct">' + pct + '%</span>' +
             '</div>' +
             '<div class="v102-jc-bar"><div class="v102-jc-fill' + (stU === 'DONE' ? ' is-done' : (stU === 'ERROR' ? ' is-err' : '')) + '" style="width:' + pct + '%;"></div></div>' +
@@ -29144,15 +29166,62 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           }
 
           if (uniHost) {
-            var activeOrPend = runArr.concat(pendArr);
-            if (activeOrPend.length > 0 && nlmSt.workMode !== 'CLOUD_OVERNIGHT') {
-              uniHost.style.display = 'block';
-              uniHost.innerHTML = activeOrPend.slice(0, 6).map(function (it) { return buildVisualCloudBatchCardHtmlV178(it, effInbox); }).join('');
-              bindCloudBatchHostEventsV178(uniHost);
-            } else {
-              uniHost.style.display = 'none';
-              uniHost.innerHTML = '';
+            var isTopicView = (nlmSt.workMode === 'KEYWORD_CLOUD');
+            var scopedArr = arr.filter(function (x) {
+              var tt = String(x.TaskType || '').toUpperCase();
+              var isDocT = (tt === 'PDF_CLOUD_OCR' || tt === 'TEXT_CLOUD_11K');
+              return isTopicView ? !isDocT : isDocT;
+            });
+            var sRun = scopedArr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'PROCESSING'; });
+            var sPend = scopedArr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'PENDING'; });
+            var sDoneErr = scopedArr.filter(function (x) { var u = String(x.Status || '').toUpperCase(); return u === 'DONE' || u === 'ERROR'; });
+            var tabKey = isTopicView ? '_v180TopicSubTab' : '_v180DocSubTab';
+            if (!window[tabKey]) {
+              window[tabKey] = sRun.length ? 'RUN' : (sPend.length ? 'PEND' : 'DONE');
             }
+            var curST = window[tabKey];
+            var curList = (curST === 'RUN') ? sRun : ((curST === 'PEND') ? sPend : sDoneErr);
+            var docOnlineNow = Boolean(st && st.pcWorker && (st.pcWorker.docWorkerOnline || st.pcWorker.online));
+            var bootBanner = (sRun.length === 0 && sPend.length > 0) ? (
+              '<div style="padding:7px 10px;margin-bottom:7px;border-radius:9px;border:1.5px solid #93c5fd;background:#eff6ff;font-size:11.5px;color:#1e3a8a;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
+                '<span><span class="v180-boot-pulse"></span>' + (docOnlineNow ? '🟢 Cloud Doc Worker đang trực — chuẩn bị nhận bài tiếp theo!' : '🚀 Cloud Doc Worker đang khởi động (~20s–2p) • Tự kiểm tra sau <strong data-v180-boot-cd="1">15s</strong> (App KHÔNG treo — tắt máy vẫn chạy!)') + '</span>' +
+                '<a class="btn btn-sm btn-primary" href="https://github.com/baigiaidenroi-com/medflow/actions" target="_blank" rel="noopener" style="padding:2px 7px;font-size:10.5px;text-decoration:none;">⚙️ Actions ↗</a>' +
+              '</div>'
+            ) : '';
+
+            var subBar =
+              '<div class="v165-vid-subtabs" style="margin-bottom:6px;">' +
+                '<button type="button" class="v165-vtab-btn' + (curST === 'RUN' ? ' active' : '') + '" data-v180-ustab="' + tabKey + '::RUN">⚡ Đang xử lý (' + sRun.length + ')</button>' +
+                '<button type="button" class="v165-vtab-btn tab-wait' + (curST === 'PEND' ? ' active' : '') + '" data-v180-ustab="' + tabKey + '::PEND">📥 Đang chờ (' + sPend.length + ')</button>' +
+                '<button type="button" class="v165-vtab-btn tab-done' + (curST === 'DONE' ? ' active' : '') + '" data-v180-ustab="' + tabKey + '::DONE">✅ Xong / Lỗi (' + sDoneErr.length + ')</button>' +
+              '</div>';
+
+            var listHtml = curList.length
+              ? curList.map(function (it, idx) {
+                  if (curST === 'PEND') {
+                    var tt2 = String(it.TaskType || '').toUpperCase();
+                    var ic2 = tt2 === 'PDF_CLOUD_OCR' ? '📄 PDF' : (tt2 === 'TEXT_CLOUD_11K' ? '📝 Word/TXT' : '✍️ Chủ đề');
+                    return '<div class="v172-batch-row" style="border-left:4px solid #f59e0b;">' +
+                      '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;">' +
+                        '<div style="font-size:13px;font-weight:800;flex:1;min-width:0;word-break:break-word;"><span class="pill pill-amber" style="font-size:10px;margin-right:4px;">#' + (idx + 1) + '</span>' + ic2 + ': ' + MOD_01_UTILS.esc(it.Title || '') + '</div>' +
+                        '<button type="button" class="btn btn-sm btn-red" data-v172-del-one="' + MOD_01_UTILS.esc(it.BatchUUID) + '" style="padding:2px 7px;font-size:11px;">✕</button>' +
+                      '</div>' +
+                      '<div class="muted" style="font-size:11.5px;">' + MOD_01_UTILS.esc(it.CurrentStep || 'Đang xếp hàng FIFO trên Cloud 24/7...') + '</div>' +
+                    '</div>';
+                  }
+                  return buildVisualCloudBatchCardHtmlV178(it, effInbox);
+                }).join('')
+              : '<div class="muted" style="text-align:center;padding:12px;font-size:12px;">' + (isTopicView ? 'Chưa có chủ đề nào trong mục này — nhập 1 hoặc dán 100 chủ đề ở trên!' : 'Chưa có tài liệu nào trong mục này.') + '</div>';
+
+            uniHost.style.display = 'block';
+            uniHost.innerHTML = bootBanner + subBar + listHtml;
+            Array.prototype.forEach.call(uniHost.querySelectorAll('[data-v180-ustab]'), function (btn) {
+              btn.onclick = function () {
+                var p = String(this.getAttribute('data-v180-ustab') || '').split('::');
+                if (p.length === 2) { window[p[0]] = p[1]; renderV172CloudBatchList(window._v178LastCloudItems || [], window._v178LastInboxUrl || ''); }
+              };
+            });
+            bindCloudBatchHostEventsV178(uniHost);
           }
         }
 
@@ -29292,15 +29361,20 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (bModeDoc) bModeDoc.classList.toggle('active', !isKw && !isNight);
           if (bModeKw) bModeKw.classList.toggle('active', isKw);
           if (bModeNight) bModeNight.classList.toggle('active', isNight);
+          isNight = false;
           var nightPanel = document.getElementById('v172CloudOvernightPanel');
           var cardSt0 = document.getElementById('v941DocStudioCard');
           var locWrap0 = document.getElementById('v179LocalDocsSectionWrap');
           var rdrCard0 = document.getElementById('nlmReaderCard');
-          if (nightPanel) nightPanel.style.display = isNight ? 'flex' : 'none';
-          if (cardSt0) cardSt0.style.display = isNight ? 'none' : 'block';
-          if (locWrap0) locWrap0.style.display = isNight ? 'none' : 'block';
-          if (rdrCard0) rdrCard0.style.display = isNight ? 'none' : 'block';
-          if (isNight) { fetchV172CloudBatchQueue(); return; }
+          var upSec0 = document.getElementById('v941DocsUploadSection');
+          var cldBar0 = document.getElementById('v178CloudDefaultToggleBar');
+          if (nightPanel) nightPanel.style.display = 'none';
+          if (cardSt0) cardSt0.style.display = 'block';
+          if (locWrap0) locWrap0.style.display = 'block';
+          if (rdrCard0) rdrCard0.style.display = 'block';
+          if (upSec0) upSec0.style.display = isKw ? 'none' : 'block';
+          if (cldBar0) cldBar0.style.display = isKw ? 'none' : 'flex';
+          setTimeout(function () { if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178(); }, 40);
 
           var topicBox = document.getElementById('v942TopicInputBox');
           var upTitle = document.getElementById('v942UploadStepTitle');
@@ -32152,7 +32226,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V17.9 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V18.0 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -37096,9 +37170,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Gõ thẳng <strong>từ viết tắt y khoa</strong> trên thanh tìm kiếm Home (VD: <strong>SXH, THA, NKQ, NMCT, TBMMN</strong>) hoặc bấm <strong>Full Cloud ▸</strong> xem Tag Tự Tạo riêng ở đỉnh (không lặp).</li><li>Trong Tủ Hồ Sơ: mặc định là <strong>Chuyên khoa</strong>; bấm <strong>Mới nhất</strong> để lọc riêng 5 loại nguồn từ mới → cũ.</li><li>Trong bài phác đồ: bấm <strong>3 Khối</strong> (K5–K6–K7), nhập cân nặng ở K6 tự nhân liều <code>mg/kg</code>, hoặc bấm <strong>Copy K6 / K8</strong>.</li></ul>'
           },
           {
-            tab: '2. Nạp bài',
-            title: 'Video 3 Tab (Audio tự xóa / 1080p) & OCR PDF Bất Tử',
-            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li><strong>Video:</strong> Mặc định tích sẵn <strong>🎧 Chỉ Audio → AI 11 Khối (tự xóa Audio)</strong>, hoặc chọn <strong>🎬 Video MP4 Max 1080p</strong>. Quản lý gọn 3 tab <strong>Đang tải | Đang chờ | Đã xong (NEW)</strong>; tự chạy xuyên đêm không cần bật máy.</li><li><strong>Tài liệu OCR:</strong> Lưới mẻ (M1..M46+) luôn mở sẵn để quản lý; tự tạm hoãn an toàn khi khóa màn hình điện thoại và tự tách 2→1 ảnh chống nghẽn.</li><li><strong>Viết Chủ Đề:</strong> Gõ tên bệnh → bấm <strong>Viết bài</strong> ra đủ 11 Khối trong ~20 giây; tra lại gọn trong <strong>Bảng Lịch Sử</strong> có sắp xếp Mới/Cũ/A–Z.</li></ul>'
+            tab: '2. Nạp 24/7',
+            title: '2 Cloud Worker Song Song: Video FIFO + Auto-Ingest Mọi Tài Liệu',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li><strong>🎬 Video Worker (Strict FIFO):</strong> Dán 1 hay nhiều Playlist → bấm <strong>Tải ngay</strong> → Playlist vào trước chạy đủ 100% trước (3× tải + 6× AI 11K), tắt máy đi ngủ vẫn xong.</li><li><strong>📄 Nạp Tài Liệu (Cloud 24/7):</strong> Kéo thả hoặc chọn <strong>PDF (tới 250 MB)</strong>, <strong>Chụp Sách</strong> (tự đóng gói PDF) hoặc <strong>Word/TXT</strong> → tự đẩy thẳng lên Doc Worker OCR 6× (hiện lưới mẻ <code>M1..MN</code>) &amp; viết 11 Khối.</li><li><strong>✍️ Viết Chủ Đề (1–100 bài):</strong> Gõ 1 dòng hoặc dán 100 chủ đề → tự chạy tuần tự 24/7 trên Cloud (0 tốn <code>urlfetch</code>).</li></ul>'
           },
           {
             tab: '3. FIX ALL',
@@ -37106,9 +37180,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Mở app thấy có bài chờ hoặc lỗi → bấm <strong>⚡ FIX ALL</strong> 1 chạm duy nhất để tự chạy song song Video + AI 11 Khối (5 luồng) + tự sửa ngầm các mẻ OCR đỏ.</li><li>Gặp bất kỳ lỗi nào → vào <strong>Cài đặt → thanh 🔴 RECORD</strong> (luôn tự ghi cả lỗi hiển thị lẫn lỗi ngầm) → bấm <strong>📋 Copy Log AI</strong> rồi dán thẳng vào chat AI, không cần mô tả lại.</li><li>Vào <strong>Cài đặt → Kiểm tra hệ thống (4 đèn)</strong> để soi nhanh Máy chủ, 18 Key, Kho Đa Drive và Cloud Worker.</li></ul>'
           },
           {
-            tab: '4. Mở Rộng',
-            title: '🧰 Mở Rộng Pro (20 công cụ) & 🌙 Xuyên Đêm 0đ',
-            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li><strong>🧰 Mở Rộng Pro (PC ↔ Mobile):</strong> Tập trung toàn bộ 20 công cụ nâng cao — <strong>🕸️ Đồ Thị Tri Thức</strong>, <strong>⚠️ Soi Mâu Thuẫn</strong>, <strong>📡 Radar PubMed/BYT</strong>, <strong>⚖️ Đối Chiếu 2 Phác Đồ</strong>, <strong>💊 Quét Vỏ Thuốc Camera</strong>, <strong>🔀 Sơ Đồ Mermaid</strong>, <strong>🚗 Lái Xe 2 Chiều</strong>, <strong>📝 Mẫu /sieuam</strong>, <strong>📈 Biểu Đồ Quota</strong>, <strong>🏆 Gộp Golden</strong>...</li><li><strong>🎙️ Giọng Nói Toàn App:</strong> Chạm vào mọi ô nhập liệu đều có nút nổi <strong>🎙️ Nói</strong> tiếng Việt.</li><li><strong>🌙 Xuyên Đêm 0đ:</strong> Trong Tab Tài Liệu chọn <strong>🌙 Xuyên Đêm 0đ</strong> để dán 100 chủ đề hoặc quét 100 PDF từ Drive rồi tắt máy đi ngủ.</li></ul>'
+            tab: '4. 20 Key LIVE',
+            title: '🔑 Thanh 20 API Key LIVE & 🧰 Mở Rộng Pro (21 công cụ)',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li><strong>🔑 Thanh 20 API Key LIVE (Đỉnh App):</strong> Hiển thị thời gian thực từng Key đang chạy (🟢), rảnh (🔵), nghỉ 429 (🟡) và trạng thái 2 Worker (<code>🎬 ON</code> / <code>📄 ON</code>). Bấm <strong>Chi tiết</strong> xem từng Key đang làm việc gì; bấm <strong>Ẩn ✕</strong> khi cần gọn màn hình.</li><li><strong>🧰 Mở Rộng Pro (PC ↔ Mobile):</strong> Tập trung 21 công cụ nâng cao — <strong>🕸️ Đồ Thị Tri Thức</strong>, <strong>⚠️ Soi Mâu Thuẫn</strong>, <strong>📡 Radar PubMed/BYT</strong>, <strong>⚖️ Đối Chiếu 2 Phác Đồ</strong>, <strong>💊 Quét Thuốc Camera</strong>, <strong>🔀 Sơ Đồ Mermaid</strong>, <strong>🚗 Lái Xe 2 Chiều</strong>, <strong>📈 Biểu Đồ Quota</strong>, <strong>🏆 Golden Protocol</strong>...</li></ul>'
           },
           {
             tab: '5. Đồng Bộ',
@@ -37134,7 +37208,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '<span class="muted" style="font-size:12px;font-weight:800;">Bước ' + (activeIdx + 1) + '/4</span>' +
               '<button type="button" class="btn btn-sm btn-primary" id="btnV140QgNext">' + (activeIdx === 3 ? 'Hoàn tất' : 'Tiếp →') + '</button>' +
             '</div>';
-          MOD_01_UTILS.modal.open('Hướng dẫn nhanh 60 giây — V17.8 PRO', h);
+          MOD_01_UTILS.modal.open('Hướng dẫn nhanh 60 giây — V18.0 PRO', h);
           setTimeout(function () {
             Array.prototype.forEach.call(document.querySelectorAll('[data-qg-idx]'), function (b) {
               b.onclick = function () { activeIdx = Number(this.getAttribute('data-qg-idx') || 0); renderStep(); };
@@ -37152,21 +37226,21 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function maybeShowWhatsNewOnceV140() {
-        var verKey = 'V17.8';
+        var verKey = 'V18.0';
         try {
           if (MOD_01_UTILS.ls.get('mf_whats_new_seen_ver', '') === verKey) return;
           MOD_01_UTILS.ls.set('mf_whats_new_seen_ver', verKey, true);
           var h =
             '<div style="font-size:13px;line-height:1.6;">' +
-              '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản hoàn thiện mới nhất <strong>MedFlow Studio V17.6 PRO (Full 4 GĐ)</strong>:</p>' +
+              '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản hoàn thiện <strong>MedFlow Studio V18.0 PRO (Full Auto Cloud 24/7)</strong>:</p>' +
               '<ul style="margin:0 0 10px 18px;padding:0;">' +
-                '<li><span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span> <strong>🕸️ Đồ Thị Tri Thức Liên Kết Chéo (Canvas 2D):</strong> Mạng lưới trực quan Triệu chứng ↔ Bệnh lý ↔ Thuốc ↔ Xét nghiệm — chạm 1 thuốc thấy toàn bộ phác đồ liên quan (0 gọi API).</li>' +
-                '<li><span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span> <strong>⚠️ Phát Hiện Mâu Thuẫn Trong Kho &amp; 📡 Radar PubMed/BYT Hàng Tuần (0đ):</strong> Soi lệch liều thuốc/ngưỡng chẩn đoán giữa các bài cùng bệnh; tự quét PubMed &amp; Bộ Y Tế mỗi Chủ nhật kèm nút 1 chạm nạp Kho.</li>' +
-                '<li><span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span> <strong>🧰 Trung Tâm Mở Rộng Pro (20 Công Cụ PC ↔ Mobile):</strong> Tập trung toàn bộ tiện ích GĐ2–GĐ4 (Giọng nói toàn app, Lái xe 2 chiều, Quét thuốc Camera, Sơ đồ Mermaid, Đối chiếu 2 phác đồ, Quota Telemetry, Golden Protocol, Từ điển khoa...).</li>' +
-                '<li><span class="v173-star-badge">⭐ QUAN TRỌNG</span> <strong>Delta Sync 2–3s + OCR 3× + Xuyên Đêm 0đ (100 PDF / 100 Chủ Đề):</strong> Đồng bộ PC ↔ Mobile 100%, Checkpoint bất tử qua F5 &amp; diệt hoàn toàn popup đổi mật khẩu Chrome.</li>' +
+                '<li><span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span> <strong>🚀 2 Cloud Worker Chạy Song Song Độc Lập (🎬 Video + 📄 Tài Liệu):</strong> Tải Playlist Video (Strict FIFO thuần) và OCR sách 700 trang / 100 Chủ Đề chạy trên 2 máy ảo 0đ riêng biệt, không còn chờ nhau &amp; giảm 95% <code>urlfetch</code>.</li>' +
+                '<li><span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span> <strong>📄 Tab Tài Liệu 2 Ngăn Tự Động 100% Mọi File:</strong> Kéo thả trực tiếp PDF tới <strong>250 MB</strong> đẩy thẳng Drive, ảnh chụp sách tự đóng gói PDF, Word/TXT tự rút chữ đẩy Cloud 24/7; ngăn <strong>✍️ Viết Chủ Đề (1–100 bài)</strong> tách bạch hoàn toàn.</li>' +
+                '<li><span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span> <strong>🔑 Thanh Giám Sát 20 API Key LIVE Cố Định Trên Đỉnh (Có Nút Ẩn):</strong> Nhìn 1 giây thấy rõ Key nào đang chạy OCR/Video/AI (🟢), rảnh (🔵), nghỉ 429 (🟡) và chạm mở bảng chi tiết thời gian thực.</li>' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>🛡️ Chống 429 Bước 4 AI 11K + Khóa Lưu OCR Master + 0 Văng Login (HMAC 180 Ngày):</strong> Quét đủ 18/18 Key × 2 vòng, lưu file OCR tổng trước Bước 4 không bao giờ phải OCR lại.</li>' +
               '</ul>' +
             '</div>';
-          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V17.8 PRO', h, [
+          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V18.0 PRO', h, [
             { label: '📘 Xem Cẩm Nang Đầy Đủ', cls: 'btn btn-sm btn-green', onClick: function () { if (typeof window.openFullUserGuideModalV173 === 'function') window.openFullUserGuideModalV173(); } },
             { label: '⚡ Hướng dẫn 60s', cls: 'btn btn-sm btn-purple', onClick: openQuick60sGuideModalV140 },
             { label: 'Đóng', cls: 'btn btn-sm', onClick: MOD_01_UTILS.modal.close }
@@ -44200,6 +44274,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var glosTot = Object.keys(glosMap).reduce(function (s, k) { return s + (Array.isArray(glosMap[k]) ? glosMap[k].length : 0); }, 0);
         return [
           {
+            id: 'ext_live_20key', cat: 'sys', isNew: true, isStar: true, ic: '🔑',
+            title: 'Radar 20 API Key LIVE (Thời Gian Thực)',
+            desc: 'Xem ngay 18–20 Key nào đang chạy OCR/Video/AI, Key nào rảnh, Key nào nghỉ 429 & bật/tắt thanh mỏng trên đỉnh',
+            action: openV180LiveKeyDetailModal
+          },
+          {
             id: 'ext_knowledge_graph', cat: 'learn', isNew: true, isStar: true, ic: '🕸️',
             title: 'Đồ Thị Tri Thức Liên Kết Chéo',
             desc: 'Mạng lưới Canvas 2D Triệu chứng ↔ Bệnh lý ↔ Thuốc ↔ Xét nghiệm (chạm 1 thuốc thấy mọi bệnh dùng nó)',
@@ -44359,7 +44439,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           },
           {
             id: 'ext_guide', cat: 'sys', isNew: false, isStar: true, ic: '📘',
-            title: 'Cẩm Nang Đầy Đủ A–Z (V17.6)',
+            title: 'Cẩm Nang Đầy Đủ A–Z (V18.0)',
             desc: 'Hướng dẫn chi tiết mọi thanh công cụ, nút bấm & ví dụ minh họa mới nhất',
             action: function () { if (typeof window.openFullUserGuideModalV173 === 'function') window.openFullUserGuideModalV173(); }
           },
@@ -44381,7 +44461,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var reg = getExtensionsHubRegistryV174();
         var cats = [
           { k: 'ALL', lbl: 'Tất cả (' + reg.length + ')' },
-          { k: 'NEW', lbl: '🆕 Mới V17.4–17.6 (' + reg.filter(function (x) { return x.isNew; }).length + ')' },
+          { k: 'NEW', lbl: '🆕 Mới V17.4–18.0 (' + reg.filter(function (x) { return x.isNew; }).length + ')' },
           { k: 'clinical', lbl: '🩺 Giường bệnh' },
           { k: 'voice', lbl: '🎙️ Giọng nói' },
           { k: 'learn', lbl: '📚 Học & Kho' },
@@ -44415,7 +44495,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v174-ext-hero">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
               '<div>' +
-                '<strong style="font-size:15.5px;color:#1e3a8a;">🧰 Trung Tâm Mở Rộng &amp; Tiện Ích Pro (V17.6 — Full 20 Công Cụ)</strong>' +
+                '<strong style="font-size:15.5px;color:#1e3a8a;">🧰 Trung Tâm Mở Rộng &amp; Tiện Ích Pro (V18.0 — Full 21 Công Cụ)</strong>' +
                 '<div class="muted" style="font-size:12px;">Tập trung toàn bộ công cụ nâng cao &amp; tính năng mới trên 1 màn hình duy nhất (đồng nhất PC ↔ Mobile).</div>' +
               '</div>' +
               '<span class="pill pill-purple" style="font-weight:800;">' + reg.length + ' công cụ</span>' +
@@ -45501,8 +45581,445 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
+      if (!window._v180BootCdTimer) {
+        window._v180BootCdSec = 15;
+        window._v180BootCdTimer = setInterval(function () {
+          window._v180BootCdSec = (window._v180BootCdSec <= 1) ? 15 : (window._v180BootCdSec - 1);
+          var els = document.querySelectorAll('[data-v180-boot-cd]');
+          for (var i = 0; i < els.length; i++) els[i].textContent = window._v180BootCdSec + 's';
+        }, 1000);
+      }
+
+
+      /* ============================================================================
+       * V18.0 PRO (PHASE 2): 100% AUTO CLOUD INGESTION ENGINE
+       * - PDF ≤15MB -> Direct Apps Script upload -> Cloud Doc Worker
+       * - PDF 15–250MB -> Direct Browser-to-Drive Resumable XHR PUT (live % & MB) -> Cloud Doc Worker
+       * - Camera / Gallery Images -> Auto compress 1600px & pack into 1 PDF 1.4 -> Cloud Doc Worker
+       * - Word (.docx) / TXT / MD -> Auto extract full text -> Cloud Doc Worker (`TEXT_CLOUD_11K`)
+       * ============================================================================ */
+
+      function setV180AutoUploadUi(show, txt, pct) {
+        var box = document.getElementById('v180AutoUploadProgBox');
+        var tEl = document.getElementById('v180AutoUploadProgTxt');
+        var fEl = document.getElementById('v180AutoUploadProgFill');
+        if (!box) return;
+        box.style.display = show ? 'block' : 'none';
+        if (tEl && txt !== undefined) tEl.textContent = txt;
+        if (fEl && pct !== undefined) fEl.style.width = Math.max(4, Math.min(100, Number(pct || 0))) + '%';
+      }
+
+      function compressImageFileToJpegBytesV180(file) {
+        return new Promise(function (resolve, reject) {
+          var rd = new FileReader();
+          rd.onload = function () {
+            var im = new Image();
+            im.onload = function () {
+              var maxD = 1600;
+              var w = im.width || 1200, h = im.height || 1600;
+              if (w > maxD || h > maxD) {
+                var r = Math.min(maxD / w, maxD / h);
+                w = Math.max(1, Math.round(w * r));
+                h = Math.max(1, Math.round(h * r));
+              }
+              var cv = document.createElement('canvas');
+              cv.width = w; cv.height = h;
+              var ctx = cv.getContext('2d');
+              ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(im, 0, 0, w, h);
+              var dataUrl = cv.toDataURL('image/jpeg', 0.84);
+              var b64 = dataUrl.split(',')[1] || '';
+              var bin = atob(b64);
+              var bytes = new Uint8Array(bin.length);
+              for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+              resolve({ width: w, height: h, bytes: bytes });
+            };
+            im.onerror = function () { reject(new Error('Không đọc được ảnh ' + (file.name || ''))); };
+            im.src = rd.result;
+          };
+          rd.onerror = function () { reject(new Error('Lỗi đọc file ảnh')); };
+          rd.readAsDataURL(file);
+        });
+      }
+
+      function packImagesToPdfBlobV180(imgFiles) {
+        return Promise.all(imgFiles.map(compressImageFileToJpegBytesV180)).then(function (imgs) {
+          var enc = function (s) {
+            var u = new Uint8Array(s.length);
+            for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 0xff;
+            return u;
+          };
+          var chunks = [], offsets = [0], curLen = 0;
+          var pushU8 = function (u) { chunks.push(u); curLen += u.length; };
+          var pushStr = function (s) { pushU8(enc(s)); };
+
+          pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+          var n = imgs.length;
+          var pageRefs = [];
+          for (var i = 0; i < n; i++) pageRefs.push((5 + i * 3) + ' 0 R');
+
+          offsets.push(curLen);
+          pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+          offsets.push(curLen);
+          pushStr('2 0 obj\n<< /Type /Pages /Kids [' + pageRefs.join(' ') + '] /Count ' + n + ' >>\nendobj\n');
+
+          for (var j = 0; j < n; j++) {
+            var im = imgs[j];
+            var pw = 595, ph = Math.max(200, Math.round((im.height / Math.max(1, im.width)) * pw));
+            var imgId = 3 + j * 3, cntId = 4 + j * 3, pgId = 5 + j * 3;
+            offsets.push(curLen);
+            pushStr(imgId + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + im.width + ' /Height ' + im.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + im.bytes.length + ' >>\nstream\n');
+            pushU8(im.bytes);
+            pushStr('\nendstream\nendobj\n');
+
+            var drawCmd = 'q ' + pw + ' 0 0 ' + ph + ' 0 0 cm /Im0 Do Q\n';
+            offsets.push(curLen);
+            pushStr(cntId + ' 0 obj\n<< /Length ' + drawCmd.length + ' >>\nstream\n' + drawCmd + 'endstream\nendobj\n');
+
+            offsets.push(curLen);
+            pushStr(pgId + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pw + ' ' + ph + '] /Resources << /XObject << /Im0 ' + imgId + ' 0 R >> >> /Contents ' + cntId + ' 0 R >>\nendobj\n');
+          }
+
+          var xrefPos = curLen;
+          var totObj = offsets.length;
+          var xref = 'xref\n0 ' + totObj + '\n0000000000 65535 f \n';
+          for (var k = 1; k < totObj; k++) {
+            xref += String(offsets[k]).padStart(10, '0') + ' 00000 n \n';
+          }
+          xref += 'trailer\n<< /Size ' + totObj + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF';
+          pushStr(xref);
+          return new Blob(chunks, { type: 'application/pdf' });
+        });
+      }
+
+      function uploadLargePdfDirectToDriveV180(fileObj, title, spec, req, onProgress) {
+        return MOD_03_STORAGE.callGas({
+          action: 'initBrowserDriveResumablePdfUploadV180',
+          fileName: fileObj.name || (title + '.pdf'),
+          fileSize: fileObj.size || 0,
+          clientOrigin: window.location.origin
+        }, 35000).then(function (initR) {
+          if (!initR || !initR.ok || !initR.uploadUrl) {
+            throw new Error((initR && initR.error) || 'Không tạo được phiên tải thẳng lên Google Drive');
+          }
+          return new Promise(function (resolve, reject) {
+            var xhr = new XMLHttpRequest();
+            xhr.open('PUT', initR.uploadUrl, true);
+            xhr.setRequestHeader('Content-Type', 'application/pdf');
+            xhr.upload.onprogress = function (ev) {
+              if (ev.lengthComputable && typeof onProgress === 'function') {
+                onProgress(Math.round((ev.loaded / Math.max(1, ev.total)) * 100), ev.loaded, ev.total);
+              }
+            };
+            xhr.onload = function () {
+              if (xhr.status >= 200 && xhr.status < 300) {
+                var dj = {};
+                try { dj = JSON.parse(xhr.responseText || '{}'); } catch (e) {}
+                if (!dj.id) return reject(new Error('Google Drive không trả về mã file sau khi tải xong'));
+                resolve({ fileId: dj.id, fileUrl: dj.webViewLink || ('https://drive.google.com/file/d/' + dj.id + '/view'), initR: initR });
+              } else {
+                reject(new Error('Google Drive từ chối upload thẳng (HTTP ' + xhr.status + ')'));
+              }
+            };
+            xhr.onerror = function () {
+              var eCors = new Error('Trình duyệt chặn đẩy thẳng file lớn (CORS) — mở thư mục Inbox Drive để thả trực tiếp.');
+              eCors.inboxUrl = initR.folderUrl || 'https://drive.google.com';
+              reject(eCors);
+            };
+            xhr.send(fileObj);
+          });
+        }).then(function (upRes) {
+          return MOD_03_STORAGE.callGas({
+            action: 'enqueueCloudPdfFromDriveIdV180',
+            fileId: upRes.fileId,
+            fileUrl: upRes.fileUrl,
+            fileName: upRes.initR.fileName,
+            inboxUrl: upRes.initR.folderUrl,
+            slotId: upRes.initR.slotId,
+            title: title,
+            specialty: spec,
+            requirement: req,
+            triggerNow: true
+          }, 35000);
+        });
+      }
+
+      function uploadPdfAutoCloudV180(fileObj, title, spec, req, progressCb) {
+        if (Number(fileObj.size || 0) > 15 * 1024 * 1024) {
+          if (typeof progressCb === 'function') progressCb('☁️ Đang xin phiên đẩy thẳng PDF lớn (' + (fileObj.size / 1048576).toFixed(1) + ' MB) lên Google Drive...', 12);
+          return uploadLargePdfDirectToDriveV180(fileObj, title, spec, req, function (pct, ld, tot) {
+            if (typeof progressCb === 'function') progressCb('☁️ Đẩy thẳng PDF lên Drive: ' + pct + '% (' + (ld / 1048576).toFixed(1) + ' / ' + (tot / 1048576).toFixed(1) + ' MB)...', pct);
+          });
+        }
+        if (typeof progressCb === 'function') progressCb('☁️ Đang nạp "' + title.slice(0, 34) + '" lên Cloud 24/7...', 35);
+        return new Promise(function (resolve, reject) {
+          var fr = new FileReader();
+          fr.onload = function () {
+            var rs = String(fr.result || '');
+            resolve(rs.indexOf(',') !== -1 ? rs.split(',')[1] : rs);
+          };
+          fr.onerror = function () { reject(new Error('Không đọc được tệp ' + (fileObj.name || ''))); };
+          fr.readAsDataURL(fileObj);
+        }).then(function (b64) {
+          if (typeof progressCb === 'function') progressCb('☁️ Đang lưu "' + title.slice(0, 34) + '" vào Cloud Doc Worker...', 70);
+          return MOD_03_STORAGE.callGas({
+            action: 'uploadCloudPdfToInbox',
+            fileName: fileObj.name || (title + '.pdf'),
+            title: title,
+            specialty: spec,
+            requirement: req,
+            base64: b64,
+            triggerNow: true
+          }, 75000);
+        });
+      }
+
+      function extractWordOrTextForCloudV180(fileObj) {
+        var nm = String((fileObj && fileObj.name) || '').toLowerCase();
+        if (/\.docx$/.test(nm) && typeof nlmParseDocxOrdered === 'function') {
+          return fileObj.arrayBuffer().then(function (ab) {
+            return nlmParseDocxOrdered(ab).then(function (parsed) {
+              return String((parsed && parsed.text) || '').trim();
+            });
+          });
+        }
+        if (typeof fileObj.text === 'function') {
+          return fileObj.text().then(function (t) { return String(t || '').trim(); });
+        }
+        return new Promise(function (resolve, reject) {
+          var fr = new FileReader();
+          fr.onload = function () { resolve(String(fr.result || '').trim()); };
+          fr.onerror = function () { reject(new Error('Không đọc được file văn bản')); };
+          fr.readAsText(fileObj, 'UTF-8');
+        });
+      }
+
+      function runAutoCloudDocumentIngestionV180(filesArr, customTitle, spec, req) {
+        var pdfs = [], imgs = [], docs = [];
+        filesArr.forEach(function (f) {
+          var nm = String((f && f.name) || '').toLowerCase();
+          var tp = String((f && f.type) || '').toLowerCase();
+          if (/\.pdf$/.test(nm) || tp.indexOf('pdf') !== -1) pdfs.push(f);
+          else if (/\.(jpg|jpeg|png|webp)$/.test(nm) || tp.indexOf('image/') === 0) imgs.push(f);
+          else docs.push(f);
+        });
+
+        var btnGo = document.getElementById('btnNlmStartPipeline');
+        var setBusy = function (txt, pct, dis) {
+          if (btnGo) { btnGo.textContent = dis ? '⏳ Đang nạp lên Cloud 24/7...' : 'Tạo bài'; btnGo.disabled = Boolean(dis); }
+          setV180AutoUploadUi(Boolean(dis), txt, pct);
+        };
+        var okCnt = 0;
+
+        var pr = Promise.resolve();
+        // 1) Ảnh chụp / Ảnh thư viện -> Tự nén & đóng gói thành 1 PDF -> Cloud 24/7!
+        if (imgs.length > 0) {
+          pr = pr.then(function () {
+            var imgTitle = customTitle || ('SachChup_' + imgs.length + 'Trang_' + new Date().toISOString().slice(0, 10));
+            setBusy('📦 Đang nén & đóng gói ' + imgs.length + ' ảnh thành 1 file PDF chuẩn...', 25, true);
+            return packImagesToPdfBlobV180(imgs).then(function (pdfBlob) {
+              pdfBlob.name = imgTitle + '.pdf';
+              return uploadPdfAutoCloudV180(pdfBlob, imgTitle, spec, req, function (m, p) { setBusy(m, p, true); }).then(function (ur) {
+                if (ur && ur.ok) okCnt++;
+                else MOD_01_UTILS.toast('❌ Ảnh chụp: ' + ((ur && ur.error) || 'Lỗi đẩy Cloud'), 'err');
+              });
+            });
+          });
+        }
+        // 2) Mọi file PDF (1MB – 250MB) -> Đẩy thẳng Drive tự động -> Cloud Doc Worker 24/7!
+        pdfs.forEach(function (pf, idx) {
+          pr = pr.then(function () {
+            var pTitle = (idx === 0 && customTitle) ? customTitle : pf.name.replace(/\.pdf$/i, '').trim();
+            return uploadPdfAutoCloudV180(pf, pTitle, spec, req, function (m, p) { setBusy(m, p, true); }).then(function (ur) {
+              if (ur && ur.ok) okCnt++;
+              else MOD_01_UTILS.toast('❌ "' + pf.name + '": ' + ((ur && ur.error) || 'Lỗi đẩy Cloud'), 'err');
+            }).catch(function (errPdf) {
+              if (errPdf && errPdf.inboxUrl) {
+                MOD_01_UTILS.modal.open(
+                  '☁️ Nạp dự phòng cho PDF lớn',
+                  '<div style="font-size:13px;line-height:1.55;">' + MOD_01_UTILS.esc(errPdf.message) + '<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;"><a class="btn btn-amber" href="' + MOD_01_UTILS.esc(errPdf.inboxUrl) + '" target="_blank" rel="noopener">📁 Mở Inbox Drive ↗</a><button type="button" class="btn btn-purple" id="btnV180FallbackScan">🔍 Quét PDF Từ Drive</button></div></div>'
+                );
+                setTimeout(function () {
+                  var bf = document.getElementById('btnV180FallbackScan');
+                  if (bf) bf.onclick = function () { MOD_01_UTILS.modal.close(); var realS = document.getElementById('btnV172ScanDriveInbox'); if (realS) realS.click(); };
+                }, 30);
+              } else {
+                MOD_01_UTILS.toast('❌ "' + pf.name + '": ' + (errPdf && errPdf.message || errPdf), 'err');
+              }
+            });
+          });
+        });
+        // 3) Word (.docx) / TXT / MD -> Tự rút chữ & đẩy thẳng lên Cloud Doc Worker (`TEXT_CLOUD_11K`)!
+        docs.forEach(function (df, idx) {
+          pr = pr.then(function () {
+            var dTitle = (idx === 0 && customTitle) ? customTitle : df.name.replace(/\.[^.]+$/, '').trim();
+            setBusy('📝 Đang rút văn bản từ "' + df.name.slice(0, 28) + '"...', 35, true);
+            return extractWordOrTextForCloudV180(df).then(function (rawTxt) {
+              if (!rawTxt || rawTxt.length < 30) throw new Error('Tệp "' + df.name + '" có quá ít nội dung chữ');
+              setBusy('☁️ Đang nạp "' + dTitle.slice(0, 28) + '" (' + rawTxt.length + ' ký tự) lên Cloud 24/7...', 75, true);
+              return MOD_03_STORAGE.callGas({
+                action: 'enqueueCloudTextDocV180',
+                fileName: df.name,
+                title: dTitle,
+                specialty: spec,
+                requirement: req,
+                rawText: rawTxt
+              }, 45000).then(function (ur) {
+                if (ur && ur.ok) okCnt++;
+                else MOD_01_UTILS.toast('❌ "' + df.name + '": ' + ((ur && ur.error) || 'Lỗi đẩy Cloud'), 'err');
+              });
+            }).catch(function (errDoc) {
+              MOD_01_UTILS.toast('❌ "' + df.name + '": ' + (errDoc && errDoc.message || errDoc), 'err');
+            });
+          });
+        });
+
+        pr.then(function () {
+          setBusy('', 100, false);
+          if (okCnt > 0) {
+            MOD_01_UTILS.toast('🚀 Đã tự động nạp ' + okCnt + ' tài liệu lên Cloud 24/7! Bạn có thể tắt máy bình thường.', 'ok');
+            if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178();
+          }
+        });
+      }
+
+
+      /* ============================================================================
+       * V18.0 PRO (PHASE 3): ULTRA-THIN FIXED LIVE 20-KEY STRIP + DETAIL MODAL
+       * ============================================================================ */
+      function openV180LiveKeyDetailModal() {
+        var pc = (st && st.pcWorker) ? st.pcWorker : {};
+        var keysArr = Array.isArray(pc.liveKeys) ? pc.liveKeys : [];
+        var isHid = MOD_01_UTILS.ls.get('mf180_hide_key_strip', '0') === '1';
+        var cRun = keysArr.filter(function (x) { return x.st === 'RUN'; }).length;
+        var c429 = keysArr.filter(function (x) { return x.st === '429'; }).length;
+        var cErr = keysArr.filter(function (x) { return x.st === 'ERR'; }).length;
+        var cOk = Math.max(0, keysArr.length - cRun - c429 - cErr);
+
+        var rows = keysArr.length ? keysArr.map(function (k) {
+          var badge = k.st === 'RUN' ? '<span class="pill pill-green" style="font-weight:900;">🟢 ĐANG CHẠY</span>'
+            : (k.st === '429' ? '<span class="pill pill-amber" style="font-weight:800;">🟡 NGHỈ 429 (' + (k.cd || 60) + 's)</span>'
+              : (k.st === 'ERR' ? '<span class="pill pill-red" style="font-weight:800;">🔴 LỖI 403</span>' : '<span class="pill pill-blue">🔵 SẴN SÀNG</span>'));
+          return '<tr>' +
+            '<td><strong>#' + k.i + '</strong>' + (k.g ? (' <span class="muted" style="font-size:10.5px;">(' + MOD_01_UTILS.esc(String(k.g).slice(0, 22)) + ')</span>') : '') + '</td>' +
+            '<td>' + badge + '</td>' +
+            '<td><strong style="font-size:11.5px;">' + MOD_01_UTILS.esc(k.m || '—') + '</strong></td>' +
+            '<td style="font-size:12px;">' + MOD_01_UTILS.esc(k.t || 'Sẵn sàng') + '</td>' +
+            '<td style="text-align:center;font-weight:800;">' + Number(k.u || 0) + '</td>' +
+          '</tr>';
+        }).join('') : '<tr><td colspan="5" class="muted" style="text-align:center;padding:14px;">Đang đợi gói Heartbeat từ máy chủ / Cloud Worker (tự cập nhật mỗi 4 giây khi có tác vụ).</td></tr>';
+
+        var h =
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:800;">' +
+              '<span class="pill ' + (pc.videoWorkerOnline ? 'pill-green' : 'pill-amber') + '">🎬 Video Worker: ' + (pc.videoWorkerOnline ? 'ONLINE' : 'Nghỉ') + '</span>' +
+              '<span class="pill ' + (pc.docWorkerOnline ? 'pill-green' : 'pill-amber') + '">📄 Doc Worker: ' + (pc.docWorkerOnline ? 'ONLINE' : 'Nghỉ') + '</span>' +
+              '<span class="pill pill-blue">Tổng: ' + keysArr.length + ' Key (🟢' + cRun + ' • 🔵' + cOk + ' • 🟡' + c429 + ' • 🔴' + cErr + ')</span>' +
+            '</div>' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm btn-primary" id="btnV180ModalRefreshKeys">🔄 Làm mới Live</button>' +
+              '<button type="button" class="btn btn-sm" id="btnV180ModalTogStrip">' + (isHid ? '👁️ Hiện thanh đỉnh' : '🙈 Ẩn thanh đỉnh') + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div style="max-height:56vh;overflow-y:auto;"><table class="ev6-tbl" style="margin:0;"><thead><tr><th>Key</th><th>Trạng thái</th><th>Model</th><th>Việc đang xử lý</th><th>Lượt</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+
+        MOD_01_UTILS.modal.open('🔑 Giám Sát Toàn Bộ Dàn API Key Theo Thời Gian Thực (LIVE)', h);
+        var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
+        setTimeout(function () {
+          var br = document.getElementById('btnV180ModalRefreshKeys');
+          if (br) br.onclick = function () {
+            br.disabled = true; br.textContent = '⏳ Đang kéo...';
+            MOD_03_STORAGE.callGas({ action: 'getPcWorkerStatus' }, 25000).then(function (r) {
+              if (r && r.pcWorker) { st.pcWorker = r.pcWorker; renderPcWorkerStatus(st.pcWorker); }
+              openV180LiveKeyDetailModal();
+            }).catch(function () { br.disabled = false; br.textContent = '🔄 Làm mới Live'; });
+          };
+          var bt = document.getElementById('btnV180ModalTogStrip');
+          if (bt) bt.onclick = function () {
+            var nextH = MOD_01_UTILS.ls.get('mf180_hide_key_strip', '0') === '1' ? '0' : '1';
+            MOD_01_UTILS.ls.set('mf180_hide_key_strip', nextH, true);
+            renderV180LiveKeyStrip(st.pcWorker || {});
+            openV180LiveKeyDetailModal();
+          };
+        }, 30);
+      }
+
+      function renderV180LiveKeyStrip(pc) {
+        var strip = document.getElementById('v180LiveKeyStrip');
+        var fab = document.getElementById('v180ShowKeyStripFab');
+        if (!strip) return;
+        var isHid = MOD_01_UTILS.ls.get('mf180_hide_key_strip', '0') === '1';
+        strip.classList.toggle('is-hidden', isHid);
+        if (fab) fab.classList.toggle('show', isHid);
+
+        var ks = (pc && Array.isArray(pc.liveKeys)) ? pc.liveKeys : [];
+        var cRun = ks.filter(function (x) { return x.st === 'RUN'; }).length;
+        var c429 = ks.filter(function (x) { return x.st === '429'; }).length;
+        var cErr = ks.filter(function (x) { return x.st === 'ERR'; }).length;
+        var cOk = Math.max(0, ks.length - cRun - c429 - cErr);
+
+        var sumEl = document.getElementById('v180KsSummary');
+        if (sumEl) {
+          sumEl.innerHTML = '🔑 ' + (ks.length || 18) + 'K:' +
+            (cRun ? (' <span style="color:#4ade80;">🟢' + cRun + '</span>') : '') +
+            ' <span style="color:#93c5fd;">🔵' + cOk + '</span>' +
+            (c429 ? (' <span style="color:#fbbf24;">🟡' + c429 + '</span>') : '') +
+            (cErr ? (' <span style="color:#f87171;">🔴' + cErr + '</span>') : '');
+          sumEl.onclick = openV180LiveKeyDetailModal;
+        }
+        var vBdg = document.getElementById('v180KsVidBadge');
+        if (vBdg) {
+          var vOn = Boolean(pc && (pc.videoWorkerOnline || pc.online));
+          vBdg.classList.toggle('on', vOn);
+          vBdg.textContent = vOn ? '🎬 ON' : '🎬';
+          vBdg.title = vOn ? 'Video Cloud Worker đang chạy LIVE' : 'Video Cloud Worker đang nghỉ';
+          vBdg.onclick = openV180LiveKeyDetailModal;
+        }
+        var dBdg = document.getElementById('v180KsDocBadge');
+        if (dBdg) {
+          var dOn = Boolean(pc && pc.docWorkerOnline);
+          dBdg.classList.toggle('on', dOn);
+          dBdg.textContent = dOn ? '📄 ON' : '📄';
+          dBdg.title = dOn ? ('Doc Cloud Worker LIVE: ' + (pc.docWorkerPhase || 'Đang chạy')) : 'Doc Cloud Worker đang nghỉ';
+          dBdg.onclick = openV180LiveKeyDetailModal;
+        }
+        var pBox = document.getElementById('v180KsPills');
+        if (pBox) {
+          if (ks.length) {
+            pBox.innerHTML = ks.map(function (k) {
+              var cls = k.st === 'RUN' ? 'st-run' : (k.st === '429' ? 'st-429' : (k.st === 'ERR' ? 'st-err' : 'st-ok'));
+              var tip = 'Key #' + k.i + ': ' + (k.t || 'Sẵn sàng') + (k.m ? (' (' + k.m + ')') : '') + ' • ' + Number(k.u || 0) + ' lượt';
+              return '<button type="button" class="v180-kpill ' + cls + '" data-v180-kdetail="1" title="' + MOD_01_UTILS.esc(tip) + '">' + k.i + '</button>';
+            }).join('');
+            Array.prototype.forEach.call(pBox.querySelectorAll('[data-v180-kdetail]'), function (b) {
+              b.onclick = openV180LiveKeyDetailModal;
+            });
+          } else {
+            pBox.innerHTML = '<span style="color:#64748b;font-size:10px;">Đang đợi trạng thái Live...</span>';
+          }
+        }
+        var bDet = document.getElementById('btnV180KsDetail');
+        if (bDet) bDet.onclick = openV180LiveKeyDetailModal;
+        var bHide = document.getElementById('btnV180KsHide');
+        if (bHide && !bHide._v180B) {
+          bHide._v180B = true;
+          bHide.onclick = function () {
+            MOD_01_UTILS.ls.set('mf180_hide_key_strip', '1', true);
+            renderV180LiveKeyStrip(st.pcWorker || {});
+          };
+        }
+        if (fab && !fab._v180B) {
+          fab._v180B = true;
+          fab.onclick = function () {
+            MOD_01_UTILS.ls.set('mf180_hide_key_strip', '0', true);
+            renderV180LiveKeyStrip(st.pcWorker || {});
+          };
+        }
+      }
+
       function initV174ProModules() {
         initUniversalVoiceDictationV174();
+        try { renderV180LiveKeyStrip(st.pcWorker || {}); } catch (eKs0) {}
         initUniversalSlashSnippetsV174();
         renderUnifiedExtensionsHubV174('v174PcExtensionsHubHost');
         renderUnifiedExtensionsHubV174('v174MobExtensionsHubHost');
