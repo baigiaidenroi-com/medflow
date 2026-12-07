@@ -1,0 +1,67 @@
+name: MedFlow V18.0 Document & Topic Worker (6x PDF OCR + 100 Topics + Watchdog)
+
+on:
+  repository_dispatch:
+    types: [medflow-wake-worker, medflow-wake-docs]
+  workflow_dispatch:
+    inputs:
+      trigger_reason:
+        description: 'Ly do kich hoat Document Worker'
+        required: false
+        default: 'manual_docs'
+  schedule:
+    - cron: '*/10 * * * *'
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: medflow-doc-worker-singleton
+  cancel-in-progress: false
+
+jobs:
+  run-doc-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Cache Python venv (Turbo Boot ~10s)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/medflow-doc-venv
+            ~/.cache/pip
+          key: mf-v180-doc-py311-pymupdf-v1
+          restore-keys: |
+            mf-v180-doc-py311-
+
+      - name: Fast Ensure Python PyMuPDF & Requests
+        run: |
+          if [ ! -x "$HOME/.cache/medflow-doc-venv/bin/python" ]; then
+            python -m venv "$HOME/.cache/medflow-doc-venv"
+            "$HOME/.cache/medflow-doc-venv/bin/pip" install --quiet --prefer-binary requests pymupdf
+          else
+            "$HOME/.cache/medflow-doc-venv/bin/python" -c "import fitz" 2>/dev/null || "$HOME/.cache/medflow-doc-venv/bin/pip" install --quiet --prefer-binary pymupdf
+          fi
+
+      - name: Run MedFlow V18.0 Document & Topic Cloud Worker (6x OCR + 18-Key 2-Pass AI 11K)
+        env:
+          WORKER_SCOPE: 'DOCS'
+          GAS_EXEC_URL: ${{ secrets.GAS_EXEC_URL }}
+          APP_SECRET: ${{ secrets.APP_SECRET }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          CLOUD_WARM_STANDBY_SEC: '180'
+          CLOUD_MAX_RUNTIME_SEC: '2700'
+        run: |
+          export PATH="$HOME/.cache/medflow-doc-venv/bin:$PATH"
+          "$HOME/.cache/medflow-doc-venv/bin/python" cloud_worker/medflow_cloud_worker.py
