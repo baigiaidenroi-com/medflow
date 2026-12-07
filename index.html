@@ -8668,6 +8668,8 @@
     #v180ShowKeyStripFab.show { display: inline-flex; align-items: center; gap: 3px; }
     body.v99-mob-reader-open #v180ShowKeyStripFab,
     body.v97-focus-reading #v180ShowKeyStripFab { display: none !important; }
+    #btnNlmModeCloudNight { display: none !important; }
+    body.v180-topic-tab-active #nlmMultiActiveBox { display: none !important; }
   </style>
 </head>
 <body>
@@ -9938,9 +9940,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           <!-- ==================== TAB 3: TÀI LIỆU / ẢNH / CHỦ ĐỀ (SIÊU TINH GỌN 3 CHẠM) ==================== -->
           <section id="tab4" class="tab-panel active">
             <div class="v102-mode-pills" id="nlmDualModeSwitch">
-              <button type="button" class="v102-mode-btn active" id="btnNlmModeDocs" data-nlm-mode="DOCS_NLM">📄 Nạp Tài Liệu (Cloud 24/7)</button>
-              <button type="button" class="v102-mode-btn" id="btnNlmModeKeyword" data-nlm-mode="KEYWORD_CLOUD">✍️ Viết Chủ Đề (1–100 bài)</button>
-              <button type="button" class="v102-mode-btn" id="btnNlmModeCloudNight" data-nlm-mode="DOCS_NLM" style="display:none;"></button>
+              <button type="button" class="v102-mode-btn active" id="btnNlmModeDocs" data-nlm-mode="DOCS_NLM">📄 Nạp Tài Liệu</button>
+              <button type="button" class="v102-mode-btn" id="btnNlmModeKeyword" data-nlm-mode="KEYWORD_CLOUD">✍️ Viết Chủ Đề</button>
+              <button type="button" id="btnNlmModeCloudNight" data-nlm-mode="DOCS_NLM" style="display:none !important;" aria-hidden="true"></button>
             </div>
 
             <div class="v102-studio-card mode-docs-box" id="v941DocStudioCard">
@@ -11314,7 +11316,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V18.0_PRO_FINAL_FULL_2WORKERS_AUTO_CLOUD_LIVE20KEY',
+      BUILD_ID: 'MEDFLOW_V18.0.1_PRO_HOTFIX_UI_ANTIHANG_FALLBACK',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -29374,6 +29376,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (rdrCard0) rdrCard0.style.display = 'block';
           if (upSec0) upSec0.style.display = isKw ? 'none' : 'block';
           if (cldBar0) cldBar0.style.display = isKw ? 'none' : 'flex';
+          document.body.classList.toggle('v180-topic-tab-active', Boolean(isKw));
           setTimeout(function () { if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178(); }, 40);
 
           var topicBox = document.getElementById('v942TopicInputBox');
@@ -45971,7 +45974,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (vBdg) {
           var vOn = Boolean(pc && (pc.videoWorkerOnline || pc.online));
           vBdg.classList.toggle('on', vOn);
-          vBdg.textContent = vOn ? '🎬 ON' : '🎬';
+          vBdg.textContent = vOn ? '🎬 ON' : '🎬 Off';
           vBdg.title = vOn ? 'Video Cloud Worker đang chạy LIVE' : 'Video Cloud Worker đang nghỉ';
           vBdg.onclick = openV180LiveKeyDetailModal;
         }
@@ -45979,7 +45982,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (dBdg) {
           var dOn = Boolean(pc && pc.docWorkerOnline);
           dBdg.classList.toggle('on', dOn);
-          dBdg.textContent = dOn ? '📄 ON' : '📄';
+          dBdg.textContent = dOn ? '📄 ON' : '📄 Off';
           dBdg.title = dOn ? ('Doc Cloud Worker LIVE: ' + (pc.docWorkerPhase || 'Đang chạy')) : 'Doc Cloud Worker đang nghỉ';
           dBdg.onclick = openV180LiveKeyDetailModal;
         }

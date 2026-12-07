@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V18.0 PRO"
+WORKER_VERSION = "V18.0.1 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -1016,8 +1016,11 @@ def _parse_size_mb(val_str: str, unit_str: str) -> float:
     return round(v, 2)
 
 
-def run_ytdlp_streaming(cmd: List[str], phase_label: str, track_vkey: str = "") -> Tuple[int, str]:
+def run_ytdlp_streaming(cmd: List[str], phase_label: str, track_vkey: str = "", max_sec: int = 240) -> Tuple[int, str]:
     err_tail: List[str] = []
+    timed_out_flag = [False]
+    is_fb_call = "fallback_" in str(phase_label or "").lower()
+    eff_timeout = min(max_sec, 120) if is_fb_call else max_sec
     proc = subprocess.Popen(
         cmd,
         stdout=subprocess.PIPE,
@@ -1026,6 +1029,19 @@ def run_ytdlp_streaming(cmd: List[str], phase_label: str, track_vkey: str = "") 
         bufsize=1,
         universal_newlines=True,
     )
+
+    def _kill_stalled_ytdlp() -> None:
+        if proc.poll() is None:
+            timed_out_flag[0] = True
+            log_cmd(f"[ANTI-HANG] {phase_label} qua {eff_timeout}s khong phan hoi -> tu ngat de chuyen phuong an khac!")
+            try:
+                proc.kill()
+            except Exception:
+                pass
+
+    wd_timer = threading.Timer(eff_timeout, _kill_stalled_ytdlp)
+    wd_timer.daemon = True
+    wd_timer.start()
     with STATE_LOCK:
         ACTIVE_SUBPROCS.append(proc)
     last_log_t = 0.0
@@ -1067,8 +1083,20 @@ def run_ytdlp_streaming(cmd: List[str], phase_label: str, track_vkey: str = "") 
             if CANCEL_REQUESTED or SYSTEM_PAUSED:
                 proc.terminate()
                 break
-        rc = proc.wait(timeout=30)
+        try:
+            rc = proc.wait(timeout=30)
+        except Exception:
+            try:
+                proc.kill()
+            except Exception:
+                pass
+            rc = -9
+        if timed_out_flag[0]:
+            err_tail.append(f"Quá {eff_timeout}s không phản hồi ({phase_label})")
+            if rc == 0:
+                rc = -9
     finally:
+        wd_timer.cancel()
         with STATE_LOCK:
             if proc in ACTIVE_SUBPROCS:
                 ACTIVE_SUBPROCS.remove(proc)

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v18-0-pro-final-2workers-auto-cloud-live20key';
+const CACHE_NAME = 'medflow-full-v18-0-1-pro-hotfix-ui-antihang-fallback';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
