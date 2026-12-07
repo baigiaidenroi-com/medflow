@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v17-7-1-pro-ui-fix-q15-topbar';
+const CACHE_NAME = 'medflow-full-v17-8-pro-unified-cloud-default-ocr-visual-grid';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

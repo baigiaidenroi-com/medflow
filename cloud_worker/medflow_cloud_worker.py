@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V17.7 PRO"
+WORKER_VERSION = "V17.8 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -1532,7 +1532,54 @@ def process_single_video(
         card_uuid = str(push_res.get("cardUuid") or "")
         log_cmd(f"[DAY WEB APP OK] Da gui bai '{vtitle[:45]}' -> Day sang luong AI 11 Khoi chay ngam song song!")
 
+        _transcript_for_py_ai = str(transcript_text or "")[:36000]
+        _vtitle_for_py_ai = str(vtitle or "")
+
         def _run_bg_ai(c_uuid: str, q_uuid: str, pref_idx: int, title_short: str) -> None:
+            # V17.8 ZERO-URLFETCH: Chay AI 11 Khoi TRUC TIEP bang Python Smart20KeyPool (0 ton han muc urlfetch cua Apps Script!)
+            try:
+                if len(_transcript_for_py_ai) >= 60 and CLOUD_KEY_POOL.ensure_loaded():
+                    vid_prompt = "\n".join([
+                        "Bạn là Giáo sư Bác sĩ Lâm sàng Cấp cao. Hãy chuyển bản bóc băng bài giảng Y khoa dưới đây thành trọn bộ PHÁC ĐỒ THỰC CHIẾN 11 KHỐI Y KHOA siêu sâu, chi tiết, đầy đủ định lượng mg/kg, ngưỡng cut-off, chống chỉ định và cờ đỏ.",
+                        f'TIÊU ĐỀ BÀI GIẢNG: "{_vtitle_for_py_ai}"',
+                        "QUY TẮC: Dòng 1 ghi `SPECIALTY: <Tên chuyên khoa tiếng Việt chuẩn>`, dòng 2 bắt đầu ngay `## KHỐI 1:` (KHÔNG lời chào, 100% tiếng Việt có dấu, có bảng Markdown chuẩn, KHÔNG dùng LaTeX `$...$`).",
+                        "BẮT BUỘC đủ 11 tiêu đề `## KHỐI 1:` đến `## KHỐI 11:` (Tóm tắt, Kịch bản chi tiết theo mốc giờ/phần, 10 ý tưởng thực chiến, Sinh lý bệnh, Chẩn đoán/Phân độ, Phác đồ & Liều thuốc, CCĐ & Cờ đỏ, Checklist `- [ ]`, Thuật toán NẾU→THÌ + ELI5, Flashcard/Câu hỏi kiểm tra, 2 Ca bệnh OSCE).",
+                        "",
+                        "=== BẢN BÓC BĂNG GỐC ===",
+                        _transcript_for_py_ai,
+                    ])
+                    ok_v11, md_v11, mod_v11, k_v11 = CLOUD_KEY_POOL.generate(
+                        [{"text": vid_prompt}],
+                        task_kind="DEEP_CLINICAL",
+                        max_tokens=16384,
+                        temperature=0.22,
+                        timeout_sec=110,
+                    )
+                    if ok_v11 and len(md_v11) >= 200:
+                        det_sp_v = ""
+                        m_spv = re.match(r"^\s*SPECIALTY\s*:\s*([^\n]+)\n+", md_v11, re.I)
+                        if m_spv:
+                            det_sp_v = m_spv.group(1).strip()[:50]
+                            md_v11 = md_v11[m_spv.end():].strip()
+                        sv_r = call_gas(
+                            {
+                                "action": "saveVideoAi11BlocksFromWorkerV178",
+                                "workerRole": "MEDFLOW_CLOUD_WORKER",
+                                "cardUuid": c_uuid,
+                                "queueUuid": q_uuid,
+                                "specialty": det_sp_v,
+                                "modelUsed": f"{mod_v11} • Key #{k_v11} (Cloud 0-urlfetch)",
+                                "reportMarkdown": md_v11,
+                            },
+                            timeout=90,
+                            retries=2,
+                        )
+                        if sv_r.get("ok"):
+                            log_cmd(f"[AI-PYTHON XONG] 11 Khoi ({mod_v11} • Key #{k_v11}) cho '{title_short}' ✓")
+                            return
+            except Exception as e_pyai:
+                log_cmd(f"[AI-PYTHON FALLBACK] '{title_short}': {str(e_pyai)[:70]}")
+
             try:
                 ai_r = call_gas(
                     {
@@ -2359,12 +2406,35 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
         vis_prompt = CLOUD_KEY_POOL.vision_prompt or "Transcribe ALL visible Vietnamese and English medical text cleanly in Markdown."
         batch_step = 15
         timed_out_gracefully = False
+        total_batches = max(1, (total_pages + batch_step - 1) // batch_step)
 
-        def _ocr_single_page(p_idx: int) -> Tuple[int, str]:
+        # V17.8 VISUAL BATCHES M1..MN (Dong bo 100% giao dien chip Me xanh/xanh duong/do truc quan nhu OCR thuong!)
+        batches_meta: List[Dict[str, Any]] = []
+        existing_bm = cp_obj.get("batches") if isinstance(cp_obj.get("batches"), list) else []
+        for b_i in range(total_batches):
+            s_p = b_i * batch_step + 1
+            e_p = min(total_pages, (b_i + 1) * batch_step)
+            prev_b = existing_bm[b_i] if (b_i < len(existing_bm) and isinstance(existing_bm[b_i], dict)) else {}
+            is_pre_done = (e_p <= start_page) or (str(prev_b.get("status") or "") == "done")
+            batches_meta.append({
+                "idx": b_i + 1,
+                "rangeShort": f"{s_p}-{e_p}",
+                "status": "done" if is_pre_done else "pending",
+                "donePages": (e_p - s_p + 1) if is_pre_done else 0,
+                "totalPages": (e_p - s_p + 1),
+                "quality": int(prev_b.get("quality") or (96 if is_pre_done else 0)),
+            })
+        cp_obj["stage"] = 2
+        cp_obj["totalPages"] = total_pages
+        cp_obj["totalBatches"] = total_batches
+        cp_obj["batches"] = batches_meta
+        cp_obj["modelUsed"] = "gemini-2.5-flash (Cloud 6×)"
+
+        def _ocr_single_page(p_idx: int) -> Tuple[int, str, int]:
             page = doc[p_idx]
             raw_txt = (page.get_text("text") or "").strip()
             if len(raw_txt) >= 240 and len(page.get_images()) <= 1:
-                return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{raw_txt}")
+                return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{raw_txt}", 98)
             rect = page.rect
             scale = min(2.2, max(1.3, 1600.0 / max(1.0, max(rect.width, rect.height))))
             pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
@@ -2380,12 +2450,12 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
                 timeout_sec=75,
             )
             if ok_v and txt_v:
-                return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{txt_v}")
+                return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{txt_v}", 96)
             if raw_txt:
-                return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{raw_txt}")
-            return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n[Trang hình ảnh / sơ đồ — xem PDF gốc]")
+                return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{raw_txt}", 88)
+            return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n[Trang hình ảnh / sơ đồ — xem PDF gốc]", 80)
 
-        for b_start in range(start_page, total_pages, batch_step):
+        for b_idx_loop, b_start in enumerate(range(start_page, total_pages, batch_step)):
             if CANCEL_REQUESTED or SYSTEM_PAUSED:
                 timed_out_gracefully = True
                 break
@@ -2393,27 +2463,54 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
                 timed_out_gracefully = True
                 break
             b_end = min(total_pages, b_start + batch_step)
+            real_bi = b_start // batch_step
             pct_now = min(72, int(8 + (b_start / max(1, total_pages)) * 64))
-            set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=f"📄 Cloud OCR '{title[:32]}': Tr.{b_start + 1}–{b_end}/{total_pages}", activePercent=pct_now)
+            if real_bi < len(batches_meta):
+                batches_meta[real_bi]["status"] = "running"
+                batches_meta[real_bi]["donePages"] = 0
+            cp_obj["stage"] = 2
+            cp_obj["batches"] = batches_meta
+            set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=f"📄 Cloud OCR M{real_bi + 1}/{total_batches} (Tr.{b_start + 1}–{b_end}/{total_pages})", activePercent=pct_now)
+            call_gas({
+                "action": "updateCloudBatchTaskProgress",
+                "workerRole": "MEDFLOW_CLOUD_WORKER",
+                "batchUuid": bid,
+                "status": "PROCESSING",
+                "progressPercent": pct_now,
+                "currentStep": f"⚡ Đang OCR Mẻ {real_bi + 1}/{total_batches} (Tr.{b_start + 1}–{b_end}) bằng 6 luồng song song trên Cloud...",
+                "checkpointJson": json.dumps(cp_obj, ensure_ascii=False),
+            }, retries=1)
 
+            t_b0 = time.time()
             page_results: Dict[int, str] = {}
-            with ThreadPoolExecutor(max_workers=3, thread_name_prefix="mf_ocr") as ocr_pool:
+            q_scores: List[int] = []
+            with ThreadPoolExecutor(max_workers=6, thread_name_prefix="mf_ocr") as ocr_pool:
                 futs = [ocr_pool.submit(_ocr_single_page, p_i) for p_i in range(b_start, b_end)]
                 for f_p in as_completed(futs):
-                    p_i, p_txt = f_p.result()
+                    p_i, p_txt, p_q = f_p.result()
                     page_results[p_i] = p_txt
+                    q_scores.append(p_q)
             for p_i in range(b_start, b_end):
                 accumulated_pages.append(page_results.get(p_i, ""))
 
+            avg_q = int(round(sum(q_scores) / max(1, len(q_scores)))) if q_scores else 95
+            sec_b = max(1.0, time.time() - t_b0)
+            if real_bi < len(batches_meta):
+                batches_meta[real_bi]["status"] = "done"
+                batches_meta[real_bi]["donePages"] = (b_end - b_start)
+                batches_meta[real_bi]["quality"] = avg_q
             cp_obj["donePages"] = b_end
             cp_obj["totalPages"] = total_pages
+            cp_obj["doneBatches"] = sum(1 for x in batches_meta if x.get("status") == "done")
+            cp_obj["secPerPage"] = round(sec_b / max(1, b_end - b_start), 1)
+            cp_obj["batches"] = batches_meta
             call_gas({
                 "action": "updateCloudBatchTaskProgress",
                 "workerRole": "MEDFLOW_CLOUD_WORKER",
                 "batchUuid": bid,
                 "status": "PROCESSING",
                 "progressPercent": min(74, int(8 + (b_end / max(1, total_pages)) * 66)),
-                "currentStep": f"Đã OCR xong {b_end}/{total_pages} trang trên Cloud 0đ...",
+                "currentStep": f"✅ Xong Mẻ {real_bi + 1}/{total_batches} ({b_end}/{total_pages} tr • {avg_q}đ • {cp_obj['secPerPage']}s/tr) trên Cloud 0đ",
                 "checkpointJson": json.dumps(cp_obj, ensure_ascii=False),
             }, retries=1)
 
@@ -2441,13 +2538,15 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
             }, retries=1)
             return True
 
+        cp_obj["stage"] = 4
         call_gas({
             "action": "updateCloudBatchTaskProgress",
             "workerRole": "MEDFLOW_CLOUD_WORKER",
             "batchUuid": bid,
             "status": "PROCESSING",
             "progressPercent": 78,
-            "currentStep": f"Đã xong 100% OCR ({total_pages} trang) — AI Best Model đang viết 11 Khối...",
+            "currentStep": f"🧠 Bước 4/5: Đã xong 100% OCR ({total_pages} trang) — AI Best Model đang viết 11 Khối...",
+            "checkpointJson": json.dumps(cp_obj, ensure_ascii=False),
         }, retries=1)
 
         synth_source = full_ocr

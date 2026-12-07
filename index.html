@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V17.7 PRO — OCR 3 Luồng Siêu Tốc, 0 Văng Login &amp; Đồng Bộ 1 Chạm</title>
+  <title>MedFlow Studio V17.8 PRO — OCR Cloud Mặc Định (Tắt Máy Vẫn Chạy) &amp; Lưới Mẻ Trực Quan</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8615,7 +8615,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V17.7</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V17.8</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8647,7 +8647,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V17.7 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V17.8 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9912,6 +9912,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 </div>
               </div>
 
+              <label id="v178CloudDefaultToggleBar" style="display:flex;align-items:center;gap:7px;padding:7px 10px;margin-bottom:8px;border-radius:9px;border:1.5px solid #93c5fd;background:linear-gradient(90deg,#eff6ff,#f0fdf4);font-size:12px;font-weight:800;color:#1e3a8a;cursor:pointer;">
+                <input type="checkbox" id="chkV178PdfCloudDefault" checked style="width:16px;height:16px;accent-color:#2563eb;flex-shrink:0;">
+                <span>☁️ PDF tự chạy trên Cloud 0đ (Mặc định — tắt máy vẫn chạy, 0 tốn hạn mức Google &amp; hiện đủ lưới mẻ)</span>
+              </label>
               <button type="button" class="btn btn-green v102-go-btn" id="btnNlmStartPipeline">Tạo bài</button>
 
               <details class="v102-opt-box" id="v942AdvDetails">
@@ -10048,9 +10052,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             </div>
 
             <div class="v124-drive-audit-bar">
-              <span style="font-weight:800;color:#1e3a8a;font-size:12px;">☁️ Tiến trình lưu 2 lớp (Máy + Drive)</span>
-              <button type="button" class="btn btn-sm btn-primary" id="btnV124ScanDriveBatches" style="font-weight:800;padding:4px 9px;font-size:11.5px;white-space:nowrap;">Quét Drive</button>
+              <span style="font-weight:800;color:#1e3a8a;font-size:12px;">☁️ Tiến trình xử lý (Cloud 0đ + Máy + Drive)</span>
+              <div style="display:flex;gap:5px;align-items:center;">
+                <button type="button" class="btn btn-sm btn-green" id="btnV178RefreshUnifiedCloud" style="font-weight:800;padding:4px 8px;font-size:11.5px;white-space:nowrap;">🔄 Cloud</button>
+                <button type="button" class="btn btn-sm btn-primary" id="btnV124ScanDriveBatches" style="font-weight:800;padding:4px 9px;font-size:11.5px;white-space:nowrap;">Quét Drive</button>
+              </div>
             </div>
+            <div id="v178UnifiedCloudProgressHost" style="display:none;margin-bottom:10px;"></div>
             <div id="nlmMultiActiveBox" style="display:none;margin-bottom:10px;"></div>
 
             <div id="v96MultiFileSwitcher" class="v96-file-switcher" style="display:none;margin-bottom:10px;"></div>
@@ -10295,7 +10303,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V17.7 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V17.8 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -11180,7 +11188,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V17.7 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V17.8 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -11227,7 +11235,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V17.7_PRO_TURBO_OCR_ZERO_LOGOUT_FIX_HTTP0_CHAT',
+      BUILD_ID: 'MEDFLOW_V17.8_PRO_UNIFIED_CLOUD_DEFAULT_OCR_VISUAL_GRID',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -27261,6 +27269,84 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           kw = custT || nlmSt.files[0].name.replace(/\.[^.]+$/, '').trim() || nlmSt.files[0].name;
           spec = custSp || autoG.specialty || (document.getElementById('nlmSpecSel') && document.getElementById('nlmSpecSel').value) || 'Đa Khoa';
           req = custRq;
+
+          // V17.8 UNIFIED CLOUD-DEFAULT PDF OCR: Chon file PDF la mac dinh day len Cloud 0d (tat may van chay, 0 ton urlfetch GAS!)
+          var useCloudDef = Boolean(document.getElementById('chkV178PdfCloudDefault') && document.getElementById('chkV178PdfCloudDefault').checked);
+          var allPdfs = nlmSt.files.length > 0 && nlmSt.files.every(function (f) { return /\.pdf$/i.test(String(f && f.name || '')) || String(f && f.type || '').indexOf('pdf') !== -1; });
+          if (useCloudDef && allPdfs && !isResume) {
+            var bigFiles = nlmSt.files.filter(function (f) { return Number(f.size || 0) > 18 * 1024 * 1024; });
+            if (bigFiles.length > 0) {
+              var ibHref = (document.getElementById('lnkV172OpenPdfInbox') && document.getElementById('lnkV172OpenPdfInbox').href) || 'https://drive.google.com';
+              MOD_01_UTILS.modal.open(
+                '☁️ File PDF lớn (>18 MB) — Nạp Cloud Xuyên Đêm 0đ trong 2 chạm',
+                '<div style="font-size:13px;line-height:1.55;">' +
+                  '<p>File <strong>' + MOD_01_UTILS.esc(bigFiles[0].name) + '</strong> nặng <strong>' + (bigFiles[0].size / 1048576).toFixed(1) + ' MB</strong> (vượt mức đẩy trực tiếp 18 MB của trình duyệt).</p>' +
+                  '<ol style="padding-left:18px;margin:8px 0;">' +
+                    '<li>Bấm <strong>📁 Mở Thư Mục Inbox Drive ↗</strong> để thả file PDF vào <code>05_PDF_VA_TAI_LIEU / 00_CLOUD_PDF_INBOX</code>.</li>' +
+                    '<li>Quay lại đây bấm <strong>🔍 Quét &amp; Chạy Cloud Ngay</strong> — tắt máy đi ngủ vẫn OCR xong đủ 100% với lưới mẻ trực quan!</li>' +
+                  '</ol>' +
+                  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">' +
+                    '<a class="btn btn-amber" href="' + MOD_01_UTILS.esc(ibHref) + '" target="_blank" rel="noopener" style="font-weight:800;">📁 Mở Thư Mục Inbox Drive ↗</a>' +
+                    '<button type="button" class="btn btn-purple" id="btnV178ModalScanNow" style="font-weight:900;">🔍 Quét &amp; Chạy Cloud Ngay</button>' +
+                    '<button type="button" class="btn" id="btnV178ModalRunLocal">📱 Chạy trực tiếp trên máy</button>' +
+                  '</div>' +
+                '</div>'
+              );
+              setTimeout(function () {
+                var bSc = document.getElementById('btnV178ModalScanNow');
+                if (bSc) bSc.onclick = function () {
+                  MOD_01_UTILS.modal.close();
+                  var realSc = document.getElementById('btnV172ScanDriveInbox');
+                  if (realSc) realSc.click();
+                };
+                var bLoc = document.getElementById('btnV178ModalRunLocal');
+                if (bLoc) bLoc.onclick = function () {
+                  MOD_01_UTILS.modal.close();
+                  var ck = document.getElementById('chkV178PdfCloudDefault');
+                  if (ck) ck.checked = false;
+                  nlmEnqueueMultitaskJob(false);
+                };
+              }, 30);
+              return;
+            }
+            var pdfListToUp = nlmSt.files.slice();
+            nlmSt.files = [];
+            nlmRenderSelectedFiles();
+            MOD_01_UTILS.toast('☁️ Đang đẩy ' + pdfListToUp.length + ' PDF lên Cloud 0đ (tắt máy vẫn chạy)...', 'info');
+            var okUpN = 0;
+            pdfListToUp.reduce(function (pr, f, idx) {
+              return pr.then(function () {
+                return new Promise(function (resolve, reject) {
+                  var fr = new FileReader();
+                  fr.onload = function () {
+                    var rs = String(fr.result || '');
+                    resolve(rs.indexOf(',') !== -1 ? rs.split(',')[1] : rs);
+                  };
+                  fr.onerror = function () { reject(new Error('Không đọc được ' + f.name)); };
+                  fr.readAsDataURL(f);
+                }).then(function (b64) {
+                  return MOD_03_STORAGE.callGas({
+                    action: 'uploadCloudPdfToInbox',
+                    fileName: f.name,
+                    title: (idx === 0 && custT) ? custT : f.name.replace(/\.pdf$/i, ''),
+                    specialty: spec,
+                    requirement: req,
+                    base64: b64,
+                    triggerNow: (idx === pdfListToUp.length - 1)
+                  }, 75000).then(function (ur) {
+                    if (ur && ur.ok) okUpN++;
+                    else MOD_01_UTILS.toast('❌ "' + f.name + '": ' + ((ur && ur.error) || 'Lỗi đẩy Cloud'), 'err');
+                  });
+                });
+              });
+            }, Promise.resolve()).then(function () {
+              if (okUpN) {
+                MOD_01_UTILS.toast('🚀 Đã xếp ' + okUpN + ' PDF lên Cloud 0đ! Xem tiến độ từng mẻ ngay bên dưới (tắt máy đi ngủ vẫn chạy).', 'ok');
+                if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178();
+              }
+            });
+            return;
+          }
           if (!isResume) {
             var f0Chk = nlmSt.files[0];
             var f0Sig = String(f0Chk.name || '').toLowerCase() + '::' + Number(f0Chk.size || 0);
@@ -28801,55 +28887,108 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var bModeKw = document.getElementById('btnNlmModeKeyword');
         var bModeNight = document.getElementById('btnNlmModeCloudNight');
 
-        function renderV172CloudBatchList(items, inboxUrl) {
-          var host = document.getElementById('v172CloudBatchListHost');
-          var sumEl = document.getElementById('v172BatchSummaryTxt');
-          var lnkIb = document.getElementById('lnkV172OpenPdfInbox');
-          if (lnkIb && inboxUrl) lnkIb.href = inboxUrl;
-          var arr = Array.isArray(items) ? items : [];
-          var cRun = arr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'PROCESSING'; }).length;
-          var cPend = arr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'PENDING'; }).length;
-          var cErr = arr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'ERROR'; }).length;
-          var cDone = arr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'DONE'; }).length;
-          if (sumEl) sumEl.textContent = cRun + ' đang chạy • ' + cPend + ' chờ • ' + cDone + ' xong' + (cErr ? (' • ' + cErr + ' lỗi') : '');
-          if (!host) return;
-          if (!arr.length) {
-            host.innerHTML = '<div class="muted" style="text-align:center;padding:14px;font-size:12.5px;">Hàng đợi Xuyên Đêm đang trống — dán danh sách Chủ Đề hoặc đẩy PDF ở trên để Cloud tự chạy xuyên đêm!</div>';
-            return;
+        function buildVisualCloudBatchCardHtmlV178(it, inboxUrl) {
+          var stU = String(it.Status || 'PENDING').toUpperCase();
+          var isPdf = String(it.TaskType || '') === 'PDF_CLOUD_OCR';
+          var cp = MOD_01_UTILS.safeJson(it.CheckpointJson, {}) || {};
+          var pct = Math.max(4, Math.min(100, Number(it.ProgressPercent || (stU === 'DONE' ? 100 : 5))));
+          var dotIc = stU === 'DONE' ? '✅' : (stU === 'ERROR' ? '🔴' : (stU === 'PROCESSING' ? '🟢' : '🟡'));
+          var cardCls = 'v102-jcard' + (stU === 'DONE' ? ' is-done' : (stU === 'ERROR' ? ' is-err' : ''));
+
+          // 5-stage visual stepper identically styled to local OCR!
+          var stageNum = Number(cp.stage || 0);
+          if (stU === 'DONE') stageNum = 6;
+          else if (!stageNum) stageNum = (pct >= 76 ? 4 : (pct >= 10 ? 2 : 1));
+          var stLabels = ['1.Cắt Mẻ', '2.OCR Mẻ', '3.Gộp OCR', '4.AI 11K', '5.Lưu Kho'];
+          var stepperHtml = isPdf ? (
+            '<div class="v123-stepper">' +
+              stLabels.map(function (lbl, idx) {
+                var sN = idx + 1;
+                var sCls = (stageNum > sN) ? ' st-done' : ((stageNum === sN) ? (stU === 'ERROR' ? ' st-err' : ' st-active') : '');
+                var ic = (stageNum > sN) ? '✅' : ((stageNum === sN) ? (stU === 'ERROR' ? '🔴' : '🔵') : '⬜');
+                return '<div class="v123-step' + sCls + '"><span>' + ic + '</span><span>' + lbl + '</span></div>';
+              }).join('') +
+            '</div>'
+          ) : '';
+
+          // Full visual M1..MN batch chip grid!
+          var batchesArr = Array.isArray(cp.batches) ? cp.batches : [];
+          var batchGridHtml = '';
+          if (isPdf && batchesArr.length > 0) {
+            if (!window._v178HidCloudGrids) window._v178HidCloudGrids = {};
+            var isHid = Boolean(window._v178HidCloudGrids[it.BatchUUID]);
+            var doneB = batchesArr.filter(function (b) { return b && b.status === 'done'; }).length;
+            var errB = batchesArr.filter(function (b) { return b && b.status === 'error'; }).length;
+            var makeChip = function (b) {
+              var bCls = b.status === 'done' ? ' st-done' : (b.status === 'running' ? ' st-run' : (b.status === 'error' ? ' st-err' : ''));
+              var bIc = b.status === 'done' ? '✅' : (b.status === 'running' ? '🔵' : (b.status === 'error' ? '🔴' : '⬜'));
+              var qT = (b.status === 'done' && b.quality) ? (' ' + b.quality + 'đ') : '';
+              return '<span class="v123-bchip' + bCls + '">' + bIc + ' M' + b.idx + ' (' + MOD_01_UTILS.esc(b.rangeShort || '') + ')' + qT + '</span>';
+            };
+            batchGridHtml =
+              '<div class="v123-batch-grid" style="align-items:center;">' +
+                '<span class="v123-bchip st-done">Xong ' + doneB + '/' + batchesArr.length + ' mẻ' + (errB ? (' • Lỗi ' + errB) : '') + '</span>' +
+                (inboxUrl ? ('<a class="v123-bchip" href="' + MOD_01_UTILS.esc(inboxUrl) + '" target="_blank" rel="noopener" style="text-decoration:none;">Thư mục Drive ↗</a>') : '') +
+                '<button type="button" class="v123-bchip" data-v178-tog-cgrid="' + MOD_01_UTILS.esc(it.BatchUUID) + '" style="color:var(--primary);border-color:var(--primary);font-weight:900;">' +
+                  (isHid ? ('▸ Hiện ' + batchesArr.length + ' mẻ') : ('▾ Ẩn ' + batchesArr.length + ' mẻ')) +
+                '</button>' +
+              '</div>' +
+              (!isHid ? ('<div class="v123-batch-grid" style="margin-top:4px;max-height:220px;overflow-y:auto;padding:4px;border:1px dashed var(--border-strong);border-radius:8px;background:var(--bg-soft);">' + batchesArr.map(makeChip).join('') + '</div>') : '');
           }
-          host.innerHTML = arr.map(function (it) {
-            var stU = String(it.Status || 'PENDING').toUpperCase();
-            var cls = 'v172-batch-row' + (stU === 'PROCESSING' ? ' st-run' : (stU === 'ERROR' ? ' st-err' : (stU === 'DONE' ? ' st-done' : '')));
-            var pillCls = stU === 'DONE' ? 'pill-green' : (stU === 'PROCESSING' ? 'pill-blue' : (stU === 'ERROR' ? 'pill-red' : 'pill-amber'));
-            var stLbl = stU === 'DONE' ? '✅ Xong 11K' : (stU === 'PROCESSING' ? '⚡ Đang chạy' : (stU === 'ERROR' ? '❌ Lỗi' : '🕒 Chờ lượt'));
-            var typeIc = String(it.TaskType || '') === 'PDF_CLOUD_OCR' ? '📄 PDF' : '✍️ Chủ đề';
-            var pct = Math.max(4, Math.min(100, Number(it.ProgressPercent || (stU === 'DONE' ? 100 : 5))));
-            return '<div class="' + cls + '">' +
-              '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;">' +
-                '<div style="font-size:13px;font-weight:800;line-height:1.35;word-break:break-word;flex:1;min-width:0;">' + typeIc + ': ' + MOD_01_UTILS.esc(it.Title || '') + '</div>' +
-                '<span class="pill ' + pillCls + '" style="font-size:10.5px;font-weight:800;flex-shrink:0;">' + stLbl + ' ' + pct + '%</span>' +
+
+          var modTxt = cp.modelUsed || '☁️ Cloud 0đ (6× PyMuPDF)';
+          return '<div class="' + cardCls + '" style="border-left:4px solid #7c3aed;">' +
+            '<div class="v102-jc-top">' +
+              '<span style="font-size:13px;flex-shrink:0;">' + dotIc + '</span>' +
+              '<div class="v102-jc-title">' + (isPdf ? '☁️ PDF Cloud: ' : '☁️ Chủ Đề Cloud: ') + MOD_01_UTILS.esc(it.Title || '') + '</div>' +
+              '<span class="v102-jc-pct">' + pct + '%</span>' +
+            '</div>' +
+            '<div class="v102-jc-bar"><div class="v102-jc-fill' + (stU === 'DONE' ? ' is-done' : (stU === 'ERROR' ? ' is-err' : '')) + '" style="width:' + pct + '%;"></div></div>' +
+            stepperHtml + batchGridHtml +
+            '<div class="v102-jc-foot" style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:5px;">' +
+              '<span class="muted" style="font-size:11.5px;flex:1;min-width:0;word-break:break-word;">✨ ' + MOD_01_UTILS.esc(modTxt) + ' • ' + MOD_01_UTILS.esc(it.CurrentStep || '') + '</span>' +
+              '<div style="display:flex;gap:4px;flex-shrink:0;">' +
+                (stU === 'DONE' && it.ResultCardUUID ? ('<button type="button" class="btn btn-sm btn-primary" data-v172-open-card="' + MOD_01_UTILS.esc(it.ResultCardUUID) + '" style="padding:2px 8px;font-size:11px;">📖 Đọc 11K</button>') : '') +
+                (stU === 'ERROR' ? ('<button type="button" class="btn btn-sm btn-amber" data-v172-retry-one="' + MOD_01_UTILS.esc(it.BatchUUID) + '" style="padding:2px 8px;font-size:11px;">🔄 Thử lại</button>') : '') +
+                '<button type="button" class="btn btn-sm btn-red" data-v172-del-one="' + MOD_01_UTILS.esc(it.BatchUUID) + '" style="padding:2px 7px;font-size:11px;">✕</button>' +
               '</div>' +
-              '<div class="v163-live-bar-track" style="height:6px;"><div class="v163-live-bar-fill" style="width:' + pct + '%;' + (stU === 'DONE' ? 'background:#10b981;' : (stU === 'ERROR' ? 'background:#ef4444;' : '')) + '"></div></div>' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
-                '<span class="muted" style="font-size:11.5px;flex:1;min-width:0;word-break:break-word;">' + MOD_01_UTILS.esc(it.CurrentStep || '') + '</span>' +
-                '<div style="display:flex;gap:4px;">' +
-                  (stU === 'DONE' && it.ResultCardUUID ? ('<button type="button" class="btn btn-sm btn-primary" data-v172-open-card="' + MOD_01_UTILS.esc(it.ResultCardUUID) + '" style="padding:2px 8px;font-size:11px;">📖 Đọc 11K</button>') : '') +
-                  (stU === 'ERROR' ? ('<button type="button" class="btn btn-sm btn-amber" data-v172-retry-one="' + MOD_01_UTILS.esc(it.BatchUUID) + '" style="padding:2px 8px;font-size:11px;">🔄 Thử lại</button>') : '') +
-                  '<button type="button" class="btn btn-sm btn-red" data-v172-del-one="' + MOD_01_UTILS.esc(it.BatchUUID) + '" style="padding:2px 7px;font-size:11px;">✕</button>' +
-                '</div>' +
-              '</div>' +
-            '</div>';
-          }).join('');
-          Array.prototype.forEach.call(host.querySelectorAll('[data-v172-open-card]'), function (b) {
+            '</div>' +
+          '</div>';
+        }
+
+        function bindCloudBatchHostEventsV178(containerEl) {
+          if (!containerEl) return;
+          Array.prototype.forEach.call(containerEl.querySelectorAll('[data-v178-tog-cgrid]'), function (b) {
+            b.onclick = function () {
+              var id = this.getAttribute('data-v178-tog-cgrid');
+              if (!window._v178HidCloudGrids) window._v178HidCloudGrids = {};
+              window._v178HidCloudGrids[id] = !window._v178HidCloudGrids[id];
+              renderV172CloudBatchList(window._v178LastCloudItems || [], window._v178LastInboxUrl || '');
+            };
+          });
+          Array.prototype.forEach.call(containerEl.querySelectorAll('[data-v178-wake-cloud]'), function (b) {
+            b.onclick = function () {
+              var self = this; self.disabled = true; self.textContent = '⏳ Đang gọi...';
+              MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'manual_cloud_ocr_wake' }, 25000).then(function (r) {
+                self.disabled = false; self.textContent = '⚡ Đánh thức Cloud';
+                if (r && r.ok) MOD_01_UTILS.toast('🚀 Đã đánh thức Cloud Worker — sẽ nhận bài sau ~15 giây!', 'ok');
+                else MOD_01_UTILS.toast('⚠️ ' + ((r && r.error) || 'Apps Script tạm bận — bấm nút Mở Actions ↗ → Run workflow!'), 'warn');
+              }).catch(function () {
+                self.disabled = false; self.textContent = '⚡ Đánh thức Cloud';
+                MOD_01_UTILS.toast('⚠️ Nếu Apps Script hết hạn mức urlfetch trong ngày, hãy bấm "Mở Actions ↗" → Run workflow!', 'warn');
+              });
+            };
+          });
+          Array.prototype.forEach.call(containerEl.querySelectorAll('[data-v172-open-card]'), function (b) {
             b.onclick = function () {
               var cid = this.getAttribute('data-v172-open-card');
               MOD_03_STORAGE.syncAllWithSheets('pull').then(reloadAll).catch(function () {}).then(function () {
-                if (window.innerWidth <= 860 && typeof openCardStackedPopupV103 === 'function') openCardStackedPopupV103(cid, '← Xuyên Đêm');
+                if (window.innerWidth <= 860 && typeof openCardStackedPopupV103 === 'function') openCardStackedPopupV103(cid, '← Cloud 0đ');
                 else { st.selectedCardId = cid; activateV8Workspace('ws_vault'); renderTab3Vault(); }
               });
             };
           });
-          Array.prototype.forEach.call(host.querySelectorAll('[data-v172-retry-one]'), function (b) {
+          Array.prototype.forEach.call(containerEl.querySelectorAll('[data-v172-retry-one]'), function (b) {
             b.onclick = function () {
               var id = this.getAttribute('data-v172-retry-one');
               MOD_03_STORAGE.callGas({ action: 'manageCloudBatchQueue', subAction: 'retryOne', batchUuid: id }, 25000).then(function () {
@@ -28858,7 +28997,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               });
             };
           });
-          Array.prototype.forEach.call(host.querySelectorAll('[data-v172-del-one]'), function (b) {
+          Array.prototype.forEach.call(containerEl.querySelectorAll('[data-v172-del-one]'), function (b) {
             b.onclick = function () {
               var id = this.getAttribute('data-v172-del-one');
               MOD_03_STORAGE.callGas({ action: 'manageCloudBatchQueue', subAction: 'deleteOne', batchUuid: id }, 25000).then(function () {
@@ -28868,11 +29007,71 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           });
         }
 
+        function renderV172CloudBatchList(items, inboxUrl) {
+          window._v178LastCloudItems = Array.isArray(items) ? items : [];
+          if (inboxUrl) window._v178LastInboxUrl = inboxUrl;
+          var arr = window._v178LastCloudItems;
+          var effInbox = inboxUrl || window._v178LastInboxUrl || '';
+          var host = document.getElementById('v172CloudBatchListHost');
+          var uniHost = document.getElementById('v178UnifiedCloudProgressHost');
+          var sumEl = document.getElementById('v172BatchSummaryTxt');
+          var lnkIb = document.getElementById('lnkV172OpenPdfInbox');
+          if (lnkIb && effInbox) lnkIb.href = effInbox;
+
+          var cRun = arr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'PROCESSING'; }).length;
+          var cPend = arr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'PENDING'; }).length;
+          var cErr = arr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'ERROR'; }).length;
+          var cDone = arr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'DONE'; }).length;
+          if (sumEl) sumEl.textContent = cRun + ' đang chạy • ' + cPend + ' chờ • ' + cDone + ' xong' + (cErr ? (' • ' + cErr + ' lỗi') : '');
+
+          var cwOnline = Boolean(st && st.pcWorker && st.pcWorker.online);
+          var statusStrip = (cRun > 0 || cPend > 0) ? (
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:7px 9px;margin-bottom:7px;border-radius:9px;border:1.5px solid ' + (cwOnline ? '#34d399' : '#fbbf24') + ';background:' + (cwOnline ? '#ecfdf5' : '#fffbeb') + ';font-size:11.5px;font-weight:800;">' +
+              '<span style="color:' + (cwOnline ? '#065f46' : '#92400e') + ';">' + (cwOnline ? '🟢 Cloud Worker ĐANG CHẠY TRỰC TIẾP (tắt máy vẫn chạy tới xong)' : '🟡 Cloud Worker đang chờ khởi động (tự bật mỗi 10p hoặc bấm đánh thức)') + '</span>' +
+              '<div style="display:flex;gap:4px;">' +
+                '<button type="button" class="btn btn-sm btn-green" data-v178-wake-cloud="1" style="padding:2px 7px;font-size:11px;">⚡ Đánh thức Cloud</button>' +
+                '<a class="btn btn-sm" href="https://github.com/baigiaidenroi-com/medflow/actions" target="_blank" rel="noopener" style="padding:2px 7px;font-size:11px;text-decoration:none;">⚙️ Actions ↗</a>' +
+              '</div>' +
+            '</div>'
+          ) : '';
+
+          var cardsHtml = arr.length
+            ? (statusStrip + arr.map(function (it) { return buildVisualCloudBatchCardHtmlV178(it, effInbox); }).join(''))
+            : '<div class="muted" style="text-align:center;padding:14px;font-size:12.5px;">Hàng đợi Cloud đang trống — chọn PDF ở tab Nạp File hoặc dán 100 Chủ Đề ở đây để chạy tự động 0đ!</div>';
+
+          if (host) {
+            host.innerHTML = cardsHtml;
+            bindCloudBatchHostEventsV178(host);
+          }
+          if (uniHost) {
+            if (arr.length > 0) {
+              uniHost.style.display = 'block';
+              uniHost.innerHTML = cardsHtml;
+              bindCloudBatchHostEventsV178(uniHost);
+            } else {
+              uniHost.style.display = 'none';
+              uniHost.innerHTML = '';
+            }
+          }
+        }
+
         function fetchV172CloudBatchQueue() {
           if (!MOD_03_STORAGE.hasGasConnection()) return;
           MOD_03_STORAGE.callGas({ action: 'listUserCloudBatchQueue' }, 30000).then(function (r) {
             if (r && r.ok) renderV172CloudBatchList(r.items || [], r.inboxUrl || '');
           }).catch(function () {});
+        }
+        window.__mfFetchUnifiedCloudBatchV178 = fetchV172CloudBatchQueue;
+        var bRefUni178 = document.getElementById('btnV178RefreshUnifiedCloud');
+        if (bRefUni178) bRefUni178.onclick = function () { fetchV172CloudBatchQueue(); MOD_01_UTILS.toast('🔄 Đã làm mới tiến độ Cloud!', 'info'); };
+        if (!window._v178CloudPollTimer) {
+          window._v178CloudPollTimer = setInterval(function () {
+            if (document.hidden || !getCurrentLoggedUser()) return;
+            var arrC = window._v178LastCloudItems || [];
+            var hasAct = arrC.some(function (x) { var u = String(x.Status || '').toUpperCase(); return u === 'PENDING' || u === 'PROCESSING'; });
+            var tab4On = Boolean(document.getElementById('tab4') && document.getElementById('tab4').classList.contains('active'));
+            if (hasAct && tab4On) fetchV172CloudBatchQueue();
+          }, 18000);
         }
 
         var bV172EnqTop = document.getElementById('btnV172EnqueueTopics');
@@ -31848,7 +32047,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V17.7 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V17.8 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -36830,7 +37029,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '<span class="muted" style="font-size:12px;font-weight:800;">Bước ' + (activeIdx + 1) + '/4</span>' +
               '<button type="button" class="btn btn-sm btn-primary" id="btnV140QgNext">' + (activeIdx === 3 ? 'Hoàn tất' : 'Tiếp →') + '</button>' +
             '</div>';
-          MOD_01_UTILS.modal.open('Hướng dẫn nhanh 60 giây — V17.7 PRO', h);
+          MOD_01_UTILS.modal.open('Hướng dẫn nhanh 60 giây — V17.8 PRO', h);
           setTimeout(function () {
             Array.prototype.forEach.call(document.querySelectorAll('[data-qg-idx]'), function (b) {
               b.onclick = function () { activeIdx = Number(this.getAttribute('data-qg-idx') || 0); renderStep(); };
@@ -36848,7 +37047,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function maybeShowWhatsNewOnceV140() {
-        var verKey = 'V17.7';
+        var verKey = 'V17.8';
         try {
           if (MOD_01_UTILS.ls.get('mf_whats_new_seen_ver', '') === verKey) return;
           MOD_01_UTILS.ls.set('mf_whats_new_seen_ver', verKey, true);
@@ -36862,7 +37061,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 '<li><span class="v173-star-badge">⭐ QUAN TRỌNG</span> <strong>Delta Sync 2–3s + OCR 3× + Xuyên Đêm 0đ (100 PDF / 100 Chủ Đề):</strong> Đồng bộ PC ↔ Mobile 100%, Checkpoint bất tử qua F5 &amp; diệt hoàn toàn popup đổi mật khẩu Chrome.</li>' +
               '</ul>' +
             '</div>';
-          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V17.7 PRO', h, [
+          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V17.8 PRO', h, [
             { label: '📘 Xem Cẩm Nang Đầy Đủ', cls: 'btn btn-sm btn-green', onClick: function () { if (typeof window.openFullUserGuideModalV173 === 'function') window.openFullUserGuideModalV173(); } },
             { label: '⚡ Hướng dẫn 60s', cls: 'btn btn-sm btn-purple', onClick: openQuick60sGuideModalV140 },
             { label: 'Đóng', cls: 'btn btn-sm', onClick: MOD_01_UTILS.modal.close }
@@ -43056,6 +43255,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var savedU = getCurrentLoggedUser();
           var savedTok = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim();
           try { initV174ProModules(); } catch (e174) {}
+          setTimeout(function () { if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178(); }, 2800);
           if (savedU && savedTok) {
             st.currentUser = savedU;
             MOD_01_UTILS.ls.setActiveUser(savedU.userId);
