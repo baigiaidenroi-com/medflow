@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v17-8-pro-unified-cloud-default-ocr-visual-grid';
+const CACHE_NAME = 'medflow-full-v17-9-pro-clean-3tab-overnight-real-video-tabs';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
