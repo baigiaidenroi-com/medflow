@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v17-7-pro-final-fix-http0-chat-voice';
+const CACHE_NAME = 'medflow-full-v17-7-1-pro-ui-fix-q15-topbar';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

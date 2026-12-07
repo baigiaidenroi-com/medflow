@@ -8556,6 +8556,57 @@
       }
     }
 
+
+    /* === V17.7.1 UI DISPLAY FIX: TÓM TẮT 15S + TOPBAR CTRL+K + SIDEBAR ◀ ẨN === */
+    .q15-grid {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 8px !important;
+      margin-top: 8px !important;
+    }
+    .q15-col {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      overflow-x: auto !important;
+      box-sizing: border-box !important;
+      border-top: 1px solid var(--border) !important;
+      border-left: 4px solid #2563eb !important;
+    }
+    .q15-col.col-tx { border-left-color: #059669 !important; }
+    .q15-col.col-rf { border-left-color: #dc2626 !important; }
+    @media (min-width: 1860px) {
+      .q15-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    }
+    body.v97-focus-reading .q15-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+    @media (max-width: 1200px) {
+      body.v97-focus-reading .q15-grid { grid-template-columns: 1fr !important; }
+    }
+    .v8-tb-search {
+      min-width: 155px !important;
+      flex: 1 1 180px !important;
+      max-width: 440px !important;
+    }
+    .v8-tb-search input {
+      min-width: 0 !important;
+      width: 0 !important;
+      flex: 1 1 auto !important;
+    }
+    .v8-mini-btn { flex-shrink: 0 !important; }
+    @media (max-width: 1580px) {
+      .v8-kbd-btn { display: none !important; }
+    }
+    .v8-nav-head-row .v8-nav-lbl {
+      min-width: 0 !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+    .v8-hide-side-btn {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
   </style>
 </head>
 <body>
