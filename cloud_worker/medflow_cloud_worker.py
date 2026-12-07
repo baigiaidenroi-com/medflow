@@ -1991,6 +1991,710 @@ def cleanup_stale_temp_dirs(max_age_hours: float = 6.0) -> int:
     return cleaned
 
 
+
+
+# ==============================================================================
+# V17.2 PRO (PHASE 2): 20-KEY SMART POOL + CLOUD OVERNIGHT 100 TOPICS & 100 PDFs
+# ==============================================================================
+class Smart20KeyPool:
+    """Quan ly thong minh 18-20 API Key Gemini khong trung lap, tu ne 429/403 & uu tien Best Model."""
+
+    def __init__(self) -> None:
+        self.lock = threading.Lock()
+        self.keys: List[str] = []
+        self.vision_prompt: str = ""
+        self.cooldown_until: Dict[Tuple[int, str], float] = {}
+        self.model_429_cnt: Dict[str, int] = {}
+        self.dead_keys: set = set()
+        self.key_endpoint: Dict[int, str] = {}
+        self.rr_cursor: int = 0
+        self.loaded_at: float = 0.0
+
+    def ensure_loaded(self, force: bool = False) -> bool:
+        if self.keys and not force and (time.time() - self.loaded_at < 600):
+            return True
+        res = call_gas({"action": "fetchWorkerAiKeyPoolV172", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=35, retries=2)
+        if res.get("ok") and isinstance(res.get("keys"), list) and res["keys"]:
+            with self.lock:
+                self.keys = [str(k).strip() for k in res["keys"] if str(k).strip()]
+                if res.get("visionOcrPrompt"):
+                    self.vision_prompt = str(res["visionOcrPrompt"])
+                self.loaded_at = time.time()
+            log_cmd(f"[20-KEY POOL] Da nap thanh cong {len(self.keys)} Gemini API Keys tu May Chu ✓")
+            return True
+        return False
+
+    def _build_url(self, model_name: str, api_key: str, mode: str) -> str:
+        cm = model_name.strip().replace("models/", "")
+        if mode == "vertex":
+            return f"https://aiplatform.googleapis.com/v1/publishers/google/models/{cm}:generateContent?key={api_key}"
+        return f"https://generativelanguage.googleapis.com/v1beta/models/{cm}:generateContent?key={api_key}"
+
+    def _get_ordered_models(self, base_models: List[str]) -> List[str]:
+        with self.lock:
+            return sorted(base_models, key=lambda m: (1 if self.model_429_cnt.get(m, 0) >= 3 else 0, self.model_429_cnt.get(m, 0)))
+
+    def _claim_key_index(self, model_name: str, tried: set) -> int:
+        now_t = time.time()
+        with self.lock:
+            n = len(self.keys)
+            if n == 0:
+                return -1
+            start = self.rr_cursor % n
+            self.rr_cursor = (self.rr_cursor + 1) % n
+            for off in range(n):
+                idx = (start + off) % n
+                if idx in self.dead_keys or idx in tried:
+                    continue
+                if self.cooldown_until.get((idx, model_name), 0.0) <= now_t:
+                    return idx
+            for off in range(n):
+                idx = (start + off) % n
+                if idx not in self.dead_keys and idx not in tried:
+                    return idx
+            return -1
+
+    def generate(
+        self,
+        parts: List[Dict[str, Any]],
+        task_kind: str = "DEEP_CLINICAL",
+        max_tokens: int = 16384,
+        temperature: float = 0.22,
+        json_mode: bool = False,
+        timeout_sec: int = 90,
+    ) -> Tuple[bool, str, str, int]:
+        if not self.ensure_loaded():
+            return (False, "Khong lay duoc danh sach Gemini API Key tu Server.", "", 0)
+
+        if task_kind == "VISION_OCR":
+            base_models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3-flash-preview"]
+        else:
+            base_models = ["gemini-2.5-pro", "gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemma-3-27b-it"]
+            if json_mode:
+                base_models = [m for m in base_models if not m.startswith("gemma-")]
+
+        ladder = self._get_ordered_models(base_models)
+        last_err = "Het API Key kha dung"
+
+        for model_nm in ladder:
+            tried_keys: set = set()
+            is_gemma = model_nm.startswith("gemma-")
+            max_tries_on_model = min(len(self.keys), 6)
+            for _ in range(max_tries_on_model):
+                k_idx = self._claim_key_index(model_nm, tried_keys)
+                if k_idx < 0:
+                    break
+                tried_keys.add(k_idx)
+                api_key = self.keys[k_idx]
+                is_aq = api_key.startswith("AQ.")
+                ep_modes = (
+                    [self.key_endpoint[k_idx], ("aistudio" if self.key_endpoint[k_idx] == "vertex" else "vertex")]
+                    if (is_aq and k_idx in self.key_endpoint)
+                    else (["aistudio", "vertex"] if is_aq else ["aistudio"])
+                )
+
+                gen_cfg: Dict[str, Any] = {
+                    "temperature": temperature,
+                    "maxOutputTokens": min(8192, max_tokens) if is_gemma else max_tokens,
+                }
+                if json_mode and not is_gemma:
+                    gen_cfg["responseMimeType"] = "application/json"
+                if model_nm == "gemini-2.5-flash":
+                    if task_kind == "VISION_OCR":
+                        gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
+                    elif task_kind == "DEEP_CLINICAL":
+                        gen_cfg["thinkingConfig"] = {"thinkingBudget": 1536}
+
+                body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": gen_cfg}
+
+                for ep_m in ep_modes:
+                    if ep_m == "vertex" and is_gemma:
+                        continue
+                    try:
+                        r = requests.post(self._build_url(model_nm, api_key, ep_m), json=body, timeout=timeout_sec)
+                        code = r.status_code
+                        if code == 200:
+                            data = r.json()
+                            cands = data.get("candidates") or []
+                            pts = (((cands[0].get("content") or {}).get("parts")) if cands else []) or []
+                            txt = "".join(str(p.get("text") or "") for p in pts if isinstance(p, dict) and not p.get("thought")).strip()
+                            if txt:
+                                with self.lock:
+                                    self.key_endpoint[k_idx] = ep_m
+                                return (True, txt, model_nm, k_idx + 1)
+                            last_err = f"Key #{k_idx + 1} ({model_nm}) tra ve rong"
+                            break
+                        b_txt = (r.text or "")[:240]
+                        last_err = f"Key #{k_idx + 1} HTTP {code} ({model_nm})"
+                        if code == 429:
+                            is_daily = bool(re.search(r"per[_\s-]?day|daily|limit:\s*0|RequestsPerDay", b_txt, re.I))
+                            with self.lock:
+                                self.cooldown_until[(k_idx, model_nm)] = time.time() + (3600.0 if is_daily else 65.0)
+                                self.model_429_cnt[model_nm] = self.model_429_cnt.get(model_nm, 0) + 1
+                            break
+                        if code == 400 and "thinking" in b_txt.lower() and "thinkingConfig" in gen_cfg:
+                            gen_cfg.pop("thinkingConfig", None)
+                            continue
+                        if code in (401, 403):
+                            if is_aq and ep_m == ep_modes[0] and len(ep_modes) > 1:
+                                continue
+                            if re.search(r"api_key_invalid|api key not valid|expired|suspended", b_txt, re.I):
+                                with self.lock:
+                                    self.dead_keys.add(k_idx)
+                            break
+                        if code == 404:
+                            break
+                    except Exception as e_req:
+                        last_err = f"Key #{k_idx + 1} ({model_nm}): {str(e_req)[:80]}"
+                        break
+        return (False, last_err, "", 0)
+
+
+CLOUD_KEY_POOL = Smart20KeyPool()
+
+
+def process_cloud_topic_batch(task: Dict[str, Any]) -> bool:
+    """V17.2: Viet tron bo 11 Khoi EBM chuan sau cho 1 Chu De trong hang doi 100 Chu De xuyen dem."""
+    bid = str(task.get("BatchUUID") or "").strip()
+    title = str(task.get("Title") or "").strip()
+    spec = str(task.get("Specialty") or "").strip()
+    req = str(task.get("Requirement") or "").strip()
+    owner_uid = str(task.get("OwnerUserId") or "admin").strip().lower() or "admin"
+    if not bid or not title:
+        return False
+
+    log_cmd(f"[CLOUD-TOPIC] Bat dau viet 11 Khoi xuyen dem: '{title[:65]}'...")
+    set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=f"✍️ Cloud AI đang viết 11 Khối: {title[:48]}...", activePercent=35)
+    call_gas({
+        "action": "updateCloudBatchTaskProgress",
+        "workerRole": "MEDFLOW_CLOUD_WORKER",
+        "batchUuid": bid,
+        "status": "PROCESSING",
+        "progressPercent": 30,
+        "currentStep": "Đang biên soạn 11 Khối Y khoa bằng Best Model (20-Key Pool)...",
+    }, retries=1)
+
+    prompt = "\n".join([
+        "Bạn là Giáo sư Bác sĩ Lâm sàng Cấp cao chuyên biên soạn Phác đồ & Giáo trình Y khoa chuẩn chứng cứ (BYT VN, WHO, ESC, AAP, AHA, ASE, UpToDate).",
+        f'NHIỆM VỤ: Biên soạn trọn bộ GIÁO TRÌNH THỰC CHIẾN 11 KHỐI Y KHOA siêu sâu, dài, chi tiết, định lượng cụ thể cho chủ đề: "{title}".',
+        (f"CHUYÊN KHOA GỢI Ý: {spec}" if spec else "CHUYÊN KHOA: Tự xác định chuyên khoa tiếng Việt chuẩn nhất (tự đặt chuyên khoa mới nếu chưa có trong 18 khoa cơ bản)."),
+        (f"TRỌNG TÂM YÊU CẦU THÊM: {req}" if req else ""),
+        "",
+        "QUY TẮC THÉP BẮT BUỘC:",
+        "1. KHÔNG LỜI CHÀO: Bắt đầu NGAY dòng 1 bằng `SPECIALTY: <Tên chuyên khoa chuẩn>` và dòng 2 bằng `## KHỐI 1:`.",
+        "2. VIẾT 100% TIẾNG VIỆT CÓ DẤU CHUẨN, gạch đầu dòng rõ ý, có bảng Markdown `| Cột 1 | Cột 2 |` cho phân độ / ngưỡng cut-off / liều thuốc; KHÔNG dùng LaTeX `$...$` (viết thẳng ≥, ≤, →, °C, µg).",
+        "3. ĐỊNH LƯỢNG THỰC CHIẾN: Ghi đầy đủ liều thuốc `mg/kg/ngày`, liều tối đa, tiêu chuẩn chẩn đoán, chống chỉ định tuyệt đối, cờ đỏ chuyển tuyến và trích dẫn khuyến cáo `[BYT]`, `[WHO]`, `[ESC]`, `[AAP]`.",
+        "",
+        "## KHỐI 1: Tóm Tắt Tinh Túy & Phạm Vi Lâm Sàng",
+        "## KHỐI 2: Điểm Nhấn Cốt Lõi & Cập Nhật Mới Nhất",
+        "## KHỐI 3: 5 Điểm Thực Chiến Hay Gặp Tại Phòng Khám / Tua Trực",
+        "## KHỐI 4: Cơ Sở Khoa Học & Sinh Lý Bệnh Trọng Tâm",
+        "## KHỐI 5: Tiêu Chuẩn Chẩn Đoán, Phân Độ & Ngưỡng Cut-Off Vàng (Kèm Bảng)",
+        "## KHỐI 6: Phác Đồ Điều Trị, Liều Thuốc Chuẩn & Thứ Tự Ưu Tiên (Kèm Bảng)",
+        "## KHỐI 7: CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI, CẠM BẪY & CỜ ĐỎ CHUYỂN TUYẾN KHẨN",
+        "## KHỐI 8: Checklist Hành Động Giường Bệnh (dùng `- [ ] ...`)",
+        "## KHỐI 9: Thuật Toán Quyết Định (NẾU → THÌ) & Tư Vấn Người Nhà (ELI5)",
+        "## KHỐI 10: 5 Câu Hỏi Tự Kiểm Tra Nhanh & Bẫy Hay Nhầm",
+        "## KHỐI 11: 2 Ca Bệnh Mô Phỏng OSCE Thực Chiến",
+    ])
+
+    ok, txt, mod_used, key_no = CLOUD_KEY_POOL.generate(
+        [{"text": prompt}],
+        task_kind="DEEP_CLINICAL",
+        max_tokens=16384,
+        temperature=0.22,
+        timeout_sec=110,
+    )
+    if not ok:
+        call_gas({
+            "action": "updateCloudBatchTaskProgress",
+            "workerRole": "MEDFLOW_CLOUD_WORKER",
+            "batchUuid": bid,
+            "status": "ERROR",
+            "progressPercent": 15,
+            "currentStep": f"Lỗi AI: {txt[:180]}",
+        }, retries=1)
+        log_cmd(f"[CLOUD-TOPIC ERR] '{title[:45]}': {txt[:100]}")
+        return False
+
+    detected_spec = spec
+    m_sp = re.match(r"^\s*SPECIALTY\s*:\s*([^\n]+)\n+", txt, re.I)
+    if m_sp:
+        if not detected_spec:
+            detected_spec = m_sp.group(1).strip()[:50]
+        txt = txt[m_sp.end():].strip()
+
+    push_r = call_gas({
+        "action": "pushCompletedCloudBatchCard",
+        "workerRole": "MEDFLOW_CLOUD_WORKER",
+        "batchUuid": bid,
+        "taskType": "TOPIC_BATCH",
+        "ownerUserId": owner_uid,
+        "title": title,
+        "specialty": detected_spec,
+        "modelUsed": f"{mod_used} • Key #{key_no}",
+        "reportMarkdown": txt,
+    }, timeout=90, retries=2)
+    if push_r.get("ok"):
+        log_cmd(f"[CLOUD-TOPIC OK] Xong '{title[:45]}' ({mod_used} • Key #{key_no} • {push_r.get('specialty', '')}) ✓")
+        return False
+    call_gas({
+        "action": "updateCloudBatchTaskProgress",
+        "workerRole": "MEDFLOW_CLOUD_WORKER",
+        "batchUuid": bid,
+        "status": "ERROR",
+        "progressPercent": 90,
+        "currentStep": f"Lỗi lưu Kho: {str(push_r.get('error') or '')[:140]}",
+    }, retries=1)
+    return False
+
+
+def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
+    """V17.2: OCR + AI 11 Khoi xuyen dem cho PDF hang nghin trang (PyMuPDF + 20-Key Smart Pool + Checkpoint 15 trang)."""
+    bid = str(task.get("BatchUUID") or "").strip()
+    title = str(task.get("Title") or "Tai lieu PDF").strip()
+    spec = str(task.get("Specialty") or "").strip()
+    req = str(task.get("Requirement") or "").strip()
+    file_id = str(task.get("DriveFileId") or "").strip()
+    owner_uid = str(task.get("OwnerUserId") or "admin").strip().lower() or "admin"
+    if not bid or not file_id:
+        return False
+
+    try:
+        import fitz  # PyMuPDF
+    except Exception as e_im:
+        call_gas({
+            "action": "updateCloudBatchTaskProgress",
+            "workerRole": "MEDFLOW_CLOUD_WORKER",
+            "batchUuid": bid,
+            "status": "ERROR",
+            "progressPercent": 5,
+            "currentStep": f"Thiếu thư viện PyMuPDF trên Worker ({e_im})",
+        }, retries=1)
+        return False
+
+    log_cmd(f"[CLOUD-PDF] Bat dau OCR xuyen dem PDF: '{title[:60]}' (fileId={file_id[:16]}...)...")
+    set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=f"📄 Cloud OCR PDF: {title[:45]}...", activePercent=10)
+
+    dl_info = call_gas({
+        "action": "fetchCloudPdfDownloadInfo",
+        "workerRole": "MEDFLOW_CLOUD_WORKER",
+        "fileId": file_id,
+        "ownerUserId": owner_uid,
+    }, timeout=45, retries=2)
+    a_tok = str(dl_info.get("accessToken") or "").strip()
+    if not dl_info.get("ok") or not a_tok:
+        call_gas({
+            "action": "updateCloudBatchTaskProgress",
+            "workerRole": "MEDFLOW_CLOUD_WORKER",
+            "batchUuid": bid,
+            "status": "ERROR",
+            "progressPercent": 5,
+            "currentStep": f"Không lấy được quyền tải PDF từ Drive ({dl_info.get('error', '')})",
+        }, retries=1)
+        return False
+
+    work_dir = tempfile.mkdtemp(prefix="mf_cpdf_")
+    pdf_path = os.path.join(work_dir, "source.pdf")
+    try:
+        r_pdf = requests.get(
+            f"https://www.googleapis.com/drive/v3/files/{file_id}?alt=media",
+            headers={"Authorization": f"Bearer {a_tok}"},
+            stream=True,
+            timeout=180,
+        )
+        if r_pdf.status_code != 200:
+            raise RuntimeError(f"Drive download HTTP {r_pdf.status_code}")
+        with open(pdf_path, "wb") as fp:
+            for ch in r_pdf.iter_content(chunk_size=1024 * 1024):
+                if ch:
+                    fp.write(ch)
+
+        doc = fitz.open(pdf_path)
+        total_pages = len(doc)
+        if total_pages <= 0:
+            raise RuntimeError("File PDF có 0 trang")
+
+        cp_obj: Dict[str, Any] = {}
+        try:
+            cp_obj = json.loads(str(task.get("CheckpointJson") or "{}"))
+            if not isinstance(cp_obj, dict):
+                cp_obj = {}
+        except Exception:
+            cp_obj = {}
+        start_page = int(cp_obj.get("donePages") or 0)
+        partial_drive_id = str(cp_obj.get("partialOcrFileId") or "")
+        accumulated_pages: List[str] = []
+
+        if start_page > 0 and partial_drive_id:
+            try:
+                r_prev = requests.get(
+                    f"https://www.googleapis.com/drive/v3/files/{partial_drive_id}?alt=media",
+                    headers={"Authorization": f"Bearer {a_tok}"},
+                    timeout=60,
+                )
+                if r_prev.status_code == 200 and r_prev.text:
+                    accumulated_pages.append(r_prev.text)
+                    log_cmd(f"[CLOUD-PDF RESUME] Nap lai {start_page}/{total_pages} trang OCR da luu ✓")
+            except Exception:
+                start_page = 0
+
+        CLOUD_KEY_POOL.ensure_loaded()
+        vis_prompt = CLOUD_KEY_POOL.vision_prompt or "Transcribe ALL visible Vietnamese and English medical text cleanly in Markdown."
+        batch_step = 15
+        timed_out_gracefully = False
+
+        def _ocr_single_page(p_idx: int) -> Tuple[int, str]:
+            page = doc[p_idx]
+            raw_txt = (page.get_text("text") or "").strip()
+            if len(raw_txt) >= 240 and len(page.get_images()) <= 1:
+                return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{raw_txt}")
+            rect = page.rect
+            scale = min(2.2, max(1.3, 1600.0 / max(1.0, max(rect.width, rect.height))))
+            pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
+            b64_img = base64.b64encode(pix.tobytes("jpeg", jpg_quality=82)).decode("ascii")
+            ok_v, txt_v, _, _ = CLOUD_KEY_POOL.generate(
+                [
+                    {"text": vis_prompt},
+                    {"inlineData": {"mimeType": "image/jpeg", "data": b64_img}},
+                ],
+                task_kind="VISION_OCR",
+                max_tokens=8192,
+                temperature=0.0,
+                timeout_sec=75,
+            )
+            if ok_v and txt_v:
+                return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{txt_v}")
+            if raw_txt:
+                return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{raw_txt}")
+            return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n[Trang hình ảnh / sơ đồ — xem PDF gốc]")
+
+        for b_start in range(start_page, total_pages, batch_step):
+            if CANCEL_REQUESTED or SYSTEM_PAUSED:
+                timed_out_gracefully = True
+                break
+            if (not IS_HOME_WORKER) and remaining_runtime_sec() < 360:
+                timed_out_gracefully = True
+                break
+            b_end = min(total_pages, b_start + batch_step)
+            pct_now = min(72, int(8 + (b_start / max(1, total_pages)) * 64))
+            set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=f"📄 Cloud OCR '{title[:32]}': Tr.{b_start + 1}–{b_end}/{total_pages}", activePercent=pct_now)
+
+            page_results: Dict[int, str] = {}
+            with ThreadPoolExecutor(max_workers=3, thread_name_prefix="mf_ocr") as ocr_pool:
+                futs = [ocr_pool.submit(_ocr_single_page, p_i) for p_i in range(b_start, b_end)]
+                for f_p in as_completed(futs):
+                    p_i, p_txt = f_p.result()
+                    page_results[p_i] = p_txt
+            for p_i in range(b_start, b_end):
+                accumulated_pages.append(page_results.get(p_i, ""))
+
+            cp_obj["donePages"] = b_end
+            cp_obj["totalPages"] = total_pages
+            call_gas({
+                "action": "updateCloudBatchTaskProgress",
+                "workerRole": "MEDFLOW_CLOUD_WORKER",
+                "batchUuid": bid,
+                "status": "PROCESSING",
+                "progressPercent": min(74, int(8 + (b_end / max(1, total_pages)) * 66)),
+                "currentStep": f"Đã OCR xong {b_end}/{total_pages} trang trên Cloud 0đ...",
+                "checkpointJson": json.dumps(cp_obj, ensure_ascii=False),
+            }, retries=1)
+
+        doc.close()
+        full_ocr = "\n\n".join(x for x in accumulated_pages if x).strip()
+
+        if timed_out_gracefully:
+            try:
+                tmp_txt = os.path.join(work_dir, "partial_ocr.txt")
+                Path(tmp_txt).write_text(full_ocr, encoding="utf-8")
+                up_url = upload_file_to_drive_resumable(tmp_txt, f"PARTIAL_OCR_{sanitize_filename(title, 40)}.txt", "PDF_OCR", "00_CLOUD_OCR_PARTIAL", "SUB", owner_uid=owner_uid)
+                m_fid = re.search(r"/d/([A-Za-z0-9_-]{15,})", up_url or "")
+                if m_fid:
+                    cp_obj["partialOcrFileId"] = m_fid.group(1)
+            except Exception:
+                pass
+            call_gas({
+                "action": "updateCloudBatchTaskProgress",
+                "workerRole": "MEDFLOW_CLOUD_WORKER",
+                "batchUuid": bid,
+                "status": "PENDING",
+                "progressPercent": min(74, int(8 + (int(cp_obj.get("donePages") or 0) / max(1, total_pages)) * 66)),
+                "currentStep": f"Bàn giao phiên Cloud kế tiếp ({cp_obj.get('donePages', 0)}/{total_pages} trang đã OCR xong)...",
+                "checkpointJson": json.dumps(cp_obj, ensure_ascii=False),
+            }, retries=1)
+            return True
+
+        call_gas({
+            "action": "updateCloudBatchTaskProgress",
+            "workerRole": "MEDFLOW_CLOUD_WORKER",
+            "batchUuid": bid,
+            "status": "PROCESSING",
+            "progressPercent": 78,
+            "currentStep": f"Đã xong 100% OCR ({total_pages} trang) — AI Best Model đang viết 11 Khối...",
+        }, retries=1)
+
+        synth_source = full_ocr
+        if len(full_ocr) > 34000:
+            chunks = [full_ocr[i:i + 28000] for i in range(0, min(len(full_ocr), 224000), 28000)]
+            distilled: List[str] = []
+            for ci, ch_txt in enumerate(chunks):
+                ok_d, d_txt, _, _ = CLOUD_KEY_POOL.generate(
+                    [{"text": f'Trích xuất ĐẦY ĐỦ 100% định lượng, phân độ, liều thuốc mg/kg, tiêu chuẩn chẩn đoán, chống chỉ định, cờ đỏ kèm [Tr.XX] từ PHẦN {ci + 1}/{len(chunks)} của tài liệu "{title}":\n\n{ch_txt}'}],
+                    task_kind="DEEP_CLINICAL",
+                    max_tokens=6144,
+                    temperature=0.15,
+                    timeout_sec=95,
+                )
+                distilled.append(f"=== CHẶNG {ci + 1}/{len(chunks)} ===\n" + (d_txt if ok_d else ch_txt[:4500]))
+            synth_source = "\n\n".join(distilled)[:48000]
+
+        synth_prompt = "\n".join([
+            "Bạn là Giáo sư Bác sĩ Lâm sàng Cấp cao. Hãy tổng hợp TÀI LIỆU Y KHOA OCR dưới đây thành trọn bộ GIÁO TRÌNH THỰC CHIẾN 11 KHỐI Y KHOA siêu sâu, chi tiết và giữ nguyên mọi số liệu/trích dẫn [Tr.XX].",
+            f'TÊN TÀI LIỆU: "{title}"',
+            (f"CHUYÊN KHOA GỢI Ý: {spec}" if spec else "CHUYÊN KHOA: Tự xác định chuyên khoa tiếng Việt chuẩn nhất."),
+            (f"YÊU CẦU THÊM: {req}" if req else ""),
+            "Bắt đầu dòng 1 bằng `SPECIALTY: <Tên chuyên khoa chuẩn>` và dòng 2 bằng `## KHỐI 1:` (KHÔNG lời chào, KHÔNG dùng LaTeX `$...$`).",
+            "BẮT BUỘC đủ 11 tiêu đề `## KHỐI 1:` đến `## KHỐI 11:` (Tóm tắt, Điểm nhấn, 5 điểm thực chiến, Sinh lý bệnh, Chẩn đoán/Bảng cut-off, Phác đồ & Liều mg/kg, CCĐ & Cờ đỏ, Checklist `- [ ]`, Thuật toán NẾU→THÌ + ELI5, 5 câu tự kiểm tra, 2 ca OSCE).",
+            "",
+            "=== NỘI DUNG OCR GỐC ===",
+            synth_source,
+        ])
+        ok_s, md_out, mod_s, key_s = CLOUD_KEY_POOL.generate(
+            [{"text": synth_prompt}],
+            task_kind="DEEP_CLINICAL",
+            max_tokens=16384,
+            temperature=0.2,
+            timeout_sec=120,
+        )
+        if not ok_s:
+            raise RuntimeError(f"AI 11 Khối thất bại: {md_out}")
+
+        det_sp = spec
+        m_sp2 = re.match(r"^\s*SPECIALTY\s*:\s*([^\n]+)\n+", md_out, re.I)
+        if m_sp2:
+            if not det_sp:
+                det_sp = m_sp2.group(1).strip()[:50]
+            md_out = md_out[m_sp2.end():].strip()
+
+        push_p = call_gas({
+            "action": "pushCompletedCloudBatchCard",
+            "workerRole": "MEDFLOW_CLOUD_WORKER",
+            "batchUuid": bid,
+            "taskType": "PDF_CLOUD_OCR",
+            "ownerUserId": owner_uid,
+            "title": title,
+            "specialty": det_sp,
+            "sourceDriveUrl": str(cp_obj.get("fileUrl") or f"https://drive.google.com/file/d/{file_id}/view"),
+            "modelUsed": f"{mod_s} • Key #{key_s}",
+            "reportMarkdown": md_out,
+            "rawOcrText": full_ocr[:45000],
+        }, timeout=90, retries=2)
+        if push_p.get("ok"):
+            log_cmd(f"[CLOUD-PDF OK] Xong 100% '{title[:45]}' ({total_pages} trang • {mod_s} • Key #{key_s}) ✓")
+            return False
+        raise RuntimeError(str(push_p.get("error") or "Lỗi lưu Kho"))
+    except Exception as e_pdf:
+        call_gas({
+            "action": "updateCloudBatchTaskProgress",
+            "workerRole": "MEDFLOW_CLOUD_WORKER",
+            "batchUuid": bid,
+            "status": "ERROR",
+            "currentStep": f"Lỗi Cloud PDF: {str(e_pdf)[:180]}",
+        }, retries=1)
+        log_cmd(f"[CLOUD-PDF ERR] '{title[:45]}': {e_pdf}")
+        return False
+    finally:
+        shutil.rmtree(work_dir, ignore_errors=True)
+
+
+
+
+# ==============================================================================
+# V17.6 PRO (GD4): WEEKLY PUBMED & WHO/BYT AUTO GUIDELINE WATCHDOG (0D — 0 GAS URLFETCH!)
+# ==============================================================================
+def _fetch_pubmed_recent_guidelines_v176(keyword: str, max_items: int = 3) -> List[Dict[str, str]]:
+    out: List[Dict[str, str]] = []
+    q = str(keyword or "").strip()
+    if not q:
+        return out
+    try:
+        term = f'({q}) AND (Guideline[pt] OR Practice Guideline[pt] OR Systematic Review[pt] OR Meta-Analysis[pt]) AND 2024:2027[dp]'
+        r1 = requests.get(
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+            params={"db": "pubmed", "term": term, "retmax": str(max_items), "sort": "date", "retmode": "json"},
+            timeout=20,
+        )
+        ids = ((r1.json().get("esearchresult") or {}).get("idlist") or []) if r1.status_code == 200 else []
+        if not ids:
+            r1b = requests.get(
+                "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+                params={"db": "pubmed", "term": q, "retmax": str(max_items), "sort": "date", "retmode": "json"},
+                timeout=20,
+            )
+            ids = ((r1b.json().get("esearchresult") or {}).get("idlist") or []) if r1b.status_code == 200 else []
+        if not ids:
+            return out
+        r2 = requests.get(
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+            params={"db": "pubmed", "id": ",".join(ids[:max_items]), "retmode": "json"},
+            timeout=20,
+        )
+        if r2.status_code != 200:
+            return out
+        res_map = (r2.json().get("result") or {})
+        for pid in ids[:max_items]:
+            rec = res_map.get(str(pid)) or {}
+            title = str(rec.get("title") or "").strip().rstrip(".")
+            if not title:
+                continue
+            out.append({
+                "title": title[:200],
+                "source": f"PubMed • {str(rec.get('fulljournalname') or rec.get('source') or 'NCBI')[:48]}",
+                "pubDate": str(rec.get("pubdate") or "")[:24],
+                "url": f"https://pubmed.ncbi.nlm.nih.gov/{pid}/",
+                "topicKeyword": q,
+            })
+    except Exception:
+        pass
+    return out
+
+
+def _fetch_google_news_medical_rss_v176(keyword: str, max_items: int = 2) -> List[Dict[str, str]]:
+    """Quet tin phac do / khuyen cao moi nhat tu Bo Y Te VN & WHO qua RSS mien phi (0 API key)."""
+    out: List[Dict[str, str]] = []
+    q = str(keyword or "").strip()
+    if not q:
+        return out
+    try:
+        rss_q = f'{q} ("Bộ Y tế" OR "phác đồ" OR "WHO")'
+        r = requests.get(
+            "https://news.google.com/rss/search",
+            params={"q": rss_q, "hl": "vi", "gl": "VN", "ceid": "VN:vi"},
+            timeout=15,
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        if r.status_code != 200 or not r.text:
+            return out
+        items_raw = re.findall(r"<item>([\s\S]*?)</item>", r.text)
+        for blk in items_raw[:max_items]:
+            mt = re.search(r"<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?</title>", blk)
+            ml = re.search(r"<link>([\s\S]*?)</link>", blk)
+            md = re.search(r"<pubDate>([\s\S]*?)</pubDate>", blk)
+            if mt and ml:
+                t_clean = re.sub(r"<[^>]+>", "", mt.group(1)).strip()
+                out.append({
+                    "title": t_clean[:200],
+                    "source": "Bộ Y Tế / WHO (Tin Y Khoa VN)",
+                    "pubDate": (md.group(1).strip()[:22] if md else ""),
+                    "url": ml.group(1).strip(),
+                    "topicKeyword": q,
+                })
+    except Exception:
+        pass
+    return out
+
+
+def run_weekly_guideline_watchdog_if_due() -> None:
+    """Chay Radar PubMed/BYT hang tuan (hoac khi User bam Quet Ngay) 100% tren GitHub Actions 0d."""
+    try:
+        cfg_res = call_gas(
+            {"action": "fetchAllWatchdogConfigsWorkerV176", "workerRole": "MEDFLOW_CLOUD_WORKER"},
+            timeout=30,
+            retries=1,
+        )
+        due_users = cfg_res.get("dueUsers") if (cfg_res.get("ok") and isinstance(cfg_res.get("dueUsers"), list)) else []
+        if not due_users:
+            return
+        log_cmd(f"[RADAR WATCHDOG] Phat hien {len(due_users)} tai khoan den han quet PubMed & Bo Y Te...")
+        CLOUD_KEY_POOL.ensure_loaded()
+        for ucfg in due_users[:6]:
+            uid = str(ucfg.get("ownerUserId") or "admin")
+            kws = [str(x).strip() for x in (ucfg.get("keywords") or []) if str(x).strip()][:8]
+            inc_byt = bool(ucfg.get("includeBytVn", True))
+            if not kws:
+                continue
+            raw_hits: List[Dict[str, str]] = []
+            seen_u: set = set()
+            for kw in kws:
+                for it in _fetch_pubmed_recent_guidelines_v176(kw, max_items=2):
+                    if it["url"] not in seen_u:
+                        seen_u.add(it["url"])
+                        raw_hits.append(it)
+                if inc_byt:
+                    for it2 in _fetch_google_news_medical_rss_v176(kw, max_items=1):
+                        if it2["url"] not in seen_u:
+                            seen_u.add(it2["url"])
+                            raw_hits.append(it2)
+            raw_hits = raw_hits[:9]
+            final_items: List[Dict[str, str]] = []
+            sum_note = f"Đã quét {len(kws)} từ khóa trên PubMed & Bộ Y Tế/WHO — tìm thấy {len(raw_hits)} cập nhật mới nhất."
+
+            if raw_hits:
+                brief_prompt = "\n".join([
+                    "Bạn là Bác sĩ Tổng hợp Y Văn. Hãy chọn ra tối đa 3–6 công bố/khuyến cáo QUAN TRỌNG NHẤT cho thực hành lâm sàng từ danh sách dưới đây và viết tóm tắt tiếng Việt ngắn gọn (2 câu/bài).",
+                    "Trả về DUY NHẤT 1 JSON hợp lệ:",
+                    '{"summaryNote":"1 câu nhận định xu hướng tuần này","items":[{"idx":0,"titleVi":"Tiêu đề dịch/tóm gọn tiếng Việt","clinicalTakeaway":"Điểm mới lâm sàng quan trọng nhất (2 câu, tiếng Việt có dấu)"}]}',
+                    "",
+                    "\n".join(f"[{i}] ({x['source']} | {x['pubDate']}) {x['title']} (Từ khóa: {x['topicKeyword']})" for i, x in enumerate(raw_hits)),
+                ])
+                ok_w, txt_w, _, _ = CLOUD_KEY_POOL.generate(
+                    [{"text": brief_prompt}],
+                    task_kind="DEEP_CLINICAL",
+                    max_tokens=3072,
+                    temperature=0.2,
+                    json_mode=True,
+                    timeout_sec=75,
+                )
+                parsed_items = []
+                if ok_w and txt_w:
+                    try:
+                        m_j = re.search(r"\{[\s\S]*\}", txt_w)
+                        jd = json.loads(m_j.group(0) if m_j else txt_w)
+                        if isinstance(jd, dict):
+                            if jd.get("summaryNote"):
+                                sum_note = str(jd["summaryNote"])[:320]
+                            parsed_items = jd.get("items") if isinstance(jd.get("items"), list) else []
+                    except Exception:
+                        parsed_items = []
+                if parsed_items:
+                    for pi in parsed_items[:6]:
+                        ix = int(pi.get("idx", -1)) if isinstance(pi, dict) else -1
+                        if 0 <= ix < len(raw_hits):
+                            base = raw_hits[ix]
+                            final_items.append({
+                                "title": str(pi.get("titleVi") or base["title"])[:180],
+                                "origTitle": base["title"][:180],
+                                "source": base["source"],
+                                "pubDate": base["pubDate"],
+                                "url": base["url"],
+                                "topicKeyword": base["topicKeyword"],
+                                "clinicalTakeaway": str(pi.get("clinicalTakeaway") or "")[:360],
+                            })
+                if not final_items:
+                    for base in raw_hits[:5]:
+                        final_items.append({
+                            "title": base["title"],
+                            "origTitle": base["title"],
+                            "source": base["source"],
+                            "pubDate": base["pubDate"],
+                            "url": base["url"],
+                            "topicKeyword": base["topicKeyword"],
+                            "clinicalTakeaway": f"Công bố mới khớp từ khóa '{base['topicKeyword']}' — bấm Nạp Vào Kho để AI phân tích 11 Khối đầy đủ.",
+                        })
+
+            call_gas({
+                "action": "pushWatchdogDigestWorkerV176",
+                "workerRole": "MEDFLOW_CLOUD_WORKER",
+                "ownerUserId": uid,
+                "summaryNote": sum_note,
+                "items": final_items,
+            }, timeout=35, retries=1)
+            log_cmd(f"[RADAR WATCHDOG OK] Da cap nhat ban tin +{len(final_items)} bai cho @{uid} ✓")
+    except Exception as e_wd:
+        log_cmd(f"[RADAR WATCHDOG WARN] {str(e_wd)[:120]}")
+
+
 def main() -> None:
     global STOP_HEARTBEAT, CANCEL_REQUESTED, SYSTEM_PAUSED, GAS_URL
     if IS_HOME_WORKER:
@@ -2109,6 +2813,34 @@ def main() -> None:
                     break
 
             if not claimed_task:
+                # V17.2 PHASE 2: Khi Video Queue tam trong -> Tu dong xu ly hang doi Xuyen Dem (100 Chu De / 100 PDF)!
+                batch_claim = call_gas(
+                    {"action": "claimPendingCloudBatchTask", "workerRole": "MEDFLOW_CLOUD_WORKER"},
+                    timeout=35,
+                    retries=1,
+                )
+                if batch_claim.get("claimed") and batch_claim.get("task"):
+                    b_task = batch_claim["task"]
+                    b_type = str(b_task.get("TaskType") or "TOPIC_BATCH").upper()
+                    processed_tasks += 1
+                    hit_b_lim = False
+                    try:
+                        if b_type == "PDF_CLOUD_OCR":
+                            hit_b_lim = process_cloud_pdf_ocr(b_task)
+                        else:
+                            hit_b_lim = process_cloud_topic_batch(b_task)
+                    except Exception as e_cb:
+                        log_cmd(f"[CLOUD-BATCH EXC] {e_cb}")
+                    set_hb(isBusy=False, activeQueueUuid="", activeQueueOwnerUid="", activePhase="Vừa xong 1 bài Cloud Xuyên Đêm — nhận bài kế tiếp...")
+                    if hit_b_lim and not IS_HOME_WORKER:
+                        need_chain = True
+                        break
+                    if (not IS_HOME_WORKER) and remaining_runtime_sec() < 340:
+                        need_chain = True
+                        break
+                    time.sleep(1.0)
+                    continue
+
                 if IS_HOME_WORKER:
                     set_hb(
                         isBusy=False,
@@ -2170,6 +2902,21 @@ def main() -> None:
                                 set_hb(isWarmStandby=False)
                                 log_cmd("[WARM-STANDBY HIT!] Nhan ngay Playlist moi trong ~3s (0s khoi dong lai)!")
                                 break
+                        if not found_in_standby and not SYSTEM_PAUSED:
+                            rb_sb = call_gas({"action": "claimPendingCloudBatchTask", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=25, retries=1)
+                            if rb_sb.get("claimed") and rb_sb.get("task"):
+                                set_hb(isWarmStandby=False)
+                                bt_sb = rb_sb["task"]
+                                processed_tasks += 1
+                                try:
+                                    if str(bt_sb.get("TaskType") or "").upper() == "PDF_CLOUD_OCR":
+                                        process_cloud_pdf_ocr(bt_sb)
+                                    else:
+                                        process_cloud_topic_batch(bt_sb)
+                                except Exception as e_sbb:
+                                    log_cmd(f"[WARM-BATCH EXC] {e_sbb}")
+                                standby_until = time.time() + CLOUD_WARM_STANDBY_SEC
+                                continue
                         if found_in_standby or SYSTEM_PAUSED:
                             break
                         # Trong luc truc nong, moi 35s bom nhe 1 luot AI 11 Khoi cho bai dang cho cua Playlist #1!
@@ -2252,6 +2999,8 @@ def main() -> None:
             ai_tick = call_gas({"action": "runAutoAiBatchNow"}, timeout=180, retries=1)
             if ai_tick.get("ok"):
                 log_cmd(f"[HE THONG] Auto-AI Server xong: +{ai_tick.get('processed', 0)} bai, con cho: {ai_tick.get('remaining', 0)}.")
+            if remaining_runtime_sec() > 140:
+                run_weekly_guideline_watchdog_if_due()
     except KeyboardInterrupt:
         log_cmd("[HE THONG] Da dung Home Worker an toan theo lenh nguoi dung (Ctrl+C).")
     finally:

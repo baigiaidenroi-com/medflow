@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v17-0-pro-full-blackbox-guide-18key';
+const CACHE_NAME = 'medflow-full-v17-6-pro-gd4-final-graph-conflict-watchdog-guide';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
