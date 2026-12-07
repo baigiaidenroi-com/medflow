@@ -1,14 +1,14 @@
-name: MedFlow V18.0 Document & Topic Worker (6x PDF OCR + 100 Topics + Watchdog)
+name: MedFlow V18.0 Video Worker (Strict FIFO • 3x Video DL + Groq Whisper + 6x AI 11K)
 
 on:
   repository_dispatch:
-    types: [medflow-wake-worker, medflow-wake-docs]
+    types: [medflow-wake-worker, medflow-wake-video]
   workflow_dispatch:
     inputs:
       trigger_reason:
-        description: 'Ly do kich hoat Document Worker'
+        description: 'Ly do kich hoat Video Worker'
         required: false
-        default: 'manual_docs'
+        default: 'manual_video'
   schedule:
     - cron: '*/10 * * * *'
 
@@ -17,11 +17,11 @@ permissions:
   actions: write
 
 concurrency:
-  group: medflow-doc-worker-singleton
+  group: medflow-video-worker-singleton
   cancel-in-progress: false
 
 jobs:
-  run-doc-worker:
+  run-video-worker:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -33,35 +33,79 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Cache Python venv (Turbo Boot ~10s)
+      - name: Setup Deno (YouTube JS Challenge Solver)
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Setup Node.js 20 (PO Token Sidecar)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cache Python venv & bgutil PO Token (Turbo Boot ~15s)
         uses: actions/cache@v4
         with:
           path: |
-            ~/.cache/medflow-doc-venv
+            ~/.cache/medflow-venv
+            ~/.cache/medflow-bgutil-pot
             ~/.cache/pip
-          key: mf-v180-doc-py311-pymupdf-v1
+          key: mf-v180-linux-py311-node20-pymupdf-v1
           restore-keys: |
-            mf-v180-doc-py311-
+            mf-v180-linux-py311-node20-
+            mf-v172-linux-py311-node20-
 
-      - name: Fast Ensure Python PyMuPDF & Requests
+      - name: Fast Ensure ffmpeg & Python yt-dlp environment
         run: |
-          if [ ! -x "$HOME/.cache/medflow-doc-venv/bin/python" ]; then
-            python -m venv "$HOME/.cache/medflow-doc-venv"
-            "$HOME/.cache/medflow-doc-venv/bin/pip" install --quiet --prefer-binary requests pymupdf
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          if [ ! -x "$HOME/.cache/medflow-venv/bin/python" ]; then
+            python -m venv "$HOME/.cache/medflow-venv"
+            "$HOME/.cache/medflow-venv/bin/pip" install --quiet --prefer-binary yt-dlp requests youtube-transcript-api bgutil-ytdlp-pot-provider curl_cffi pymupdf
           else
-            "$HOME/.cache/medflow-doc-venv/bin/python" -c "import fitz" 2>/dev/null || "$HOME/.cache/medflow-doc-venv/bin/pip" install --quiet --prefer-binary pymupdf
+            "$HOME/.cache/medflow-venv/bin/pip" install --quiet --prefer-binary --upgrade yt-dlp || true
           fi
 
-      - name: Run MedFlow V18.0 Document & Topic Cloud Worker (6x OCR + 18-Key 2-Pass AI 11K)
+      - name: Start bgutil PO Token HTTP Provider Sidecar
+        run: |
+          set +e
+          POT_DIR="$HOME/.cache/medflow-bgutil-pot"
+          if [ ! -f "$POT_DIR/server/build/main.js" ]; then
+            rm -rf "$POT_DIR"
+            git clone --single-branch --depth 1 https://github.com/Brainicism/bgutil-ytdlp-pot-provider.git "$POT_DIR"
+            if [ -d "$POT_DIR/server" ]; then
+              cd "$POT_DIR/server"
+              npm ci --silent && npx tsc
+            fi
+          fi
+          if [ -f "$POT_DIR/server/build/main.js" ]; then
+            cd "$POT_DIR/server"
+            nohup node build/main.js > /tmp/bgutil_pot.log 2>&1 &
+            for _ in 1 2 3 4 5; do
+              curl -sf http://127.0.0.1:4416/ping && echo "PO Token Sidecar ONLINE on :4416" && break
+              sleep 1
+            done
+          fi
+          exit 0
+
+      - name: Run MedFlow V18.0 Video Auto Worker (Strict FIFO • 3x Parallel)
         env:
-          WORKER_SCOPE: 'DOCS'
+          WORKER_SCOPE: 'VIDEO'
           GAS_EXEC_URL: ${{ secrets.GAS_EXEC_URL }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           APP_SECRET: ${{ secrets.APP_SECRET }}
+          YT_COOKIES_B64: ${{ secrets.YT_COOKIES_B64 }}
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
           GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          POT_SERVER_URL: 'http://127.0.0.1:4416'
+          CLOUD_PACING_SEC: '0.4'
+          CLOUD_PARALLEL_DL: '3'
           CLOUD_WARM_STANDBY_SEC: '180'
           CLOUD_MAX_RUNTIME_SEC: '2700'
         run: |
-          export PATH="$HOME/.cache/medflow-doc-venv/bin:$PATH"
-          "$HOME/.cache/medflow-doc-venv/bin/python" cloud_worker/medflow_cloud_worker.py
+          export PATH="$HOME/.cache/medflow-venv/bin:$PATH"
+          "$HOME/.cache/medflow-venv/bin/python" cloud_worker/medflow_cloud_worker.py
