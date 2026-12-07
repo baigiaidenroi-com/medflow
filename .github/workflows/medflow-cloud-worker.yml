@@ -10,7 +10,7 @@ on:
         required: false
         default: 'manual'
   schedule:
-    # Tu dong quet hang doi moi 30 phut (Repo Public = 0d KHONG GIOI HAN PHUT CHAY!)
+    # Tu dong quet hang doi moi 10 phut (Repo Public = 0d KHONG GIOI HAN PHUT CHAY!)
     - cron: '*/10 * * * *'
 
 permissions:
@@ -93,7 +93,7 @@ jobs:
           fi
           exit 0
 
-      - name: Run MedFlow V16.5 Cloud Auto Worker (Warm Standby 3p + Parallel AI)
+      - name: Run MedFlow V17.8 Cloud Auto Worker (3x Video + 6x Cloud OCR + Warm Standby)
         env:
           GAS_EXEC_URL: ${{ secrets.GAS_EXEC_URL }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
