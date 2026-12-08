@@ -1300,7 +1300,24 @@ async function handleDiscoverModelsMode(body) {
   };
 }
 
-async function handleAuditKeysMode(body) {
+function maskAccountLabelTwoThirdsV212(rawLabel, isAdmin) {
+  const s = String(rawLabel || '').trim();
+  if (!s || isAdmin) return s;
+  const atIdx = s.indexOf('@');
+  if (atIdx > 0) {
+    const local = s.slice(0, atIdx);
+    const domain = s.slice(atIdx);
+    const keepL = local.length <= 2 ? 1 : Math.max(1, Math.min(local.length - 1, Math.round((local.length * 2) / 3)));
+    const hideL = Math.max(1, local.length - keepL);
+    return local.slice(0, keepL) + '*'.repeat(hideL) + domain;
+  }
+  if (s.length <= 3) return s.slice(0, 1) + '**';
+  const keepS = Math.max(1, Math.min(s.length - 1, Math.round((s.length * 2) / 3)));
+  const hideS = Math.max(1, s.length - keepS);
+  return s.slice(0, keepS) + '*'.repeat(hideS);
+}
+
+async function handleAuditKeysMode(body, isAdminCaller) {
   const disc = await discoverLiveGeminiModels(Boolean(body.forceDiscover));
   // Chon 6 model dai dien day du ca 3 tang (Elite + Lite 500 RPD + Gemma 4 14.4K) de lap Ma Tran LIVE truc quan!
   const pickCols = [];
@@ -1369,7 +1386,7 @@ async function handleAuditKeysMode(body) {
       return {
         index: ki + 1,
         provider: 'gemini',
-        accountLabel: meta.accountLabel || ('Gmail #' + (ki + 1)),
+        accountLabel: maskAccountLabelTwoThirdsV212(meta.accountLabel || ('Gmail #' + (ki + 1)), Boolean(isAdminCaller)),
         lane: meta.lane || 'AUTO',
         okCount: okCnt,
         totalTested: checks.length,
@@ -1429,7 +1446,8 @@ async function handleAuditKeysMode(body) {
       const meta = PROVIDER_META_V200[pLow] || PROVIDER_META_V200.other;
       const bUrl = String(it.baseUrl || meta.baseUrl || '').replace(/\/+$/, '');
       const mId = (pLow === 'groq') ? (liveG[0] || 'openai/gpt-oss-120b') : String(it.defaultModel || meta.defaultModel || '');
-      if (!bUrl || !mId) return { index: keys.length + ei + 1, provider: pLow, accountLabel: it.accountLabel || meta.label, model: mId, code: 0, state: 'ERR', msg: 'Thiếu URL/Model' };
+      const safeExtLbl = maskAccountLabelTwoThirdsV212(it.accountLabel || meta.label, Boolean(isAdminCaller));
+      if (!bUrl || !mId) return { index: keys.length + ei + 1, provider: pLow, accountLabel: safeExtLbl, model: mId, code: 0, state: 'ERR', msg: 'Thiếu URL/Model' };
       const ctrl = new AbortController();
       const tmr = setTimeout(() => ctrl.abort(), 8500);
       try {
@@ -1442,10 +1460,10 @@ async function handleAuditKeysMode(body) {
         clearTimeout(tmr);
         const remR = r.headers.get('x-ratelimit-remaining-requests') || '';
         const stE = r.status === 200 ? 'OK' : (r.status === 429 ? 'RPM_WAIT' : (r.status === 503 ? 'BUSY_503' : 'ERR'));
-        return { index: keys.length + ei + 1, provider: pLow, accountLabel: it.accountLabel || meta.label, model: mId, code: r.status, state: stE, msg: r.status === 200 ? ('200 OK' + (remR ? (' • còn ' + remR) : '')) : ('HTTP ' + r.status) };
+        return { index: keys.length + ei + 1, provider: pLow, accountLabel: safeExtLbl, model: mId, code: r.status, state: stE, msg: r.status === 200 ? ('200 OK' + (remR ? (' • còn ' + remR) : '')) : ('HTTP ' + r.status) };
       } catch (e) {
         clearTimeout(tmr);
-        return { index: keys.length + ei + 1, provider: pLow, accountLabel: it.accountLabel || meta.label, model: mId, code: 0, state: 'BUSY_503', msg: 'Timeout' };
+        return { index: keys.length + ei + 1, provider: pLow, accountLabel: safeExtLbl, model: mId, code: 0, state: 'BUSY_503', msg: 'Timeout' };
       }
     }));
     probedExt.forEach((x) => extResults.push(x));
@@ -1807,7 +1825,7 @@ module.exports = async (req, res) => {
       return res.status(200).json(await handleDiscoverModelsMode(body));
     }
     if (mode === 'audit_keys') {
-      return res.status(200).json(await handleAuditKeysMode(body));
+      return res.status(200).json(await handleAuditKeysMode(body, authInfo.role === 'ADMIN'));
     }
     if (mode === 'deepen_block') {
       return res.status(200).json(await handleDeepenBlockMode(body));

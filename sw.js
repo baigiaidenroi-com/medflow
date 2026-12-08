@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v20-11-pro-threadsafe-ocr-instant-reader';
+const CACHE_NAME = 'medflow-full-v20-12-pro-word-docx-dual-doc-lane-mask23';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

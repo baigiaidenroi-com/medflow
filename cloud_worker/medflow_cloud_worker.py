@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V20.11 PRO"
+WORKER_VERSION = "V20.12 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -3536,10 +3536,39 @@ def main() -> None:
                       claimed_task = res["task"]
                       break
 
+            # V20.12 DUAL-LANE CONCURRENT DOCS WORKER:
+            # Bat luong nen chuyen xu ly Viet Bai (`TOPIC_BATCH`) SONG SONG voi luong chinh xu ly PDF OCR (`DOCS_ONLY`) -> File PDF KHONG bao gio phai ngoi cho Viet Bai!
+            if WORKER_SCOPE == "DOCS" and (not globals().get("_V212_TOPIC_LANE_STARTED")):
+                globals()["_V212_TOPIC_LANE_STARTED"] = True
+                globals()["_V212_TOPIC_LANE_STOP"] = threading.Event()
+                globals()["_V212_TOPIC_LANE_BUSY"] = False
+                def _v212_topic_fast_lane_loop() -> None:
+                    while not globals()["_V212_TOPIC_LANE_STOP"].is_set():
+                        if CANCEL_REQUESTED or SYSTEM_PAUSED or ((not IS_HOME_WORKER) and remaining_runtime_sec() < 280):
+                            break
+                        try:
+                            tc = call_gas({"action": "claimPendingCloudBatchTask", "workerRole": "MEDFLOW_CLOUD_WORKER", "onlyType": "TOPIC_BATCH"}, timeout=25, retries=1)
+                            if tc.get("claimed") and tc.get("task"):
+                                globals()["_V212_TOPIC_LANE_BUSY"] = True
+                                try:
+                                    process_cloud_topic_batch(tc["task"])
+                                finally:
+                                    globals()["_V212_TOPIC_LANE_BUSY"] = False
+                                continue
+                        except Exception as e_tl:
+                            log_cmd(f"[TOPIC-LANE WARN] {str(e_tl)[:75]}")
+                        globals()["_V212_TOPIC_LANE_STOP"].wait(2.5)
+                _tl_t = threading.Thread(target=_v212_topic_fast_lane_loop, daemon=True, name="mf_topic_lane")
+                _tl_t.start()
+                globals()["_V212_TOPIC_LANE_THREAD"] = _tl_t
+
             if not claimed_task:
-                # V18.0-P1: Chi DOCS Worker (hoac ALL) moi nhan viec PDF OCR / 100 Chu De!
+                # V20.12: Khi WORKER_SCOPE == DOCS, luong chinh uu tien nhan thang PDF/Word (`DOCS_ONLY`) ngay lap tuc (song song voi luong Viet Bai!)
+                claim_payload_doc = {"action": "claimPendingCloudBatchTask", "workerRole": "MEDFLOW_CLOUD_WORKER"}
+                if WORKER_SCOPE == "DOCS":
+                    claim_payload_doc["onlyType"] = "DOCS_ONLY"
                 batch_claim = call_gas(
-                    {"action": "claimPendingCloudBatchTask", "workerRole": "MEDFLOW_CLOUD_WORKER"},
+                    claim_payload_doc,
                     timeout=35,
                     retries=1,
                 ) if WORKER_SCOPE != "VIDEO" else {"ok": True, "claimed": False}
@@ -3627,7 +3656,10 @@ def main() -> None:
                                 log_cmd("[WARM-STANDBY HIT!] Nhan ngay Playlist moi trong ~3s (0s khoi dong lai)!")
                                 break
                         if not found_in_standby and not SYSTEM_PAUSED:
-                            rb_sb = call_gas({"action": "claimPendingCloudBatchTask", "workerRole": "MEDFLOW_CLOUD_WORKER"}, timeout=25, retries=1) if WORKER_SCOPE != "VIDEO" else {"ok": True, "claimed": False}
+                            sb_pl = {"action": "claimPendingCloudBatchTask", "workerRole": "MEDFLOW_CLOUD_WORKER"}
+                            if WORKER_SCOPE == "DOCS":
+                                sb_pl["onlyType"] = "DOCS_ONLY"
+                            rb_sb = call_gas(sb_pl, timeout=25, retries=1) if WORKER_SCOPE != "VIDEO" else {"ok": True, "claimed": False}
                             if rb_sb.get("claimed") and rb_sb.get("task"):
                                 set_hb(isWarmStandby=False)
                                 bt_sb = rb_sb["task"]
@@ -3650,10 +3682,9 @@ def main() -> None:
                                 drain_ready_for_ai_cards_python(6)
                             except Exception:
                                 pass
-                        for _ in range(3):
-                            if CANCEL_REQUESTED or SYSTEM_PAUSED or time.time() >= standby_until:
-                                break
-                            time.sleep(1)
+                        if globals().get("_V212_TOPIC_LANE_BUSY"):
+                            standby_until = max(standby_until, time.time() + 25)
+                        time.sleep(1.5 if WORKER_SCOPE == "DOCS" else 3.0)
                     set_hb(isWarmStandby=False)
                     if found_in_standby and claimed_task:
                         pass
