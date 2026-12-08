@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V19.1 PRO — AI 0-UrlFetch, Auto-Save Từng Mẻ, 1-Tap Log &amp; 1-Click ZIP Deploy</title>
+  <title>MedFlow Studio V19.2 PRO — Chủ Đề Xuyên Đêm FIFO, Ô Nhập 1 Dòng &amp; Quản Lý/Xóa Triệt Để Drive</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8683,6 +8683,22 @@
     body.v97-focus-reading #v180ShowKeyStripFab { display: none !important; }
     #btnNlmModeCloudNight { display: none !important; }
     body.v180-topic-tab-active #nlmMultiActiveBox { display: none !important; }
+
+    /* === V19.2 PRO: SLIM 1-LINE AUTO-GROW INPUTS (CHỦ ĐỀ & LINK VIDEO) === */
+    #nlmKeywordInp, #inpStream1Links {
+      height: 40px !important;
+      min-height: 40px !important;
+      max-height: 132px !important;
+      padding: 8px 11px !important;
+      line-height: 1.4 !important;
+      resize: none !important;
+      overflow-y: auto !important;
+      box-sizing: border-box !important;
+    }
+    .v192-topic-queue-hint {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      font-size: 11px; color: #475569; margin: -3px 0 6px; padding: 0 2px;
+    }
   </style>
 </head>
 <body>
@@ -8691,7 +8707,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V19.1</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V19.2</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8723,7 +8739,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V19.1 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V19.2 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9784,7 +9800,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 <span class="muted" style="font-size:11.5px;font-weight:700;">Link YouTube / TikTok / Playlist</span>
                 <button type="button" class="v138-paste-btn" id="btnV138PasteVideoLink">Dán link</button>
               </div>
-              <textarea id="inpStream1Links" class="textarea" rows="3" style="font-size:14px;margin-bottom:8px;" placeholder="Dán link YouTube / TikTok / Playlist (mỗi dòng 1 link)..."></textarea>
+              <textarea id="inpStream1Links" class="textarea" rows="1" style="font-size:14px;margin-bottom:8px;" placeholder="Dán 1 hoặc nhiều link YouTube / Playlist (mỗi dòng 1 link)..."></textarea>
 
               <div class="v168-dl-opt-grid" role="radiogroup" aria-label="Chế độ tải Video">
                 <label class="v168-dl-opt">
@@ -9977,7 +9993,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               </div>
 
               <div id="v942TopicInputBox" style="display:none;margin-bottom:9px;">
-                <textarea id="nlmKeywordInp" class="textarea" rows="3" style="font-size:14px;font-weight:700;padding:9px 11px;margin-bottom:7px;" placeholder="✍️ Nhập 1 chủ đề hoặc dán danh sách tối đa 100 chủ đề (mỗi dòng 1 bài) — chạy Cloud 24/7 (0 lỗi urlfetch)...&#10;VD: Béo phì cấp độ 1 ở trẻ em"></textarea>
+                <textarea id="nlmKeywordInp" class="textarea" rows="1" style="font-size:14px;font-weight:700;margin-bottom:6px;" placeholder="✍️ Gõ 1 chủ đề hoặc dán 10–100 chủ đề (mỗi dòng 1 bài)..."></textarea>
+                <div class="v192-topic-queue-hint"><span>🌙 Xếp hàng tuần tự 1→N chạy xuyên đêm (tắt máy vẫn chạy)</span><span id="v192TopicLineCountBadge" style="font-weight:800;color:#2563eb;"></span></div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                   <input id="nlmSpecSel" list="nlmSpecDatalist" class="input" style="font-size:13px;" placeholder="Chuyên khoa (để trống = tự nhận)" autocomplete="off">
                   <datalist id="nlmSpecDatalist"></datalist>
@@ -10405,7 +10422,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V19.1 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V19.2 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -11306,7 +11323,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V19.1 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V19.2 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -11353,7 +11370,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V19.1_PRO_ALL_FIXES_AUTOSAVE_1CLICK_DEPLOY',
+      BUILD_ID: 'MEDFLOW_V19.2_PRO_SLIM_INPUTS_FULL25_PLAYLIST_NUCLEAR_DELETE',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -18587,10 +18604,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           detEl.innerHTML =
             '<div class="v852-mob-backbar"><button type="button" class="btn btn-sm btn-primary" onclick="var t=document.getElementById(\'tab3List\');if(t)t.scrollIntoView({behavior:\'smooth\',block:\'start\'});">⬆ Danh Sách Kênh &amp; Bài</button></div>' +
             '<div class="card-head"><div><h2 class="card-title">' + MOD_01_UTILS.esc(card.Title) + '</h2><span class="muted">Nguồn: ' + MOD_01_UTILS.esc(card.SourceType) + ' | ' + MOD_01_UTILS.esc(card.AuthorName || '') + (card.SourceUrl ? (' | <a class="v82-src-link" href="' + MOD_01_UTILS.esc(card.SourceUrl) + '" target="_blank" rel="noopener">🔗 Mở Link Gốc ↗</a>') : '') + '</span></div>' +
-            '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><select id="selCardRerunModel" class="select" style="width:auto;padding:4px 8px;font-size:12px;">' + buildVerifiedModelOptionsHtml('') + '</select><button type="button" class="btn btn-green" id="btnRunAiThisCard">🚀 Tạo 11 Khối Theo Model Này</button><button type="button" class="btn btn-red btn-sm" id="btnDelThisCard">Xóa</button></div></div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><select id="selCardRerunModel" class="select" style="width:auto;padding:4px 8px;font-size:12px;">' + buildVerifiedModelOptionsHtml('') + '</select><button type="button" class="btn btn-green" id="btnRunAiThisCard">🚀 Tạo 11 Khối Theo Model Này</button>' + ((card.DriveFileUrl || card.DriveMediaUrl || /drive\.google\.com/i.test(String(card.SourceUrl || ''))) ? '<button type="button" class="btn btn-primary btn-sm" id="btnV192QuickDriveCard">📂 Drive</button>' : '') + '<button type="button" class="btn btn-red btn-sm" id="btnDelThisCard">🗑️ Xóa triệt để</button></div></div>' +
             '<div class="safety-banner CAUTION_NEEDS_VERIFY"><strong>Tài liệu mới thu thập — Chưa chạy Não bộ AI Y Khoa.</strong> Bấm nút màu xanh phía trên để tạo đủ 11 khối chuẩn + Cổng An Toàn + OSCE + Anki!</div>' +
             '<div class="sec-block"><div class="sec-title">Nội Dung Gốc Thu Thập</div><div class="plain-text" style="max-height:380px;overflow:auto;">' + MOD_01_UTILS.esc(card.RawTranscript || '') + '</div></div>';
           document.getElementById('btnRunAiThisCard').onclick = function () { var sm = document.getElementById('selCardRerunModel'); runAiForCard(card, '', sm ? sm.value : ''); };
+          var bDrvR0 = document.getElementById('btnV192QuickDriveCard'); if (bDrvR0) bDrvR0.onclick = function () { openCardDriveLocatorModalV95(card); };
           document.getElementById('btnDelThisCard').onclick = function () { deleteCard(card); };
           return;
         }
@@ -18791,6 +18809,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<button type="button" class="btn btn-primary btn-sm" id="btnV99MobClosePopup" style="font-weight:900;flex-shrink:0;">← Kho</button>' +
             '<div class="v99-mob-top-title">' + MOD_01_UTILS.esc(getCardViSubtitleV972(card) || card.Title || '') + '</div>' +
             '<button type="button" class="btn btn-sm btn-purple" id="btnV11AskThisCardTop" style="flex-shrink:0;font-weight:800;padding:4px 7px;font-size:11px;" title="Hỏi AI trực tiếp về bài phác đồ này">💬 AI</button>' +
+            '<button type="button" class="btn btn-sm btn-primary" id="btnV192MobDriveTop" style="flex-shrink:0;font-weight:800;padding:4px 7px;font-size:11px;" title="Mở Drive &amp; Xóa triệt để">📂</button>' +
             '<button type="button" class="btn btn-sm btn-green" id="btnV992MobWeightPill" style="flex-shrink:0;font-weight:800;padding:4px 7px;font-size:11px;" title="Hồ sơ ca đang khám (Tuổi, kg, BSA, eGFR)">⚖️ ' + (MOD_01_UTILS.ls.get('mf972_pt_weight', '') ? (MOD_01_UTILS.ls.get('mf972_pt_weight', '') + 'kg') : 'Ca') + '</button>' +
             '<button type="button" class="btn btn-sm" id="btnV99MobOpenTools" style="flex-shrink:0;font-weight:800;">🧰</button>' +
             '<button type="button" class="v992-x-btn" id="btnV992MobCloseX" aria-label="Đóng">✕</button>' +
@@ -18814,6 +18833,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             ((card.Block05_TrieuChung || card.Block06_PhacDo) ? '<button type="button" class="btn btn-sm btn-purple" id="btnV174CardFlowchart">🔀 Sơ đồ K5–K6</button>' : '') +
             '<button type="button" class="btn btn-sm" id="btnV175CardVersions">🕘 Phiên bản</button>' +
             '<button type="button" class="btn btn-sm btn-red" id="btnV176CardConflict">⚠️ Soi mâu thuẫn</button>' +
+            '<button type="button" class="btn btn-sm ' + ((card.DriveFileUrl || card.DriveMediaUrl || card.ChannelFolderUrl || /drive\.google\.com|docs\.google\.com/i.test(String(card.SourceUrl || ''))) ? 'btn-primary' : '') + '" id="btnV192QuickDriveCard" title="Xem &amp; mở toàn bộ link Google Drive của tài liệu này">📂 Drive</button>' +
+            '<button type="button" class="btn btn-sm btn-red" id="btnV192QuickHardDelCard" title="Xóa triệt để: File nguồn Drive + File 11K/Anki/OCR trên Drive + Sheets + App">🗑️ Xóa triệt để</button>' +
           '</div>';
 
         var mobThumbBarHtml =
@@ -19293,7 +19314,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (chosen && !confirm('Chạy lại toàn bộ 11 Khối Y Khoa cho bài "' + card.Title + '" bằng chính xác model: ' + chosen + '?')) return;
           runAiForCard(card, chosen ? ('[Test ' + chosen + ']') : '', chosen);
         };
-        var bDel = document.getElementById('btnDelThisCard'); if (bDel) bDel.onclick = function () { if (confirm('Xóa tận gốc "' + card.Title + '" khỏi App, Sheets, Excel Kênh và Drive?')) deleteCard(card); };
+        var bDrvQ192 = document.getElementById('btnV192QuickDriveCard');
+        if (bDrvQ192) bDrvQ192.onclick = function () { openCardDriveLocatorModalV95(card); };
+        var bDrvM192 = document.getElementById('btnV192MobDriveTop');
+        if (bDrvM192) bDrvM192.onclick = function () { openCardDriveLocatorModalV95(card); };
+        var bDelQ192 = document.getElementById('btnV192QuickHardDelCard');
+        if (bDelQ192) bDelQ192.onclick = function () { deleteCard(card); };
+        var bDel = document.getElementById('btnDelThisCard'); if (bDel) bDel.onclick = function () { deleteCard(card); };
         var bNote = document.getElementById('btnSaveCardNote'); if (bNote) bNote.onclick = function () { if (typeof captureProtocolVersionSnapshotV175 === 'function') captureProtocolVersionSnapshotV175(card, 'Trước khi sửa Clinical Pearls'); var v = document.getElementById('cardClinicalPearls').value; card.ClinicalPearls = v; card.UserNote = v; MOD_03_STORAGE.put('knowledge_vault', card).then(function () { MOD_01_UTILS.toast('Đã lưu Clinical Pearls lên App & Google Sheets!', 'ok'); MOD_03_STORAGE.syncAllWithSheets().catch(function () {}); }); };
         var bA = document.getElementById('btnCardAnki'); if (bA) bA.onclick = function () { exportAnkiProCards([card], 'BOTH', (card.Title || 'Anki').replace(/[^\w\-]+/g, '_').slice(0, 35) + '_AnkiPro.tsv'); };
         var bClz = document.getElementById('btnCardGenCloze'); if (bClz) bClz.onclick = function () { generateClozeForSingleCardUI(card, this, function () { renderCardDetail(detEl, card); }); };
@@ -26633,11 +26660,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v95-drive-links-grid">' +
             (card.ChannelFolderUrl ? ('<a class="btn btn-primary btn-sm" href="' + MOD_01_UTILS.esc(card.ChannelFolderUrl) + '" target="_blank" rel="noopener" style="font-weight:800;">📂 Mở Thư Mục Chứa Bài ↗</a>') : '') +
             (card.DriveFileUrl ? ('<a class="btn btn-green btn-sm" href="' + MOD_01_UTILS.esc(card.DriveFileUrl) + '" target="_blank" rel="noopener">📄 Mở Bản In 11 Khối ↗</a>') : '') +
+            ((card.SourceUrl && /drive\.google\.com|docs\.google\.com/i.test(String(card.SourceUrl))) ? ('<a class="btn btn-primary btn-sm" href="' + MOD_01_UTILS.esc(card.SourceUrl) + '" target="_blank" rel="noopener">📑 Mở File Nguồn PDF / Gốc Drive ↗</a>') : '') +
             (card.DriveMediaUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(card.DriveMediaUrl) + '" target="_blank" rel="noopener">🎬 Mở Audio / Video Gốc ↗</a>') : '') +
             (card.DriveSubUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(card.DriveSubUrl) + '" target="_blank" rel="noopener">📝 Mở Phụ Đề Gốc ↗</a>') : '') +
             (card.ChannelExcelUrl ? ('<a class="btn btn-amber btn-sm" href="' + MOD_01_UTILS.esc(card.ChannelExcelUrl) + '" target="_blank" rel="noopener">📊 Mở Excel Kênh ↗</a>') : '') +
             '<button type="button" class="btn btn-purple btn-sm" id="btnModalSyncDriveNow">☁️ ' + (card.DriveFileUrl ? 'Cập Nhật Lại Drive' : 'Lưu Ngay Lên Drive') + '</button>' +
             '<button type="button" class="btn btn-sm btn-gov-drive" id="btnModalOpenFullDriveTree">🗂️ Xem Cây 10 Nhánh Drive</button>' +
+            '<button type="button" class="btn btn-sm btn-red" id="btnModalNuclearDelCardV192" style="font-weight:900;">🗑️ Xóa Triệt Để Bài &amp; Nguồn Drive</button>' +
           '</div>';
 
         var bodyHtml =
@@ -26656,6 +26685,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         setTimeout(function () {
           var bTree = document.getElementById('btnModalOpenFullDriveTree');
           if (bTree) bTree.onclick = function () { openUnifiedDriveHubModalV951(false); };
+          var bNucD = document.getElementById('btnModalNuclearDelCardV192');
+          if (bNucD) bNucD.onclick = function () { MOD_01_UTILS.modal.close(); deleteCard(card); };
           var bSync = document.getElementById('btnModalSyncDriveNow');
           if (bSync) bSync.onclick = function () {
             bSync.disabled = true; bSync.classList.add('v944-btn-busy'); bSync.textContent = '⏳ Đang lưu lên Drive...';
@@ -26681,20 +26712,32 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
             function deleteCard(card, silentToast) {
         if (!card || !card.CardUUID) return Promise.resolve();
-        if (!silentToast && card.Status === 'COMPLETED') {
-          if (!confirm('Xác nhận xóa bài "' + String(card.Title || '').slice(0, 65) + '"?\n\n• Sẽ xóa khỏi: Tủ Hồ Sơ trên App, Google Sheets và tệp liên kết của bài này.\n• Các bản sao lưu JSON cũ trên Google Drive vẫn giữ nguyên an toàn.\n\nBấm OK để xác nhận xóa.')) {
+        if (!silentToast) {
+          if (!confirm('⚠️ XÁC NHẬN XÓA TRIỆT ĐỂ "' + String(card.Title || '').slice(0, 65) + '"?\n\nSẽ XÓA SẠCH TOÀN BỘ:\n1. Toàn bộ tệp trên Google Drive (File nguồn PDF/MP4/Audio, Bản in 11 Khối, Anki, Phụ đề, OCR từng mẻ).\n2. Dữ liệu trên Google Sheets, Excel Kênh và Hàng đợi Cloud.\n3. Toàn bộ hiển thị trên ứng dụng (PC & Điện thoại).\n\nBấm OK để xóa triệt để vĩnh viễn.')) {
             return Promise.resolve();
           }
         }
-        if (st.selectedCardId === card.CardUUID) st.selectedCardId = null;
-        return MOD_03_STORAGE.remove('knowledge_vault', card.CardUUID).then(function () {
-          if (!silentToast) MOD_01_UTILS.toast('Đang xóa sạch tận gốc khỏi App, Sheets, Excel Kênh & Drive...', 'info');
-          return MOD_03_STORAGE.callGas({ action: 'hardDeleteCard', cardUuid: card.CardUUID }).then(function (r) {
+        var targetId = card.CardUUID;
+        if (st.selectedCardId === targetId) st.selectedCardId = null;
+        if (Array.isArray(st.cards)) st.cards = st.cards.filter(function (c) { return c && c.CardUUID !== targetId; });
+        if (Array.isArray(window._v178LastCloudItems)) {
+          window._v178LastCloudItems = window._v178LastCloudItems.filter(function (x) { return x && x.ResultCardUUID !== targetId && x.BatchUUID !== card.SourceUid; });
+        }
+        document.body.classList.remove('v103-stacked-reader', 'v99-mob-reader-open');
+        var detClr = document.getElementById('tab3Detail');
+        if (detClr) detClr.innerHTML = '<div class="empty-state" style="padding:28px;"><h3>Đã xóa triệt để tài liệu</h3><p class="muted">Chọn một phác đồ khác ở danh sách bên trái.</p></div>';
+        return MOD_03_STORAGE.remove('knowledge_vault', targetId).then(function () {
+          if (!silentToast) MOD_01_UTILS.toast('🗑️ Đang xóa triệt để khỏi Google Drive, Sheets, Hàng đợi & App...', 'info');
+          return MOD_03_STORAGE.callGas({ action: 'hardDeleteCard', cardUuid: targetId }, 45000).then(function (r) {
             if (r && r.ok && !silentToast) {
-              MOD_01_UTILS.toast('Đã xóa sạch 100% "' + String(card.Title || '').slice(0, 35) + '"' + (r.trashedDriveFiles ? (' (+ xóa ' + r.trashedDriveFiles + ' file Drive)') : '') + '!', 'ok');
+              var drvN = Number(r.trashedDriveFiles || 0);
+              MOD_01_UTILS.toast('✅ Đã xóa triệt để "' + String(card.Title || '').slice(0, 32) + '"' + (drvN ? (' (đã xóa ' + drvN + ' tệp trên Drive)') : '') + '!', 'ok');
             }
           }).catch(function () {});
-        }).then(function () { return reloadAll(); });
+        }).then(function () {
+          if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178();
+          return reloadAll();
+        });
       }
 
       /* ---------- TAB 4: CROSS-SOURCE SYNTHESIS & EXPORTS ---------- */
@@ -32446,7 +32489,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V19.1 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V19.2 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -46389,10 +46432,49 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         };
       }
 
+
+      function initV192SlimInputsAndTopicUx() {
+        var autoResizeSlim = function (ta) {
+          if (!ta) return;
+          ta.style.setProperty('height', '40px', 'important');
+          if (ta.value && ta.scrollHeight > 42) {
+            var nextH = Math.min(132, ta.scrollHeight + 2);
+            ta.style.setProperty('height', nextH + 'px', 'important');
+          }
+        };
+        var kwTa = document.getElementById('nlmKeywordInp');
+        var vidTa = document.getElementById('inpStream1Links');
+        if (kwTa && !kwTa._v192B) {
+          kwTa._v192B = true;
+          var syncTopicCnt = function () {
+            autoResizeSlim(kwTa);
+            var lines = String(kwTa.value || '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+            var bdg = document.getElementById('v192TopicLineCountBadge');
+            if (bdg) bdg.textContent = lines.length > 0 ? ('📋 ' + lines.length + ' chủ đề sẵn sàng xếp hàng') : '';
+            var bGo = document.getElementById('btnNlmStartPipeline');
+            if (bGo && !bGo.disabled && nlmSt.workMode === 'KEYWORD_CLOUD') {
+              bGo.textContent = lines.length > 1 ? ('🚀 Xếp hàng ' + lines.length + ' chủ đề (Chạy xuyên đêm 1→' + lines.length + ')') : '🚀 Thêm vào hàng đợi viết xuyên đêm';
+            }
+          };
+          kwTa.addEventListener('input', syncTopicCnt);
+          kwTa.addEventListener('paste', function () { setTimeout(syncTopicCnt, 20); });
+          var bGo0 = document.getElementById('btnNlmStartPipeline');
+          if (bGo0) bGo0.addEventListener('click', function () { setTimeout(syncTopicCnt, 350); });
+        }
+        if (vidTa && !vidTa._v192B) {
+          vidTa._v192B = true;
+          var syncVidH = function () { autoResizeSlim(vidTa); };
+          vidTa.addEventListener('input', syncVidH);
+          vidTa.addEventListener('paste', function () { setTimeout(syncVidH, 20); });
+          var bPaste = document.getElementById('btnV138PasteVideoLink');
+          if (bPaste) bPaste.addEventListener('click', function () { setTimeout(syncVidH, 80); });
+        }
+      }
+
       function initV174ProModules() {
         initUniversalVoiceDictationV174();
         try { renderV180LiveKeyStrip(st.pcWorker || {}); } catch (eKs0) {}
-        try { bindV191QuickLogButtons(); initV191AdminZipDeployer(); } catch (e191) {}
+        try { bindV191QuickLogButtons(); initV191AdminZipDeployer(); initV192SlimInputsAndTopicUx(); } catch (e191) {}
         initUniversalSlashSnippetsV174();
         renderUnifiedExtensionsHubV174('v174PcExtensionsHubHost');
         renderUnifiedExtensionsHubV174('v174MobExtensionsHubHost');

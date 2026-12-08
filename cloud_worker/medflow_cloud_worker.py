@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V19.1 PRO"
+WORKER_VERSION = "V19.2 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -1733,10 +1733,11 @@ def process_queue_task(task: Dict[str, Any]) -> bool:
     try:
         prev_raw_arr = json.loads(str(task.get("PlaylistItemsJson") or "[]"))
         is_poisoned_prev = any(isinstance(pi, dict) and "/playlist?" in str(pi.get("url") or "").lower() for pi in (prev_raw_arr if isinstance(prev_raw_arr, list) else []))
-        if isinstance(prev_raw_arr, list) and len(prev_raw_arr) >= 2 and not is_poisoned_prev:
+        if isinstance(prev_raw_arr, list) and len(prev_raw_arr) >= 10 and not is_poisoned_prev:
             has_done = any(isinstance(pi, dict) and pi.get("status") in ("DONE", "SKIPPED") for pi in prev_raw_arr)
             has_pend = any(isinstance(pi, dict) and pi.get("status") not in ("DONE", "SKIPPED") for pi in prev_raw_arr)
-            if has_done and has_pend:
+            has_ytdlp_mark = any(isinstance(pi, dict) and pi.get("probedByWorker") for pi in prev_raw_arr)
+            if has_done and has_pend and has_ytdlp_mark:
                 for pi in prev_raw_arr:
                     if not isinstance(pi, dict):
                         continue

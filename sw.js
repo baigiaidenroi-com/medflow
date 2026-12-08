@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v19-1-pro-all-fixes-autosave-1click-deploy';
+const CACHE_NAME = 'medflow-full-v19-2-pro-slim-inputs-full25-playlist-nuclear-delete';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
