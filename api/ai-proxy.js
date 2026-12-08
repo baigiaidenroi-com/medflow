@@ -16,6 +16,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt
 // In-memory warm cache across invocations (15m key pool, 10m auth tokens, per-key+model 429 cooldowns)
 const POOL_CACHE = {
   keys: [],
+  keyHub: [],
   visionOcrPrompt: '',
   groqApiKey: '',
   ghToken: '',
@@ -28,6 +29,207 @@ const AUTH_CACHE = new Map();
 const COOLDOWN_MAP = new Map();
 const DEAD_KEYS = new Set();
 const DEAD_MODELS = new Map();
+const KEY_USAGE_TODAY = new Map();
+const DISCOVERED_GEMINI = { loadedAt: 0, all: [], elite: [], lite: [], gemma: [], visionBonus: [] };
+
+const PROVIDER_META_V200 = {
+  gemini: { label: 'Gemini', color: '#2563eb', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', defaultModel: 'gemini-3.8-flash' },
+  groq: { label: 'Groq', color: '#ea580c', baseUrl: 'https://api.groq.com/openai/v1', defaultModel: 'llama-3.3-70b-versatile' },
+  openrouter: { label: 'OpenRouter', color: '#7c3aed', baseUrl: 'https://openrouter.ai/api/v1', defaultModel: 'google/gemma-4-31b-it:free' },
+  mistral: { label: 'Mistral', color: '#d97706', baseUrl: 'https://api.mistral.ai/v1', defaultModel: 'mistral-large-latest' },
+  nvidia: { label: 'NVIDIA NIM', color: '#16a34a', baseUrl: 'https://integrate.api.nvidia.com/v1', defaultModel: 'meta/llama-3.3-70b-instruct' },
+  sambanova: { label: 'SambaNova', color: '#0891b2', baseUrl: 'https://api.sambanova.ai/v1', defaultModel: 'Meta-Llama-3.3-70B-Instruct' },
+  other: { label: 'Khác', color: '#475569', baseUrl: '', defaultModel: '' }
+};
+
+function getGoogleResetDayKey() {
+  const d = new Date(Date.now() - 7 * 3600000);
+  return d.toISOString().slice(0, 10);
+}
+
+function recordKeyUsageV200(kIdx, modelNm, isRpdExhausted) {
+  const dk = getGoogleResetDayKey();
+  const mapKey = kIdx + '::' + modelNm;
+  const cur = KEY_USAGE_TODAY.get(mapKey);
+  if (!cur || cur.dayKey !== dk) {
+    KEY_USAGE_TODAY.set(mapKey, { dayKey: dk, count: isRpdExhausted ? 0 : 1, rpdExhausted: Boolean(isRpdExhausted) });
+  } else {
+    if (!isRpdExhausted) cur.count++;
+    if (isRpdExhausted) cur.rpdExhausted = true;
+  }
+}
+
+function isBlockedZeroQuotaGeminiModel(slug) {
+  const s = String(slug || '').toLowerCase();
+  if (!s) return true;
+  if (/tts|image|imagen|veo|lyria|genie|banana|embedding|aqa|bison|gecko|learnlm|computer-use|deep-research|-live|native-audio|transcribe|decision|omni/i.test(s)) return true;
+  if (/^gemini-1\.|^gemini-2\.0-|^gemini-2\.5-pro|^gemini-3\.1-pro|^gemini-4-(?:neon|carbon|argon)/i.test(s)) return true;
+  return false;
+}
+
+async function discoverLiveGeminiModels(force) {
+  const now = Date.now();
+  if (!force && DISCOVERED_GEMINI.all.length > 0 && (now - DISCOVERED_GEMINI.loadedAt < 21600000)) {
+    return DISCOVERED_GEMINI;
+  }
+  const probeKey = POOL_CACHE.keys.find((k) => k && !k.startsWith('AQ.')) || POOL_CACHE.keys[0] || '';
+  const found = [];
+  if (probeKey) {
+    const ctrl = new AbortController();
+    const tmr = setTimeout(() => ctrl.abort(), 9000);
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key=' + encodeURIComponent(probeKey), { signal: ctrl.signal });
+      clearTimeout(tmr);
+      if (r.ok) {
+        const d = await r.json();
+        const arr = Array.isArray(d.models) ? d.models : [];
+        arr.forEach((m) => {
+          const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+          if (methods.indexOf('generateContent') === -1) return;
+          const slug = String(m.name || '').replace(/^models\//i, '').trim();
+          if (!slug || isBlockedZeroQuotaGeminiModel(slug)) return;
+          if (found.indexOf(slug) === -1) found.push(slug);
+        });
+      }
+    } catch (eD) {
+      clearTimeout(tmr);
+    }
+  }
+
+  const pool = found.length ? found : [
+    'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash',
+    'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-robotics-er-2-preview',
+    'gemma-4-31b-it', 'gemma-4-26b-it', 'gemma-3-27b-it', 'gemma-3-12b-it'
+  ];
+
+  const rankElite = (s) => {
+    const l = s.toLowerCase();
+    if (/hydrogen/.test(l)) return 100;
+    if (/gemini-3\.8-flash(?!.*lite)/.test(l)) return 95;
+    if (/gemini-3\.6-flash(?!.*lite)/.test(l)) return 90;
+    if (/gemini-3(\.0)?-flash(?!.*lite)/.test(l)) return 85;
+    if (/gemini-2\.5-flash(?!.*lite)/.test(l)) return 80;
+    if (/gemini-4.*flash/.test(l)) return 98;
+    return 0;
+  };
+  const rankLite = (s) => {
+    const l = s.toLowerCase();
+    if (/gemini-3\.5-flash-lite/.test(l)) return 100;
+    if (/gemini-3\.1-flash-lite/.test(l)) return 95;
+    if (/gemini-3.*flash-lite/.test(l)) return 90;
+    if (/gemini-2\.5-flash-lite/.test(l)) return 80;
+    if (/flash-lite/.test(l)) return 75;
+    return 0;
+  };
+  const rankGemma = (s) => {
+    const l = s.toLowerCase();
+    if (/gemma-4-31b/.test(l)) return 100;
+    if (/gemma-4-26b/.test(l)) return 95;
+    if (/gemma-4/.test(l)) return 90;
+    if (/gemma-3-27b/.test(l)) return 80;
+    if (/gemma-3-12b/.test(l)) return 70;
+    if (/^gemma-/.test(l)) return 50;
+    return 0;
+  };
+
+  const elite = pool.filter((s) => rankElite(s) > 0).sort((a, b) => rankElite(b) - rankElite(a));
+  const lite = pool.filter((s) => rankLite(s) > 0).sort((a, b) => rankLite(b) - rankLite(a));
+  const gemma = pool.filter((s) => rankGemma(s) > 0).sort((a, b) => rankGemma(b) - rankGemma(a));
+  const visionBonus = pool.filter((s) => /robotics/i.test(s));
+
+  const accounted = new Set([].concat(elite, lite, gemma, visionBonus));
+  pool.forEach((s) => {
+    if (!accounted.has(s)) {
+      if (/lite/i.test(s)) lite.push(s);
+      else if (/gemma/i.test(s)) gemma.push(s);
+      else elite.push(s);
+    }
+  });
+
+  DISCOVERED_GEMINI.loadedAt = now;
+  DISCOVERED_GEMINI.all = pool;
+  DISCOVERED_GEMINI.elite = elite;
+  DISCOVERED_GEMINI.lite = lite;
+  DISCOVERED_GEMINI.gemma = gemma;
+  DISCOVERED_GEMINI.visionBonus = visionBonus;
+  return DISCOVERED_GEMINI;
+}
+
+function getSmartLadderForTaskV200(taskKind, jsonMode, preferredModel) {
+  const tk = String(taskKind || 'GENERAL').toUpperCase();
+  const E = DISCOVERED_GEMINI.elite.length ? DISCOVERED_GEMINI.elite : ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash'];
+  const L = DISCOVERED_GEMINI.lite.length ? DISCOVERED_GEMINI.lite : ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite'];
+  const G = DISCOVERED_GEMINI.gemma.length ? DISCOVERED_GEMINI.gemma : ['gemma-4-31b-it', 'gemma-4-26b-it', 'gemma-3-27b-it'];
+  const V = DISCOVERED_GEMINI.visionBonus || [];
+
+  let ladder = [];
+  if (tk === 'VISION_OCR') {
+    ladder = [].concat(L, V, E);
+  } else if (tk === 'DEEPEN_BLOCK' || tk === 'CARD_11K' || tk === 'TOPIC_11K') {
+    ladder = [].concat(E, L, G);
+  } else if (tk === 'FAST' || tk === 'FAST_UTILITY') {
+    ladder = [].concat(G, L, E);
+  } else {
+    ladder = [].concat(E, L, G);
+  }
+
+  const seen = new Set();
+  ladder = ladder.filter((m) => { if (!m || seen.has(m)) return false; seen.add(m); return true; });
+
+  if (preferredModel && typeof preferredModel === 'string' && preferredModel !== 'auto') {
+    const pm = preferredModel.trim().replace(/^models\//, '');
+    if (pm && !isBlockedZeroQuotaGeminiModel(pm)) {
+      ladder = [pm].concat(ladder.filter((m) => m !== pm));
+    }
+  }
+  if (jsonMode || tk === 'VISION_OCR') {
+    ladder = ladder.filter((m) => !m.startsWith('gemma-'));
+  }
+  return ladder;
+}
+
+function getLaneOrderedKeyIndicesV200(keysLen, taskKind, preferredIdx) {
+  const tk = String(taskKind || 'GENERAL').toUpperCase();
+  const hubGem = (POOL_CACHE.keyHub || []).filter((x) => x && x.provider === 'gemini' && x.enabled !== false);
+  const lane1 = [], lane2 = [], lane3 = [];
+
+  for (let i = 0; i < keysLen; i++) {
+    if (DEAD_KEYS.has(i)) continue;
+    const hLane = (hubGem[i] && hubGem[i].lane) ? String(hubGem[i].lane).toUpperCase() : '';
+    if (hLane === 'CHAT_DEEPEN') lane1.push(i);
+    else if (hLane === 'CONTENT_11K') lane2.push(i);
+    else if (hLane === 'HEAVY_OCR') lane3.push(i);
+    else if (keysLen >= 12) {
+      if (i < 3) lane1.push(i);
+      else if (i < 11) lane2.push(i);
+      else lane3.push(i);
+    } else {
+      lane2.push(i);
+    }
+  }
+
+  const rotateArr = (arr) => {
+    if (arr.length <= 1) return arr.slice();
+    const off = (RR_CURSOR++) % arr.length;
+    return arr.slice(off).concat(arr.slice(0, off));
+  };
+
+  let ordered = [];
+  if (tk === 'CHAT_RAG' || tk === 'DEEPEN_BLOCK' || tk === 'TOPIC_11K' || tk === 'FAST') {
+    ordered = rotateArr(lane1).concat(rotateArr(lane2), rotateArr(lane3));
+  } else if (tk === 'CARD_11K') {
+    ordered = rotateArr(lane2).concat(rotateArr(lane3), rotateArr(lane1));
+  } else if (tk === 'VISION_OCR') {
+    ordered = rotateArr(lane3).concat(rotateArr(lane2), rotateArr(lane1));
+  } else {
+    ordered = rotateArr(lane2).concat(rotateArr(lane1), rotateArr(lane3));
+  }
+
+  if (Number.isInteger(preferredIdx) && preferredIdx >= 0 && preferredIdx < keysLen && !DEAD_KEYS.has(preferredIdx)) {
+    ordered = [preferredIdx].concat(ordered.filter((x) => x !== preferredIdx));
+  }
+  return ordered;
+}
 const KEY_ENDPOINT_MAP = new Map();
 let RR_CURSOR = 0;
 
@@ -94,6 +296,7 @@ async function ensurePoolLoaded(gasUrl, force) {
   }, 20000);
   if (r && r.ok && Array.isArray(r.keys) && r.keys.length > 0) {
     POOL_CACHE.keys = r.keys.map((k) => String(k || '').trim()).filter(Boolean);
+    POOL_CACHE.keyHub = Array.isArray(r.keyHub) ? r.keyHub : [];
     POOL_CACHE.visionOcrPrompt = String(r.visionOcrPrompt || '');
     POOL_CACHE.groqApiKey = String(r.groqApiKey || process.env.GROQ_API_KEY || '').trim();
     POOL_CACHE.ghToken = String(r.ghToken || '');
@@ -145,27 +348,48 @@ function claimKeyIndex(keys, modelName, triedSet, preferredIdx) {
   return -1;
 }
 
-async function callGroqEmergencyFallback(opts) {
-  const gKey = String(POOL_CACHE.groqApiKey || process.env.GROQ_API_KEY || '').trim();
-  if (!gKey) return { ok: false, error: 'Chưa có GROQ_API_KEY dự phòng' };
+async function callOpenAiCompatProvider(providerName, opts) {
+  const pLow = String(providerName || 'groq').toLowerCase();
+  const meta = PROVIDER_META_V200[pLow] || PROVIDER_META_V200.other;
+  const hubMatches = (POOL_CACHE.keyHub || []).filter((x) => x && x.enabled !== false && String(x.provider || '').toLowerCase() === pLow && x.apiKey);
+  const keyItems = hubMatches.length
+    ? hubMatches
+    : (pLow === 'groq' && POOL_CACHE.groqApiKey ? [{ apiKey: POOL_CACHE.groqApiKey, baseUrl: meta.baseUrl, defaultModel: meta.defaultModel, accountLabel: 'Groq Server' }] : []);
+
+  if (!keyItems.length) return { ok: false, error: 'Chưa có API Key cho hãng ' + meta.label };
   const textPrompt = (opts.parts || []).filter((p) => p && p.text).map((p) => String(p.text)).join('\n\n').trim();
   if (!textPrompt) return { ok: false, error: 'Prompt rỗng' };
 
-  const groqModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
-  let lastG = 'Groq tạm bận';
-  for (const gm of groqModels) {
+  const startOff = (RR_CURSOR++) % keyItems.length;
+  let lastErr = meta.label + ' tạm bận';
+
+  for (let i = 0; i < keyItems.length; i++) {
+    const item = keyItems[(startOff + i) % keyItems.length];
+    let bUrl = String(item.baseUrl || meta.baseUrl || '').replace(/\/+$/, '');
+    let apiKey = String(item.apiKey || '').trim();
+    if (pLow === 'cloudflare' && apiKey.includes('::')) {
+      const sp = apiKey.split('::');
+      bUrl = 'https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(sp[0].trim()) + '/ai/v1';
+      apiKey = sp[1].trim();
+    }
+    if (!bUrl) continue;
+    const modelId = String(opts.exactModel || item.defaultModel || meta.defaultModel || '').trim();
+    if (!modelId) continue;
+
     const ctrl = new AbortController();
-    const tmr = setTimeout(() => ctrl.abort(), 24000);
+    const tmr = setTimeout(() => ctrl.abort(), Number(opts.perCallTimeoutMs || 26000));
     try {
-      const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      const hdrs = { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' };
+      if (pLow === 'openrouter') {
+        hdrs['HTTP-Referer'] = 'https://medflow-studio.vercel.app';
+        hdrs['X-Title'] = 'MedFlow Studio V20.0 PRO';
+      }
+      const resp = await fetch(bUrl + '/chat/completions', {
         method: 'POST',
-        headers: {
-          'Authorization': 'Bearer ' + gKey,
-          'Content-Type': 'application/json'
-        },
+        headers: hdrs,
         body: JSON.stringify({
-          model: gm,
-          messages: [{ role: 'user', content: textPrompt.slice(0, 26000) }],
+          model: modelId,
+          messages: [{ role: 'user', content: textPrompt.slice(0, 24000) }],
           temperature: opts.temperature !== undefined ? Number(opts.temperature) : 0.25,
           max_tokens: Math.min(8192, Number(opts.maxTokens || 4096))
         }),
@@ -173,18 +397,25 @@ async function callGroqEmergencyFallback(opts) {
       });
       clearTimeout(tmr);
       const raw = await resp.text();
+      const remReq = resp.headers.get('x-ratelimit-remaining-requests') || '';
       if (resp.status === 200) {
         const d = JSON.parse(raw);
         const txt = String((((d.choices || [])[0] || {}).message || {}).content || '').trim();
-        if (txt) return { ok: true, text: txt, model: 'groq/' + gm, keyIndex: 0, finishReason: 'STOP', groundingLinks: [], triedTotal: 1 };
+        if (txt) {
+          return {
+            ok: true, text: txt, model: pLow + '/' + modelId, provider: meta.label,
+            accountLabel: item.accountLabel || meta.label, keyIndex: (startOff + i) % keyItems.length + 1,
+            remainingHeader: remReq, finishReason: 'STOP', groundingLinks: [], triedTotal: i + 1
+          };
+        }
       }
-      lastG = 'Groq HTTP ' + resp.status + ' (' + gm + ')';
+      lastErr = meta.label + ' HTTP ' + resp.status + ' (' + modelId + ')';
     } catch (e) {
       clearTimeout(tmr);
-      lastG = 'Groq: ' + String(e && e.message || e).slice(0, 60);
+      lastErr = meta.label + ': ' + String(e && e.message || e).slice(0, 60);
     }
   }
-  return { ok: false, error: lastG };
+  return { ok: false, error: lastErr };
 }
 
 async function generateGeminiSmart(opts) {
@@ -193,6 +424,8 @@ async function generateGeminiSmart(opts) {
     : POOL_CACHE.keys;
   if (!keys.length) return { ok: false, error: 'Chưa nạp Gemini API Key trên Server.' };
 
+  await discoverLiveGeminiModels(false);
+
   const taskKind = String(opts.taskKind || 'GENERAL').toUpperCase();
   const maxTokens = Number(opts.maxTokens || 8192);
   const temperature = (opts.temperature !== undefined) ? Number(opts.temperature) : 0.22;
@@ -200,23 +433,13 @@ async function generateGeminiSmart(opts) {
   const useGrounding = Boolean(opts.useGrounding);
   const deadlineMs = Date.now() + Number(opts.budgetMs || 48000);
 
-  // V19.9 UNBREAKABLE FREE LADDER: Bo model 404 (gemini-2.5-pro), bo sung gemma-3-12b-it (14.400 RPD!) & gemini-2.0-flash!
-  let ladder = (taskKind === 'VISION_OCR')
-    ? ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview', 'gemini-2.0-flash']
-    : ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemma-3-12b-it', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
-
-  if (opts.preferredModel && typeof opts.preferredModel === 'string' && opts.preferredModel !== 'auto') {
-    const pm = opts.preferredModel.trim().replace(/^models\//, '');
-    if (pm && pm !== 'gemini-2.5-pro') ladder = [pm].concat(ladder.filter((m) => m !== pm));
-  }
-  if (jsonMode || taskKind === 'VISION_OCR') {
-    ladder = ladder.filter((m) => !m.startsWith('gemma-'));
-  }
+  const ladder = opts.strictSingleModel
+    ? [String(opts.strictSingleModel).trim().replace(/^models\//, '')]
+    : getSmartLadderForTaskV200(taskKind, jsonMode, opts.preferredModel);
 
   let triedTotal = 0;
   const modelDiagnostics = [];
 
-  // Helper: goi 1 cap (keyIdx, modelNm) an toan
   const trySingleKeyOnModel = async (kIdx, modelNm, isGemma) => {
     const apiKey = keys[kIdx];
     const isAq = apiKey.startsWith('AQ.');
@@ -225,18 +448,28 @@ async function generateGeminiSmart(opts) {
       ? [savedEp, savedEp === 'vertex' ? 'aistudio' : 'vertex']
       : (isAq ? ['aistudio', 'vertex'] : ['aistudio']);
 
-    const genCfg = {
-      temperature: temperature,
-      maxOutputTokens: isGemma ? Math.min(8192, maxTokens) : maxTokens
-    };
-    if (jsonMode && !isGemma) genCfg.responseMimeType = 'application/json';
-    if (modelNm === 'gemini-2.5-flash') {
-      if (taskKind === 'VISION_OCR' || taskKind === 'FAST') genCfg.thinkingConfig = { thinkingBudget: 0 };
-      else if (taskKind === 'CARD_11K') genCfg.thinkingConfig = { thinkingBudget: 1024 };
+    let sendParts = opts.parts;
+    if (isGemma && Array.isArray(opts.parts)) {
+      sendParts = opts.parts.map((p) => {
+        if (p && p.text && String(p.text).length > 17500) {
+          return { text: String(p.text).slice(0, 17500) + '\n[...đã rút gọn cho vừa 16K TPM của Gemma]' };
+        }
+        return p;
+      });
     }
 
-    const bodyObj = { contents: [{ role: 'user', parts: opts.parts }], generationConfig: genCfg };
-    if (useGrounding && !isGemma && taskKind !== 'VISION_OCR') {
+    const genCfg = {
+      temperature: temperature,
+      maxOutputTokens: isGemma ? Math.min(4096, maxTokens) : maxTokens
+    };
+    if (jsonMode && !isGemma) genCfg.responseMimeType = 'application/json';
+    if (/^gemini-(?:2\.5|3|4)/i.test(modelNm) && !/lite/i.test(modelNm)) {
+      if (taskKind === 'VISION_OCR' || taskKind === 'FAST') genCfg.thinkingConfig = { thinkingBudget: 0 };
+      else if (taskKind === 'CARD_11K' || taskKind === 'DEEPEN_BLOCK') genCfg.thinkingConfig = { thinkingBudget: 1536 };
+    }
+
+    const bodyObj = { contents: [{ role: 'user', parts: sendParts }], generationConfig: genCfg };
+    if (useGrounding && !isGemma && taskKind !== 'VISION_OCR' && /^gemini-2\.5-/i.test(modelNm)) {
       bodyObj.tools = [{ google_search: {} }];
     }
 
@@ -244,7 +477,7 @@ async function generateGeminiSmart(opts) {
     let lastMsg = '';
     for (const epM of epModes) {
       if (epM === 'vertex' && isGemma) continue;
-      const remMs = Math.max(5000, Math.min(Number(opts.perCallTimeoutMs || 26000), deadlineMs - Date.now()));
+      const remMs = Math.max(5000, Math.min(Number(opts.perCallTimeoutMs || 28000), deadlineMs - Date.now()));
       const ctrl = new AbortController();
       const tmr = setTimeout(() => ctrl.abort(), remMs);
       try {
@@ -277,6 +510,7 @@ async function generateGeminiSmart(opts) {
           } catch (eG) {}
           if (txt) {
             KEY_ENDPOINT_MAP.set(kIdx, epM);
+            recordKeyUsageV200(kIdx, modelNm, false);
             return { ok: true, text: txt, model: modelNm, keyIndex: kIdx + 1, finishReason: finishReason, groundingLinks: gLinks };
           }
           return { ok: false, code: 204, msg: 'rỗng' };
@@ -286,9 +520,10 @@ async function generateGeminiSmart(opts) {
         if (code === 429) {
           const isDaily = /per[_\s-]?day|daily|limit:\s*0|RequestsPerDay/i.test(rawTxt);
           COOLDOWN_MAP.set(kIdx + '::' + modelNm, Date.now() + (isDaily ? 3600000 : 65000));
-          return { ok: false, code: 429, msg: isDaily ? '429-ngày' : '429-phút' };
+          if (isDaily) recordKeyUsageV200(kIdx, modelNm, true);
+          return { ok: false, code: 429, msg: isDaily ? '429-RPD' : '429-RPM' };
         }
-        if (code === 400 && /thinking|google_search|tool|responseMimeType/i.test(rawTxt)) {
+        if (code === 400 && /thinking|google_search|tool|responseMimeType|unsupported/i.test(rawTxt)) {
           if (bodyObj.tools) { delete bodyObj.tools; continue; }
           if (bodyObj.generationConfig && bodyObj.generationConfig.thinkingConfig) { delete bodyObj.generationConfig.thinkingConfig; continue; }
           if (bodyObj.generationConfig && bodyObj.generationConfig.responseMimeType) { delete bodyObj.generationConfig.responseMimeType; continue; }
@@ -309,29 +544,22 @@ async function generateGeminiSmart(opts) {
   };
 
   const now0 = Date.now();
+  const orderedKeys = getLaneOrderedKeyIndicesV200(keys.length, taskKind, opts.preferredKeyIdx);
+
   for (const modelNm of ladder) {
     if (Date.now() > deadlineMs) break;
     const deadUntil = DEAD_MODELS.get(modelNm) || 0;
     if (deadUntil > now0) continue;
 
     const isGemma = modelNm.startsWith('gemma-');
-    const nKeys = keys.length;
-    const startOff = (Number.isInteger(opts.preferredKeyIdx) && opts.preferredKeyIdx >= 0)
-      ? (opts.preferredKeyIdx % nKeys)
-      : (RR_CURSOR++ % nKeys);
-
-    // Uu tien toan bo Key KHONG nam trong cooldown truoc (quet DU 18/18 Key!)
     const freshKeys = [];
     const coolingKeys = [];
-    for (let off = 0; off < nKeys; off++) {
-      const idx = (startOff + off) % nKeys;
-      if (DEAD_KEYS.has(idx)) continue;
+    for (const idx of orderedKeys) {
       const cd = COOLDOWN_MAP.get(idx + '::' + modelNm) || 0;
       if (cd <= Date.now()) freshKeys.push(idx);
       else coolingKeys.push(idx);
     }
-    // Chi thu toi da 3 key dang cooldown neu toan bo 18 key deu dang cooldown (tranh spam vo ich!)
-    const candidateKeys = freshKeys.length ? freshKeys : coolingKeys.slice(0, 3);
+    const candidateKeys = freshKeys.length ? freshKeys : coolingKeys.slice(0, 2);
     const waveSize = (taskKind === 'VISION_OCR') ? 3 : 4;
     let cnt404 = 0, cnt429 = 0, cntOther = 0, lastCodeM = 0;
 
@@ -352,7 +580,6 @@ async function generateGeminiSmart(opts) {
         else if (r.code === 429) cnt429++;
         else cntOther++;
       });
-      // Phat hien model bi 404 (2+ key bao 404) -> bo qua ngay lap tuc (0 lang phi 12 luot!)
       if (cnt404 >= 2) {
         DEAD_MODELS.set(modelNm, Date.now() + 1800000);
         break;
@@ -364,19 +591,20 @@ async function generateGeminiSmart(opts) {
     else if (cntOther) modelDiagnostics.push(shortM + ':HTTP' + lastCodeM);
   }
 
-  // TANG DU PHONG CUOI CUNG (V19.9): Neu toan bo 18 Key Gemini cham tran ngay 429 -> chuyen tu dong sang Groq Llama 3.3 70B (0d, 0 ton Gemini)!
-  if (taskKind !== 'VISION_OCR' && !jsonMode && Date.now() < deadlineMs + 4000) {
-    const grq = await callGroqEmergencyFallback(opts);
-    if (grq.ok) {
-      grq.triedTotal = triedTotal + 1;
-      return grq;
+  if (!opts.strictSingleModel && taskKind !== 'VISION_OCR' && !jsonMode && Date.now() < deadlineMs + 4000) {
+    const extProvs = ['groq', 'openrouter', 'mistral', 'nvidia', 'sambanova', 'other'];
+    for (const ep of extProvs) {
+      const exRes = await callOpenAiCompatProvider(ep, opts);
+      if (exRes.ok) {
+        exRes.triedTotal = triedTotal + 1;
+        return exRes;
+      }
     }
-    if (POOL_CACHE.groqApiKey) modelDiagnostics.push('groq:' + grq.error);
   }
 
   return {
     ok: false,
-    error: 'Đã quét đủ ' + keys.length + ' Key (' + triedTotal + ' lượt) [' + (modelDiagnostics.slice(0, 5).join(' | ') || 'hết hạn mức tạm thời') + '] — nếu toàn bộ báo 429 là hết hạn mức ngày miễn phí (reset lúc 14:00–15:00 VN).'
+    error: 'Đã quét ' + keys.length + ' Key (' + triedTotal + ' lượt) [' + (modelDiagnostics.slice(0, 6).join(' | ') || 'hết hạn mức tạm thời') + '].'
   };
 }
 
@@ -884,6 +1112,291 @@ async function handleWorkerRunsStatusMode(body) {
   return { ok: true, repo: repo, videoRun: videoRun, docRun: docRun, checkedAt: new Date().toISOString() };
 }
 
+
+async function handleDiscoverModelsMode(body) {
+  const disc = await discoverLiveGeminiModels(Boolean(body.force));
+  const chatOptions = [];
+
+  const pickList = [];
+  if (disc.elite[0]) pickList.push({ id: 'gemini::' + disc.elite[0], provider: 'gemini', model: disc.elite[0], label: disc.elite[0].replace(/^gemini-/, 'Gemini ').replace(/-preview$/, ''), tier: 'ELITE', color: '#2563eb' });
+  if (disc.elite[1]) pickList.push({ id: 'gemini::' + disc.elite[1], provider: 'gemini', model: disc.elite[1], label: disc.elite[1].replace(/^gemini-/, 'Gemini ').replace(/-preview$/, ''), tier: 'ELITE', color: '#4f46e5' });
+  if (disc.lite[0]) pickList.push({ id: 'gemini::' + disc.lite[0], provider: 'gemini', model: disc.lite[0], label: disc.lite[0].replace(/^gemini-/, 'Gemini ').replace(/-preview$/, ''), tier: '500', color: '#0d9488' });
+  if (disc.gemma[0]) pickList.push({ id: 'gemini::' + disc.gemma[0], provider: 'gemini', model: disc.gemma[0], label: disc.gemma[0].replace(/^gemma-/, 'Gemma ').replace(/-it$/, ''), tier: '14K', color: '#0891b2' });
+
+  pickList.forEach((o) => chatOptions.push(o));
+
+  const seenExt = new Set();
+  (POOL_CACHE.keyHub || []).forEach((it) => {
+    if (!it || it.enabled === false || !it.apiKey) return;
+    const p = String(it.provider || '').toLowerCase();
+    if (p === 'gemini' || seenExt.has(p)) return;
+    seenExt.add(p);
+    const meta = PROVIDER_META_V200[p] || PROVIDER_META_V200.other;
+    const mName = String(it.defaultModel || meta.defaultModel || 'default');
+    chatOptions.push({
+      id: p + '::' + mName,
+      provider: p,
+      model: mName,
+      label: meta.label + ' (' + mName.split('/').pop().slice(0, 18) + ')',
+      tier: 'EXT',
+      color: meta.color
+    });
+  });
+
+  if (POOL_CACHE.groqApiKey && !seenExt.has('groq')) {
+    chatOptions.push({
+      id: 'groq::llama-3.3-70b-versatile',
+      provider: 'groq',
+      model: 'llama-3.3-70b-versatile',
+      label: 'Groq (Llama 3.3 70B)',
+      tier: 'EXT',
+      color: '#ea580c'
+    });
+  }
+
+  return {
+    ok: true,
+    discovered: disc,
+    chatOptions: chatOptions,
+    geminiKeyCount: POOL_CACHE.keys.length,
+    hubCount: (POOL_CACHE.keyHub || []).length
+  };
+}
+
+async function handleAuditKeysMode(body) {
+  const disc = await discoverLiveGeminiModels(Boolean(body.forceDiscover));
+  const testElite = disc.elite[0] || 'gemini-3-flash-preview';
+  const testLite = disc.lite[0] || 'gemini-3.5-flash-lite';
+  const testGemma = disc.gemma[0] || 'gemma-4-31b-it';
+  const testModels = [testElite, testLite, testGemma].filter((v, i, a) => v && a.indexOf(v) === i);
+
+  const hubGem = (POOL_CACHE.keyHub || []).filter((x) => x && x.provider === 'gemini');
+  const keys = POOL_CACHE.keys || [];
+  const results = [];
+
+  const probeOneGemini = async (kIdx, modelNm) => {
+    const apiKey = keys[kIdx];
+    const ctrl = new AbortController();
+    const tmr = setTimeout(() => ctrl.abort(), 9000);
+    try {
+      const r = await fetch(buildGeminiUrl(modelNm, apiKey, 'aistudio'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: '1' }] }], generationConfig: { maxOutputTokens: 2, temperature: 0 } }),
+        signal: ctrl.signal
+      });
+      clearTimeout(tmr);
+      const txt = await r.text();
+      if (r.status === 200) return { model: modelNm, code: 200, state: 'OK', msg: '200 OK' };
+      if (r.status === 429) {
+        const isD = /per[_\s-]?day|daily|limit:\s*0|RequestsPerDay/i.test(txt);
+        return { model: modelNm, code: 429, state: isD ? 'RPD_0' : 'RPM_WAIT', msg: isD ? '429 RPD (hết lượt ngày)' : '429 RPM (đụng trần phút)' };
+      }
+      return { model: modelNm, code: r.status, state: 'ERR', msg: 'HTTP ' + r.status + ': ' + txt.slice(0, 75) };
+    } catch (e) {
+      clearTimeout(tmr);
+      return { model: modelNm, code: 0, state: 'ERR', msg: 'Timeout/Net' };
+    }
+  };
+
+  for (let i = 0; i < keys.length; i += 6) {
+    const idxs = [];
+    for (let j = i; j < Math.min(keys.length, i + 6); j++) idxs.push(j);
+    const batchOut = await Promise.all(idxs.map(async (ki) => {
+      const checks = await Promise.all(testModels.map((m) => probeOneGemini(ki, m)));
+      const okCnt = checks.filter((c) => c.state === 'OK').length;
+      const rpdCnt = checks.filter((c) => c.state === 'RPD_0').length;
+      const rpmCnt = checks.filter((c) => c.state === 'RPM_WAIT').length;
+      const pct = Math.round((okCnt / Math.max(1, checks.length)) * 100);
+      const overall = (okCnt === checks.length) ? 'OK' : (okCnt > 0 ? 'PARTIAL' : (rpmCnt > 0 ? 'RPM' : (rpdCnt > 0 ? 'RPD' : 'ERR')));
+      const meta = hubGem[ki] || {};
+      return {
+        index: ki + 1,
+        provider: 'gemini',
+        accountLabel: meta.accountLabel || ('Gmail #' + (ki + 1)),
+        lane: meta.lane || (ki < 3 ? 'CHAT_DEEPEN' : (ki < 11 ? 'CONTENT_11K' : 'HEAVY_OCR')),
+        pct: pct,
+        overall: overall,
+        checks: checks
+      };
+    }));
+    batchOut.forEach((x) => results.push(x));
+  }
+
+  return {
+    ok: true,
+    auditedAt: new Date().toISOString(),
+    testedModels: testModels,
+    discovered: disc,
+    results: results
+  };
+}
+
+async function handleDeepenBlockMode(body) {
+  const title = String(body.title || 'Phác đồ Y khoa').trim();
+  const blkLabel = String(body.blockLabel || body.blockKey || 'Khối lâm sàng').trim();
+  const blkGuide = String(body.blockGuide || '').trim();
+  const customReq = String(body.customInstruction || '').trim();
+  const curContent = String(body.currentContent || '').slice(0, 7000);
+  const rawSource = String(body.rawSource || '').slice(0, 28000);
+
+  const prompt = [
+    'Bạn là Giáo sư Bác sĩ Lâm sàng Cấp cao. Hãy VIẾT LẠI SIÊU CHI TIẾT, ĐẦY ĐỦ, ĐỊNH LƯỢNG SÂU HƠN HẲN riêng mục sau của bài: "' + title + '".',
+    'MỤC CẦN LÀM SÂU: ' + blkLabel,
+    blkGuide ? ('YÊU CẦU CHUYÊN MÔN: ' + blkGuide) : '',
+    customReq ? ('YÊU CẦU BỔ SUNG CỦA BÁC SĨ: ' + customReq) : '',
+    'LUẬT BẮT BUỘC: 100% tiếng Việt có dấu chuẩn y khoa; bảng Markdown rõ ràng khi liệt kê liều/phân độ; KHÔNG dùng LaTeX $ (dùng ≥, ≤, →, ±); KHÔNG lời chào — xuất thẳng nội dung siêu sâu.',
+    curContent ? ('\n=== NỘI DUNG HIỆN TẠI (CẦN NÂNG CẤP SÂU HƠN GẤP 2–3 LẦN) ===\n' + curContent) : '',
+    rawSource ? ('\n=== NGUỒN TÀI LIỆU GỐC ===\n' + rawSource) : ''
+  ].join('\n');
+
+  const r = await generateGeminiSmart({
+    parts: [{ text: prompt }],
+    taskKind: 'DEEPEN_BLOCK',
+    maxTokens: 12288,
+    temperature: 0.2,
+    preferredModel: body.model,
+    budgetMs: 50000,
+    perCallTimeoutMs: 44000
+  });
+  if (!r.ok) return { ok: false, error: r.error };
+  return {
+    ok: true,
+    text: cleanLatexText(r.text),
+    modelUsed: r.model + ' • Key #' + r.keyIndex + ' (Vercel Elite 0-urlfetch)',
+    keyIndex: r.keyIndex
+  };
+}
+
+async function handleChatMultiCompareMode(body) {
+  const userMsg = String(body.message || '').trim();
+  if (!userMsg) return { ok: false, error: 'Câu hỏi trống.' };
+  const targets = Array.isArray(body.targets) ? body.targets.slice(0, 3) : [];
+  if (!targets.length) return handleChatRagMode(body);
+
+  const ragChunks = Array.isArray(body.ragChunks) ? body.ragChunks : [];
+  const sbCoverage = String(body.superBrainCoverage || (ragChunks.length ? 'FOUND' : 'NOT_FOUND'));
+  const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
+
+  const ragContext = ragChunks.length
+    ? ragChunks.map((ch, idx) => '[SB-' + (idx + 1) + '] (' + (ch.title || '') + '): ' + String(ch.text || '').slice(0, 1400)).join('\n\n')
+    : '(KHÔNG TÌM THẤY TRONG SUPER BRAIN)';
+  const histStr = history.map((h) => (h.role === 'user' ? 'Bác sĩ: ' : 'AI: ') + String(h.content || '').slice(0, 350)).join('\n');
+
+  const fullPrompt = [
+    'Bạn là Bác sĩ Lâm sàng Cấp cao. Trả lời chính xác, thực chiến, định lượng liều thuốc mg/kg, chống chỉ định và cờ đỏ (100% tiếng Việt có dấu, KHÔNG dùng LaTeX $).',
+    'CHIA RÕ 2 THẺ: [[SUPER_BRAIN_SECTION]] (chỉ từ kho bên dưới, gắn [SB-n]) và [[EXTERNAL_SECTION]] (bổ sung y văn chuẩn BYT/WHO/UpToDate nếu cần).',
+    '=== KHO SUPER BRAIN (' + ragChunks.length + ' đoạn) ===\n' + ragContext,
+    histStr ? ('\n=== LỊCH SỬ GẦN ĐÂY ===\n' + histStr) : '',
+    '\nCÂU HỎI: ' + userMsg
+  ].join('\n');
+
+  const runOneTarget = async (tgt) => {
+    const t0 = Date.now();
+    const prov = String(tgt.provider || 'gemini').toLowerCase();
+    const mod = String(tgt.model || '').trim();
+    const lbl = String(tgt.label || mod || prov);
+    let r;
+    if (prov === 'gemini') {
+      r = await generateGeminiSmart({
+        parts: [{ text: fullPrompt }],
+        taskKind: 'CHAT_RAG',
+        strictSingleModel: mod || undefined,
+        maxTokens: 3584,
+        temperature: 0.22,
+        budgetMs: 42000,
+        perCallTimeoutMs: 36000
+      });
+    } else {
+      r = await callOpenAiCompatProvider(prov, {
+        parts: [{ text: fullPrompt }],
+        exactModel: mod,
+        maxTokens: 3584,
+        temperature: 0.22,
+        perCallTimeoutMs: 36000
+      });
+    }
+    const ms = Date.now() - t0;
+    if (!r || !r.ok) {
+      return { ok: false, id: tgt.id || (prov + '::' + mod), provider: prov, label: lbl, modelVersion: mod, ms: ms, error: (r && r.error) || 'Lỗi gọi model' };
+    }
+    const clean = cleanLatexText(r.text);
+    let sbText = clean, extText = '';
+    const mSb = clean.match(/\[\[SUPER_BRAIN_SECTION\]\]([\s\S]*?)(?=\[\[EXTERNAL_SECTION\]\]|$)/i);
+    const mExt = clean.match(/\[\[EXTERNAL_SECTION\]\]([\s\S]*)$/i);
+    if (mSb || mExt) {
+      sbText = mSb ? mSb[1].trim() : '';
+      extText = mExt ? mExt[1].trim() : '';
+    }
+    return {
+      ok: true,
+      id: tgt.id || (prov + '::' + mod),
+      provider: prov,
+      label: lbl,
+      color: tgt.color || (PROVIDER_META_V200[prov] ? PROVIDER_META_V200[prov].color : '#2563eb'),
+      modelVersion: r.model || mod,
+      keyIndex: r.keyIndex || 0,
+      ms: ms,
+      sbText: sbText,
+      extText: extText,
+      text: clean
+    };
+  };
+
+  const [settled, pmLinks] = await Promise.all([
+    Promise.all(targets.map(runOneTarget)),
+    sbCoverage === 'NOT_FOUND' ? fetchQuickPubMedLinks(userMsg) : Promise.resolve([])
+  ]);
+
+  const firstOk = settled.find((x) => x && x.ok) || settled[0];
+  return {
+    ok: settled.some((x) => x && x.ok),
+    multiCompare: true,
+    answers: settled,
+    primary: firstOk && firstOk.ok ? {
+      provider: firstOk.label,
+      modelVersion: firstOk.modelVersion,
+      keyIndex: firstOk.keyIndex,
+      status: ragChunks.length ? 'PARTIAL_SUPER_BRAIN' : 'NOT_IN_SUPER_BRAIN',
+      sbText: firstOk.sbText,
+      extText: firstOk.extText,
+      text: firstOk.text,
+      externalLinks: pmLinks
+    } : null,
+    error: settled.every((x) => !x.ok) ? settled.map((x) => x.label + ': ' + x.error).join(' | ') : '',
+    sbChunks: ragChunks.map((c, i) => ({
+      sbTag: '[SB-' + (i + 1) + ']', cardUuid: c.cardUuid || '', title: c.title || '',
+      channelName: c.channelName || '', sourceUrl: c.sourceUrl || '', driveUrl: c.driveUrl || '',
+      timestampSec: c.timestampSec || 0, timestampLabel: c.timestampLabel || '', quoteSnippet: String(c.text || '').slice(0, 180)
+    })),
+    answeredAt: new Date().toISOString()
+  };
+}
+
+async function handleCompareDiffAuditMode(body) {
+  const q = String(body.question || '').trim();
+  const answers = Array.isArray(body.answers) ? body.answers : [];
+  if (answers.length < 2) return { ok: false, error: 'Cần ít nhất 2 câu trả lời để đối chiếu.' };
+  const prompt = [
+    'Bạn là Chủ tịch Hội đồng Hội chẩn Lâm sàng. Hãy đối chiếu các câu trả lời của các model AI dưới đây cho câu hỏi: "' + q + '".',
+    'Trình bày siêu gọn trong 3 mục (100% tiếng Việt có dấu, KHÔNG LaTeX $):',
+    '1) ✅ ĐIỂM ĐỒNG THUẬN CỐT LÕI',
+    '2) ⚠️ ĐIỂM KHÁC BIỆT / LỆCH LIỀU — CHỐNG CHỈ ĐỊNH — CỜ ĐỎ (nêu rõ model nào nói gì và phương án nào chuẩn hơn theo Y học chứng cứ)',
+    '3) 🎯 KẾT LUẬN CHỐT THỰC HÀNH LÂM SÀNG (3 dòng ngắn gọn nhất)',
+    answers.map((a, i) => '\n=== MODEL ' + (i + 1) + ': ' + String(a.label || a.modelVersion || '') + ' ===\n' + String(a.text || '').slice(0, 2800)).join('\n')
+  ].join('\n');
+
+  const r = await generateGeminiSmart({
+    parts: [{ text: prompt }],
+    taskKind: 'DEEPEN_BLOCK',
+    maxTokens: 2560,
+    temperature: 0.15,
+    budgetMs: 36000
+  });
+  if (!r.ok) return { ok: false, error: r.error };
+  return { ok: true, diffMarkdown: cleanLatexText(r.text), modelUsed: r.model + ' • Key #' + r.keyIndex };
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
@@ -934,6 +1447,21 @@ module.exports = async (req, res) => {
     }
     if (mode === 'worker_runs_status') {
       return res.status(200).json(await handleWorkerRunsStatusMode(body));
+    }
+    if (mode === 'discover_models') {
+      return res.status(200).json(await handleDiscoverModelsMode(body));
+    }
+    if (mode === 'audit_keys') {
+      return res.status(200).json(await handleAuditKeysMode(body));
+    }
+    if (mode === 'deepen_block') {
+      return res.status(200).json(await handleDeepenBlockMode(body));
+    }
+    if (mode === 'chat_multi_compare') {
+      return res.status(200).json(await handleChatMultiCompareMode(body));
+    }
+    if (mode === 'compare_diff_audit') {
+      return res.status(200).json(await handleCompareDiffAuditMode(body));
     }
     if (mode === 'github_atomic_deploy') {
       if (authInfo.role !== 'ADMIN' && !body.ghToken) {

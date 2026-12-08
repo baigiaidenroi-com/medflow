@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V19.9 PRO"
+WORKER_VERSION = "V20.0 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -2178,6 +2178,11 @@ class Smart20KeyPool:
         self.key_endpoint: Dict[int, str] = {}
         self.rr_cursor: int = 0
         self.loaded_at: float = 0.0
+        self.disc_loaded_at: float = 0.0
+        self.disc_elite: List[str] = []
+        self.disc_lite: List[str] = []
+        self.disc_gemma: List[str] = []
+        self.disc_vision_bonus: List[str] = []
         self.active_tasks: Dict[int, Dict[str, Any]] = {}
         self.usage_cnt: Dict[int, int] = {}
 
@@ -2226,22 +2231,118 @@ class Smart20KeyPool:
         with self.lock:
             return sorted(base_models, key=lambda m: (1 if self.model_429_cnt.get(m, 0) >= 3 else 0, self.model_429_cnt.get(m, 0)))
 
-    def _claim_key_index(self, model_name: str, tried: set) -> int:
+    def discover_live_models(self) -> None:
+        if self.disc_elite and (time.time() - self.disc_loaded_at < 21600):
+            return
+        if not self.keys:
+            return
+        probe_k = next((k for k in self.keys if k and not k.startswith("AQ.")), self.keys[0])
+        found: List[str] = []
+        try:
+            r = requests.get(
+                f"https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key={probe_k}",
+                timeout=12,
+            )
+            if r.status_code == 200:
+                for m in (r.json().get("models") or []):
+                    meths = m.get("supportedGenerationMethods") or []
+                    if "generateContent" not in meths:
+                        continue
+                    slug = str(m.get("name") or "").replace("models/", "").strip()
+                    if not slug:
+                        continue
+                    if re.search(r"tts|image|imagen|veo|lyria|genie|banana|embedding|aqa|bison|gecko|learnlm|computer-use|deep-research|-live|native-audio|decision|omni", slug, re.I):
+                        continue
+                    if re.match(r"^(?:gemini-1\.|gemini-2\.0-|gemini-2\.5-pro|gemini-3\.1-pro|gemini-4-(?:neon|carbon|argon))", slug, re.I):
+                        continue
+                    if slug not in found:
+                        found.append(slug)
+        except Exception:
+            pass
+
+        pool = found if found else [
+            "gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3-flash-preview", "gemini-2.5-flash",
+            "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-robotics-er-2-preview",
+            "gemma-4-31b-it", "gemma-4-26b-it", "gemma-3-27b-it",
+        ]
+
+        def _r_elite(s: str) -> int:
+            l = s.lower()
+            if "hydrogen" in l: return 100
+            if re.search(r"gemini-3\.8-flash(?!.*lite)", l): return 95
+            if re.search(r"gemini-3\.6-flash(?!.*lite)", l): return 90
+            if re.search(r"gemini-3(\.0)?-flash(?!.*lite)", l): return 85
+            if re.search(r"gemini-2\.5-flash(?!.*lite)", l): return 80
+            if re.search(r"gemini-4.*flash", l): return 98
+            return 0
+
+        def _r_lite(s: str) -> int:
+            l = s.lower()
+            if "3.5-flash-lite" in l: return 100
+            if "3.1-flash-lite" in l: return 95
+            if "flash-lite" in l and "2.5" not in l: return 90
+            if "2.5-flash-lite" in l: return 80
+            return 0
+
+        def _r_gemma(s: str) -> int:
+            l = s.lower()
+            if "gemma-4-31b" in l: return 100
+            if "gemma-4-26b" in l: return 95
+            if "gemma-4" in l: return 90
+            if "gemma-3-27b" in l: return 80
+            if l.startswith("gemma-"): return 60
+            return 0
+
+        elite = sorted([s for s in pool if _r_elite(s) > 0], key=_r_elite, reverse=True)
+        lite = sorted([s for s in pool if _r_lite(s) > 0], key=_r_lite, reverse=True)
+        gemma = sorted([s for s in pool if _r_gemma(s) > 0], key=_r_gemma, reverse=True)
+        vbon = [s for s in pool if "robotics" in s.lower()]
+        acct = set(elite + lite + gemma + vbon)
+        for s in pool:
+            if s not in acct:
+                if "lite" in s.lower(): lite.append(s)
+                elif "gemma" in s.lower(): gemma.append(s)
+                else: elite.append(s)
+
+        self.disc_elite = elite
+        self.disc_lite = lite
+        self.disc_gemma = gemma
+        self.disc_vision_bonus = vbon
+        self.disc_loaded_at = time.time()
+        log_cmd(f"[V20.0 MODEL DISCOVERY] Elite={elite[:4]} | Lite(500RPD)={lite[:3]} | Gemma(14.4K)={gemma[:2]} ✓")
+
+    def _lane_order(self, n: int, task_kind: str) -> List[int]:
+        if n < 12:
+            arr = list(range(n))
+            off = self.rr_cursor % max(1, n)
+            return arr[off:] + arr[:off]
+        l1 = list(range(0, 3))
+        l2 = list(range(3, min(11, n)))
+        l3 = list(range(11, n))
+        def _rot(a: List[int]) -> List[int]:
+            if len(a) <= 1: return a
+            o = self.rr_cursor % len(a)
+            return a[o:] + a[:o]
+        if task_kind in ("VISION_OCR", "AUDIO_STT"):
+            return _rot(l3) + _rot(l2) + _rot(l1)
+        if task_kind == "DEEP_CLINICAL":
+            return _rot(l2) + _rot(l3) + _rot(l1)
+        return _rot(l1) + _rot(l2) + _rot(l3)
+
+    def _claim_key_index(self, model_name: str, tried: set, task_kind: str = "DEEP_CLINICAL") -> int:
         now_t = time.time()
         with self.lock:
             n = len(self.keys)
             if n == 0:
                 return -1
-            start = self.rr_cursor % n
-            self.rr_cursor = (self.rr_cursor + 1) % n
-            for off in range(n):
-                idx = (start + off) % n
+            ordered = self._lane_order(n, task_kind)
+            self.rr_cursor = (self.rr_cursor + 1) % max(1, n)
+            for idx in ordered:
                 if idx in self.dead_keys or idx in tried:
                     continue
                 if self.cooldown_until.get((idx, model_name), 0.0) <= now_t:
                     return idx
-            for off in range(n):
-                idx = (start + off) % n
+            for idx in ordered:
                 if idx not in self.dead_keys and idx not in tried:
                     return idx
             return -1
@@ -2259,11 +2360,15 @@ class Smart20KeyPool:
         if not self.ensure_loaded():
             return (False, "Khong lay duoc danh sach Gemini API Key tu Server.", "", 0)
 
-        if task_kind in ("VISION_OCR", "AUDIO_STT"):
-            base_models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3-flash-preview"]
+        self.discover_live_models()
+        if task_kind == "VISION_OCR":
+            # V20.0 PROTECT ELITE 20-RPD: OCR dung 500-RPD Flash Lite (3.5, 3.1, 2.5) + Robotics ER 2 Preview TRUOC!
+            base_models = list(dict.fromkeys(self.disc_lite + self.disc_vision_bonus + self.disc_elite))
+        elif task_kind == "AUDIO_STT":
+            base_models = list(dict.fromkeys(self.disc_lite + self.disc_elite))
         else:
-            # V19.9 UNBREAKABLE: Bo gemini-2.5-pro hay 404, bo sung gemma-3-12b-it (14.400 RPD) & gemini-2.0-flash!
-            base_models = ["gemini-2.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash-lite", "gemma-3-27b-it", "gemma-3-12b-it", "gemini-2.0-flash"]
+            # V20.0 ELITE QUALITY FIRST (11 Khoi): Hydrogen -> 3.8 Flash -> 3.6 Flash -> 3 Flash -> 2.5 Flash -> Lite -> Gemma 4!
+            base_models = list(dict.fromkeys(self.disc_elite + self.disc_lite + self.disc_gemma))
             if json_mode:
                 base_models = [m for m in base_models if not m.startswith("gemma-")]
 
@@ -2280,7 +2385,7 @@ class Smart20KeyPool:
                 is_gemma = model_nm.startswith("gemma-")
                 max_tries_on_model = len(self.keys) if task_kind == "DEEP_CLINICAL" else min(len(self.keys), 8)
                 for _ in range(max_tries_on_model):
-                    k_idx = self._claim_key_index(model_nm, tried_keys)
+                    k_idx = self._claim_key_index(model_nm, tried_keys, task_kind)
                     if k_idx < 0:
                         break
                     tried_keys.add(k_idx)
@@ -2303,7 +2408,11 @@ class Smart20KeyPool:
                         elif task_kind == "DEEP_CLINICAL":
                             gen_cfg["thinkingConfig"] = {"thinkingBudget": 1536}
 
-                    body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": gen_cfg}
+                    send_parts = parts
+                    if is_gemma:
+                        send_parts = [{"text": str(p["text"])[:17500]} if (isinstance(p, dict) and "text" in p and len(str(p["text"])) > 17500) else p for p in parts]
+                        gen_cfg["maxOutputTokens"] = min(4096, max_tokens)
+                    body = {"contents": [{"role": "user", "parts": send_parts}], "generationConfig": gen_cfg}
                     lbl_live = task_label or ("OCR Ảnh" if task_kind == "VISION_OCR" else "AI 11 Khối")
                     with self.lock:
                         self.active_tasks[k_idx] = {"m": model_nm, "t": lbl_live[:36]}
@@ -2708,7 +2817,7 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
             t_b0 = time.time()
             page_results: Dict[int, str] = {}
             q_scores: List[int] = []
-            with ThreadPoolExecutor(max_workers=6, thread_name_prefix="mf_ocr") as ocr_pool:
+            with ThreadPoolExecutor(max_workers=4, thread_name_prefix="mf_ocr") as ocr_pool:
                 futs = [ocr_pool.submit(_ocr_single_page, p_i) for p_i in range(b_start, b_end)]
                 for f_p in as_completed(futs):
                     p_i, p_txt, p_q = f_p.result()
@@ -3159,7 +3268,7 @@ def drain_ready_for_ai_cards_python(max_cards: int = 12) -> int:
         return False
 
     done_n = 0
-    with ThreadPoolExecutor(max_workers=6, thread_name_prefix="mf_swp") as sw_pool:
+    with ThreadPoolExecutor(max_workers=3, thread_name_prefix="mf_swp") as sw_pool:
         futs = [sw_pool.submit(_solve_one_ready_card, c_it) for c_it in cards]
         for f in as_completed(futs):
             try:
