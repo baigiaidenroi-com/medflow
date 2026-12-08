@@ -120,7 +120,7 @@ function recordKeyUsageV200(kIdx, modelNm, isRpdExhausted) {
 function isBlockedZeroQuotaGeminiModel(slug) {
   const s = String(slug || '').toLowerCase();
   if (!s) return true;
-  if (/tts|image|imagen|veo|lyria|genie|banana|embedding|aqa|bison|gecko|learnlm|computer-use|deep-research|-live|native-audio|transcribe|decision|omni/i.test(s)) return true;
+  if (/tts|image|imagen|veo|lyria|genie|banana|embedding|aqa|bison|gecko|learnlm|computer-use|deep-research|-live|native-audio|transcribe|decision|omni|antigravity/i.test(s)) return true;
   if (/^gemini-1\.|^gemini-2\.0-|^gemini-2\.5-pro|^gemini-3\.1-pro|^gemini-4-(?:neon|carbon|argon)|-latest$/i.test(s)) return true;
   return false;
 }
@@ -163,11 +163,13 @@ async function discoverLiveGeminiModels(force) {
   const rankElite = (s) => {
     const l = s.toLowerCase();
     if (/hydrogen/.test(l)) return 100;
-    if (/gemini-3\.8-flash(?!.*lite)/.test(l)) return 95;
-    if (/gemini-3\.6-flash(?!.*lite)/.test(l)) return 90;
-    if (/gemini-3(\.0)?-flash(?!.*lite)/.test(l)) return 85;
-    if (/gemini-2\.5-flash(?!.*lite)/.test(l)) return 80;
     if (/gemini-4.*flash/.test(l)) return 98;
+    if (/gemini-3\.8-flash(?!.*lite)/.test(l)) return 96;
+    if (/gemini-3\.7-flash(?!.*lite)/.test(l)) return 94;
+    if (/gemini-3\.6-flash(?!.*lite)/.test(l)) return 92;
+    if (/gemini-3\.5-flash(?!.*lite)/.test(l)) return 90;
+    if (/gemini-3(\.0)?-flash(?!.*lite)/.test(l)) return 86;
+    if (/gemini-2\.5-flash(?!.*lite)/.test(l)) return 80;
     return 0;
   };
   const rankLite = (s) => {
@@ -1293,10 +1295,16 @@ async function handleDiscoverModelsMode(body) {
 
 async function handleAuditKeysMode(body) {
   const disc = await discoverLiveGeminiModels(Boolean(body.forceDiscover));
-  const testElite = disc.elite[0] || 'gemini-3-flash-preview';
-  const testLite = disc.lite[0] || 'gemini-3.5-flash-lite';
-  const testGemma = disc.gemma[0] || 'gemma-4-31b-it';
-  const testModels = [testElite, testLite, testGemma].filter((v, i, a) => v && a.indexOf(v) === i);
+  // Chon 6 model dai dien day du ca 3 tang (Elite + Lite 500 RPD + Gemma 4 14.4K) de lap Ma Tran LIVE truc quan!
+  const pickCols = [];
+  const pushCol = (m) => { if (m && pickCols.indexOf(m) === -1) pickCols.push(m); };
+  pushCol(disc.elite[0]); // Hydrogen
+  pushCol(disc.elite[1]); // 3.8 Flash
+  pushCol(disc.elite[2] || disc.elite[3]); // 3.7 / 3.6 / 3.5 Flash
+  pushCol(disc.lite[0]);  // 3.5 Flash Lite (500 RPD)
+  pushCol(disc.lite[1]);  // 3.1 Flash Lite (500 RPD)
+  pushCol(disc.gemma[0]); // Gemma 4 31B (14.4K RPD)
+  const testModels = pickCols.slice(0, 6);
 
   const hubGem = (POOL_CACHE.keyHub || []).filter((x) => x && x.provider === 'gemini');
   const keys = POOL_CACHE.keys || [];
@@ -1305,7 +1313,7 @@ async function handleAuditKeysMode(body) {
   const probeOneGemini = async (kIdx, modelNm) => {
     const apiKey = keys[kIdx];
     const ctrl = new AbortController();
-    const tmr = setTimeout(() => ctrl.abort(), 9000);
+    const tmr = setTimeout(() => ctrl.abort(), 8500);
     try {
       const r = await fetch(buildGeminiUrl(modelNm, apiKey, 'aistudio'), {
         method: 'POST',
@@ -1315,39 +1323,49 @@ async function handleAuditKeysMode(body) {
       });
       clearTimeout(tmr);
       const txt = await r.text();
-      if (r.status === 200) return { model: modelNm, code: 200, state: 'OK', msg: '200 OK' };
+      if (r.status === 200) {
+        COOLDOWN_MAP.delete(kIdx + '::' + modelNm);
+        DEAD_MODELS.delete(modelNm);
+        return { model: modelNm, code: 200, state: 'OK', msg: '200 OK' };
+      }
       if (r.status === 429) {
         const isD = /per[_\s-]?day|daily|limit:\s*0|RequestsPerDay/i.test(txt);
-        return { model: modelNm, code: 429, state: isD ? 'RPD_0' : 'RPM_WAIT', msg: isD ? '429 RPD (hết lượt ngày)' : '429 RPM (đụng trần phút)' };
+        COOLDOWN_MAP.set(kIdx + '::' + modelNm, Date.now() + (isD ? getSmartDailyCooldownMsV208() : 65000));
+        return { model: modelNm, code: 429, state: isD ? 'RPD_0' : 'RPM_WAIT', msg: isD ? '429 RPD' : '429 RPM' };
       }
       if (r.status === 503 || r.status === 502 || r.status === 500) {
-        return { model: modelNm, code: r.status, state: 'BUSY_503', msg: 'HTTP ' + r.status + ' (Google quá tải tạm)' };
+        return { model: modelNm, code: r.status, state: 'BUSY_503', msg: '503 quá tải' };
       }
-      return { model: modelNm, code: r.status, state: 'ERR', msg: 'HTTP ' + r.status + ': ' + txt.slice(0, 75) };
+      if (r.status === 404) {
+        return { model: modelNm, code: 404, state: 'DEAD_404', msg: '404 không có' };
+      }
+      return { model: modelNm, code: r.status, state: 'ERR', msg: 'HTTP ' + r.status };
     } catch (e) {
       clearTimeout(tmr);
-      return { model: modelNm, code: 0, state: 'ERR', msg: 'Timeout/Net' };
+      return { model: modelNm, code: 0, state: 'BUSY_503', msg: 'Timeout' };
     }
   };
 
-  for (let i = 0; i < keys.length; i += 6) {
+  // Wave song song 9 Key / dot (~4-6 giay cho toan bo 18 Key x 6 Model!)
+  for (let i = 0; i < keys.length; i += 9) {
     const idxs = [];
-    for (let j = i; j < Math.min(keys.length, i + 6); j++) idxs.push(j);
+    for (let j = i; j < Math.min(keys.length, i + 9); j++) idxs.push(j);
     const batchOut = await Promise.all(idxs.map(async (ki) => {
       const checks = await Promise.all(testModels.map((m) => probeOneGemini(ki, m)));
       const okCnt = checks.filter((c) => c.state === 'OK').length;
       const busyCnt = checks.filter((c) => c.state === 'BUSY_503').length;
       const rpdCnt = checks.filter((c) => c.state === 'RPD_0').length;
       const rpmCnt = checks.filter((c) => c.state === 'RPM_WAIT').length;
-      const effTotal = Math.max(1, checks.length - busyCnt);
-      const pct = (okCnt === 0 && busyCnt === checks.length) ? 50 : Math.round((okCnt / effTotal) * 100);
-      const overall = (okCnt === checks.length) ? 'OK' : (okCnt > 0 ? 'PARTIAL' : (rpmCnt > 0 ? 'RPM' : (rpdCnt > 0 ? 'RPD' : 'ERR')));
+      const pct = Math.round((okCnt / Math.max(1, checks.length)) * 100);
+      const overall = (okCnt === checks.length) ? 'OK' : (okCnt > 0 ? 'PARTIAL' : (busyCnt > 0 ? 'BUSY_503' : (rpmCnt > 0 ? 'RPM' : (rpdCnt > 0 ? 'RPD' : 'ERR'))));
       const meta = hubGem[ki] || {};
       return {
         index: ki + 1,
         provider: 'gemini',
         accountLabel: meta.accountLabel || ('Gmail #' + (ki + 1)),
-        lane: meta.lane || (ki < 3 ? 'CHAT_DEEPEN' : (ki < 11 ? 'CONTENT_11K' : 'HEAVY_OCR')),
+        lane: meta.lane || 'AUTO',
+        okCount: okCnt,
+        totalTested: checks.length,
         pct: pct,
         overall: overall,
         checks: checks
@@ -1356,12 +1374,84 @@ async function handleAuditKeysMode(body) {
     batchOut.forEach((x) => results.push(x));
   }
 
+  // Tong hop tinh trang tung Model (bao gom ca cac model khac tren tai khoan qua probe mau 1 Key!)
+  const modelStats = testModels.map((m) => {
+    let ok = 0, busy503 = 0, rpm = 0, rpd = 0, err = 0;
+    results.forEach((rk) => {
+      const c = (rk.checks || []).find((x) => x.model === m);
+      if (!c) return;
+      if (c.state === 'OK') ok++;
+      else if (c.state === 'BUSY_503') busy503++;
+      else if (c.state === 'RPM_WAIT') rpm++;
+      else if (c.state === 'RPD_0') rpd++;
+      else err++;
+    });
+    return { model: m, ok: ok, total: results.length, busy503: busy503, rpm: rpm, rpd: rpd, err: err, inMatrix: true };
+  });
+
+  // Probe nhanh cac model con lai (neu co, VD 3.6-flash, 3.5-flash, 2.5-flash, robotics, gemma-4-26b) tren 1 Key mau!
+  const extraModels = (disc.all || []).filter((m) => testModels.indexOf(m) === -1).slice(0, 8);
+  if (extraModels.length && keys.length) {
+    const extraProbes = await Promise.all(extraModels.map((m) => probeOneGemini(0, m)));
+    extraProbes.forEach((ep) => {
+      modelStats.push({
+        model: ep.model,
+        ok: ep.state === 'OK' ? 1 : 0,
+        total: 1,
+        busy503: ep.state === 'BUSY_503' ? 1 : 0,
+        rpm: ep.state === 'RPM_WAIT' ? 1 : 0,
+        rpd: ep.state === 'RPD_0' ? 1 : 0,
+        err: (ep.state === 'DEAD_404' || ep.state === 'ERR') ? 1 : 0,
+        inMatrix: false,
+        sampleState: ep.state,
+        sampleMsg: ep.msg
+      });
+    });
+  }
+
+  // Probe cac Key hang ngoai (Groq / OpenRouter / Mistral / NVIDIA...)
+  const extItems = (POOL_CACHE.keyHub || []).filter((x) => x && x.enabled !== false && x.apiKey && String(x.provider || '').toLowerCase() !== 'gemini');
+  if (!extItems.some((x) => String(x.provider || '').toLowerCase() === 'groq') && POOL_CACHE.groqApiKey) {
+    extItems.push({ provider: 'groq', accountLabel: 'Groq Server Key', apiKey: POOL_CACHE.groqApiKey, defaultModel: '' });
+  }
+  const extResults = [];
+  if (extItems.length) {
+    const liveG = await discoverLiveGroqModels(false);
+    const probedExt = await Promise.all(extItems.slice(0, 8).map(async (it, ei) => {
+      const pLow = String(it.provider || 'other').toLowerCase();
+      const meta = PROVIDER_META_V200[pLow] || PROVIDER_META_V200.other;
+      const bUrl = String(it.baseUrl || meta.baseUrl || '').replace(/\/+$/, '');
+      const mId = (pLow === 'groq') ? (liveG[0] || 'openai/gpt-oss-120b') : String(it.defaultModel || meta.defaultModel || '');
+      if (!bUrl || !mId) return { index: keys.length + ei + 1, provider: pLow, accountLabel: it.accountLabel || meta.label, model: mId, code: 0, state: 'ERR', msg: 'Thiếu URL/Model' };
+      const ctrl = new AbortController();
+      const tmr = setTimeout(() => ctrl.abort(), 8500);
+      try {
+        const r = await fetch(bUrl + '/chat/completions', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + it.apiKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: mId, messages: [{ role: 'user', content: '1' }], max_tokens: 2, temperature: 0 }),
+          signal: ctrl.signal
+        });
+        clearTimeout(tmr);
+        const remR = r.headers.get('x-ratelimit-remaining-requests') || '';
+        const stE = r.status === 200 ? 'OK' : (r.status === 429 ? 'RPM_WAIT' : (r.status === 503 ? 'BUSY_503' : 'ERR'));
+        return { index: keys.length + ei + 1, provider: pLow, accountLabel: it.accountLabel || meta.label, model: mId, code: r.status, state: stE, msg: r.status === 200 ? ('200 OK' + (remR ? (' • còn ' + remR) : '')) : ('HTTP ' + r.status) };
+      } catch (e) {
+        clearTimeout(tmr);
+        return { index: keys.length + ei + 1, provider: pLow, accountLabel: it.accountLabel || meta.label, model: mId, code: 0, state: 'BUSY_503', msg: 'Timeout' };
+      }
+    }));
+    probedExt.forEach((x) => extResults.push(x));
+  }
+
   return {
     ok: true,
     auditedAt: new Date().toISOString(),
     testedModels: testModels,
+    modelStats: modelStats,
     discovered: disc,
-    results: results
+    results: results,
+    extResults: extResults
   };
 }
 

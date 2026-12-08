@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V20.8 PRO"
+WORKER_VERSION = "V20.9 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -2262,7 +2262,7 @@ class Smart20KeyPool:
                     slug = str(m.get("name") or "").replace("models/", "").strip()
                     if not slug:
                         continue
-                    if re.search(r"tts|image|imagen|veo|lyria|genie|banana|embedding|aqa|bison|gecko|learnlm|computer-use|deep-research|-live|native-audio|decision|omni", slug, re.I):
+                    if re.search(r"tts|image|imagen|veo|lyria|genie|banana|embedding|aqa|bison|gecko|learnlm|computer-use|deep-research|-live|native-audio|decision|omni|antigravity", slug, re.I):
                         continue
                     if re.match(r"^(?:gemini-1\.|gemini-2\.0-|gemini-2\.5-pro|gemini-3\.1-pro|gemini-4-(?:neon|carbon|argon))", slug, re.I) or slug.lower().endswith("-latest"):
                         continue
@@ -2280,11 +2280,13 @@ class Smart20KeyPool:
         def _r_elite(s: str) -> int:
             l = s.lower()
             if "hydrogen" in l: return 100
-            if re.search(r"gemini-3\.8-flash(?!.*lite)", l): return 95
-            if re.search(r"gemini-3\.6-flash(?!.*lite)", l): return 90
-            if re.search(r"gemini-3(\.0)?-flash(?!.*lite)", l): return 85
-            if re.search(r"gemini-2\.5-flash(?!.*lite)", l): return 80
             if re.search(r"gemini-4.*flash", l): return 98
+            if re.search(r"gemini-3\.8-flash(?!.*lite)", l): return 96
+            if re.search(r"gemini-3\.7-flash(?!.*lite)", l): return 94
+            if re.search(r"gemini-3\.6-flash(?!.*lite)", l): return 92
+            if re.search(r"gemini-3\.5-flash(?!.*lite)", l): return 90
+            if re.search(r"gemini-3(\.0)?-flash(?!.*lite)", l): return 86
+            if re.search(r"gemini-2\.5-flash(?!.*lite)", l): return 80
             return 0
 
         def _r_lite(s: str) -> int:
@@ -2369,6 +2371,7 @@ class Smart20KeyPool:
         json_mode: bool = False,
         timeout_sec: int = 90,
         task_label: str = "",
+        on_try_model: Any = None,
     ) -> Tuple[bool, str, str, int]:
         if not self.ensure_loaded():
             return (False, "Khong lay duoc danh sach Gemini API Key tu Server.", "", 0)
@@ -2394,7 +2397,12 @@ class Smart20KeyPool:
                 log_cmd(f"[20-KEY POOL] Tam nghi 18s cho cua so RPM phuc hoi roi thu vong 2 du {len(self.keys)} Key...")
                 time.sleep(18)
             ladder = self._get_ordered_models(base_models)
-            for model_nm in ladder:
+            for m_i_cb, model_nm in enumerate(ladder):
+                if callable(on_try_model):
+                    try:
+                        on_try_model(model_nm, m_i_cb + 1, len(ladder), pass_no + 1)
+                    except Exception:
+                        pass
                 tried_keys: set = set()
                 is_gemma = model_nm.startswith("gemma-")
                 max_tries_on_model = len(self.keys)
@@ -2606,13 +2614,32 @@ def process_cloud_topic_batch(task: Dict[str, Any]) -> bool:
         "## KHỐI 11: 2 Ca Bệnh Mô Phỏng OSCE Thực Chiến",
     ])
 
+    _last_cb_ts = [0.0]
+    def _on_topic_model_try(m_nm: str, m_pos: int, m_tot: int, p_no: int) -> None:
+        now_cb = time.time()
+        if (now_cb - _last_cb_ts[0]) < 4.0 and m_pos > 1:
+            return
+        _last_cb_ts[0] = now_cb
+        pct_live = min(72, 22 + m_pos * 7)
+        set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=f"✍️ Đang viết '{title[:32]}' bằng {m_nm}...", activePercent=pct_live)
+        call_gas({
+            "action": "updateCloudBatchTaskProgress",
+            "workerRole": "MEDFLOW_CLOUD_WORKER",
+            "batchUuid": bid,
+            "status": "PROCESSING",
+            "progressPercent": pct_live,
+            "currentStep": f"⚡ Đang viết 11 Khối bằng {m_nm} (lượt model {m_pos}/{m_tot})...",
+            "checkpointJson": json.dumps({"modelUsed": m_nm, "stage": 2}, ensure_ascii=False),
+        }, retries=1)
+
     ok, txt, mod_used, key_no = CLOUD_KEY_POOL.generate(
         [{"text": prompt}],
         task_kind="DEEP_CLINICAL",
         max_tokens=16384,
         temperature=0.22,
-        timeout_sec=110,
+        timeout_sec=95,
         task_label=f"{'Word/TXT' if is_text_doc else 'Chủ đề'}: {title[:22]}",
+        on_try_model=_on_topic_model_try,
     )
     if not ok:
         call_gas({
@@ -2633,6 +2660,7 @@ def process_cloud_topic_batch(task: Dict[str, Any]) -> bool:
             detected_spec = m_sp.group(1).strip()[:50]
         txt = txt[m_sp.end():].strip()
 
+    call_gas({"action": "updateCloudBatchTaskProgress", "workerRole": "MEDFLOW_CLOUD_WORKER", "batchUuid": bid, "status": "PROCESSING", "progressPercent": 88, "currentStep": f"💾 Đã viết xong ({mod_used} • Key #{key_no}) — đang lưu Kho & Google Drive...", "checkpointJson": json.dumps({"modelUsed": f"{mod_used} • Key #{key_no}", "stage": 3}, ensure_ascii=False)}, retries=1)
     push_r = call_gas({
         "action": "pushCompletedCloudBatchCard",
         "workerRole": "MEDFLOW_CLOUD_WORKER",
