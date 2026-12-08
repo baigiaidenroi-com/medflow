@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V20.0 PRO — Full Model 2026, AI Key Hub 1-Click &amp; Chat So Sánh Đa Model</title>
+  <title>MedFlow Studio V20.1 PRO — Né Quá Tải 503 Tức Thì, Groq Live Discovery &amp; Thanh Pin Chuẩn</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -9154,7 +9154,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V20.0</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V20.1</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -9186,7 +9186,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.0 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.1 PRO</span></div>
         </div>
       </div>
     </div>
@@ -10901,7 +10901,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.0 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.1 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -11802,7 +11802,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.0 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.1 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -11849,7 +11849,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V20.0_PRO_ALL_MODELS_KEYHUB_MULTICHAT',
+      BUILD_ID: 'MEDFLOW_V20.1_PRO_HOTFIX_503_GROQ_LIVE_DISCOVERY',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -33209,7 +33209,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.0 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.1 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -47147,7 +47147,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               ? ('<div style="font-weight:900;color:' + (pct >= 60 ? '#059669' : (pct >= 25 ? '#d97706' : '#dc2626')) + ';">' + pct + '%</div>' +
                  '<div style="font-size:10px;color:#475569;">' + (au.checks || []).map(function (c) {
                    var sm = String(c.model || '').replace('gemini-', '').replace('-preview', '');
-                   var ic = c.state === 'OK' ? '🟢' : (c.state === 'RPM_WAIT' ? '🟡' : '🔴');
+                   var ic = c.state === 'OK' ? '🟢' : (c.state === 'BUSY_503' ? '🟠' : (c.state === 'RPM_WAIT' ? '🟡' : '🔴'));
                    return ic + sm;
                  }).join(' ') + '</div>')
               : (lk.st === 'RUN' ? '<span class="pill pill-green">🟢 CHẠY</span>'
@@ -47370,7 +47370,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (ks.length) {
             pBox.innerHTML = ks.map(function (k) {
               var au = auditMap200[k.i];
-              var pct = au ? Number(au.pct) : (k.st === 'ERR' ? 0 : (k.st === '429' ? 15 : Math.max(20, 100 - Math.min(80, Number(k.u || 0) * 2))));
+              var pct = au ? Number(au.pct) : (k.pct !== undefined ? Number(k.pct) : (k.st === 'ERR' ? 0 : (k.st === '429' ? 15 : Math.max(25, 100 - Math.min(75, Number(k.u || 0) * 2)))));
               var cls = k.st === 'RUN' ? 'st-run'
                 : ((k.st === 'ERR' || (au && au.overall === 'RPD')) ? 'st-err'
                   : (k.st === '429' || pct < 20 ? 'st-low' : (pct < 55 ? 'st-warn' : 'st-ok')));

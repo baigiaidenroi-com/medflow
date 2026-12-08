@@ -31,6 +31,55 @@ const DEAD_KEYS = new Set();
 const DEAD_MODELS = new Map();
 const KEY_USAGE_TODAY = new Map();
 const DISCOVERED_GEMINI = { loadedAt: 0, all: [], elite: [], lite: [], gemma: [], visionBonus: [] };
+const DISCOVERED_GROQ = { loadedAt: 0, models: [] };
+
+async function discoverLiveGroqModels(force) {
+  const now = Date.now();
+  if (!force && DISCOVERED_GROQ.models.length > 0 && (now - DISCOVERED_GROQ.loadedAt < 21600000)) {
+    return DISCOVERED_GROQ.models;
+  }
+  const hubGroq = (POOL_CACHE.keyHub || []).find((x) => x && x.enabled !== false && String(x.provider || '').toLowerCase() === 'groq' && x.apiKey);
+  const gKey = String((hubGroq && hubGroq.apiKey) || POOL_CACHE.groqApiKey || process.env.GROQ_API_KEY || '').trim();
+  const found = [];
+  if (gKey) {
+    const ctrl = new AbortController();
+    const tmr = setTimeout(() => ctrl.abort(), 7000);
+    try {
+      const r = await fetch('https://api.groq.com/openai/v1/models', {
+        headers: { 'Authorization': 'Bearer ' + gKey },
+        signal: ctrl.signal
+      });
+      clearTimeout(tmr);
+      if (r.ok) {
+        const d = await r.json();
+        const arr = Array.isArray(d.data) ? d.data : [];
+        arr.forEach((m) => {
+          const id = String((m && m.id) || '').trim();
+          if (!id || /whisper|guard|tts|playai|orpheus|safeguard|embed|vision-preview|compound-beta/i.test(id)) return;
+          if (found.indexOf(id) === -1) found.push(id);
+        });
+      }
+    } catch (eG) {
+      clearTimeout(tmr);
+    }
+  }
+  const scoreGroq = (id) => {
+    const l = id.toLowerCase();
+    if (/gpt-oss-120b/.test(l)) return 100;
+    if (/llama-4-maverick/.test(l)) return 96;
+    if (/llama-4-scout/.test(l)) return 92;
+    if (/qwen.*32b|qwen3/.test(l)) return 88;
+    if (/llama-3\.3-70b/.test(l)) return 85;
+    if (/gpt-oss-20b/.test(l)) return 80;
+    if (/llama-3\.1-8b-instant/.test(l)) return 75;
+    return 50;
+  };
+  const ranked = (found.length ? found : ['openai/gpt-oss-120b', 'meta-llama/llama-4-scout-17b-16e-instruct', 'llama-3.1-8b-instant', 'llama-3.3-70b-versatile'])
+    .sort((a, b) => scoreGroq(b) - scoreGroq(a));
+  DISCOVERED_GROQ.loadedAt = now;
+  DISCOVERED_GROQ.models = ranked;
+  return ranked;
+}
 
 const PROVIDER_META_V200 = {
   gemini: { label: 'Gemini', color: '#2563eb', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', defaultModel: 'gemini-3.8-flash' },
@@ -373,46 +422,58 @@ async function callOpenAiCompatProvider(providerName, opts) {
       apiKey = sp[1].trim();
     }
     if (!bUrl) continue;
-    const modelId = String(opts.exactModel || item.defaultModel || meta.defaultModel || '').trim();
-    if (!modelId) continue;
+    let candidateModels = [];
+    if (pLow === 'groq') {
+      const liveG = await discoverLiveGroqModels(false);
+      if (opts.exactModel && liveG.indexOf(opts.exactModel) !== -1) candidateModels.push(opts.exactModel);
+      liveG.forEach((gm) => { if (candidateModels.indexOf(gm) === -1) candidateModels.push(gm); });
+      candidateModels = candidateModels.slice(0, 3);
+    } else {
+      const mOne = String(opts.exactModel || item.defaultModel || meta.defaultModel || '').trim();
+      if (mOne) candidateModels.push(mOne);
+    }
+    if (!candidateModels.length) continue;
 
-    const ctrl = new AbortController();
-    const tmr = setTimeout(() => ctrl.abort(), Number(opts.perCallTimeoutMs || 26000));
-    try {
-      const hdrs = { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' };
-      if (pLow === 'openrouter') {
-        hdrs['HTTP-Referer'] = 'https://medflow-studio.vercel.app';
-        hdrs['X-Title'] = 'MedFlow Studio V20.0 PRO';
-      }
-      const resp = await fetch(bUrl + '/chat/completions', {
-        method: 'POST',
-        headers: hdrs,
-        body: JSON.stringify({
-          model: modelId,
-          messages: [{ role: 'user', content: textPrompt.slice(0, 24000) }],
-          temperature: opts.temperature !== undefined ? Number(opts.temperature) : 0.25,
-          max_tokens: Math.min(8192, Number(opts.maxTokens || 4096))
-        }),
-        signal: ctrl.signal
-      });
-      clearTimeout(tmr);
-      const raw = await resp.text();
-      const remReq = resp.headers.get('x-ratelimit-remaining-requests') || '';
-      if (resp.status === 200) {
-        const d = JSON.parse(raw);
-        const txt = String((((d.choices || [])[0] || {}).message || {}).content || '').trim();
-        if (txt) {
-          return {
-            ok: true, text: txt, model: pLow + '/' + modelId, provider: meta.label,
-            accountLabel: item.accountLabel || meta.label, keyIndex: (startOff + i) % keyItems.length + 1,
-            remainingHeader: remReq, finishReason: 'STOP', groundingLinks: [], triedTotal: i + 1
-          };
+    for (const modelId of candidateModels) {
+      const ctrl = new AbortController();
+      const tmr = setTimeout(() => ctrl.abort(), Number(opts.perCallTimeoutMs || 22000));
+      try {
+        const hdrs = { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' };
+        if (pLow === 'openrouter') {
+          hdrs['HTTP-Referer'] = 'https://medflow-studio.vercel.app';
+          hdrs['X-Title'] = 'MedFlow Studio V20.1 PRO';
         }
+        const resp = await fetch(bUrl + '/chat/completions', {
+          method: 'POST',
+          headers: hdrs,
+          body: JSON.stringify({
+            model: modelId,
+            messages: [{ role: 'user', content: textPrompt.slice(0, 24000) }],
+            temperature: opts.temperature !== undefined ? Number(opts.temperature) : 0.25,
+            max_tokens: Math.min(8192, Number(opts.maxTokens || 4096))
+          }),
+          signal: ctrl.signal
+        });
+        clearTimeout(tmr);
+        const raw = await resp.text();
+        const remReq = resp.headers.get('x-ratelimit-remaining-requests') || '';
+        if (resp.status === 200) {
+          const d = JSON.parse(raw);
+          const txt = String((((d.choices || [])[0] || {}).message || {}).content || '').trim();
+          if (txt) {
+            return {
+              ok: true, text: txt, model: pLow + '/' + modelId, provider: meta.label,
+              accountLabel: item.accountLabel || meta.label, keyIndex: (startOff + i) % keyItems.length + 1,
+              remainingHeader: remReq, finishReason: 'STOP', groundingLinks: [], triedTotal: i + 1
+            };
+          }
+        }
+        lastErr = meta.label + ' HTTP ' + resp.status + ' (' + modelId + ')';
+        if (resp.status === 401 || resp.status === 403) break;
+      } catch (e) {
+        clearTimeout(tmr);
+        lastErr = meta.label + ': ' + String(e && e.message || e).slice(0, 60);
       }
-      lastErr = meta.label + ' HTTP ' + resp.status + ' (' + modelId + ')';
-    } catch (e) {
-      clearTimeout(tmr);
-      lastErr = meta.label + ': ' + String(e && e.message || e).slice(0, 60);
     }
   }
   return { ok: false, error: lastErr };
@@ -561,10 +622,12 @@ async function generateGeminiSmart(opts) {
     }
     const candidateKeys = freshKeys.length ? freshKeys : coolingKeys.slice(0, 2);
     const waveSize = (taskKind === 'VISION_OCR') ? 3 : 4;
-    let cnt404 = 0, cnt429 = 0, cntOther = 0, lastCodeM = 0;
+    const hasMoreModels = ladder.indexOf(modelNm) < (ladder.length - 1);
+    const modelDeadlineMs = hasMoreModels ? Math.min(deadlineMs, Date.now() + 15000) : deadlineMs;
+    let cnt404 = 0, cnt429 = 0, cnt503 = 0, cntOther = 0, lastCodeM = 0;
 
     for (let w = 0; w < candidateKeys.length; w += waveSize) {
-      if (Date.now() > deadlineMs) break;
+      if (Date.now() > modelDeadlineMs) break;
       const wave = candidateKeys.slice(w, w + waveSize);
       triedTotal += wave.length;
       const results = await Promise.all(wave.map((ki) => trySingleKeyOnModel(ki, modelNm, isGemma)));
@@ -578,15 +641,22 @@ async function generateGeminiSmart(opts) {
         lastCodeM = r.code || lastCodeM;
         if (r.code === 404) cnt404++;
         else if (r.code === 429) cnt429++;
+        else if (r.code === 503 || r.code === 502 || r.code === 500) cnt503++;
         else cntOther++;
       });
       if (cnt404 >= 2) {
         DEAD_MODELS.set(modelNm, Date.now() + 1800000);
         break;
       }
+      // V20.1 FAST-SKIP 503: 2+ key cung bao 503/502 = may chu Google cua model nay dang qua tai toan cuc -> nghi 3p & nhay NGAY sang model ke tiep!
+      if (cnt503 >= 2) {
+        DEAD_MODELS.set(modelNm, Date.now() + 180000);
+        break;
+      }
     }
     const shortM = modelNm.replace('gemini-', '').replace('-preview', '');
-    if (cnt429) modelDiagnostics.push(shortM + ':429×' + cnt429);
+    if (cnt503) modelDiagnostics.push(shortM + ':503');
+    else if (cnt429) modelDiagnostics.push(shortM + ':429×' + cnt429);
     else if (cnt404) modelDiagnostics.push(shortM + ':404');
     else if (cntOther) modelDiagnostics.push(shortM + ':HTTP' + lastCodeM);
   }
@@ -1143,12 +1213,22 @@ async function handleDiscoverModelsMode(body) {
     });
   });
 
+  const liveGroqList = await discoverLiveGroqModels(Boolean(body.force));
+  const bestGroqM = liveGroqList[0] || 'openai/gpt-oss-120b';
+  // Replace stale llama-3.3-70b-versatile on existing Groq chip if not in live list
+  chatOptions.forEach((o) => {
+    if (o.provider === 'groq' && liveGroqList.length && liveGroqList.indexOf(o.model) === -1) {
+      o.model = bestGroqM;
+      o.id = 'groq::' + bestGroqM;
+      o.label = 'Groq (' + bestGroqM.split('/').pop().slice(0, 18) + ')';
+    }
+  });
   if (POOL_CACHE.groqApiKey && !seenExt.has('groq')) {
     chatOptions.push({
-      id: 'groq::llama-3.3-70b-versatile',
+      id: 'groq::' + bestGroqM,
       provider: 'groq',
-      model: 'llama-3.3-70b-versatile',
-      label: 'Groq (Llama 3.3 70B)',
+      model: bestGroqM,
+      label: 'Groq (' + bestGroqM.split('/').pop().slice(0, 18) + ')',
       tier: 'EXT',
       color: '#ea580c'
     });
@@ -1192,6 +1272,9 @@ async function handleAuditKeysMode(body) {
         const isD = /per[_\s-]?day|daily|limit:\s*0|RequestsPerDay/i.test(txt);
         return { model: modelNm, code: 429, state: isD ? 'RPD_0' : 'RPM_WAIT', msg: isD ? '429 RPD (hết lượt ngày)' : '429 RPM (đụng trần phút)' };
       }
+      if (r.status === 503 || r.status === 502 || r.status === 500) {
+        return { model: modelNm, code: r.status, state: 'BUSY_503', msg: 'HTTP ' + r.status + ' (Google quá tải tạm)' };
+      }
       return { model: modelNm, code: r.status, state: 'ERR', msg: 'HTTP ' + r.status + ': ' + txt.slice(0, 75) };
     } catch (e) {
       clearTimeout(tmr);
@@ -1205,9 +1288,11 @@ async function handleAuditKeysMode(body) {
     const batchOut = await Promise.all(idxs.map(async (ki) => {
       const checks = await Promise.all(testModels.map((m) => probeOneGemini(ki, m)));
       const okCnt = checks.filter((c) => c.state === 'OK').length;
+      const busyCnt = checks.filter((c) => c.state === 'BUSY_503').length;
       const rpdCnt = checks.filter((c) => c.state === 'RPD_0').length;
       const rpmCnt = checks.filter((c) => c.state === 'RPM_WAIT').length;
-      const pct = Math.round((okCnt / Math.max(1, checks.length)) * 100);
+      const effTotal = Math.max(1, checks.length - busyCnt);
+      const pct = (okCnt === 0 && busyCnt === checks.length) ? 50 : Math.round((okCnt / effTotal) * 100);
       const overall = (okCnt === checks.length) ? 'OK' : (okCnt > 0 ? 'PARTIAL' : (rpmCnt > 0 ? 'RPM' : (rpdCnt > 0 ? 'RPD' : 'ERR')));
       const meta = hubGem[ki] || {};
       return {
@@ -1298,14 +1383,15 @@ async function handleChatMultiCompareMode(body) {
     const lbl = String(tgt.label || mod || prov);
     let r;
     if (prov === 'gemini') {
+      const isGemmaPick = /^gemma-/i.test(mod);
       r = await generateGeminiSmart({
         parts: [{ text: fullPrompt }],
-        taskKind: 'CHAT_RAG',
-        strictSingleModel: mod || undefined,
+        taskKind: isGemmaPick ? 'FAST' : 'CHAT_RAG',
+        preferredModel: mod || 'auto',
         maxTokens: 3584,
         temperature: 0.22,
         budgetMs: 42000,
-        perCallTimeoutMs: 36000
+        perCallTimeoutMs: 18000
       });
     } else {
       r = await callOpenAiCompatProvider(prov, {
@@ -1332,7 +1418,7 @@ async function handleChatMultiCompareMode(body) {
       ok: true,
       id: tgt.id || (prov + '::' + mod),
       provider: prov,
-      label: lbl,
+      label: (r.model && mod && r.model !== mod && prov === 'gemini') ? (r.model.replace(/^gemini-/, 'Gemini ').replace(/^gemma-/, 'Gemma ') + ' (dự phòng)') : lbl,
       color: tgt.color || (PROVIDER_META_V200[prov] ? PROVIDER_META_V200[prov].color : '#2563eb'),
       modelVersion: r.model || mod,
       keyIndex: r.keyIndex || 0,

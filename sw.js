@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v20-0-pro-all-models-keyhub-multichat';
+const CACHE_NAME = 'medflow-full-v20-1-pro-hotfix-503-groq-live-discovery';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

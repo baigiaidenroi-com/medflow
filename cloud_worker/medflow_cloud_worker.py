@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V20.0 PRO"
+WORKER_VERSION = "V20.1 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -2197,14 +2197,22 @@ class Smart20KeyPool:
                 elif idx in self.dead_keys:
                     out.append({"i": idx + 1, "st": "ERR", "m": "", "t": "Lỗi 403/Auth", "u": self.usage_cnt.get(idx, 0), "cd": 0})
                 else:
-                    max_cd = 0
-                    for (ki, _mn), until_t in self.cooldown_until.items():
-                        if ki == idx and until_t > now_t:
-                            max_cd = max(max_cd, int(until_t - now_t))
-                    if max_cd > 0:
-                        out.append({"i": idx + 1, "st": "429", "m": "", "t": f"Nghỉ 429 ({max_cd}s)", "u": self.usage_cnt.get(idx, 0), "cd": max_cd})
+                    # V20.1 ACCURATE MULTI-MODEL HEALTH: Chi bao 429 khi CA model chinh LAN Flash Lite (500 RPD) deu dang nghi!
+                    track_mods = (self.disc_elite[:2] + self.disc_lite[:2]) or ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+                    cool_cnt = 0
+                    min_cd = 0
+                    for tm in track_mods:
+                        u_t = self.cooldown_until.get((idx, tm), 0.0)
+                        if u_t > now_t:
+                            cool_cnt += 1
+                            rem_c = int(u_t - now_t)
+                            min_cd = rem_c if min_cd == 0 else min(min_cd, rem_c)
+                    pct_avail = int(round(((len(track_mods) - cool_cnt) / max(1, len(track_mods))) * 100))
+                    if cool_cnt >= len(track_mods):
+                        out.append({"i": idx + 1, "st": "429", "m": "", "t": f"Nghỉ 429 ({min_cd}s)", "u": self.usage_cnt.get(idx, 0), "cd": min_cd, "pct": 0})
                     else:
-                        out.append({"i": idx + 1, "st": "OK", "m": "", "t": "Sẵn sàng", "u": self.usage_cnt.get(idx, 0), "cd": 0})
+                        lbl_st = "Sẵn sàng" if cool_cnt == 0 else f"Sẵn sàng ({pct_avail}% • Lite còn)"
+                        out.append({"i": idx + 1, "st": "OK", "m": "", "t": lbl_st, "u": self.usage_cnt.get(idx, 0), "cd": 0, "pct": pct_avail})
         return out
 
     def ensure_loaded(self, force: bool = False) -> bool:
@@ -2384,7 +2392,10 @@ class Smart20KeyPool:
                 tried_keys: set = set()
                 is_gemma = model_nm.startswith("gemma-")
                 max_tries_on_model = len(self.keys) if task_kind == "DEEP_CLINICAL" else min(len(self.keys), 8)
+                model_503_hits = 0
                 for _ in range(max_tries_on_model):
+                    if model_503_hits >= 2:
+                        break
                     k_idx = self._claim_key_index(model_nm, tried_keys, task_kind)
                     if k_idx < 0:
                         break
@@ -2453,7 +2464,11 @@ class Smart20KeyPool:
                                         with self.lock:
                                             self.dead_keys.add(k_idx)
                                     break
-                                if code == 404:
+                                if code in (404, 503, 502, 500):
+                                    # V20.1 FAST-SKIP 503/404: Danh dau model tam qua tai/khong kha dung de nhay sang model ke tiep ngay!
+                                    model_503_hits += 1
+                                    with self.lock:
+                                        self.model_429_cnt[model_nm] = self.model_429_cnt.get(model_nm, 0) + (5 if code == 404 else 3)
                                     break
                             except Exception as e_req:
                                 last_err = f"Key #{k_idx + 1} ({model_nm}): {str(e_req)[:80]}"
@@ -2465,7 +2480,16 @@ class Smart20KeyPool:
         if task_kind == "DEEP_CLINICAL" and (not json_mode) and GROQ_API_KEY:
             txt_p = "\n\n".join(str(p.get("text") or "") for p in parts if isinstance(p, dict) and p.get("text")).strip()
             if txt_p:
-                for gm in ("llama-3.3-70b-versatile", "llama-3.1-8b-instant"):
+                g_cands = ["openai/gpt-oss-120b", "meta-llama/llama-4-scout-17b-16e-instruct", "llama-3.1-8b-instant"]
+                try:
+                    rm = requests.get("https://api.groq.com/openai/v1/models", headers={"Authorization": f"Bearer {GROQ_API_KEY}"}, timeout=8)
+                    if rm.status_code == 200:
+                        live_g = [str(m.get("id") or "") for m in (rm.json().get("data") or []) if m.get("id") and not re.search(r"whisper|guard|tts|playai|orpheus|safeguard|embed", str(m.get("id")), re.I)]
+                        if live_g:
+                            g_cands = [x for x in g_cands if x in live_g] + [x for x in live_g if x not in g_cands]
+                except Exception:
+                    pass
+                for gm in g_cands[:3]:
                     try:
                         rg = requests.post(
                             "https://api.groq.com/openai/v1/chat/completions",
