@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V20.9 PRO"
+WORKER_VERSION = "V20.10 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",

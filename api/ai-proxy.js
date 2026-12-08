@@ -1237,11 +1237,18 @@ async function handleDiscoverModelsMode(body) {
     return 'OK';
   };
   const pickList = [];
-  // Dat Gemini 3.5 Lite (500 RPD x 18 = 9.000/ngay!) len vi tri #2 de luon hien ngay tren di dong khong can cuon ngang!
-  if (disc.elite[0]) pickList.push({ id: 'gemini::' + disc.elite[0], provider: 'gemini', model: disc.elite[0], label: prettyModLbl(disc.elite[0]), tier: 'ELITE', color: '#2563eb', health: getModelLiveHealth(disc.elite[0]) });
-  if (disc.lite[0]) pickList.push({ id: 'gemini::' + disc.lite[0], provider: 'gemini', model: disc.lite[0], label: prettyModLbl(disc.lite[0]), tier: '500', color: '#0d9488', health: getModelLiveHealth(disc.lite[0]) });
-  if (disc.elite[1]) pickList.push({ id: 'gemini::' + disc.elite[1], provider: 'gemini', model: disc.elite[1], label: prettyModLbl(disc.elite[1]), tier: 'ELITE', color: '#4f46e5', health: getModelLiveHealth(disc.elite[1]) });
-  if (disc.gemma[0]) pickList.push({ id: 'gemini::' + disc.gemma[0], provider: 'gemini', model: disc.gemma[0], label: prettyModLbl(disc.gemma[0]), tier: '14K', color: '#0891b2', health: getModelLiveHealth(disc.gemma[0]) });
+  const pushChip = (slug, tier, color) => {
+    if (!slug || pickList.some((x) => x.model === slug)) return;
+    pickList.push({ id: 'gemini::' + slug, provider: 'gemini', model: slug, label: prettyModLbl(slug), tier: tier, color: color, health: getModelLiveHealth(slug) });
+  };
+  // V20.10: Uu tien hien thi du cac model song (Lite 500 RPD len dau de luon nhanh & khoe + cac dong Elite + Gemma 4)!
+  pushChip(disc.lite[0], '500', '#0d9488');
+  pushChip(disc.elite[0], 'ELITE', '#2563eb');
+  pushChip(disc.lite[1], '500', '#059669');
+  pushChip(disc.elite[1], 'ELITE', '#4f46e5');
+  pushChip(disc.elite[2], 'ELITE', '#7c3aed');
+  pushChip(disc.gemma[0], '14K', '#0891b2');
+  pushChip(disc.gemma[1], '14K', '#0284c7');
 
   pickList.forEach((o) => chatOptions.push(o));
 
@@ -1514,33 +1521,74 @@ async function handleChatMultiCompareMode(body) {
     '\nCÂU HỎI: ' + userMsg
   ].join('\n');
 
-  const runOneTarget = async (tgt) => {
+  const allowFallback = body.allowFallback !== false;
+  await discoverLiveGeminiModels(false);
+  const allLiveGem = [].concat(DISCOVERED_GEMINI.lite, DISCOVERED_GEMINI.elite, DISCOVERED_GEMINI.gemma).filter((v, i, a) => v && a.indexOf(v) === i);
+  const pickedModelsSet = new Set(targets.map((t) => String(t.model || '').trim()));
+  const backupPool = allLiveGem.filter((m) => !pickedModelsSet.has(m));
+  const shortNice = (s) => String(s || '').replace(/^gemini-/i, 'Gemini ').replace(/^gemma-/i, 'Gemma ').replace(/-preview$/i, '').replace(/-it$/i, '').replace(/-flash-lite/i, ' Lite').replace(/-flash/i, ' Flash').replace(/-hydrogen/i, ' Hydrogen').replace(/-/g, ' ').trim();
+
+  const runOneTarget = async (tgt, colIdx) => {
     const t0 = Date.now();
     const prov = String(tgt.provider || 'gemini').toLowerCase();
     const mod = String(tgt.model || '').trim();
     const lbl = String(tgt.label || mod || prov);
     let r;
+    let rescuedFrom = '';
+
     if (prov === 'gemini') {
       const isGemmaPick = /^gemma-/i.test(mod);
       const sendPromptM = (isGemmaPick && fullPrompt.length > 9500)
         ? (fullPrompt.slice(0, 8200) + '\n[...]\nCÂU HỎI: ' + userMsg)
         : fullPrompt;
+      // Buoc 1: Thu dung model user tick (toi da 14s de nhay nhanh neu Google 503!)
       r = await generateGeminiSmart({
         parts: [{ text: sendPromptM }],
         taskKind: isGemmaPick ? 'FAST' : 'CHAT_RAG',
         strictSingleModel: mod || undefined,
         maxTokens: isGemmaPick ? 2560 : 3584,
         temperature: 0.22,
-        budgetMs: 40000,
-        perCallTimeoutMs: 24000
+        budgetMs: allowFallback ? 15000 : 36000,
+        perCallTimeoutMs: allowFallback ? 13000 : 22000
       });
+
+      // Buoc 2 (V20.10 SAME-PROVIDER DISJOINT RESCUE): Neu model chinh 503/429 va dang bat Tu du phong -> chuyen sang model KHAC cung he Gemini/Gemma dang song (0 trung giua 3 cot, 0 nhay sang hang ngoai!)
+      if ((!r || !r.ok) && allowFallback) {
+        const origErr = String((r && r.error) || '');
+        const tagReason = /503/.test(origErr) ? '503' : (/429/.test(origErr) ? '429' : 'bận');
+        // Xoay lech pha danh sach du phong theo colIdx de 3 cot luon dung 3 model khac nhau!
+        const poolUse = backupPool.length ? backupPool : allLiveGem.filter((m) => m !== mod);
+        const startC = colIdx % Math.max(1, poolUse.length);
+        const rotatedBackups = poolUse.slice(startC).concat(poolUse.slice(0, startC));
+        for (const bkMod of rotatedBackups.slice(0, 4)) {
+          if ((Date.now() - t0) > 42000) break;
+          const isBkGemma = /^gemma-/i.test(bkMod);
+          const bkPrompt = (isBkGemma && fullPrompt.length > 9500)
+            ? (fullPrompt.slice(0, 8200) + '\n[...]\nCÂU HỎI: ' + userMsg)
+            : fullPrompt;
+          const rb = await generateGeminiSmart({
+            parts: [{ text: bkPrompt }],
+            taskKind: isBkGemma ? 'FAST' : 'CHAT_RAG',
+            strictSingleModel: bkMod,
+            maxTokens: isBkGemma ? 2560 : 3584,
+            temperature: 0.22,
+            budgetMs: 14000,
+            perCallTimeoutMs: 12000
+          });
+          if (rb && rb.ok) {
+            r = rb;
+            rescuedFrom = tagReason;
+            break;
+          }
+        }
+      }
     } else {
       r = await callOpenAiCompatProvider(prov, {
         parts: [{ text: fullPrompt }],
         exactModel: mod,
         maxTokens: 3584,
         temperature: 0.22,
-        perCallTimeoutMs: 36000
+        perCallTimeoutMs: 32000
       });
     }
     const ms = Date.now() - t0;
@@ -1555,11 +1603,12 @@ async function handleChatMultiCompareMode(body) {
       sbText = mSb ? mSb[1].trim() : '';
       extText = mExt ? mExt[1].trim() : '';
     }
+    const finalLbl = rescuedFrom ? (shortNice(r.model) + ' (thay ' + lbl.replace(/^Gemini\s+/i, '') + ' ' + rescuedFrom + ')') : lbl;
     return {
       ok: true,
       id: tgt.id || (prov + '::' + mod),
       provider: prov,
-      label: lbl,
+      label: finalLbl,
       color: tgt.color || (PROVIDER_META_V200[prov] ? PROVIDER_META_V200[prov].color : '#2563eb'),
       modelVersion: r.model || mod,
       keyIndex: r.keyIndex || 0,
@@ -1571,7 +1620,7 @@ async function handleChatMultiCompareMode(body) {
   };
 
   const [settled, pmLinks] = await Promise.all([
-    Promise.all(targets.map(runOneTarget)),
+    Promise.all(targets.map((t, ci) => runOneTarget(t, ci))),
     sbCoverage === 'NOT_FOUND' ? fetchQuickPubMedLinks(userMsg) : Promise.resolve([])
   ]);
 

@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V20.9 PRO — Tự Phân Loại Chuyên Khoa Thông Minh, Ma Trận Key × Model LIVE &amp; Tiến Trình 3 Chặng</title>
+  <title>MedFlow Studio V20.10 PRO — Chat AI Tự Dự Phòng Cùng Hệ, Ma Trận Key Tự Soi LIVE &amp; Bố Cục Tài Liệu Chuẩn</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -9333,6 +9333,47 @@
     .v209-cell-rpm { background: #fefce8; color: #a16207; font-weight: 800; }
     .v209-cell-rpd { background: #fef2f2; color: #dc2626; font-weight: 800; }
     .v209-cell-err { background: #f1f5f9; color: #64748b; font-weight: 800; }
+
+    /* === V20.10 PRO: DISTINCT BOTTOM CONSOLE LOG DRAWER + MOBILE-CLEAN MATRIX TABLE === */
+    #v196LiveJourneyBox.v210-console-drawer {
+      margin: 10px 0 4px !important;
+      border-radius: 10px !important;
+      border: 1.5px dashed #64748b !important;
+      background: #0f172a !important;
+      box-shadow: none !important;
+    }
+    #v196LiveJourneyBox.v210-console-drawer .v196-jb-head {
+      background: #0f172a !important;
+      color: #cbd5e1 !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+      padding: 6px 9px !important;
+      font-size: 11px !important;
+    }
+    .v210-log-tag {
+      background: #334155; color: #38bdf8; font-size: 9px; font-weight: 900;
+      padding: 1px 5px; border-radius: 4px; letter-spacing: 0.04em; flex-shrink: 0;
+    }
+    #v196LiveJourneyBox.v210-console-drawer .v196-jb-body {
+      background: #f8fafc !important;
+      border-top: 1px solid #334155 !important;
+    }
+    @media (max-width: 860px) {
+      .v209-mtx-tbl th:first-child, .v209-mtx-tbl td:first-child {
+        min-width: 96px !important; max-width: 112px !important; font-size: 10px !important; padding: 4px 5px !important;
+      }
+      .v209-mtx-tbl th, .v209-mtx-tbl td {
+        padding: 4px 4px !important; font-size: 10px !important;
+      }
+    }
+    .v210-fb-toggle {
+      display: inline-flex; align-items: center; gap: 3px; padding: 3px 7px;
+      border-radius: 999px; border: 1.5px solid #10b981; background: #ecfdf5;
+      color: #065f46; font-size: 10.5px; font-weight: 900; cursor: pointer;
+      flex-shrink: 0; white-space: nowrap;
+    }
+    .v210-fb-toggle.is-off {
+      border-color: #cbd5e1; background: #f8fafc; color: #64748b;
+    }
   </style>
 </head>
 <body>
@@ -9341,7 +9382,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V20.9</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V20.10</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -9373,7 +9414,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.9 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.10 PRO</span></div>
         </div>
       </div>
     </div>
@@ -10422,17 +10463,6 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         </div>
 
         <div class="v8-ingest-body">
-          <!-- V19.6 PRO: HỘP NHẬT KÝ HÀNH TRÌNH & TRẠNG THÁI LIVE RIÊNG BIỆT (LƯU BỀN QUA F5) -->
-          <div id="v196LiveJourneyBox">
-            <div class="v196-jb-head" id="btnV196ToggleJourney">
-              <div class="v196-jb-live-txt">
-                <span class="v196-jb-dot" id="v196JbDot"></span>
-                <span id="v196JbLiveStatus">App sẵn sàng — Chạm để xem lịch sử hoạt động</span>
-              </div>
-              <span id="v196JbCountPill" style="background:#1e293b;color:#93c5fd;padding:1px 6px;border-radius:99px;font-size:10px;flex-shrink:0;">Lịch sử ▾</span>
-            </div>
-            <div class="v196-jb-body" id="v196JbListHost"></div>
-          </div>
           <!-- ==================== TAB 1: VIDEO YOUTUBE / TIKTOK (SIÊU GỌN) ==================== -->
           <section id="tab1" class="tab-panel">
             <div class="v102-slim-row" id="v97Tab1SlimStrip">
@@ -10943,6 +10973,19 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               </div>
             </details>
           </section>
+
+          <!-- V20.10 PRO: HỘP NHẬT KÝ / LOG HÀNH TRÌNH LIVE ĐẶT GỌN DƯỚI CÙNG (PHONG CÁCH CONSOLE TÁCH BIỆT RÕ VỚI TAB CHỨC NĂNG) -->
+          <div id="v196LiveJourneyBox" class="v210-console-drawer">
+            <div class="v196-jb-head" id="btnV196ToggleJourney">
+              <div class="v196-jb-live-txt">
+                <span class="v210-log-tag">LOG LIVE</span>
+                <span class="v196-jb-dot" id="v196JbDot"></span>
+                <span id="v196JbLiveStatus">App sẵn sàng</span>
+              </div>
+              <span id="v196JbCountPill" style="background:#1e293b;color:#93c5fd;padding:1px 7px;border-radius:99px;font-size:10px;flex-shrink:0;">Nhật ký ▾</span>
+            </div>
+            <div class="v196-jb-body" id="v196JbListHost"></div>
+          </div>
         </div>
       </section>
 
@@ -11088,7 +11131,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.9 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.10 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -11989,7 +12032,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.9 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.10 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -12036,7 +12079,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V20.9_PRO_SMART_SPEC_LIVE_KEY_MATRIX_TOPIC_UX',
+      BUILD_ID: 'MEDFLOW_V20.10_PRO_SMART_CHAT_AUTOLIVE_MATRIX_CLEAN_LOG',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -24275,7 +24318,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div class="v963-guide-hero" style="margin-top:0;">' +
               '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; KIẾN TRÚC KỸ THUẬT (ĐẾN ' + verLbl + ')</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V20.9</span> <strong>Bảng Ma Trận LIVE (18 Key × 6 Model + Groq) Với Dấu Tick/Cross + Phân Loại Chuyên Khoa Thông Minh + Tiến Trình Viết Bài 3 Chặng:</strong> Sửa dứt điểm lỗi AI Key Hub hiện bảng trống khi bấm từ thanh đỉnh và nâng cấp thành <strong>Bảng Ma Trận LIVE</strong> hiển thị rõ từng Gmail Key sống/chết trên từng Model (<code>✅ 200</code> • <code>🟠 503</code> • <code>🟡 RPM</code> • <code>🔴 RPD</code> • <code>❌ 404</code>) kèm dải tổng hợp toàn bộ model sống; xóa bỏ mặc định ẩn <code>Nhi Khoa</code> và bổ sung bộ suy luận lâm sàng thông minh (VD: <em>sổ mũi - người lớn tuổi</em> → <code>Tai Mũi Họng</code> / <code>Lão Khoa</code>); loại bỏ model Agent <code>antigravity</code> khỏi thang chữ, xếp chuẩn <code>3.7/3.5 Flash</code> và thêm thanh 3 chặng + nút <strong>⚡ Viết ngay</strong> trên thẻ chủ đề đang chạy.</li>' +
+                '<li><span class="v963-new-badge">NEW V20.10</span> <strong>Chat AI Đa Model Tự Dự Phòng Cùng Hệ (Không Còn 0/3 Khi 503) + Ma Trận Key Tự Soi LIVE Ngay Khi Mở + Đưa Hộp Log Xuống Đáy Nổi Bật 2 Tab Tài Liệu:</strong> Khi model được tick gặp lỗi quá tải <code>503</code> từ Google, Chat AI tự cứu cột đó bằng một model khỏe khác cùng hệ (không trùng cột, ghi rõ nhãn <code>thay ... 503</code>, kèm nút bật/tắt <strong>🛡️ Dự phòng</strong>) và mở rộng lên 7 model sống (đưa <code>3.5 Lite</code> &amp; <code>3.1 Lite</code> lên đầu); bảng Ma Trận <strong>18 Key × 6 Model + Groq</strong> tự bắn soi LIVE ngay khi mở (không còn bảng trống dấu <code>—</code>) và căn gọn cột di động hết cắt chữ; đồng thời chuyển <strong>Hộp Log Console</strong> xuống dưới cùng mặc định thu gọn để 2 tab <strong>📄 Xử Lý File</strong> &amp; <strong>✍️ Viết Bài</strong> luôn nổi bật ngay đầu trang Tài Liệu.</li>' +
+                '<li><span class="v963-new-badge b-green">V20.9</span> <strong>Bảng Ma Trận LIVE (18 Key × 6 Model + Groq) Với Dấu Tick/Cross + Phân Loại Chuyên Khoa Thông Minh + Tiến Trình Viết Bài 3 Chặng:</strong> Sửa dứt điểm lỗi AI Key Hub hiện bảng trống khi bấm từ thanh đỉnh và nâng cấp thành <strong>Bảng Ma Trận LIVE</strong> hiển thị rõ từng Gmail Key sống/chết trên từng Model (<code>✅ 200</code> • <code>🟠 503</code> • <code>🟡 RPM</code> • <code>🔴 RPD</code> • <code>❌ 404</code>) kèm dải tổng hợp toàn bộ model sống; xóa bỏ mặc định ẩn <code>Nhi Khoa</code> và bổ sung bộ suy luận lâm sàng thông minh (VD: <em>sổ mũi - người lớn tuổi</em> → <code>Tai Mũi Họng</code> / <code>Lão Khoa</code>); loại bỏ model Agent <code>antigravity</code> khỏi thang chữ, xếp chuẩn <code>3.7/3.5 Flash</code> và thêm thanh 3 chặng + nút <strong>⚡ Viết ngay</strong> trên thẻ chủ đề đang chạy.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.8</span> <strong>Hiện Đủ Nút ⚡ FIX ALL Ngay Khi Đăng Nhập + Viết Bài Tức Thì Khi FIX ALL + Đèn Sức Khỏe Model Chat AI:</strong> Bổ sung chip <code>📄 X file chờ</code> và <code>✍️ Y bài chờ</code> lên thanh đỉnh giúp nút <strong>⚡ FIX ALL</strong> luôn xuất hiện ngay khi đăng nhập nếu còn bài Tài Liệu/Viết Bài chờ; bấm <strong>FIX ALL</strong> vừa đánh thức Doc Worker vừa tự viết ngay tối đa 2 bài <strong>Viết Bài</strong> qua Vercel 0-urlfetch; xen kẽ Viết Bài sau <strong>mỗi 1 mẻ PDF</strong> trên Cloud Worker; tự mở khóa đúng mốc 00:00 giờ Thái Bình Dương (15:00 VN), đưa <strong>Gemini 3.5 Lite (500 RPD)</strong> lên đầu thanh Chat kèm đèn <code>🟠/🔴</code> báo tình trạng từng model và tăng thời gian chờ + nén prompt riêng cho <strong>Gemma 4 31B</strong> chống timeout 26s.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.7</span> <strong>Vá Dứt Điểm Lỗi Mất Phản Hồi Chat AI &amp; Mở Thông Hàng Đợi Doc Worker:</strong> Sửa triệt để lỗi đồng bộ nền 5.5s làm mất khung chờ &amp; nuốt câu trả lời Chat AI khi đang gửi (khóa bảo vệ phiên đang gửi + luôn ghi đúng vào phiên sống + nút 1 chạm <strong>⚡ Chạy lại bằng Lite 500 RPD</strong> khi nhóm Elite 20 RPD tạm chạm trần); ngăn <strong>Doc Worker</strong> bị kẹt kéo bài Video trong lúc trực nóng và rút Warm Standby Doc Worker xuống 60s để nhận bài PDF &amp; Viết Bài ngay lập tức.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.6</span> <strong>Ma Trận Full 18 Key × Mọi Model (Tối Đa Hóa 100% Công Suất) &amp; Vá Triệt Để OCR:</strong> Mở khóa đủ <strong>18/18 Key</strong> cho mọi tác vụ bằng cơ chế <strong>Phân Tầng Model + Điều Tiết RPM Theo Từng Cặp (Key × Model)</strong> (<code>Elite</code> 1.440 RPD cho Bài 11K / AI Làm Sâu / Chat chính • <code>Flash Lite</code> 18.000+ RPD cho OCR 6× &amp; Audio STT • <code>Gemma 4</code> 518.400 RPD cho tác vụ nhanh &amp; dự phòng Vision); tự động dẹp model <code>gemini-2.5-flash</code> đã 404 khỏi OCR máy, vá lỗi lặp đoạn khi tách ảnh OCR và hiển thị đúng tên model thật đang OCR trên Cloud.</li>' +
@@ -33386,7 +33430,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.9 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.10 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -36829,7 +36873,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bAutoBk) bAutoBk.onclick = function () { runAutoBackupSnapshotNowV963(this); };
         var bUpGuide = document.getElementById('btnUserPortalOpenGuide');
         if (bUpGuide) bUpGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V20.9 PRO (Đầy Đủ A–Z)', '<div id="v963ModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V20.10 PRO (Đầy Đủ A–Z)', '<div id="v963ModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v963ModalGuideHost')); }, 40);
         };
@@ -38675,6 +38719,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div style="font-size:13px;line-height:1.6;">' +
               '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản mới nhất <strong>' + MOD_01_UTILS.esc(verTitle) + '</strong>:</p>' +
               '<ul style="margin:0 0 10px 18px;padding:0;">' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>🛡️ Chat AI Không Còn Chết 0/3 Khi 503 + Ma Trận Tự Soi LIVE + Nổi Bật Tab Tài Liệu (V20.10 PRO):</strong> Chat so sánh đa model tự dự phòng bằng model khỏe khác cùng hệ khi model chính quá tải <code>503</code> (có nút <strong>🛡️ Dự phòng: BẬT/TẮT</strong>), hiện đủ 7 model sống (đưa <code>Gemini 3.5 Lite</code> &amp; <code>3.1 Lite</code> lên đầu); mở <strong>🔑 AI Key Hub</strong> là tự động bắn soi LIVE ngay 18 Key × 6 Model + Groq (hết dấu <code>—</code>, căn chuẩn di động); đưa <strong>LOG LIVE</strong> xuống cuối trang dạng Console thu gọn để <strong>📄 Xử Lý File</strong> &amp; <strong>✍️ Viết Bài</strong> nổi bật ngay trên cùng!</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>📊 Bảng Ma Trận LIVE (18 Key × Model — Tick ✅ / Cross ❌) + Tự Phân Loại Chuyên Khoa Thông Minh (V20.9 PRO):</strong> Chạm <strong>🔑 X/18</strong> trên thanh đỉnh để mở bảng Ma Trận LIVE soi thật từng Key trên từng Model (<code>✅</code> / <code>🟠 503</code> / <code>🟡 RPM</code> / <code>🔴 RPD</code> / <code>❌</code>) + tổng hợp sức khỏe từng Model; diệt tận gốc lỗi tự gán mặc định <code>Nhi Khoa</code> ở <strong>Viết Bài</strong>; thêm tiến trình 3 chặng trực quan + nút <strong>⚡ Viết ngay</strong> trên bài đang chạy và chặn model <code>antigravity</code> gây chậm.</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>⚡ FIX ALL Luôn Hiện Khi Có File/Bài Chờ + Tự Viết Ngay &amp; Đèn Sức Khỏe Model Chat (V20.8 PRO):</strong> Hiện ngay chip <code>📄 file chờ</code> / <code>✍️ bài chờ</code> + nút <strong>FIX ALL</strong> khi mở app; bấm <strong>FIX ALL</strong> tự đánh thức Doc Worker và viết ngay bài Viết Bài qua Vercel không cần đợi sách PDF dài; tự động đánh thức Doc Worker từ mọi màn hình; đưa <strong>Gemini 3.5 Lite (500 RPD)</strong> lên vị trí #2 trên thanh Chat kèm chấm trạng thái <code>🟠/🔴</code> và sửa timeout 26s của <strong>Gemma 4 31B</strong>.</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>🛡️ Vá Dứt Điểm Chat AI Mất Tin Nhắn &amp; Thông Hàng Đợi Doc Worker (V20.7 PRO):</strong> Chấm dứt hoàn toàn lỗi đồng bộ nền 5.5s nuốt câu trả lời Chat AI trong lúc đang gửi; thêm nút 1 chạm <strong>⚡ Chạy lại bằng Lite (500 RPD)</strong> nếu 2 model Elite đều bận; tách sạch <strong>Doc Worker</strong> không cho chạy bài Video trong Warm Standby để nhận <strong>Xử Lý File</strong> &amp; <strong>Viết Bài</strong> tức thì.</li>' +
@@ -47619,7 +47664,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               : '';
 
             matrixPaneHtml =
-              (!audFull ? '<div style="padding:7px 10px;margin-bottom:7px;border-radius:8px;background:#eff6ff;border:1px solid #93c5fd;font-size:12px;color:#1e3a8a;font-weight:700;">💡 Bấm <strong>🔬 Soi Thật LIVE (18 Key × 6 Model + Groq)</strong> ở trên để bắn kiểm tra thật (~5 giây) và điền đầy đủ dấu ✅ / ❌ / 503 / RPD vào bảng bên dưới!</div>' : '') +
+              (!audFull ? '<div style="padding:7px 10px;margin-bottom:7px;border-radius:8px;background:#eff6ff;border:1px solid #93c5fd;font-size:12px;color:#1e3a8a;font-weight:700;">⏳ Đang tự động bắn soi LIVE toàn bộ <strong>18 Key × 6 Model + Groq</strong> (~5 giây)... Bảng dấu ✅ / 🟠 503 / 🔴 RPD sẽ tự hiện ngay!</div>' : '') +
               '<div style="font-size:10.5px;color:#475569;margin-bottom:5px;display:flex;gap:8px;flex-wrap:wrap;font-weight:700;">' +
                 '<span>✅ Sống (200)</span><span>🟠 503 Quá tải tạm</span><span>🟡 429 Phút (RPM)</span><span>🔴 429 Ngày (RPD)</span><span>❌ 403/404 Lỗi</span>' +
               '</div>' +
@@ -47746,6 +47791,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 window._v200LastAuditByIdx = {};
                 (ar.results || []).forEach(function (x) { window._v200LastAuditByIdx[x.index] = x; });
                 if (ar.discovered) window._v200DiscoveredModels = ar.discovered;
+                try { if (window.sessionStorage) sessionStorage.setItem('mf210_last_audit', JSON.stringify(ar)); } catch (eSs2) {}
                 renderV180LiveKeyStrip(st.pcWorker || {});
                 if (typeof initV200ChatModelSelector === 'function') initV200ChatModelSelector(false);
                 var aliveCols = (ar.modelStats || []).filter(function (m) { return m.ok > 0; }).length;
@@ -47826,13 +47872,61 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           }, 30);
         };
 
-        if (window._v200CachedKeyHub) renderHubBody(window._v200CachedKeyHub);
+        // Khoi phuc ket qua Soi LIVE gan nhat tu sessionStorage (<3 phut) neu co!
+        if (!window._v209LastFullAudit && window.sessionStorage) {
+          try {
+            var ssAud = JSON.parse(sessionStorage.getItem('mf210_last_audit') || 'null');
+            if (ssAud && ssAud.ok && Array.isArray(ssAud.results) && ssAud.auditedAt && (Date.now() - Date.parse(ssAud.auditedAt) < 180000)) {
+              window._v209LastFullAudit = ssAud;
+              window._v200LastAuditByIdx = {};
+              ssAud.results.forEach(function (x) { window._v200LastAuditByIdx[x.index] = x; });
+            }
+          } catch (eSa) {}
+        }
+
+        var maybeAutoRunLiveAuditV210 = function () {
+          var lastAt = (window._v209LastFullAudit && window._v209LastFullAudit.auditedAt) ? Date.parse(window._v209LastFullAudit.auditedAt) : 0;
+          if (activeHubTab !== 'MATRIX') return;
+          if (lastAt && (Date.now() - lastAt) < 180000) return;
+          if (window._v210AutoAuditRunning) return;
+          window._v210AutoAuditRunning = true;
+          var bAudAuto = document.getElementById('btnV200RunRealAudit');
+          if (bAudAuto) { bAudAuto.disabled = true; bAudAuto.textContent = '⏳ Đang tự soi LIVE 18 Key × 6 Model (~5s)...'; }
+          callV200VercelProxyApi({ mode: 'audit_keys', forceDiscover: true }, 48000).then(function (ar) {
+            window._v210AutoAuditRunning = false;
+            if (!ar || !ar.ok) throw new Error((ar && ar.error) || 'Lỗi soi Key');
+            window._v209LastFullAudit = ar;
+            window._v200LastAuditByIdx = {};
+            (ar.results || []).forEach(function (x) { window._v200LastAuditByIdx[x.index] = x; });
+            if (ar.discovered) window._v200DiscoveredModels = ar.discovered;
+            try { if (window.sessionStorage) sessionStorage.setItem('mf210_last_audit', JSON.stringify(ar)); } catch (eSs) {}
+            renderV180LiveKeyStrip(st.pcWorker || {});
+            if (typeof initV200ChatModelSelector === 'function') initV200ChatModelSelector(false);
+            var mBodyCheck = document.getElementById('modalBody');
+            if (mBodyCheck && mBodyCheck.querySelector('.v209-mtx-tbl')) {
+              openV180LiveKeyDetailModal(curFilt, 'MATRIX');
+            }
+          }).catch(function () {
+            window._v210AutoAuditRunning = false;
+            var bA2 = document.getElementById('btnV200RunRealAudit');
+            if (bA2) { bA2.disabled = false; bA2.textContent = '🔬 Soi Thật LIVE (18 Key × 6 Model + Groq)'; }
+          });
+        };
+
+        if (window._v200CachedKeyHub) {
+          renderHubBody(window._v200CachedKeyHub);
+          setTimeout(maybeAutoRunLiveAuditV210, 60);
+        }
         MOD_03_STORAGE.callGas({ action: 'getAiKeyHubV200' }, 20000).then(function (hr) {
           if (hr && hr.ok) {
             window._v200CachedKeyHub = hr;
             renderHubBody(hr);
-          } else if (!window._v200CachedKeyHub) renderHubBody(null);
-        }).catch(function () { if (!window._v200CachedKeyHub) renderHubBody(null); });
+            setTimeout(maybeAutoRunLiveAuditV210, 60);
+          } else if (!window._v200CachedKeyHub) {
+            renderHubBody(null);
+            setTimeout(maybeAutoRunLiveAuditV210, 60);
+          }
+        }).catch(function () { if (!window._v200CachedKeyHub) { renderHubBody(null); setTimeout(maybeAutoRunLiveAuditV210, 60); } });
       }
 
       function renderV180LiveKeyStrip(pc) {
@@ -47856,7 +47950,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var totK = ks.length || 18;
           var healthyN = ks.length ? ks.filter(function (k) {
             var au = auditMap200[k.i];
-            if (au) return au.pct >= 30;
+            if (au) return Number(au.okCount || 0) >= 1 || Number(au.pct || 0) >= 20;
             return k.st !== 'ERR' && k.st !== '429';
           }).length : totK;
           var isLowAlert = (totK >= 6 && healthyN < 4);
@@ -48393,12 +48487,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var headBtn = document.getElementById('btnV196ToggleJourney');
         if (headBtn && !headBtn._v196B) {
           headBtn._v196B = true;
-          var savedOpen = MOD_01_UTILS.ls.get('mf196_jb_open', '0') === '1';
-          box.classList.toggle('is-open', savedOpen);
+          box.classList.remove('is-open');
           headBtn.onclick = function () {
-            var nowOp = !box.classList.contains('is-open');
-            box.classList.toggle('is-open', nowOp);
-            MOD_01_UTILS.ls.set('mf196_jb_open', nowOp ? '1' : '0', true);
+            box.classList.toggle('is-open');
           };
         }
 
@@ -48567,8 +48658,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var bar = document.getElementById('v200ChatModelBar');
         if (!bar) return;
         var opts = (window._v200ChatModelOpts && window._v200ChatModelOpts.length) ? window._v200ChatModelOpts : [
-          { id: 'gemini::gemini-4-hydrogen', provider: 'gemini', model: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen', tier: 'ELITE', color: '#2563eb', health: 'OK' },
           { id: 'gemini::gemini-3.5-flash-lite', provider: 'gemini', model: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Lite', tier: '500', color: '#0d9488', health: 'OK' },
+          { id: 'gemini::gemini-4-hydrogen', provider: 'gemini', model: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen', tier: 'ELITE', color: '#2563eb', health: 'OK' },
+          { id: 'gemini::gemini-3.1-flash-lite', provider: 'gemini', model: 'gemini-3.1-flash-lite', label: 'Gemini 3.1 Lite', tier: '500', color: '#059669', health: 'OK' },
           { id: 'gemini::gemini-3.8-flash', provider: 'gemini', model: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', tier: 'ELITE', color: '#4f46e5', health: 'OK' },
           { id: 'gemini::gemma-4-31b-it', provider: 'gemini', model: 'gemma-4-31b-it', label: 'Gemma 4 31B', tier: '14K', color: '#0891b2', health: 'OK' }
         ];
@@ -48589,7 +48681,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               (o.tier ? ('<span class="v200-mchip-tier" style="' + (chk ? ('background:' + o.color + ';') : '') + '">' + MOD_01_UTILS.esc(o.tier) + '</span>') : '') +
             '</label>';
           }).join('') +
-          (savedSel.length >= 2 ? '<span style="font-size:10px;font-weight:900;color:#059669;flex-shrink:0;">◫ So sánh ' + savedSel.length + '</span>' : '');
+          (savedSel.length >= 2
+            ? ('<button type="button" id="btnV210ToggleChatFb" class="v210-fb-toggle' + (window._v210ChatAutoFb === false ? ' is-off' : '') + '" title="Khi model bạn chọn gặp 503/429, tự chuyển sang model khác cùng hệ đang sống (không trùng cột)">🛡️ Dự phòng: ' + (window._v210ChatAutoFb === false ? 'TẮT' : 'BẬT') + '</button>')
+            : '');
 
         Array.prototype.forEach.call(bar.querySelectorAll('[data-v200-mchk]'), function (inp) {
           inp.onchange = function () {
@@ -48610,6 +48704,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             renderV200ChatModelBar();
           };
         });
+        var bFb210 = document.getElementById('btnV210ToggleChatFb');
+        if (bFb210) {
+          bFb210.onclick = function () {
+            window._v210ChatAutoFb = (window._v210ChatAutoFb === false);
+            renderV200ChatModelBar();
+          };
+        }
       }
 
       function getSelectedV200ChatTargets() {
@@ -48633,7 +48734,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function callV200MultiCompareChatApi(payloadObj) {
-        return callV200VercelProxyApi(Object.assign({ mode: 'chat_multi_compare' }, payloadObj), 56000);
+        return callV200VercelProxyApi(Object.assign({ mode: 'chat_multi_compare', allowFallback: window._v210ChatAutoFb !== false }, payloadObj), 56000);
       }
 
       function callV200CompareDiffApi(question, answers) {
