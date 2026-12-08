@@ -1291,10 +1291,31 @@ async function handleDiscoverModelsMode(body) {
     });
   }
 
+  // V20.13 PRO: Danh sach DAY DU toan bo Model XIN (Elite) + Lite + Hang ngoai cho tinh nang AI Lam Sau Da Phien Ban!
+  const elitePickerOptions = [];
+  const pushEliteOpt = (slug, tier, color) => {
+    if (!slug || elitePickerOptions.some((x) => x.model === slug)) return;
+    elitePickerOptions.push({
+      id: 'gemini::' + slug, provider: 'gemini', model: slug,
+      label: prettyModLbl(slug), tier: tier, color: color,
+      health: getModelLiveHealth(slug)
+    });
+  };
+  const elitePalette = ['#1d4ed8', '#4f46e5', '#6d28d9', '#7c3aed', '#2563eb', '#0369a1'];
+  (disc.elite || []).forEach((m, i) => pushEliteOpt(m, 'ELITE', elitePalette[i % elitePalette.length]));
+  (disc.lite || []).slice(0, 2).forEach((m, i) => pushEliteOpt(m, 'LITE-500', i === 0 ? '#0d9488' : '#059669'));
+  (disc.gemma || []).slice(0, 1).forEach((m) => pushEliteOpt(m, '14K', '#0891b2'));
+  chatOptions.forEach((co) => {
+    if (co.provider !== 'gemini' && !elitePickerOptions.some((x) => x.id === co.id)) {
+      elitePickerOptions.push(Object.assign({}, co, { health: co.health || 'OK' }));
+    }
+  });
+
   return {
     ok: true,
     discovered: disc,
     chatOptions: chatOptions,
+    elitePickerOptions: elitePickerOptions,
     geminiKeyCount: POOL_CACHE.keys.length,
     hubCount: (POOL_CACHE.keyHub || []).length
   };
@@ -1770,6 +1791,125 @@ async function handleCompareDiffAuditMode(body) {
   };
 }
 
+
+function parse11BlocksVercelV213(mdText) {
+  const txt = String(mdText || '').trim();
+  const out = { b01: '', b02: '', b03: '', b04: '', b05: '', b06: '', b07: '', b08: '', b09: '', b10: '', b11: '' };
+  const re = /(?:^|\n)#{1,3}\s*KHỐI\s+(\d{1,2})\b[^\n]*\n([\s\S]*?)(?=(?:\n#{1,3}\s*KHỐI\s+\d{1,2}\b)|$)/gi;
+  let m, matched = 0;
+  while ((m = re.exec(txt)) !== null) {
+    const num = parseInt(m[1], 10);
+    if (num >= 1 && num <= 11) {
+      const k = 'b' + (num < 10 ? ('0' + num) : String(num));
+      out[k] = String(m[2] || '').trim();
+      matched++;
+    }
+  }
+  if (matched < 3 && txt.length > 100) {
+    out.b01 = txt.slice(0, 4500);
+    out.b05 = txt.slice(4500, 12000);
+    out.b06 = txt.slice(12000, 24000);
+  }
+  return out;
+}
+
+async function handleDeepenFull11kMode(body) {
+  const title = String(body.title || 'Phác đồ Y khoa').trim();
+  const spec = String(body.specialty || '').trim();
+  const customReq = String(body.customInstruction || '').trim();
+  const existingMd = String(body.existingMarkdown || '').slice(0, 22000);
+  const rawSource = String(body.rawSource || '').slice(0, 20000);
+  const targets = Array.isArray(body.targets) ? body.targets.slice(0, 3) : [];
+  if (!targets.length) return { ok: false, error: 'Hãy chọn ít nhất 1 Model AI Xịn để viết sâu lại 11 Khối.' };
+
+  const prompt = [
+    'Bạn là Giáo sư Bác sĩ Lâm sàng Cấp cao chuyên biên soạn Phác đồ & Giáo trình Y khoa chuẩn chứng cứ (BYT VN, WHO, ESC, AAP, AHA, UpToDate).',
+    'NHIỆM VỤ: VIẾT LẠI SIÊU SÂU, CHI TIẾT, ĐẦY ĐỦ VÀ CHẶT CHẼ HƠN HẲN toàn bộ 11 KHỐI Y KHOA cho chủ đề: "' + title + '".',
+    spec ? ('CHUYÊN KHOA: ' + spec) : 'CHUYÊN KHOA: Tự xác định chuyên khoa tiếng Việt chuẩn nhất.',
+    customReq ? ('TRỌNG TÂM LÀM SÂU THÊM THEO YÊU CẦU BÁC SĨ: ' + customReq) : 'TRỌNG TÂM: Bổ sung sâu định lượng liều thuốc mg/kg, phân độ/ngưỡng cut-off dạng bảng Markdown chuẩn, chống chỉ định tuyệt đối, cờ đỏ chuyển tuyến và 2 ca OSCE thực chiến khó.',
+    '',
+    'QUY TẮC THÉP BẮT BUỘC:',
+    '1. Dòng 1 ghi `SPECIALTY: <Tên chuyên khoa chuẩn>`, dòng 2 bắt đầu NGAY `## KHỐI 1:` (KHÔNG lời chào).',
+    '2. 100% tiếng Việt có dấu chuẩn y khoa; dùng bảng Markdown khi liệt kê liều thuốc / tiêu chuẩn chẩn đoán / CĐPB; KHÔNG dùng LaTeX `$...$` (dùng ≥, ≤, →, ± trực tiếp).',
+    '3. BẮT BUỘC đủ 11 tiêu đề chính xác từ `## KHỐI 1:` đến `## KHỐI 11:`:',
+    '## KHỐI 1: Tóm Tắt Tinh Túy & Phạm Vi Lâm Sàng',
+    '## KHỐI 2: Điểm Nhấn Cốt Lõi & Cập Nhật Mới Nhất',
+    '## KHỐI 3: 5 Điểm Thực Chiến Hay Gặp Tại Phòng Khám / Tua Trực',
+    '## KHỐI 4: Cơ Sở Khoa Học & Sinh Lý Bệnh Trọng Tâm',
+    '## KHỐI 5: Tiêu Chuẩn Chẩn Đoán, Phân Độ & Ngưỡng Cut-Off Vàng (Kèm Bảng)',
+    '## KHỐI 6: Phác Đồ Điều Trị, Liều Thuốc Chuẩn & Thứ Tự Ưu Tiên (Kèm Bảng)',
+    '## KHỐI 7: CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI, CẠM BẪY & CỜ ĐỎ CHUYỂN TUYẾN KHẨN',
+    '## KHỐI 8: Checklist Hành Động Giường Bệnh (dùng `- [ ] ...`)',
+    '## KHỐI 9: Thuật Toán Quyết Định (NẾU → THÌ) & Tư Vấn Người Nhà (ELI5)',
+    '## KHỐI 10: 5 Câu Hỏi Tự Kiểm Tra Nhanh & Bẫy Hay Nhầm',
+    '## KHỐI 11: 2 Ca Bệnh Mô Phỏng OSCE Thực Chiến',
+    existingMd ? ('\n=== BẢN 11 KHỐI HIỆN TẠI (HÃY NÂNG CẤP SÂU HƠN, KHÔNG BỎ SÓT ĐỊNH LƯỢNG QUAN TRỌNG) ===\n' + existingMd) : '',
+    rawSource ? ('\n=== NGUỒN GỐC TÀI LIỆU / BÓC BĂNG ===\n' + rawSource) : ''
+  ].join('\n');
+
+  const runOneDeepen = async (tgt) => {
+    const t0 = Date.now();
+    const prov = String(tgt.provider || 'gemini').toLowerCase();
+    const mod = String(tgt.model || '').trim();
+    const lbl = String(tgt.label || mod || prov);
+    let r;
+    if (prov === 'gemini') {
+      const isGemma = /^gemma-/i.test(mod);
+      r = await generateGeminiSmart({
+        parts: [{ text: isGemma ? prompt.slice(0, 16500) : prompt }],
+        taskKind: 'DEEPEN_BLOCK',
+        strictSingleModel: mod || undefined,
+        maxTokens: isGemma ? 4096 : 16384,
+        temperature: 0.2,
+        budgetMs: 52000,
+        perCallTimeoutMs: 46000
+      });
+    } else {
+      r = await callOpenAiCompatProvider(prov, {
+        parts: [{ text: prompt }],
+        exactModel: mod,
+        maxTokens: 8192,
+        temperature: 0.2,
+        perCallTimeoutMs: 46000
+      });
+    }
+    const ms = Date.now() - t0;
+    if (!r || !r.ok || !r.text) {
+      return { ok: false, provider: prov, model: mod, label: lbl, ms: ms, error: (r && r.error) || 'Model đang quá tải / hết hạn mức' };
+    }
+    let md = cleanLatexText(r.text);
+    let detSpec = spec;
+    const mSp = md.match(/^\s*SPECIALTY\s*:\s*([^\n]+)\n+/i);
+    if (mSp) {
+      if (!detSpec) detSpec = mSp[1].trim().slice(0, 50);
+      md = md.slice(mSp[0].length).trim();
+    }
+    const blocks = parse11BlocksVercelV213(md);
+    const wordCount = md.split(/\s+/).filter(Boolean).length;
+    return {
+      ok: true,
+      provider: prov,
+      model: r.model || mod,
+      label: lbl,
+      color: tgt.color || '#2563eb',
+      keyIndex: r.keyIndex || 0,
+      ms: ms,
+      specialty: detSpec,
+      modelUsed: (r.model || mod) + (r.keyIndex ? (' • Key #' + r.keyIndex) : '') + ' (Làm Sâu 11K)',
+      wordCount: wordCount,
+      reportMarkdown: md,
+      blocks: blocks
+    };
+  };
+
+  const results = await Promise.all(targets.map(runOneDeepen));
+  return {
+    ok: results.some((x) => x && x.ok),
+    results: results,
+    error: results.every((x) => !x.ok) ? results.map((x) => x.label + ': ' + x.error).join(' | ') : ''
+  };
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
@@ -1829,6 +1969,9 @@ module.exports = async (req, res) => {
     }
     if (mode === 'deepen_block') {
       return res.status(200).json(await handleDeepenBlockMode(body));
+    }
+    if (mode === 'deepen_full_11k') {
+      return res.status(200).json(await handleDeepenFull11kMode(body));
     }
     if (mode === 'chat_multi_compare') {
       return res.status(200).json(await handleChatMultiCompareMode(body));

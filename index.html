@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V20.12 PRO — Xuất Chuẩn Word (.docx) Đẹp, PDF Chạy Song Song Nhanh &amp; Ẩn 1/3 Gmail User</title>
+  <title>MedFlow Studio V20.13 PRO — 1-Click Chuyển ALL Sang Word Đẹp, AI Làm Sâu 11K Đa Phiên Bản &amp; Nhãn Model</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -9374,6 +9374,93 @@
     .v210-fb-toggle.is-off {
       border-color: #cbd5e1; background: #f8fafc; color: #64748b;
     }
+
+    /* === V20.13 PRO: MODEL BADGES + ELITE DEEPEN STUDIO + MULTI-VERSION DIFF COMPARATOR === */
+    .v213-model-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 1.5px 7px; border-radius: 999px; font-size: 10px; font-weight: 800;
+      border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; white-space: nowrap;
+    }
+    .v213-model-pill.t-elite { background: #eef2ff; border-color: #a5b4fc; color: #4338ca; }
+    .v213-model-pill.t-lite { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
+    .v213-model-pill.t-ext { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+    .v213-ver-pill {
+      display: inline-flex; align-items: center; gap: 3px; cursor: pointer;
+      padding: 1.5px 7px; border-radius: 999px; font-size: 10px; font-weight: 900;
+      border: 1px solid #f59e0b; background: #fef3c7; color: #92400e; white-space: nowrap;
+    }
+    .v213-detail-model-strip {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin: 4px 0 6px;
+    }
+    .v213-mopt-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 7px;
+      margin: 8px 0 10px;
+    }
+    .v213-mopt-card {
+      display: flex; align-items: center; gap: 7px; padding: 8px 10px;
+      border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff;
+      cursor: pointer; user-select: none; transition: all 0.15s ease;
+    }
+    .v213-mopt-card.is-picked {
+      border-color: #4f46e5; background: #eef2ff; box-shadow: 0 2px 6px rgba(79, 70, 229, 0.16);
+    }
+    .v213-mopt-card input { width: 15px; height: 15px; accent-color: #4f46e5; flex-shrink: 0; }
+    .v213-used-tag {
+      font-size: 9.5px; font-weight: 800; padding: 1px 5px; border-radius: 4px;
+      background: #e2e8f0; color: #475569;
+    }
+    .v213-save-mode-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 10px;
+    }
+    @media (max-width: 640px) { .v213-save-mode-grid { grid-template-columns: 1fr; } }
+    .v213-smode-opt {
+      display: flex; align-items: flex-start; gap: 7px; padding: 9px 10px;
+      border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc; cursor: pointer;
+    }
+    .v213-smode-opt.active {
+      border-color: #059669; background: #ecfdf5;
+    }
+    .v213-vstrip {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px;
+    }
+    .v213-vchip {
+      display: flex; flex-direction: column; gap: 2px; padding: 6px 10px;
+      border-radius: 9px; border: 1.5px solid #cbd5e1; background: #ffffff;
+      font-size: 11px; flex-shrink: 0; min-width: 155px;
+    }
+    .v213-vchip.is-active { border-color: #2563eb; background: #eff6ff; }
+    .v213-blk-pills {
+      display: flex; gap: 4px; overflow-x: auto; padding: 2px 0 6px; margin-bottom: 6px;
+    }
+    .v213-bpill {
+      padding: 3px 8px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #334155; font-size: 11px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .v213-bpill.active { background: #1e3a8a; color: #ffffff; border-color: #1e3a8a; }
+    .v213-bpill.has-diff { border-color: #f59e0b; background: #fffbeb; color: #92400e; }
+    .v213-bpill.active.has-diff { background: #d97706; color: #ffffff; border-color: #b45309; }
+    .v213-cmp-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    @media (max-width: 860px) { .v213-cmp-cols { grid-template-columns: 1fr; } }
+    .v213-cmp-pane {
+      border: 1.5px solid #cbd5e1; border-top-width: 4px; border-radius: 10px;
+      background: #ffffff; padding: 10px; min-width: 0;
+    }
+    .v213-cmp-pane-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      padding-bottom: 7px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0;
+    }
+    .v213-cmp-body { max-height: 48vh; overflow-y: auto; font-size: 13px; line-height: 1.55; }
+    .v213-blk-card {
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #e2e8f0;
+    }
+    .v213-blk-hd {
+      font-size: 12px; font-weight: 900; color: #1e3a8a; margin-bottom: 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
   </style>
 </head>
 <body>
@@ -9382,7 +9469,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V20.12</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V20.13</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -9414,7 +9501,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.12 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.13 PRO</span></div>
         </div>
       </div>
     </div>
@@ -9903,6 +9990,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                     <button type="button" class="v98-tool-item tc-teal" id="btnV973OpenFaqBank">💬 Kho FAQ Giải Thích Bệnh Nhân</button>
 
                     <div class="v98-tgrp-lbl">2. SAO LƯU, KHÔI PHỤC &amp; BẢO TRÌ GOOGLE DRIVE</div>
+                    <button type="button" class="v98-tool-item tc-green" id="btnV213ConvertAllWordTop" style="font-weight:900;">📄 1-Click Chuyển ALL Sang Word (.docx) Đẹp</button>
                     <button type="button" class="v98-tool-item tc-blue" onclick="var x=document.getElementById('btnToggleDualExport');if(x)x.click();">📦 Xuất Kép &amp; Đối Chiếu Đa Nguồn</button>
                     <button type="button" class="v98-tool-item tc-indigo" onclick="var x=document.getElementById('btnBatchUpgradeFull11Blocks');if(x)x.click();">🚀 Nâng Cấp Full 11 Khối &amp; Ghi Đè Drive</button>
                     <button type="button" class="v98-tool-item tc-green" onclick="var x=document.getElementById('btnAutoBackupSnapshotNow');if(x)x.click();">💾 Sao Lưu Snapshot Toàn Kho Lên Drive</button>
@@ -11131,7 +11219,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.12 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.13 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -12032,7 +12120,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.12 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.13 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -12079,7 +12167,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V20.12_PRO_WORD_DOCX_DUAL_DOC_LANE_MASK23',
+      BUILD_ID: 'MEDFLOW_V20.13_PRO_ALL_WORD_1CLICK_ELITE_DEEPEN_VERSIONS',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -19104,7 +19192,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 (c.Icd10Code ? ('<span style="font-weight:700;color:#5b21b6;">' + MOD_01_UTILS.esc(c.Icd10Code) + '</span>') : '') +
                 (c.SourceUrl ? ('<a class="v82-src-link" href="' + MOD_01_UTILS.esc(c.SourceUrl) + '" target="_blank" rel="noopener" data-stop-card="1" title="Mở video / bài viết gốc">🔗 Gốc ↗</a>') : '') +
               '</div>' +
-              '<div style="display:flex;gap:3px;align-items:center;flex-wrap:wrap;">' + yrBadgeHtml + pill + learnBadge + (fbPostsC.length ? ('<span class="pill" style="background:#ccfbf1;color:#0f766e;border-color:#5eead4;font-size:10px;font-weight:800;">📢 ' + fbPostsC.length + ' FB</span>') : '') + (c.SignalScore ? ('<span class="pill" style="font-size:10px;padding:1px 5px;">' + c.SignalScore + 'đ</span>') : '') + '</div>' +
+              '<div style="display:flex;gap:3px;align-items:center;flex-wrap:wrap;">' + (typeof renderCardModelBadgeHtmlV213 === 'function' ? renderCardModelBadgeHtmlV213(c, true) : '') + yrBadgeHtml + pill + learnBadge + (fbPostsC.length ? ('<span class="pill" style="background:#ccfbf1;color:#0f766e;border-color:#5eead4;font-size:10px;font-weight:800;">📢 ' + fbPostsC.length + ' FB</span>') : '') + (c.SignalScore ? ('<span class="pill" style="font-size:10px;padding:1px 5px;">' + c.SignalScore + 'đ</span>') : '') + '</div>' +
             '</div>' +
             (miniTagsHtml ? ('<div class="v96-mini-tags">' + miniTagsHtml + '</div>') : '') +
           '</div>';
@@ -19653,8 +19741,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '<button type="button" class="btn btn-sm" id="btnV138NextCard"' + (hasNextC ? '' : ' disabled') + '>Bài sau →</button>' +
             '</div>')
           : '';
+        var v213VerCnt = (typeof getCardVersionCountFastV213 === 'function') ? getCardVersionCountFastV213(card.CardUUID) : 0;
         var quickCopyBarHtml =
           '<div class="v138-quick-copy-row" style="align-items:center;">' +
+            '<button type="button" class="btn btn-sm btn-purple" id="btnV213DeepenFullCard" style="font-weight:900;" title="Chọn Model AI Xịn nhất để viết lại sâu toàn bộ 11 Khối &amp; so sánh các phiên bản">✨ AI Làm Sâu</button>' +
+            (v213VerCnt >= 2 ? ('<button type="button" class="btn btn-sm btn-amber" id="btnV213OpenVerCompare" style="font-weight:900;">📚 So sánh (' + v213VerCnt + ' Ver)</button>') : '') +
             '<button type="button" class="btn btn-sm ' + (st.speedRoundMode ? 'btn-red' : 'btn-amber') + '" id="btnV138Toggle3Core">' + (st.speedRoundMode ? 'Đủ 11 Khối' : '3 Khối') + '</button>' +
             (card.Block06_PhacDo ? '<button type="button" class="btn btn-sm btn-green" id="btnV138CopyK6">Copy K6</button>' : '') +
             (card.Block08_Checklist ? '<button type="button" class="btn btn-sm btn-primary" id="btnV138CopyK8">Copy K8</button>' : '') +
@@ -19700,7 +19791,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           '<div class="v95-detail-head">' +
             (listIsHid ? '<button type="button" class="btn btn-sm btn-primary" id="btnShowTab3ListTop" style="margin-bottom:7px;font-weight:800;">▸ Hiện Danh Sách Bài</button>' : '') +
             '<div class="v95-detail-title-row">' +
-              '<div style="flex:1;min-width:0;"><h2 class="v95-detail-title">' + MOD_01_UTILS.esc(card.Title) + '</h2>' + renderCardViSubtitleHtmlV972(card, true) + '</div>' +
+              '<div style="flex:1;min-width:0;"><h2 class="v95-detail-title">' + MOD_01_UTILS.esc(card.Title) + '</h2>' + renderCardViSubtitleHtmlV972(card, true) +
+                (typeof renderCardDetailModelStripHtmlV213 === 'function' ? renderCardDetailModelStripHtmlV213(card) : '') +
+              '</div>' +
             '</div>' +
             '<details class="v143-meta-det"' + (window.innerWidth > 860 ? ' open' : '') + '>' +
               '<summary class="v143-meta-sum">' +
@@ -19749,6 +19842,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                    '<span class="muted" style="font-size:11px;font-weight:800;white-space:nowrap;">' + (adjPos + 1) + '/' + adjIds.length + '</span>' +
                    '<button type="button" class="btn btn-sm" id="btnV143MobNext"' + (hasNextC ? '' : ' disabled') + '>Sau ›</button>')
                 : '') +
+              '<button type="button" class="btn btn-sm btn-purple" id="btnV213MobDeepenFull" style="font-weight:900;">✨ Làm Sâu</button>' +
+              (v213VerCnt >= 2 ? ('<button type="button" class="btn btn-sm btn-amber" id="btnV213MobVerCmp" style="font-weight:900;">📚 ' + v213VerCnt + ' Ver</button>') : '') +
               (card.Block06_PhacDo ? '<button type="button" class="btn btn-sm btn-green" id="btnV143MobCpK6">Copy K6</button>' : '') +
               (card.Block08_Checklist ? '<button type="button" class="btn btn-sm btn-primary" id="btnV143MobCpK8">Copy K8</button>' : '') +
               (card.SourceUrl ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(card.SourceUrl) + '" target="_blank" rel="noopener" style="text-decoration:none;">Gốc ↗</a>') : '') +
@@ -20205,8 +20300,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bCpK8M) bCpK8M.onclick = copyK8FnV143;
         var bFc174 = document.getElementById('btnV174CardFlowchart');
         if (bFc174) bFc174.onclick = function () { if (typeof openV174FlowchartStudioModal === 'function') openV174FlowchartStudioModal(card); };
+        var bDeep213 = document.getElementById('btnV213DeepenFullCard');
+        if (bDeep213) bDeep213.onclick = function () { if (typeof openV213EliteDeepenModal === 'function') openV213EliteDeepenModal(card, detEl); };
+        var bMobDeep213 = document.getElementById('btnV213MobDeepenFull');
+        if (bMobDeep213) bMobDeep213.onclick = function () { if (typeof openV213EliteDeepenModal === 'function') openV213EliteDeepenModal(card, detEl); };
+        var openCmp213 = function () { if (typeof openV213VersionCompareStudioModal === 'function') openV213VersionCompareStudioModal(card, detEl); };
+        var bCmp213 = document.getElementById('btnV213OpenVerCompare'); if (bCmp213) bCmp213.onclick = openCmp213;
+        var bMobCmp213 = document.getElementById('btnV213MobVerCmp'); if (bMobCmp213) bMobCmp213.onclick = openCmp213;
+        var bStripCmp213 = document.getElementById('btnV213StripOpenVerCmp'); if (bStripCmp213) bStripCmp213.onclick = openCmp213;
         var bVer175 = document.getElementById('btnV175CardVersions');
-        if (bVer175) bVer175.onclick = function () { if (typeof openV175ProtocolVersionModal === 'function') openV175ProtocolVersionModal(card); };
+        if (bVer175) bVer175.onclick = function () {
+          if (typeof getCardVersionCountFastV213 === 'function' && getCardVersionCountFastV213(card.CardUUID) >= 2 && typeof openV213VersionCompareStudioModal === 'function') {
+            openV213VersionCompareStudioModal(card, detEl);
+          } else if (typeof openV175ProtocolVersionModal === 'function') {
+            openV175ProtocolVersionModal(card);
+          }
+        };
         var bCf176 = document.getElementById('btnV176CardConflict');
         if (bCf176) bCf176.onclick = function () { if (typeof openV176ConflictDetectorModal === 'function') openV176ConflictDetectorModal(card); };
         attachSmartReaderToolbarV93(detEl, card, cPlus);
@@ -24318,7 +24427,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div class="v963-guide-hero" style="margin-top:0;">' +
               '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; KIẾN TRÚC KỸ THUẬT (ĐẾN ' + verLbl + ')</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V20.12</span> <strong>Chỉ Xuất Chuẩn Microsoft Word (<code>.docx</code>) Định Dạng Đẹp Trên Google Drive + 2 Làn Song Song Trong Doc Worker (File &amp; Viết Bài Không Chờ Nhau) + Che Chính Xác 1/3 Gmail Trên Tài Khoản User:</strong> Tự động xuất toàn bộ bài 11 Khối lên Google Drive dưới dạng file <strong>Microsoft Word <code>.docx</code></strong> có bảng kẻ viền, nền tiêu đề xanh navy, khung đỏ cờ đỏ Khối 7, checkbox <code>☐</code> Khối 8 (0 mất định dạng, 0 tệp <code>.txt</code> thô, <strong>0 tốn thêm token AI</strong>); nâng cấp Doc Worker chạy <strong>2 làn song song thực sự</strong> (làn <code>Xử Lý File</code> nhận PDF ngay lập tức song song với làn <code>Viết Bài</code>, không tạo lượt xếp hàng trùng trên GitHub); và che chính xác 1/3 cuối tên tài khoản Gmail (chỉ hiện <strong>đúng 2/3 tỷ lệ theo độ dài từng tên</strong>) trên toàn bộ tài khoản User.</li>' +
+                '<li><span class="v963-new-badge">NEW V20.13</span> <strong>1-Click Chuyển ALL Bài Cũ Sang Word (<code>.docx</code>) Đẹp + Gắn Nhãn AI Model Trên Mọi Bài 11 Khối + Studio ✨ AI Làm Sâu 11 Khối Đa Phiên Bản &amp; So Sánh Tô Điểm Khác:</strong> Thêm nút <strong>📄 1-Click Chuyển ALL Sang Word (.docx) Đẹp</strong> trong <code>Kho → ⚙️ Kho</code> (0 tốn token AI, tự bỏ qua bài đã là Word, có thanh tiến độ &amp; tạm dừng); gắn nhãn cố định <strong>🤖 Model tạo bài</strong> trên mọi thẻ ở Kho và đầu bài đọc; gắn nút <strong>✨ AI Làm Sâu</strong> toàn bài 11 Khối cho chọn 1–3 Model Xịn nhất (tự đánh dấu model <code>✓ Đã dùng</code>), hỏi rõ <strong>Tạo Phiên Bản Mới để so sánh</strong> hay <strong>Lưu Đè</strong>, tự tô sáng điểm khác nhau giữa các Ver, hỗ trợ <strong>🔍 AI Chấm Điểm</strong> và nút 1 chạm <strong>🏆 Chọn giữ bản này &amp; xóa Ver khác</strong> (tự xuất lại Word <code>.docx</code>).</li>' +
+                '<li><span class="v963-new-badge b-green">V20.12</span> <strong>Chỉ Xuất Chuẩn Microsoft Word (<code>.docx</code>) Định Dạng Đẹp Trên Google Drive + 2 Làn Song Song Trong Doc Worker (File &amp; Viết Bài Không Chờ Nhau) + Che Chính Xác 1/3 Gmail Trên Tài Khoản User:</strong> Tự động xuất toàn bộ bài 11 Khối lên Google Drive dưới dạng file <strong>Microsoft Word <code>.docx</code></strong> có bảng kẻ viền, nền tiêu đề xanh navy, khung đỏ cờ đỏ Khối 7, checkbox <code>☐</code> Khối 8 (0 mất định dạng, 0 tệp <code>.txt</code> thô, <strong>0 tốn thêm token AI</strong>); nâng cấp Doc Worker chạy <strong>2 làn song song thực sự</strong> (làn <code>Xử Lý File</code> nhận PDF ngay lập tức song song với làn <code>Viết Bài</code>, không tạo lượt xếp hàng trùng trên GitHub); và che chính xác 1/3 cuối tên tài khoản Gmail (chỉ hiện <strong>đúng 2/3 tỷ lệ theo độ dài từng tên</strong>) trên toàn bộ tài khoản User.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.11</span> <strong>Vá Đứng OCR PDF Nặng (Thread-Safe PyMuPDF + Tiến Độ Từng 3 Trang) &amp; Mở Nút 📖 Đọc Tức Thì 0ms:</strong> Tách bước dựng ảnh PyMuPDF chạy tuần tự trên luồng chính trước khi đẩy 6 luồng HTTP OCR song song (diệt tận gốc deadlock/crash MuPDF khi OCR sách nặng như PDF siêu âm 48MB), cập nhật live số trang <code>M1 (6/15tr)</code> mỗi 3 trang và đặt trần 44s/trang chống kẹt mẻ; đồng thời nâng cấp nút <strong>📖 Đọc</strong> (ở cả <code>✅ Xong</code> lẫn <code>LOG LIVE</code>) mở popup ngay trong <strong>0ms</strong> và chỉ kéo đúng 1 bài qua RAM Cache / 1 dòng Sheets (&lt;0.5s thay vì 15–25s kéo cả 300 bài), cộng thêm tự chuyển tab <code>Chờ (0) → Chạy (1)</code>.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.10</span> <strong>Chat AI Đa Model Tự Dự Phòng Cùng Hệ (Không Còn 0/3 Khi 503) + Ma Trận Key Tự Soi LIVE Ngay Khi Mở + Đưa Hộp Log Xuống Đáy Nổi Bật 2 Tab Tài Liệu:</strong> Khi model được tick gặp lỗi quá tải <code>503</code> từ Google, Chat AI tự cứu cột đó bằng một model khỏe khác cùng hệ (không trùng cột, ghi rõ nhãn <code>thay ... 503</code>, kèm nút bật/tắt <strong>🛡️ Dự phòng</strong>) và mở rộng lên 7 model sống (đưa <code>3.5 Lite</code> &amp; <code>3.1 Lite</code> lên đầu); bảng Ma Trận <strong>18 Key × 6 Model + Groq</strong> tự bắn soi LIVE ngay khi mở (không còn bảng trống dấu <code>—</code>) và căn gọn cột di động hết cắt chữ; đồng thời chuyển <strong>Hộp Log Console</strong> xuống dưới cùng mặc định thu gọn để 2 tab <strong>📄 Xử Lý File</strong> &amp; <strong>✍️ Viết Bài</strong> luôn nổi bật ngay đầu trang Tài Liệu.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.9</span> <strong>Bảng Ma Trận LIVE (18 Key × 6 Model + Groq) Với Dấu Tick/Cross + Phân Loại Chuyên Khoa Thông Minh + Tiến Trình Viết Bài 3 Chặng:</strong> Sửa dứt điểm lỗi AI Key Hub hiện bảng trống khi bấm từ thanh đỉnh và nâng cấp thành <strong>Bảng Ma Trận LIVE</strong> hiển thị rõ từng Gmail Key sống/chết trên từng Model (<code>✅ 200</code> • <code>🟠 503</code> • <code>🟡 RPM</code> • <code>🔴 RPD</code> • <code>❌ 404</code>) kèm dải tổng hợp toàn bộ model sống; xóa bỏ mặc định ẩn <code>Nhi Khoa</code> và bổ sung bộ suy luận lâm sàng thông minh (VD: <em>sổ mũi - người lớn tuổi</em> → <code>Tai Mũi Họng</code> / <code>Lão Khoa</code>); loại bỏ model Agent <code>antigravity</code> khỏi thang chữ, xếp chuẩn <code>3.7/3.5 Flash</code> và thêm thanh 3 chặng + nút <strong>⚡ Viết ngay</strong> trên thẻ chủ đề đang chạy.</li>' +
@@ -33486,7 +33596,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.12 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.13 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -36929,7 +37039,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bAutoBk) bAutoBk.onclick = function () { runAutoBackupSnapshotNowV963(this); };
         var bUpGuide = document.getElementById('btnUserPortalOpenGuide');
         if (bUpGuide) bUpGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V20.12 PRO (Đầy Đủ A–Z)', '<div id="v963ModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V20.13 PRO (Đầy Đủ A–Z)', '<div id="v963ModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v963ModalGuideHost')); }, 40);
         };
@@ -36938,23 +37048,12 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         window.runAutoBackupSnapshotNowV963 = runAutoBackupSnapshotNowV963;
         window.openUnifiedDriveHubModalV951 = openUnifiedDriveHubModalV951;
         initV97Phase1UiBindings();
-        document.getElementById('btnBulkPublishDrive').onclick = function () {
-          var b = this; b.disabled = true; b.textContent = 'Đang ghi đè Drive...';
-          MOD_01_UTILS.toast('Đang đồng bộ và ghi đè đủ 11 khối tiếng Việt có dấu lên Google Drive...', 'info');
-          function runBatch(startIdx) {
-            return MOD_03_STORAGE.callGas({ action: 'republishAllCardsToDrive', startIndex: startIdx, batchSize: 8 }).then(function (r) {
-              if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi đồng bộ Drive');
-              b.textContent = 'Đã xong ' + r.processedSoFar + '/' + r.totalCompleted + ' bài...';
-              if (r.hasMore) return runBatch(r.nextStartIndex);
-              b.disabled = false; b.textContent = '🔄 Đồng Bộ Lại File Drive (Đủ 11 Khối)';
-              MOD_01_UTILS.toast('Hoàn tất ghi đè đủ 11 khối tiếng Việt có dấu cho toàn bộ ' + r.totalCompleted + ' bài trên Drive & Excel Kênh!', 'ok');
-              return MOD_03_STORAGE.syncAllWithSheets().then(reloadAll);
-            });
-          }
-          MOD_03_STORAGE.syncAllWithSheets().then(function () { return runBatch(0); }).catch(function (e) {
-            b.disabled = false; b.textContent = '🔄 Đồng Bộ Lại File Drive (Đủ 11 Khối)';
-            MOD_01_UTILS.toast(e.message, 'err');
-          });
+        var openWordAll213Fn = function () { if (typeof openV213ConvertAllWordModal === 'function') openV213ConvertAllWordModal(); };
+        document.getElementById('btnBulkPublishDrive').onclick = openWordAll213Fn;
+        var bWAll213 = document.getElementById('btnV213ConvertAllWordTop');
+        if (bWAll213) bWAll213.onclick = function () {
+          var m = document.getElementById('v97VaultToolsMenu'); if (m) m.open = false;
+          openWordAll213Fn();
         };
 
         document.getElementById('btnOpenGlobalEv6').onclick = openGlobalEvidence6Modal;
@@ -38775,6 +38874,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div style="font-size:13px;line-height:1.6;">' +
               '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản mới nhất <strong>' + MOD_01_UTILS.esc(verTitle) + '</strong>:</p>' +
               '<ul style="margin:0 0 10px 18px;padding:0;">' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>📄 1-Click Chuyển ALL Sang Word (.docx) + ✨ AI Làm Sâu 11K Đa Phiên Bản &amp; Nhãn Model (V20.13 PRO):</strong> Bấm <strong>Kho → ⚙️ Kho → 📄 1-Click Chuyển ALL Sang Word (.docx) Đẹp</strong> để chuyển toàn bộ bài <code>.txt</code> cũ sang Word đẹp (0 tốn token AI); mọi bài 11 Khối đều dán nhãn <strong>🤖 Model tạo bài</strong> &amp; gắn nút <strong>✨ AI Làm Sâu</strong> cho chọn các Model Xịn nhất (tự đánh dấu <code>✓ Đã dùng</code>), chọn <strong>Tạo Ver mới so sánh tô sáng điểm khác</strong> hoặc <strong>Lưu đè</strong>, rồi chốt <strong>🏆 Giữ bản tốt nhất &amp; xóa các bản cũ</strong>!</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>📄 Chỉ Xuất File Word (<code>.docx</code>) Định Dạng Đẹp + Xử Lý File Chạy Song Song Nhanh + Ẩn 1/3 Gmail User (V20.12 PRO):</strong> Mọi bài lưu Google Drive nay xuất trực tiếp thành <strong>Microsoft Word <code>.docx</code></strong> đủ bảng biểu, màu sắc, cờ đỏ và checkbox (0 còn file <code>.txt</code> mất định dạng, 0 tốn thêm lượt/token AI); tách <strong>2 làn song song ngay trong Doc Worker</strong> để <strong>Xử Lý File</strong> nhảy từ <code>Chờ → Chạy</code> nhanh chóng không phải đợi <strong>Viết Bài</strong>; và tự động che chuẩn <strong>chỉ hiện đúng 2/3 độ dài tên Gmail</strong> trên tài khoản User.</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>⚡ Vá Đứng OCR PDF Nặng &amp; Mở Nút 📖 Đọc Tức Thì 0ms (V20.11 PRO):</strong> Dựng ảnh PyMuPDF an toàn đơn luồng trước khi gọi 6 luồng Vision OCR song song (chấm dứt treo cứng ở <code>M1 8%</code> với PDF ảnh nặng), cập nhật live từng 3 trang <code>M1 (6/15tr)</code> có trần 44s/trang; bấm <strong>📖 Đọc</strong> bật khung đọc ngay lập tức trong <strong>0ms</strong> và chỉ tải riêng 1 bài (&lt;0.5s qua RAM Cache / 1 dòng Sheets thay vì chờ kéo cả kho 300 bài).</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>🛡️ Chat AI Không Còn Chết 0/3 Khi 503 + Ma Trận Tự Soi LIVE + Nổi Bật Tab Tài Liệu (V20.10 PRO):</strong> Chat so sánh đa model tự dự phòng bằng model khỏe khác cùng hệ khi model chính quá tải <code>503</code> (có nút <strong>🛡️ Dự phòng: BẬT/TẮT</strong>), hiện đủ 7 model sống (đưa <code>Gemini 3.5 Lite</code> &amp; <code>3.1 Lite</code> lên đầu); mở <strong>🔑 AI Key Hub</strong> là tự động bắn soi LIVE ngay 18 Key × 6 Model + Groq (hết dấu <code>—</code>, căn chuẩn di động); đưa <strong>LOG LIVE</strong> xuống cuối trang dạng Console thu gọn để <strong>📄 Xử Lý File</strong> &amp; <strong>✍️ Viết Bài</strong> nổi bật ngay trên cùng!</li>' +
@@ -48801,6 +48901,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         callV200VercelProxyApi({ mode: 'discover_models', force: Boolean(forceReload), forceReloadKeys: Boolean(forceReload) }, 20000).then(function (r) {
           if (r && r.ok) {
             if (r.discovered) window._v200DiscoveredModels = r.discovered;
+            if (Array.isArray(r.elitePickerOptions) && r.elitePickerOptions.length) {
+              window._v213EliteModelOpts = r.elitePickerOptions;
+            }
             if (Array.isArray(r.chatOptions) && r.chatOptions.length) {
               window._v200ChatModelOpts = r.chatOptions;
               renderV200ChatModelBar();
@@ -49242,6 +49345,761 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (!chatSt.sending) renderChatMessages();
           });
         }, 250);
+      }
+
+
+      /* ============================================================================
+       * V20.13 PRO: 1-CLICK ALL-WORD (.DOCX) CONVERTER + MODEL BADGES +
+       *             ELITE 11-BLOCK AI DEEPEN STUDIO + MULTI-VERSION DIFF COMPARATOR
+       * ============================================================================ */
+      var V213_BLK_META = [
+        { k: 'b01', f: 'Block01_TomTat', short: 'K1', title: 'Khối 1: Tóm Tắt Tinh Túy' },
+        { k: 'b02', f: 'Block02_KichBan', short: 'K2', title: 'Khối 2: Kịch Bản & Điểm Nhấn' },
+        { k: 'b03', f: 'Block03_10YTuong', short: 'K3', title: 'Khối 3: Ý Tưởng Thực Chiến' },
+        { k: 'b04', f: 'Block04_CoSoKhoaHoc', short: 'K4', title: 'Khối 4: Cơ Sở Khoa Học' },
+        { k: 'b05', f: 'Block05_TrieuChung', short: 'K5', title: 'Khối 5: Chẩn Đoán & Cut-Off' },
+        { k: 'b06', f: 'Block06_PhacDo', short: 'K6', title: 'Khối 6: Phác Đồ & Liều Thuốc' },
+        { k: 'b07', f: 'Block07_CamBayCoDo', short: 'K7', title: 'Khối 7: CCĐ & Cờ Đỏ' },
+        { k: 'b08', f: 'Block08_Checklist', short: 'K8', title: 'Khối 8: Checklist Giường Bệnh' },
+        { k: 'b09', f: 'Block09_ThuatToan', short: 'K9', title: 'Khối 9: Thuật Toán & Tư Vấn' },
+        { k: 'b10', f: 'Block10_Flashcard', short: 'K10', title: 'Khối 10: Tự Kiểm Tra & Anki' },
+        { k: 'b11', f: 'Block11_CaBenhOSCE', short: 'K11', title: 'Khối 11: Ca Bệnh OSCE' }
+      ];
+
+      // 1) Per-User IndexedDB Version Store (Scale Unlimited Versions with 0 localStorage bloat!)
+      var V213_VER_DB = (function () {
+        var _dbCache = {};
+        var getDbName = function () {
+          var uid = (MOD_01_UTILS && MOD_01_UTILS.ls && MOD_01_UTILS.ls.getActiveUser) ? (MOD_01_UTILS.ls.getActiveUser() || 'guest') : 'guest';
+          return 'medflow_card_versions_v213_' + String(uid).replace(/[^a-z0-9_-]/gi, '_');
+        };
+        var openDb = function () {
+          var nm = getDbName();
+          if (_dbCache[nm]) return _dbCache[nm];
+          _dbCache[nm] = new Promise(function (resolve, reject) {
+            if (typeof indexedDB === 'undefined') return reject(new Error('No IndexedDB'));
+            var req = indexedDB.open(nm, 1);
+            req.onupgradeneeded = function (ev) {
+              var db = ev.target.result;
+              if (!db.objectStoreNames.contains('card_versions')) db.createObjectStore('card_versions', { keyPath: 'cardUuid' });
+            };
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { reject(req.error || new Error('IDB err')); };
+          });
+          return _dbCache[nm];
+        };
+        var setCountFast = function (cid, cnt) {
+          try {
+            var m = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get('mf213_ver_counts', '{}'), {});
+            if (cnt >= 2) m[cid] = cnt;
+            else delete m[cid];
+            MOD_01_UTILS.ls.set('mf213_ver_counts', JSON.stringify(m), true);
+          } catch (e) {}
+        };
+        return {
+          getCountFast: function (cid) {
+            if (!cid) return 0;
+            var m = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get('mf213_ver_counts', '{}'), {});
+            return Number(m[cid] || 0);
+          },
+          load: function (cid) {
+            return openDb().then(function (db) {
+              return new Promise(function (resolve) {
+                var tx = db.transaction('card_versions', 'readonly');
+                var rq = tx.objectStore('card_versions').get(cid);
+                rq.onsuccess = function () {
+                  var rec = rq.result;
+                  var arr = (rec && Array.isArray(rec.versions)) ? rec.versions : [];
+                  setCountFast(cid, arr.length);
+                  resolve(arr);
+                };
+                rq.onerror = function () { resolve([]); };
+              });
+            }).catch(function () { return []; });
+          },
+          save: function (cid, versionsArr) {
+            var cleanArr = Array.isArray(versionsArr) ? versionsArr : [];
+            setCountFast(cid, cleanArr.length);
+            return openDb().then(function (db) {
+              return new Promise(function (resolve, reject) {
+                var tx = db.transaction('card_versions', 'readwrite');
+                if (cleanArr.length <= 1) tx.objectStore('card_versions').delete(cid);
+                else tx.objectStore('card_versions').put({ cardUuid: cid, updatedAt: Date.now(), versions: cleanArr });
+                tx.oncomplete = function () { resolve(cleanArr); };
+                tx.onerror = function () { reject(tx.error); };
+              });
+            }).catch(function () { return cleanArr; });
+          },
+          clearAllForCard: function (cid) {
+            setCountFast(cid, 0);
+            return openDb().then(function (db) {
+              return new Promise(function (resolve) {
+                var tx = db.transaction('card_versions', 'readwrite');
+                tx.objectStore('card_versions').delete(cid);
+                tx.oncomplete = function () { resolve(true); };
+                tx.onerror = function () { resolve(false); };
+              });
+            }).catch(function () { return false; });
+          }
+        };
+      })();
+
+      function getCardVersionCountFastV213(cid) {
+        return V213_VER_DB.getCountFast(cid);
+      }
+
+      // 2) Clean AI Model Label & Badge Renderer (ALWAYS visible on EVERY 11-block card!)
+      function getCardCleanModelInfoV213(rawModelStr) {
+        var raw = String(rawModelStr || '').trim();
+        if (!raw) return { slug: '', label: 'AI 11K', short: 'AI 11K', tierCls: '' };
+        var base = raw.split('•')[0].split('(')[0].trim().replace(/^models\//i, '');
+        var low = base.toLowerCase();
+        var tierCls = /hydrogen|3\.8-flash|3\.7-flash|3\.6-flash|3\.5-flash(?!-lite)|3-flash|2\.5-pro|3\.1-pro/.test(low)
+          ? 't-elite'
+          : (/lite|gemma/.test(low) ? 't-lite' : (/groq|openrouter|mistral|nvidia|llama|gpt-oss/.test(low) ? 't-ext' : ''));
+        var nice = base
+          .replace(/^groq\//i, 'Groq ')
+          .replace(/^openrouter\//i, 'OR ')
+          .replace(/^gemini-/i, 'Gemini ')
+          .replace(/^gemma-/i, 'Gemma ')
+          .replace(/-preview$/i, '')
+          .replace(/-it$/i, '')
+          .replace(/-flash-lite/i, ' Lite')
+          .replace(/-flash/i, ' Flash')
+          .replace(/-hydrogen/i, ' Hydrogen')
+          .replace(/-/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        var shortN = nice.replace(/^Gemini\s+/i, '').slice(0, 18);
+        return { slug: base, label: nice || raw.slice(0, 26), short: shortN || 'AI', tierCls: tierCls };
+      }
+
+      function renderCardModelBadgeHtmlV213(card, isCompactRow) {
+        if (!card || card.Status !== 'COMPLETED') return '';
+        var mi = getCardCleanModelInfoV213(card.ModelUsed);
+        var vCnt = getCardVersionCountFastV213(card.CardUUID);
+        var mHtml = '<span class="v213-model-pill ' + mi.tierCls + '" title="Model AI đã tạo bài: ' + MOD_01_UTILS.esc(card.ModelUsed || 'Chưa ghi nhận') + '">🤖 ' + MOD_01_UTILS.esc(isCompactRow ? mi.short : mi.label) + '</span>';
+        var vHtml = vCnt >= 2 ? ('<span class="v213-ver-pill" title="Có ' + vCnt + ' phiên bản AI để so sánh">📚 ' + vCnt + ' Ver</span>') : '';
+        return mHtml + vHtml;
+      }
+
+      function renderCardDetailModelStripHtmlV213(card) {
+        if (!card) return '';
+        var mi = getCardCleanModelInfoV213(card.ModelUsed);
+        var vCnt = getCardVersionCountFastV213(card.CardUUID);
+        var isDocx = false;
+        try { isDocx = Boolean((JSON.parse(String(card.ClinicalPlusJson || '{}')) || {}).docxExportedV212); } catch (e) {}
+        return '<div class="v213-detail-model-strip">' +
+          '<span class="v213-model-pill ' + mi.tierCls + '" style="font-size:11px;padding:2px 9px;" title="' + MOD_01_UTILS.esc(card.ModelUsed || '') + '">🤖 Model tạo bài: <strong>' + MOD_01_UTILS.esc(mi.label) + '</strong></span>' +
+          (isDocx ? '<span class="pill pill-green" style="font-size:10px;font-weight:800;">📄 Word .docx ✓</span>' : '') +
+          (vCnt >= 2 ? ('<button type="button" class="v213-ver-pill" id="btnV213StripOpenVerCmp" style="font-size:11px;padding:2px 9px;">📚 Đang có ' + vCnt + ' phiên bản — Bấm so sánh</button>') : '') +
+        '</div>';
+      }
+
+      function extractBlocksFromCardObjV213(card) {
+        var b = {};
+        V213_BLK_META.forEach(function (m) { b[m.k] = String((card && card[m.f]) || '').trim(); });
+        return b;
+      }
+
+      function countWordsInBlocksV213(blocksObj) {
+        var all = V213_BLK_META.map(function (m) { return String((blocksObj && blocksObj[m.k]) || ''); }).join(' ');
+        return all.split(/\s+/).filter(Boolean).length;
+      }
+
+      function blocksToFullMarkdownV213(blocksObj) {
+        return V213_BLK_META.map(function (m) {
+          var body = String((blocksObj && blocksObj[m.k]) || '').trim();
+          return '## ' + m.title.toUpperCase() + '\n' + (body || '(Chưa có nội dung)');
+        }).join('\n\n');
+      }
+
+      // 3) 1-CLICK CONVERT ALL EXISTING CARDS TO STYLED WORD (.DOCX) ON GOOGLE DRIVE!
+      function openV213ConvertAllWordModal() {
+        var allDone = (st.cards || []).filter(function (c) { return c && !c.IsDeleted && c.Status === 'COMPLETED'; });
+        var alreadyDocx = allDone.filter(function (c) {
+          try { return Boolean((JSON.parse(String(c.ClinicalPlusJson || '{}')) || {}).docxExportedV212); } catch (e) { return false; }
+        });
+        var needConv = allDone.length - alreadyDocx.length;
+
+        var h =
+          '<div style="font-size:13px;line-height:1.55;">' +
+            '<div style="padding:10px 12px;border-radius:10px;background:#ecfdf5;border:1.5px solid #34d399;margin-bottom:10px;">' +
+              '<strong style="color:#065f46;font-size:14px;">📄 Chuyển Toàn Bộ Kho Sang File Microsoft Word (.docx) Định Dạng Đẹp</strong><br>' +
+              '<span style="font-size:12px;color:#064e3b;">• Tự chuyển bảng Markdown thành <strong>bảng Word có viền &amp; nền xanh navy</strong>, khung Cờ Đỏ, checkbox <code>☐</code>, xóa sạch file <code>.txt</code> cũ.<br>• <strong>0 tốn lượt gọi AI / 0 tốn token</strong> (chuyển đổi trực tiếp trên Google Drive, chỉ ~35 KB/bài).</span>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;font-weight:800;">' +
+              '<span class="pill pill-blue">📚 Tổng bài hoàn tất: ' + allDone.length + '</span>' +
+              '<span class="pill pill-green">✅ Đã là Word .docx: ' + alreadyDocx.length + '</span>' +
+              '<span class="pill pill-amber">⏳ Chưa chuyển (.txt cũ): ' + needConv + '</span>' +
+            '</div>' +
+            '<label style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;margin-bottom:10px;cursor:pointer;">' +
+              '<input type="checkbox" id="chkV213OnlyNonDocx"' + (needConv > 0 ? ' checked' : '') + ' style="width:16px;height:16px;accent-color:#059669;">' +
+              '<span>Chỉ chuyển các bài chưa phải Word .docx (bỏ qua ' + alreadyDocx.length + ' bài đã xong — có thể bấm tiếp nếu bị ngắt)</span>' +
+            '</label>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+              '<button type="button" class="btn btn-green" id="btnV213StartAllWord" style="font-weight:900;padding:8px 16px;">🚀 Bắt Đầu Chuyển ALL Sang Word (.docx)</button>' +
+              '<button type="button" class="btn btn-red btn-sm" id="btnV213StopAllWord" style="display:none;font-weight:800;">⏹ Tạm dừng an toàn</button>' +
+            '</div>' +
+            '<div id="v213WordProgWrap" style="display:none;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;">' +
+              '<div id="v213WordProgTxt" style="font-weight:800;font-size:12.5px;margin-bottom:6px;color:#1e3a8a;">Đang chuẩn bị...</div>' +
+              '<div class="v941-dl-bar-track"><div class="v941-dl-bar-fill" id="v213WordProgFill" style="width:4%;"></div></div>' +
+              '<div id="v213WordProgLog" style="max-height:190px;overflow-y:auto;margin-top:8px;font-size:11.5px;line-height:1.55;"></div>' +
+            '</div>' +
+          '</div>';
+
+        MOD_01_UTILS.modal.open('📄 1-Click Chuyển Toàn Bộ Kho Sang Word (.docx) Đẹp', h);
+        var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
+
+        setTimeout(function () {
+          var stopReq = false;
+          var bGo = document.getElementById('btnV213StartAllWord');
+          var bStop = document.getElementById('btnV213StopAllWord');
+          var pWrap = document.getElementById('v213WordProgWrap');
+          var pTxt = document.getElementById('v213WordProgTxt');
+          var pFill = document.getElementById('v213WordProgFill');
+          var pLog = document.getElementById('v213WordProgLog');
+
+          if (bStop) bStop.onclick = function () {
+            stopReq = true;
+            bStop.disabled = true;
+            bStop.textContent = '⏳ Đang dừng sau mẻ hiện tại...';
+          };
+
+          if (bGo) bGo.onclick = function () {
+            var onlyNew = Boolean(document.getElementById('chkV213OnlyNonDocx') && document.getElementById('chkV213OnlyNonDocx').checked);
+            stopReq = false;
+            bGo.disabled = true; bGo.textContent = '⏳ Đang chuyển sang Word...';
+            if (bStop) { bStop.style.display = 'inline-flex'; bStop.disabled = false; bStop.textContent = '⏹ Tạm dừng an toàn'; }
+            if (pWrap) pWrap.style.display = 'block';
+            if (pLog) pLog.innerHTML = '';
+
+            var totalConverted = 0, totalFailed = 0;
+            var runNextBatch = function (startIdx) {
+              if (stopReq) {
+                bGo.disabled = false; bGo.textContent = '▶ Chạy Tiếp Chuyển Sang Word (.docx)';
+                if (bStop) bStop.style.display = 'none';
+                if (pTxt) pTxt.textContent = '⏹ Đã tạm dừng an toàn — vừa chuyển xong ' + totalConverted + ' bài Word .docx.';
+                MOD_03_STORAGE.syncAllWithSheets('pull').then(reloadAll).catch(function () {});
+                return;
+              }
+              MOD_03_STORAGE.callGas({
+                action: 'republishAllCardsToDrive',
+                startIndex: startIdx,
+                batchSize: 4,
+                onlyNonDocx: onlyNew,
+                onlyOwnUser: true
+              }, 75000).then(function (r) {
+                if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi chuyển đổi Word trên Drive');
+                totalConverted += Number(r.updatedCount || 0);
+                totalFailed += Number(r.failedCount || 0);
+                var totC = Math.max(1, Number(r.totalCompleted || allDone.length || 1));
+                var doneSoFar = Math.min(totC, Number(r.processedSoFar || totalConverted));
+                var pct = Math.max(5, Math.min(100, Math.round((doneSoFar / totC) * 100)));
+                if (pFill) pFill.style.width = pct + '%';
+                if (pTxt) pTxt.textContent = '⚡ Đã chuyển Word .docx: ' + doneSoFar + '/' + totC + ' bài (' + pct + '%)' + (totalFailed ? (' • ' + totalFailed + ' lỗi') : '') + '...';
+                if (pLog && Array.isArray(r.convertedItems) && r.convertedItems.length) {
+                  var linesH = r.convertedItems.map(function (it) {
+                    return '<div>✅ <strong>' + MOD_01_UTILS.esc(it.title) + '</strong>' + (it.driveFileUrl ? (' <a href="' + MOD_01_UTILS.esc(it.driveFileUrl) + '" target="_blank" rel="noopener" style="color:#059669;font-weight:800;">📂 Mở Word ↗</a>') : '') + '</div>';
+                  }).join('');
+                  pLog.innerHTML = linesH + pLog.innerHTML;
+                }
+                if (r.lastError && pLog) {
+                  pLog.innerHTML = '<div style="color:#dc2626;">⚠️ ' + MOD_01_UTILS.esc(r.lastError) + '</div>' + pLog.innerHTML;
+                }
+                if (r.hasMore && !stopReq) {
+                  setTimeout(function () { runNextBatch(Number(r.nextStartIndex || 0)); }, 450);
+                } else {
+                  bGo.disabled = false; bGo.textContent = '✅ Đã Chuyển Xong Word (.docx)';
+                  if (bStop) bStop.style.display = 'none';
+                  if (pFill) pFill.style.width = '100%';
+                  if (pTxt) pTxt.textContent = '🎉 HOÀN TẤT: Đã xuất chuẩn Microsoft Word (.docx) cho ' + doneSoFar + '/' + totC + ' bài trên Drive!';
+                  MOD_01_UTILS.toast('🎉 Hoàn tất chuyển ' + totalConverted + ' bài sang chuẩn Word (.docx) đẹp!', 'ok');
+                  MOD_03_STORAGE.syncAllWithSheets('pull').then(reloadAll).catch(function () {});
+                }
+              }).catch(function (e) {
+                bGo.disabled = false; bGo.textContent = '🔄 Thử Lại Từ Mẻ Đang Dở';
+                if (bStop) bStop.style.display = 'none';
+                if (pTxt) pTxt.textContent = '❌ Tạm dừng do lỗi mạng/Drive: ' + (e && e.message || e);
+                MOD_01_UTILS.toast('❌ ' + (e && e.message || e), 'err');
+              });
+            };
+            runNextBatch(0);
+          };
+        }, 40);
+      }
+
+      // 4) FULL-CARD ELITE `✨ AI LÀM SÂU (11 KHỐI)` MODAL (PICK ELITE MODELS + OVERWRITE OR NEW VERSION!)
+      function openV213EliteDeepenModal(card, detEl) {
+        if (!card || !card.CardUUID) return;
+        Promise.all([
+          V213_VER_DB.load(card.CardUUID),
+          (window._v213EliteModelOpts && window._v213EliteModelOpts.length)
+            ? Promise.resolve(window._v213EliteModelOpts)
+            : callV200VercelProxyApi({ mode: 'discover_models', force: false }, 18000).then(function (r) {
+                if (r && r.ok && Array.isArray(r.elitePickerOptions) && r.elitePickerOptions.length) {
+                  window._v213EliteModelOpts = r.elitePickerOptions;
+                  return r.elitePickerOptions;
+                }
+                return [];
+              }).catch(function () { return []; })
+        ]).then(function (resPair) {
+          var existingVers = resPair[0] || [];
+          var modelOpts = (resPair[1] && resPair[1].length) ? resPair[1] : [
+            { id: 'gemini::gemini-4-hydrogen', provider: 'gemini', model: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen', tier: 'ELITE', color: '#1d4ed8', health: 'OK' },
+            { id: 'gemini::gemini-3.8-flash', provider: 'gemini', model: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', tier: 'ELITE', color: '#4f46e5', health: 'OK' },
+            { id: 'gemini::gemini-3.7-flash', provider: 'gemini', model: 'gemini-3.7-flash', label: 'Gemini 3.7 Flash', tier: 'ELITE', color: '#6d28d9', health: 'OK' },
+            { id: 'gemini::gemini-3.5-flash-lite', provider: 'gemini', model: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Lite', tier: 'LITE-500', color: '#0d9488', health: 'OK' },
+            { id: 'gemini::gemma-4-31b-it', provider: 'gemini', model: 'gemma-4-31b-it', label: 'Gemma 4 31B', tier: '14K', color: '#0891b2', health: 'OK' }
+          ];
+
+          // Nhan dien toan bo model DA DUNG (o ban hien tai + cac Ver da luu) de bac si de chon model KHAC!
+          var usedSlugMap = {};
+          var curMi = getCardCleanModelInfoV213(card.ModelUsed);
+          if (curMi.slug) usedSlugMap[curMi.slug.toLowerCase()] = true;
+          existingVers.forEach(function (v) {
+            var vm = getCardCleanModelInfoV213(v.modelSlug || v.modelUsed);
+            if (vm.slug) usedSlugMap[vm.slug.toLowerCase()] = true;
+          });
+
+          // Mac dinh tick san 1 model XIN nhat chua dung (hoac model #1)
+          var firstFresh = modelOpts.find(function (o) { return !usedSlugMap[String(o.model || '').toLowerCase()] && o.health === 'OK'; }) || modelOpts[0];
+          var pickedIds = firstFresh ? [firstFresh.id] : [];
+          var saveMode = 'NEW_VERSION'; // 'NEW_VERSION' | 'OVERWRITE'
+
+          var renderModalBody = function () {
+            var optCardsHtml = modelOpts.map(function (o) {
+              var isP = pickedIds.indexOf(o.id) !== -1;
+              var isUsed = Boolean(usedSlugMap[String(o.model || '').toLowerCase()]);
+              var hDot = o.health === 'RPD_LOW' ? '🔴' : (o.health === 'BUSY_503' ? '🟠' : (o.health === 'WARN' ? '🟡' : '🟢'));
+              return '<label class="v213-mopt-card' + (isP ? ' is-picked' : '') + '">' +
+                '<input type="checkbox" data-v213-epick="' + MOD_01_UTILS.esc(o.id) + '"' + (isP ? ' checked' : '') + '>' +
+                '<div style="min-width:0;flex:1;">' +
+                  '<div style="font-size:12px;font-weight:900;color:#0f172a;display:flex;align-items:center;gap:4px;flex-wrap:wrap;">' +
+                    '<span>' + hDot + ' ' + MOD_01_UTILS.esc(o.label) + '</span>' +
+                    '<span style="font-size:9px;padding:0 4px;border-radius:4px;background:' + MOD_01_UTILS.esc(o.color || '#2563eb') + ';color:#fff;">' + MOD_01_UTILS.esc(o.tier || 'AI') + '</span>' +
+                  '</div>' +
+                  '<div style="font-size:10.5px;margin-top:2px;">' +
+                    (isUsed ? '<span class="v213-used-tag">✓ Đã dùng cho bài này</span>' : '<span style="color:#059669;font-weight:700;">Chưa dùng — nên thử so sánh</span>') +
+                  '</div>' +
+                '</div>' +
+              '</label>';
+            }).join('');
+
+            var canOverwrite = pickedIds.length <= 1;
+            if (!canOverwrite && saveMode === 'OVERWRITE') saveMode = 'NEW_VERSION';
+
+            var h =
+              '<div style="font-size:13px;line-height:1.5;">' +
+                '<div style="padding:8px 11px;border-radius:9px;background:#f8fafc;border:1px solid #cbd5e1;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                  '<div><strong>📖 Bài viết:</strong> ' + MOD_01_UTILS.esc(String(card.Title || '').slice(0, 75)) + '<div style="margin-top:3px;">Bản đang lưu: ' + renderCardModelBadgeHtmlV213(card, false) + '</div></div>' +
+                  (existingVers.length >= 2 ? '<button type="button" class="btn btn-sm btn-amber" id="btnV213JumpVerCmp" style="font-weight:900;">📚 Mở so sánh ' + existingVers.length + ' Ver</button>' : '') +
+                '</div>' +
+                '<div style="font-weight:900;font-size:12.5px;color:#1e3a8a;">1. Chọn 1 hoặc nhiều Model XỊN để viết sâu lại toàn bộ 11 Khối (tối đa 3 model/lượt):</div>' +
+                '<div class="v213-mopt-grid">' + optCardsHtml + '</div>' +
+                '<div style="font-weight:900;font-size:12.5px;color:#1e3a8a;margin-bottom:4px;">2. Trọng tâm muốn làm sâu thêm (tùy chọn):</div>' +
+                '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px;">' +
+                  '<button type="button" class="chat-quick-chip" data-v213-focus-chip="Làm sâu bảng liều thuốc mg/kg, chỉnh liều theo eGFR &amp; phác đồ BYT/WHO mới nhất">+ Sâu liều &amp; BYT</button>' +
+                  '<button type="button" class="chat-quick-chip" data-v213-focus-chip="Bổ sung bảng chẩn đoán phân biệt, ngưỡng cut-off vàng và cờ đỏ chuyển tuyến khẩn">+ Bảng CĐPB &amp; Cờ đỏ</button>' +
+                  '<button type="button" class="chat-quick-chip" data-v213-focus-chip="Viết sâu 2 ca bệnh OSCE tình huống khó kèm bẫy lâm sàng hay gặp tại phòng trực">+ Ca OSCE khó</button>' +
+                '</div>' +
+                '<input id="inpV213DeepenFocus" class="input" style="font-size:12.5px;margin-bottom:9px;" value="' + MOD_01_UTILS.esc(window._v213LastDeepenFocus || '') + '" placeholder="Để trống = AI tự viết lại siêu sâu toàn bộ 11 Khối...">' +
+                '<div style="font-weight:900;font-size:12.5px;color:#1e3a8a;">3. Bạn muốn lưu kết quả như thế nào?</div>' +
+                '<div class="v213-save-mode-grid">' +
+                  '<label class="v213-smode-opt' + (saveMode === 'NEW_VERSION' ? ' active' : '') + '">' +
+                    '<input type="radio" name="v213SaveMode" value="NEW_VERSION"' + (saveMode === 'NEW_VERSION' ? ' checked' : '') + ' style="margin-top:2px;accent-color:#059669;">' +
+                    '<div><strong style="color:#065f46;font-size:12.5px;">📌 Tạo Phiên Bản Mới Để So Sánh</strong><div class="muted" style="font-size:11px;">Giữ nguyên bản cũ, tự tô sáng điểm khác biệt giữa các Ver rồi cho bạn chọn 1 bản tốt nhất để giữ &amp; xóa các bản còn lại.</div></div>' +
+                  '</label>' +
+                  '<label class="v213-smode-opt' + (saveMode === 'OVERWRITE' ? ' active' : '') + '" style="' + (canOverwrite ? '' : 'opacity:0.5;cursor:not-allowed;') + '">' +
+                    '<input type="radio" name="v213SaveMode" value="OVERWRITE"' + (saveMode === 'OVERWRITE' ? ' checked' : '') + (canOverwrite ? '' : ' disabled') + ' style="margin-top:2px;accent-color:#2563eb;">' +
+                    '<div><strong style="color:#1e3a8a;font-size:12.5px;">💾 Lưu Đè Lên Bản Hiện Tại</strong><div class="muted" style="font-size:11px;">' + (canOverwrite ? 'Ghi đè thẳng 11 Khối mới vào Kho &amp; tự xuất lại file Word (.docx) đẹp lên Drive.' : 'Chỉ dùng khi chọn 1 Model (chọn ≥2 Model sẽ tự tạo các Ver mới để so sánh).') + '</div></div>' +
+                  '</label>' +
+                '</div>' +
+                '<div id="v213DeepenRunStatus" style="display:none;padding:9px 11px;border-radius:9px;background:#eef2ff;border:1.5px solid #818cf8;color:#312e81;font-weight:800;font-size:12.5px;margin-bottom:8px;"></div>' +
+                '<div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">' +
+                  '<button type="button" class="btn btn-sm" id="btnV213DeepenCancel">Đóng</button>' +
+                  '<button type="button" class="btn btn-purple" id="btnV213DeepenRunNow" style="font-weight:900;padding:8px 16px;">✨ Chạy AI Làm Sâu (' + pickedIds.length + ' Model)</button>' +
+                '</div>' +
+              '</div>';
+
+            MOD_01_UTILS.modal.open('✨ AI Làm Sâu Toàn Bộ 11 Khối — Chọn Model Xịn & Phiên Bản', h);
+            var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
+
+            setTimeout(function () {
+              var mBody = document.getElementById('modalBody');
+              if (!mBody) return;
+              var bJmp = document.getElementById('btnV213JumpVerCmp');
+              if (bJmp) bJmp.onclick = function () { openV213VersionCompareStudioModal(card, detEl); };
+              var bCan = document.getElementById('btnV213DeepenCancel');
+              if (bCan) bCan.onclick = MOD_01_UTILS.modal.close;
+
+              Array.prototype.forEach.call(mBody.querySelectorAll('[data-v213-epick]'), function (chk) {
+                chk.onchange = function () {
+                  var fInp = document.getElementById('inpV213DeepenFocus');
+                  if (fInp) window._v213LastDeepenFocus = fInp.value;
+                  var id = this.getAttribute('data-v213-epick');
+                  if (this.checked) {
+                    if (pickedIds.indexOf(id) === -1) pickedIds.push(id);
+                    if (pickedIds.length > 3) {
+                      pickedIds.shift();
+                      MOD_01_UTILS.toast('Tối đa chạy song song 3 Model mỗi lượt (bạn có thể chạy thêm lượt nữa để tạo thêm Ver)!', 'info');
+                    }
+                  } else {
+                    pickedIds = pickedIds.filter(function (x) { return x !== id; });
+                    if (!pickedIds.length) pickedIds = [id];
+                  }
+                  renderModalBody();
+                };
+              });
+              Array.prototype.forEach.call(mBody.querySelectorAll('input[name="v213SaveMode"]'), function (rd) {
+                rd.onchange = function () {
+                  var fInp = document.getElementById('inpV213DeepenFocus');
+                  if (fInp) window._v213LastDeepenFocus = fInp.value;
+                  saveMode = this.value;
+                  renderModalBody();
+                };
+              });
+              Array.prototype.forEach.call(mBody.querySelectorAll('[data-v213-focus-chip]'), function (fc) {
+                fc.onclick = function () {
+                  var fInp = document.getElementById('inpV213DeepenFocus');
+                  if (fInp) { fInp.value = this.getAttribute('data-v213-focus-chip'); window._v213LastDeepenFocus = fInp.value; }
+                };
+              });
+
+              var bRun = document.getElementById('btnV213DeepenRunNow');
+              if (bRun) bRun.onclick = function () {
+                var targets = pickedIds.map(function (id) { return modelOpts.find(function (o) { return o.id === id; }); }).filter(Boolean);
+                if (!targets.length) return MOD_01_UTILS.toast('Hãy tick chọn ít nhất 1 Model!', 'warn');
+                if (saveMode === 'OVERWRITE' && !confirm('Xác nhận GHI ĐÈ trực tiếp 11 Khối hiện tại bằng bản mới của ' + targets[0].label + ' và xuất lại Word (.docx)?')) return;
+
+                var focusTxt = (document.getElementById('inpV213DeepenFocus') && document.getElementById('inpV213DeepenFocus').value || '').trim();
+                window._v213LastDeepenFocus = focusTxt;
+                bRun.disabled = true; bRun.textContent = '⏳ Đang viết sâu 11 Khối...';
+                var stBox = document.getElementById('v213DeepenRunStatus');
+                var tStart = Date.now();
+                if (stBox) {
+                  stBox.style.display = 'block';
+                  stBox.textContent = '✨ Đang gọi song song ' + targets.map(function (t) { return t.label; }).join(' + ') + ' qua Vercel 0-urlfetch (0s)...';
+                }
+                var tInt = setInterval(function () {
+                  if (stBox) stBox.textContent = '✨ Đang viết sâu toàn bộ 11 Khối (' + targets.map(function (t) { return t.label; }).join(' + ') + ') • ' + Math.round((Date.now() - tStart) / 1000) + 's...';
+                }, 1000);
+
+                var curBlocks = extractBlocksFromCardObjV213(card);
+                var existingMd = blocksToFullMarkdownV213(curBlocks);
+
+                callV200VercelProxyApi({
+                  mode: 'deepen_full_11k',
+                  title: card.Title || '',
+                  specialty: card.MedicalSpecialty || '',
+                  customInstruction: focusTxt,
+                  existingMarkdown: existingMd,
+                  rawSource: String(card.RawTranscript || '').slice(0, 18000),
+                  targets: targets
+                }, 58000).then(function (r) {
+                  clearInterval(tInt);
+                  var resList = (r && Array.isArray(r.results)) ? r.results : [];
+                  var okList = resList.filter(function (x) { return x && x.ok && x.blocks; });
+                  if (!okList.length) {
+                    var errAll = resList.map(function (x) { return (x.label || '') + ': ' + (x.error || 'Lỗi'); }).join(' | ');
+                    throw new Error(errAll || (r && r.error) || 'Không nhận được phản hồi từ Model đã chọn.');
+                  }
+
+                  if (saveMode === 'OVERWRITE' && okList.length === 1) {
+                    var winOne = okList[0];
+                    if (stBox) stBox.textContent = '💾 Đang lưu đè Kho & xuất file Word (.docx) đẹp lên Drive...';
+                    return commitCardVersionToServerV213(card, winOne, detEl, false).then(function () {
+                      MOD_01_UTILS.modal.close();
+                      MOD_01_UTILS.toast('✅ Đã lưu đè bản siêu sâu (' + winOne.label + ') & xuất lại Word (.docx)!', 'ok');
+                    });
+                  }
+
+                  // NEW_VERSION MODE: Khoa v1 (Goc) neu chua co + noi them tung Ver moi -> mo ngay Studio So Sanh!
+                  return V213_VER_DB.load(card.CardUUID).then(function (curVers) {
+                    var vers = curVers.slice();
+                    if (!vers.length) {
+                      vers.push({
+                        verId: 'v1_orig_' + Date.now(),
+                        verNo: 1,
+                        isOriginal: true,
+                        modelUsed: String(card.ModelUsed || 'Bản gốc'),
+                        modelSlug: getCardCleanModelInfoV213(card.ModelUsed).slug,
+                        label: 'Bản gốc (' + getCardCleanModelInfoV213(card.ModelUsed).short + ')',
+                        provider: 'gemini',
+                        color: '#64748b',
+                        createdAt: card.UpdatedAt || new Date().toISOString(),
+                        wordCount: countWordsInBlocksV213(curBlocks),
+                        blocks: curBlocks,
+                        reportMarkdown: existingMd
+                      });
+                    }
+                    okList.forEach(function (okItem) {
+                      var nextNo = vers.reduce(function (mx, x) { return Math.max(mx, Number(x.verNo || 0)); }, 0) + 1;
+                      vers.push({
+                        verId: 'v' + nextNo + '_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+                        verNo: nextNo,
+                        isOriginal: false,
+                        modelUsed: okItem.modelUsed || okItem.model,
+                        modelSlug: okItem.model || '',
+                        label: okItem.label || okItem.model,
+                        provider: okItem.provider || 'gemini',
+                        color: okItem.color || '#2563eb',
+                        ms: okItem.ms || 0,
+                        createdAt: new Date().toISOString(),
+                        customInstruction: focusTxt,
+                        wordCount: okItem.wordCount || countWordsInBlocksV213(okItem.blocks),
+                        blocks: okItem.blocks,
+                        reportMarkdown: okItem.reportMarkdown || blocksToFullMarkdownV213(okItem.blocks)
+                      });
+                    });
+                    return V213_VER_DB.save(card.CardUUID, vers).then(function () {
+                      var failCnt = resList.length - okList.length;
+                      MOD_01_UTILS.toast('✨ Đã tạo thêm +' + okList.length + ' phiên bản mới' + (failCnt ? (' (' + failCnt + ' model bận)') : '') + ' — mở màn hình so sánh!', 'ok');
+                      if (detEl) renderCardDetail(detEl, card);
+                      openV213VersionCompareStudioModal(card, detEl, vers[0].verId, vers[vers.length - 1].verId);
+                    });
+                  });
+                }).catch(function (e) {
+                  clearInterval(tInt);
+                  bRun.disabled = false; bRun.textContent = '✨ Chạy AI Làm Sâu (' + pickedIds.length + ' Model)';
+                  if (stBox) { stBox.style.background = '#fef2f2'; stBox.style.borderColor = '#fca5a5'; stBox.style.color = '#991b1b'; stBox.textContent = '❌ ' + (e && e.message || e); }
+                  MOD_01_UTILS.toast('❌ ' + (e && e.message || e), 'err');
+                });
+              };
+            }, 30);
+          };
+
+          renderModalBody();
+        });
+      }
+
+      function commitCardVersionToServerV213(card, verObj, detEl, deleteOtherVersions) {
+        return MOD_03_STORAGE.callGas({
+          action: 'commitCardVersion11BlocksV213',
+          cardUuid: card.CardUUID,
+          blocks: verObj.blocks,
+          reportMarkdown: verObj.reportMarkdown || blocksToFullMarkdownV213(verObj.blocks),
+          modelUsed: verObj.modelUsed || verObj.label || 'Elite AI',
+          specialty: verObj.specialty || card.MedicalSpecialty || ''
+        }, 55000).then(function (r) {
+          if (!r || !r.ok || !r.card) throw new Error((r && r.error) || 'Lỗi lưu phiên bản lên máy chủ');
+          Object.assign(card, r.card);
+          return MOD_03_STORAGE.put('knowledge_vault', card).then(function () {
+            if (deleteOtherVersions) return V213_VER_DB.clearAllForCard(card.CardUUID);
+            return true;
+          }).then(function () {
+            if (detEl) renderCardDetail(detEl, card);
+            if (typeof renderTab3Vault === 'function') renderTab3Vault();
+            return r;
+          });
+        });
+      }
+
+      // 5) MULTI-VERSION COMPARISON, DIFF HIGHLIGHTING & WINNER SELECTION STUDIO!
+      function openV213VersionCompareStudioModal(card, detEl, optLeftId, optRightId) {
+        if (!card || !card.CardUUID) return;
+        V213_VER_DB.load(card.CardUUID).then(function (vers) {
+          if (!vers || vers.length < 2) {
+            MOD_01_UTILS.toast('Bài này hiện chỉ có 1 phiên bản — hãy bấm ✨ AI Làm Sâu để tạo phiên bản mới so sánh!', 'info');
+            openV213EliteDeepenModal(card, detEl);
+            return;
+          }
+          var leftId = (optLeftId && vers.some(function (v) { return v.verId === optLeftId; })) ? optLeftId : vers[0].verId;
+          var rightId = (optRightId && vers.some(function (v) { return v.verId === optRightId; })) ? optRightId : vers[vers.length - 1].verId;
+          if (leftId === rightId && vers.length >= 2) rightId = vers.find(function (v) { return v.verId !== leftId; }).verId;
+          var activeBlk = 'ALL';
+          var hlOn = true;
+          var aiVerdictMd = '';
+
+          var renderStudio = function () {
+            var vL = vers.find(function (v) { return v.verId === leftId; }) || vers[0];
+            var vR = vers.find(function (v) { return v.verId === rightId; }) || vers[vers.length - 1];
+            var baseWords = Math.max(1, Number(vers[0].wordCount || 1));
+
+            // Tinh nhanh khac biet tung khoi K1..K11 (0ms!)
+            var blkDiffMeta = {};
+            V213_BLK_META.forEach(function (bm) {
+              var tL = String((vL.blocks && vL.blocks[bm.k]) || '');
+              var tR = String((vR.blocks && vR.blocks[bm.k]) || '');
+              var wL = tL.split(/\s+/).filter(Boolean).length;
+              var wR = tR.split(/\s+/).filter(Boolean).length;
+              var locD = (typeof analyzeV204LocalMultiDiff === 'function')
+                ? analyzeV204LocalMultiDiff([{ ok: true, label: 'v' + vL.verNo, text: tL }, { ok: true, label: 'v' + vR.verNo, text: tR }])
+                : null;
+              var hasDiff = Boolean((locD && (locD.hasDoseConflict || (locD.summaryPairs && locD.summaryPairs.length))) || Math.abs(wR - wL) >= 25);
+              blkDiffMeta[bm.k] = { wL: wL, wR: wR, deltaW: wR - wL, hasDiff: hasDiff, locD: locD };
+            });
+
+            var vStripHtml = '<div class="v213-vstrip">' + vers.map(function (v) {
+              var dPct = v.isOriginal ? '' : (' • ' + (v.wordCount >= baseWords ? '+' : '') + Math.round(((v.wordCount - baseWords) / baseWords) * 100) + '%');
+              var isSel = (v.verId === leftId || v.verId === rightId);
+              return '<div class="v213-vchip' + (isSel ? ' is-active' : '') + '">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">' +
+                  '<strong style="color:' + (v.isOriginal ? '#475569' : '#1d4ed8') + ';">v' + v.verNo + (v.isOriginal ? ' (Gốc)' : ' (Mới)') + '</strong>' +
+                  (!v.isOriginal ? ('<button type="button" class="btn btn-sm btn-red" data-v213-del-ver="' + MOD_01_UTILS.esc(v.verId) + '" style="padding:0 5px;font-size:9.5px;" title="Xóa riêng Ver này">✕</button>') : '') +
+                '</div>' +
+                '<div style="font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🤖 ' + MOD_01_UTILS.esc(getCardCleanModelInfoV213(v.modelSlug || v.modelUsed).label) + '</div>' +
+                '<div class="muted" style="font-size:10px;">' + Number(v.wordCount || 0) + ' chữ' + dPct + '</div>' +
+              '</div>';
+            }).join('') +
+              '<button type="button" class="btn btn-sm btn-purple" id="btnV213StudioAddVer" style="flex-shrink:0;font-weight:900;min-height:56px;">+ Tạo thêm Ver<br>(Model khác)</button>' +
+            '</div>';
+
+            var blkBarHtml = '<div class="v213-blk-pills">' +
+              '<button type="button" class="v213-bpill' + (activeBlk === 'ALL' ? ' active' : '') + '" data-v213-blk="ALL">Tất cả 11 Khối</button>' +
+              V213_BLK_META.map(function (bm) {
+                var dm = blkDiffMeta[bm.k];
+                var dTag = dm && dm.hasDiff ? (' ⚠️' + (dm.deltaW > 15 ? ('+' + dm.deltaW) : '')) : '';
+                return '<button type="button" class="v213-bpill' + (activeBlk === bm.k ? ' active' : '') + (dm && dm.hasDiff ? ' has-diff' : '') + '" data-v213-blk="' + bm.k + '">' + bm.short + dTag + '</button>';
+              }).join('') +
+            '</div>';
+
+            var renderVersionBody = function (vObj, sideIdx) {
+              var listBm = activeBlk === 'ALL' ? V213_BLK_META : V213_BLK_META.filter(function (x) { return x.k === activeBlk; });
+              return listBm.map(function (bm) {
+                var rawT = String((vObj.blocks && vObj.blocks[bm.k]) || '(Trống)');
+                var htmlB = (typeof formatChatBodyHtml === 'function') ? formatChatBodyHtml(rawT, []) : ('<div class="plain-text">' + MOD_01_UTILS.esc(rawT) + '</div>');
+                var dm = blkDiffMeta[bm.k];
+                if (hlOn && dm && dm.locD && dm.locD.perModel && dm.locD.perModel[sideIdx] && typeof applyV204DiffHighlightsToHtml === 'function') {
+                  var dInfo = dm.locD.perModel[sideIdx];
+                  dInfo.phrases = dInfo.critDoses || [];
+                  htmlB = applyV204DiffHighlightsToHtml(htmlB, dInfo);
+                }
+                var wCntB = rawT.split(/\s+/).filter(Boolean).length;
+                return '<div class="v213-blk-card">' +
+                  '<div class="v213-blk-hd"><span>' + MOD_01_UTILS.esc(bm.title) + '</span><span class="muted" style="font-size:10px;font-weight:700;">' + wCntB + ' chữ</span></div>' +
+                  '<div>' + htmlB + '</div>' +
+                '</div>';
+              }).join('');
+            };
+
+            var buildVerSelect = function (selId, curId) {
+              return '<select id="' + selId + '" class="select" style="width:auto;font-size:11.5px;font-weight:800;padding:3px 7px;">' +
+                vers.map(function (v) {
+                  return '<option value="' + MOD_01_UTILS.esc(v.verId) + '"' + (v.verId === curId ? ' selected' : '') + '>v' + v.verNo + (v.isOriginal ? ' (Gốc)' : '') + ' — ' + MOD_01_UTILS.esc(getCardCleanModelInfoV213(v.modelSlug || v.modelUsed).label) + ' (' + v.wordCount + ' chữ)</option>';
+                }).join('') + '</select>';
+            };
+
+            var h =
+              '<div style="font-size:12.5px;">' +
+                vStripHtml +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;">' +
+                  '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+                    '<button type="button" class="btn btn-sm ' + (hlOn ? 'btn-amber' : '') + '" id="btnV213StudioTogHl" style="font-weight:800;">🎨 Tô điểm khác: ' + (hlOn ? 'BẬT' : 'TẮT') + '</button>' +
+                    '<button type="button" class="btn btn-sm btn-primary" id="btnV213StudioAiJudge" style="font-weight:800;">🔍 AI Chấm Điểm &amp; Khuyên Chọn</button>' +
+                  '</div>' +
+                  '<span class="muted" style="font-size:11px;font-weight:700;">Chọn 1 bản tốt nhất để lưu trữ chính thức &amp; xóa sạch các bản nháp khác</span>' +
+                '</div>' +
+                (aiVerdictMd ? ('<div class="v200-diff-box" style="margin:0 0 8px;"><strong style="color:#92400e;display:block;margin-bottom:4px;">🏆 ĐÁNH GIÁ &amp; SO SÁNH CHUYÊN SÂU GIỮA v' + vL.verNo + ' VÀ v' + vR.verNo + ':</strong>' + formatChatBodyHtml(aiVerdictMd, []) + '</div>') : '') +
+                blkBarHtml +
+                '<div class="v213-cmp-cols">' +
+                  '<div class="v213-cmp-pane" style="border-top-color:' + MOD_01_UTILS.esc(vL.color || '#64748b') + ';">' +
+                    '<div class="v213-cmp-pane-head">' +
+                      buildVerSelect('selV213LeftVer', leftId) +
+                      '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+                        '<button type="button" class="btn btn-sm btn-green" data-v213-win-clean="' + MOD_01_UTILS.esc(vL.verId) + '" style="font-weight:900;">🏆 Chọn giữ bản này &amp; xóa Ver khác</button>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="v213-cmp-body">' + renderVersionBody(vL, 0) + '</div>' +
+                  '</div>' +
+                  '<div class="v213-cmp-pane" style="border-top-color:' + MOD_01_UTILS.esc(vR.color || '#2563eb') + ';">' +
+                    '<div class="v213-cmp-pane-head">' +
+                      buildVerSelect('selV213RightVer', rightId) +
+                      '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+                        '<button type="button" class="btn btn-sm btn-green" data-v213-win-clean="' + MOD_01_UTILS.esc(vR.verId) + '" style="font-weight:900;">🏆 Chọn giữ bản này &amp; xóa Ver khác</button>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="v213-cmp-body">' + renderVersionBody(vR, 1) + '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+
+            MOD_01_UTILS.modal.open('📚 So Sánh ' + vers.length + ' Phiên Bản AI — ' + String(card.Title || '').slice(0, 48), h);
+            var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
+
+            setTimeout(function () {
+              var mBody = document.getElementById('modalBody');
+              if (!mBody) return;
+              var bAdd = document.getElementById('btnV213StudioAddVer');
+              if (bAdd) bAdd.onclick = function () { openV213EliteDeepenModal(card, detEl); };
+              var bHl = document.getElementById('btnV213StudioTogHl');
+              if (bHl) bHl.onclick = function () { hlOn = !hlOn; renderStudio(); };
+              var sL = document.getElementById('selV213LeftVer');
+              if (sL) sL.onchange = function () { leftId = this.value; aiVerdictMd = ''; renderStudio(); };
+              var sR = document.getElementById('selV213RightVer');
+              if (sR) sR.onchange = function () { rightId = this.value; aiVerdictMd = ''; renderStudio(); };
+
+              Array.prototype.forEach.call(mBody.querySelectorAll('[data-v213-blk]'), function (bp) {
+                bp.onclick = function () { activeBlk = this.getAttribute('data-v213-blk'); renderStudio(); };
+              });
+              Array.prototype.forEach.call(mBody.querySelectorAll('[data-v213-del-ver]'), function (bd) {
+                bd.onclick = function () {
+                  var did = this.getAttribute('data-v213-del-ver');
+                  if (!confirm('Xóa phiên bản nháp này?')) return;
+                  vers = vers.filter(function (x) { return x.verId !== did; });
+                  V213_VER_DB.save(card.CardUUID, vers).then(function () {
+                    if (detEl) renderCardDetail(detEl, card);
+                    if (vers.length < 2) {
+                      MOD_01_UTILS.modal.close();
+                      MOD_01_UTILS.toast('Đã xóa phiên bản nháp — chỉ còn bản gốc.', 'info');
+                    } else {
+                      if (leftId === did) leftId = vers[0].verId;
+                      if (rightId === did) rightId = vers[vers.length - 1].verId;
+                      renderStudio();
+                    }
+                  });
+                };
+              });
+
+              var bJudge = document.getElementById('btnV213StudioAiJudge');
+              if (bJudge) bJudge.onclick = function () {
+                bJudge.disabled = true; bJudge.textContent = '⏳ AI đang chấm điểm...';
+                var ansArr = [
+                  { ok: true, label: 'v' + vL.verNo + ' (' + getCardCleanModelInfoV213(vL.modelSlug || vL.modelUsed).label + ')', text: blocksToFullMarkdownV213(vL.blocks) },
+                  { ok: true, label: 'v' + vR.verNo + ' (' + getCardCleanModelInfoV213(vR.modelSlug || vR.modelUsed).label + ')', text: blocksToFullMarkdownV213(vR.blocks) }
+                ];
+                callV200CompareDiffApi('So sánh độ sâu lâm sàng, độ chính xác liều mg/kg, cờ đỏ và khuyên chọn phiên bản tốt nhất cho bài: ' + card.Title, ansArr).then(function (dr) {
+                  if (!dr || !dr.ok || !dr.diffMarkdown) throw new Error((dr && dr.error) || 'Không đối chiếu được');
+                  aiVerdictMd = dr.diffMarkdown;
+                  renderStudio();
+                }).catch(function (e) {
+                  bJudge.disabled = false; bJudge.textContent = '🔍 AI Chấm Điểm & Khuyên Chọn';
+                  MOD_01_UTILS.toast('❌ ' + (e && e.message || e), 'err');
+                });
+              };
+
+              Array.prototype.forEach.call(mBody.querySelectorAll('[data-v213-win-clean]'), function (bw) {
+                bw.onclick = function () {
+                  var winId = this.getAttribute('data-v213-win-clean');
+                  var winObj = vers.find(function (x) { return x.verId === winId; });
+                  if (!winObj) return;
+                  var otherCnt = vers.length - 1;
+                  if (!confirm('Chốt giữ v' + winObj.verNo + ' (' + getCardCleanModelInfoV213(winObj.modelSlug || winObj.modelUsed).label + ') làm bản chính thức, tự xuất lại file Word (.docx) đẹp lên Drive và XÓA ' + otherCnt + ' phiên bản còn lại?')) return;
+                  bw.disabled = true; bw.textContent = '⏳ Đang lưu & xuất Word...';
+                  if (winObj.isOriginal) {
+                    // Giu nguyen ban goc -> chi xoa cac ban nhap con lai!
+                    V213_VER_DB.clearAllForCard(card.CardUUID).then(function () {
+                      MOD_01_UTILS.modal.close();
+                      if (detEl) renderCardDetail(detEl, card);
+                      if (typeof renderTab3Vault === 'function') renderTab3Vault();
+                      MOD_01_UTILS.toast('✅ Đã giữ lại Bản gốc & xóa sạch ' + otherCnt + ' phiên bản nháp!', 'ok');
+                    });
+                    return;
+                  }
+                  commitCardVersionToServerV213(card, winObj, detEl, true).then(function () {
+                    MOD_01_UTILS.modal.close();
+                    MOD_01_UTILS.toast('🏆 Đã chốt lưu v' + winObj.verNo + ' (' + getCardCleanModelInfoV213(winObj.modelSlug || winObj.modelUsed).label + '), xuất Word (.docx) & xóa ' + otherCnt + ' bản cũ!', 'ok');
+                  }).catch(function (e) {
+                    bw.disabled = false; bw.textContent = '🏆 Chọn giữ bản này & xóa Ver khác';
+                    MOD_01_UTILS.toast('❌ ' + (e && e.message || e), 'err');
+                  });
+                };
+              });
+            }, 35);
+          };
+
+          renderStudio();
+        });
       }
 
       function initV174ProModules() {
