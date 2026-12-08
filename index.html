@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V20.3 PRO — Đồng Bộ Thời Gian Thực Toàn Diện Giữa Mọi Thiết Bị (PC ↔ Mobile)</title>
+  <title>MedFlow Studio V20.6 PRO — Ma Trận Full 18 Key × Mọi Model, Vá Triệt Để OCR &amp; Cẩm Nang A–Z</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -9199,6 +9199,93 @@
         padding: 10px 11px !important; font-size: 14px !important; line-height: 1.62 !important;
       }
     }
+
+    /* === V20.4 PRO: MULTI-MODEL AUTO DIFF HIGHLIGHTING (UNIFIED SCREEN + PER-TAB INLINE) === */
+    .v204-diff-banner {
+      margin: 0 0 8px; border-radius: 10px; overflow: hidden;
+      border: 1.5px solid #f59e0b; background: #fffbeb;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.12);
+    }
+    .v204-diff-banner.is-crit {
+      border-color: #ef4444; background: #fef2f2;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.14);
+    }
+    .v204-diff-banner-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      padding: 6px 10px; background: rgba(245, 158, 11, 0.16);
+      font-size: 11.5px; font-weight: 900; color: #92400e;
+    }
+    .v204-diff-banner.is-crit .v204-diff-banner-head {
+      background: rgba(239, 68, 68, 0.14); color: #991b1b;
+    }
+    .v204-diff-banner-body {
+      padding: 7px 10px; font-size: 12.5px; line-height: 1.5; color: #1e293b;
+    }
+    .v204-diff-row {
+      padding: 5px 8px; margin-bottom: 5px; border-radius: 7px;
+      background: #ffffff; border: 1px solid #fde68a; border-left: 3.5px solid #f59e0b;
+    }
+    .v204-diff-row.is-high {
+      border-color: #fecaca; border-left-color: #dc2626; background: #fffafa;
+    }
+    .v204-diff-row:last-child { margin-bottom: 0; }
+    .v204-per-model-box {
+      margin: 0 0 8px; padding: 7px 9px; border-radius: 8px;
+      background: #fefce8; border: 1px solid #fde047; border-left: 3.5px solid #eab308;
+      font-size: 12px; line-height: 1.45; color: #713f12;
+    }
+    .v204-per-model-box.is-crit {
+      background: #fef2f2; border-color: #fecaca; border-left-color: #dc2626; color: #7f1d1d;
+    }
+    .v204-pm-title {
+      font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em;
+      margin-bottom: 4px; display: flex; align-items: center; gap: 5px;
+    }
+    .v204-pm-list {
+      margin: 0; padding-left: 16px;
+    }
+    .v204-pm-list li { margin: 2px 0; font-weight: 700; }
+    .v204-ctab-badge {
+      font-size: 9.5px; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+    }
+    .v204-ctab-badge.is-crit {
+      background: #fee2e2; color: #991b1b; border-color: #fca5a5;
+    }
+    .v202-ctab.active .v204-ctab-badge {
+      background: rgba(255, 255, 255, 0.25); color: #ffffff; border-color: rgba(255, 255, 255, 0.45);
+    }
+    /* Highlighted differing blocks inside each model's text */
+    .v204-hl-crit {
+      background: #fef2f2 !important; border-left: 3.5px solid #ef4444 !important;
+      padding: 4px 8px !important; margin: 4px 0 !important; border-radius: 0 6px 6px 0 !important;
+    }
+    .v204-hl-uniq {
+      background: #fefce8 !important; border-left: 3px solid #eab308 !important;
+      padding: 4px 8px !important; margin: 4px 0 !important; border-radius: 0 6px 6px 0 !important;
+    }
+    .v204-inline-tag {
+      display: inline-block; font-size: 9.5px; font-weight: 900; padding: 0 5px;
+      border-radius: 4px; margin-right: 5px; vertical-align: middle; line-height: 1.5;
+    }
+    .v204-inline-tag.t-crit { background: #dc2626; color: #ffffff; }
+    .v204-inline-tag.t-uniq { background: #d97706; color: #ffffff; }
+    mark.v204-diff-mark {
+      background: #fef08a; color: #713f12; padding: 0 3px; border-radius: 3px; font-weight: 800;
+    }
+    mark.v204-diff-mark.is-crit {
+      background: #fecaca; color: #7f1d1d; text-decoration: underline wavy #dc2626 1px;
+    }
+    body.theme-dark .v204-diff-banner { background: #291d0b; border-color: #b45309; }
+    body.theme-dark .v204-diff-banner.is-crit { background: #2d0e11; border-color: #b91c1c; }
+    body.theme-dark .v204-diff-banner-body { color: #e2e8f0; }
+    body.theme-dark .v204-diff-row { background: #1e293b; border-color: #475569; color: #f1f5f9; }
+    body.theme-dark .v204-per-model-box { background: #2a230b; border-color: #854d0e; color: #fef08a; }
+    body.theme-dark .v204-per-model-box.is-crit { background: #2f1014; border-color: #991b1b; color: #fecaca; }
+    body.theme-dark .v204-hl-crit { background: rgba(239, 68, 68, 0.16) !important; }
+    body.theme-dark .v204-hl-uniq { background: rgba(234, 179, 8, 0.15) !important; }
+    body.theme-dark mark.v204-diff-mark { background: #854d0e; color: #fef9c3; }
+    body.theme-dark mark.v204-diff-mark.is-crit { background: #991b1b; color: #fee2e2; }
   </style>
 </head>
 <body>
@@ -9207,7 +9294,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V20.3</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V20.6</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -9239,7 +9326,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.3 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.6 PRO</span></div>
         </div>
       </div>
     </div>
@@ -10954,7 +11041,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.3 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.6 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -11855,7 +11942,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.3 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.6 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -11902,7 +11989,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V20.3_PRO_REALTIME_CROSS_DEVICE_SYNC',
+      BUILD_ID: 'MEDFLOW_V20.6_PRO_MAX18KEY_FULL_MATRIX_OCR_FIX',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -23952,147 +24039,134 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function buildHiddenUserGuideHtmlV963() {
+        var verM = String((MOD_00_CONFIG && MOD_00_CONFIG.BUILD_ID) || 'V20.5').match(/V\d+(?:\.\d+)?/i);
+        var verLbl = verM ? (verM[0].toUpperCase() + ' PRO') : 'V20.5 PRO';
         return (
           '<div class="v963-guide-hero">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
-              '<strong style="font-size:16px;color:#065f46;">HƯỚNG DẪN SỬ DỤNG MEDFLOW STUDIO A–Z (BẢN MỚI NHẤT V18.0 PRO)</strong>' +
-              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">Bản V18.0 PRO • Full Auto Cloud</span>' +
+              '<strong style="font-size:16px;color:#065f46;">HƯỚNG DẪN SỬ DỤNG MEDFLOW STUDIO A–Z (BẢN MỚI NHẤT ' + verLbl + ')</strong>' +
+              '<span class="pill pill-green" style="font-weight:800;font-size:12px;">' + verLbl + ' • Full Auto + Live Sync</span>' +
             '</div>' +
-            '<div style="font-size:13px;">Cẩm nang đầy đủ từng thanh công cụ, từng tab, từng nút chức năng và ví dụ minh họa thực tế trên cả <strong>Điện thoại</strong> lẫn <strong>Máy tính (PC)</strong> — dành cho bác sĩ dùng ngay không cần biết kỹ thuật.</div>' +
+            '<div style="font-size:13px;">Cẩm nang đầy đủ từng màn hình, từng quy trình Bước 1–2–3, Chat So Sánh Đa Model, AI Key Hub, Đồng bộ PC ↔ Mobile và Google Drive riêng — cập nhật khớp 100% tính năng mới nhất.</div>' +
             '<div class="v964-senior-tips">' +
-              '<div class="v964-senior-tip-card"><strong>1. Gặp lỗi hoặc bài bị kẹt?</strong><br>Bấm <strong>⚡ FIX ALL</strong> 1 chạm trên thanh đỉnh (hoặc trong Tab Video) để tự động nối lại tải Video, chạy AI 11 Khối song song 5 luồng và tự OCR bù các mẻ PDF đang đỏ.</div>' +
-              '<div class="v964-senior-tip-card"><strong>2. Gửi lỗi cho AI sửa cực chuẩn?</strong><br>Vào <strong>Cài đặt → thanh 🔴 RECORD</strong> (luôn tự ghi ngầm) → bấm <strong>📋 Copy Log AI</strong> dán thẳng vào khung chat AI — không cần mô tả lại.</div>' +
-              '<div class="v964-senior-tip-card"><strong>3. Đi buồng gấp trong 10 giây?</strong><br>Gõ viết tắt (<code>SXH</code>, <code>THA</code>, <code>NKQ</code>, <code>NMCT</code>...) trên Home → mở bài bấm <strong>3 Khối</strong> (K5–K6–K7) hoặc <strong>Copy K6 / K8</strong> dán ngay vào hồ sơ.</div>' +
+              '<div class="v964-senior-tip-card"><strong>1. Bài chờ / lỗi kẹt?</strong><br>Bấm <strong>⚡ FIX ALL</strong> 1 chạm để tự khôi phục Video + Tài Liệu + Viết Bài và đánh thức song song cả 2 Cloud Worker (0 tốn <code>urlfetch</code>).</div>' +
+              '<div class="v964-senior-tip-card"><strong>2. So sánh nhiều Model AI?</strong><br>Mở <strong>Trợ Lý AI</strong> → tick 2–3 chip trên thanh <code>Model:</code> → hệ thống tự chạy song song đúng model đã tick và <strong>tự động tô nổi bật điểm khác nhau</strong>.</div>' +
+              '<div class="v964-senior-tip-card"><strong>3. Gửi lỗi cho AI sửa?</strong><br>Chạm chấm đỏ <strong>🔴 N</strong> ngay trên thanh đỉnh ở mọi màn hình → bấm <strong>📋 Copy Log AI</strong> dán thẳng vào chat, không cần mô tả lại.</div>' +
             '</div>' +
           '</div>' +
 
-          '<div style="margin-bottom:10px;"><input type="search" id="v963GuideSearchInp" class="input" style="font-size:14px;padding:9px 12px;" placeholder="🔍 Tìm nhanh trong Cẩm nang V17.0 (VD: record, fix all, video 3 tab, audio tự xóa, 1080p, ocr, đa drive, podcast, lịch sử)..."></div>' +
+          '<div style="margin-bottom:10px;"><input type="search" id="v963GuideSearchInp" class="input" style="font-size:14px;padding:9px 12px;" placeholder="🔍 Tìm nhanh trong Cẩm nang ' + verLbl + ' (VD: so sanh model, to diem khac, dong bo live, key hub, soi 2 token, xu ly file, viet bai, drive 1-click, fix all, zip)..."></div>' +
 
-          /* --- MỤC 1: THANH CÔNG CỤ ĐỈNH, MÀN HÌNH HOME & FIX ALL --- */
+          /* --- MỤC 1: THANH ĐỈNH, THANH PIN 18 KEY, ĐỒNG BỘ LIVE & HOME --- */
           '<details class="v963-guide-sec" open>' +
-            '<summary><span>1. THANH CÔNG CỤ ĐỈNH, THANH TRẠNG THÁI LIVE, FIX ALL &amp; MÀN HÌNH HOME</span><span class="pill pill-blue">V17.0 PRO</span></summary>' +
+            '<summary><span>1. THANH ĐỈNH, THANH PIN 18 KEY LIVE, ĐỒNG BỘ PC ↔ MOBILE &amp; MÀN HÌNH HOME</span><span class="pill pill-blue">Mới ' + verLbl + '</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Thanh / Nút</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
-                '<tr><td><strong>Thanh đỉnh Điện thoại &amp; PC</strong></td><td>Hiển thị phiên bản <code>V17.0</code>, tên tài khoản, nút <strong>Cập nhật</strong>, trạng thái dàn Key (<code>18K ✓</code>) &amp; <strong>Cài đặt</strong>.</td><td>Chạm <strong>Tên Tài Khoản</strong> để đổi Acc, chỉnh cỡ chữ <strong>Chuẩn / To / Lớn</strong> hoặc bật <strong>Nền tối</strong> trực đêm. Trên PC có thêm 3 nút sáng/tối/BS Lớn Tuổi, ô Tìm nhanh (<code>Ctrl+K</code>), <strong>Bản Đồ Kho</strong>, <strong>Drive</strong> và <strong>Hệ Thống</strong> (tách biệt hoàn toàn, không chồng thanh).</td></tr>' +
-                '<tr><td><strong>Thanh trạng thái Live + ⚡ FIX ALL</strong> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Thanh xanh đậm 1 dòng báo ngay mọi việc đang chạy hoặc bị lỗi toàn app.</td><td>Hiện chip <code>⬇️ Tải 65%</code>, <code>⚙️ AI 24%</code>, <code>📥 1 list chờ tải</code>, <code>🤖 3 chờ AI</code>, <code>📄 1 OCR dở</code>, hoặc cảnh báo đỏ <code>⚠️ Code.gs cũ</code>. <strong>Ví dụ:</strong> Sáng mở app thấy <em>"2 list chờ tải + 1 OCR dở"</em> → bấm <strong>⚡ FIX ALL</strong> 1 lần duy nhất: ứng dụng tự nhảy sang Tab Video bật Cloud kéo Video + chạy AI 11 Khối 5 luồng + tự reset &amp; chạy ngầm các mẻ OCR đỏ.</td></tr>' +
-                '<tr><td><strong>Màn hình Home gọn sạch</strong></td><td>Tìm bệnh tức thì, Hồ sơ ca đang khám, <strong>Full Cloud ▸</strong>, Gần đây/Ghim &amp; 6 nút tác chiến.</td><td>Mảng Tag Cloud dài đã được ẩn gọn thành đúng 1 thanh mỏng <strong>🏷️ Tag Cloud (N tag) → Full Cloud ▸</strong> giúp Home thoáng sạch. Nhập <strong>Tuổi / Cân nặng (kg) / eGFR</strong> 1 lần trên thanh Hồ sơ ca khám để mọi máy tính liều tự nhân sẵn.</td></tr>' +
-                '<tr><td><strong>Delta Sync PC ↔ Mobile 100% (2–3 giây) &amp; Hàng đợi ngoại tuyến</strong> <span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Đồng bộ dữ liệu 1 chạm và bảo vệ dữ liệu khi rớt 4G/Wi-Fi.</td><td>Kéo nhẹ từ đỉnh màn hình xuống (Pull-to-Refresh) hoặc bấm <strong>Cập nhật</strong>. Khi mất mạng ở phòng trực hầm, mọi ghi chú/ghim bài/tag vẫn được giữ an toàn và tự đẩy bù khi có sóng lại.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Thành phần</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Lưu ý thực tế</th></tr></thead><tbody>' +
+                '<tr><td><strong>Thanh đỉnh &amp; Tự Cập Nhật 3 Lớp</strong></td><td>Hiển thị phiên bản <code>' + verLbl + '</code>, Tài khoản, Cập nhật &amp; Cài đặt.</td><td>Mỗi khi có bản mới, ứng dụng tự đối chiếu <code>gas_config.json</code> + Service Worker để xóa cache cũ và cập nhật tự động (giữ nguyên phiên đăng nhập 180 ngày). Chạm <strong>Tên Acc</strong> để đổi tài khoản, cỡ chữ <strong>Chuẩn / To / Lớn</strong> hoặc bật <strong>Nền tối</strong>.</td></tr>' +
+                '<tr><td><strong>Thanh Pin 18 Key LIVE &amp; 2 Đèn Worker</strong> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Thanh đen mỏng 25px theo dõi sức khỏe 18 Key, 2 Worker và chấm <strong>🔴 Log</strong>.</td><td>Mỗi viên số <code>1..18</code> có <strong>vạch pin 2.5px</strong> theo 4 màu: Xanh lá (&gt;50%), Vàng (20–50%), Cam (&lt;20%), Đỏ (0%). Ô tổng tự nhấp nháy đỏ <strong>🔴 X/18</strong> khi dưới 4 Key khỏe. Chạm ô tổng để mở <strong>AI Key Hub</strong>; chạm <strong>🎬 / 📄</strong> để xem từng Worker; chạm <strong>🔴 N</strong> mở Hộp Đen Log; bấm <strong>✕</strong> để ẩn gọn.</td></tr>' +
+                '<tr><td><strong>Đồng Bộ Thời Gian Thực PC ↔ Mobile (LIVE)</strong> <span class="v963-new-badge">NEW V20.3</span></td><td>Cùng 1 tài khoản hiển thị đồng nhất trên PC và Điện thoại không cần F5.</td><td>Hoạt động qua bảng <code>12_UserLiveState</code> + RAM Cache (0 tốn <code>urlfetch</code>, chạy ngay cả khi Drive tạm hết Token), chu kỳ ~5.5 giây khi đang thao tác &amp; đồng bộ ngay lúc mở lại màn hình cho <strong>Chat AI, chọn Model, Viết Bài, Xử Lý File, tiến độ tải tệp, Video và Kho Phác Đồ</strong>.</td></tr>' +
+                '<tr><td><strong>Thanh Trạng Thái &amp; ⚡ FIX ALL</strong></td><td>1 chạm xử lý toàn bộ hàng đợi chờ/lỗi trên cả Video, Tài Liệu và Viết Bài.</td><td>Bấm <strong>⚡ FIX ALL</strong> sẽ tự khôi phục bài lỗi/treo, quét làm mới playlist thiếu video và đánh thức đồng thời cả 2 Cloud Worker qua Vercel (0-urlfetch).</td></tr>' +
+                '<tr><td><strong>Màn hình Home tinh gọn</strong></td><td>Tìm kiếm viết tắt VN, Ca khám, Tag Cloud, Gần đây/Ghim &amp; 6 thẻ tác chiến.</td><td>Gõ viết tắt (<code>SXH</code>, <code>THA</code>, <code>DTD</code>, <code>NKQ</code>, <code>NMCT</code>...) hoặc bấm 🎙️ để tìm nhanh; nhập <strong>Tuổi • kg • eGFR</strong> ở thanh Ca khám để mọi máy tính liều tự điền. Đã gỡ thẻ Log trùng ở Home (dùng chấm <strong>🔴 N</strong> trên đỉnh).</td></tr>' +
               '</tbody></table></div>' +
-              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế buổi sáng:</strong> Mở MedFlow trên điện thoại → thấy chip <code>📥 1 list chờ tải</code> và <code>🤖 4 chờ AI</code> → chạm <strong>⚡ FIX ALL</strong> 1 phát rồi cất máy hoặc đọc bài ở Kho Phác Đồ, toàn bộ Video &amp; AI tự chạy song song hoàn toàn.</div>' +
             '</div>' +
           '</details>' +
 
-          /* --- MỤC 2: XƯỞNG NẠP VIDEO 3 TAB & 2 CHẾ ĐỘ AUDIO / 1080P --- */
+          /* --- MỤC 2: XƯỞNG NẠP BÀI BƯỚC 1-2-3: XỬ LÝ FILE & VIẾT BÀI --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>2. XƯỞNG NẠP VIDEO: 2 CHẾ ĐỘ (AUDIO TỰ XÓA / MP4 1080P) &amp; 3 TAB ĐANG TẢI / CHỜ / ĐÃ XONG</span><span class="pill pill-green">Cloud 0đ • Warm Standby</span></summary>' +
+            '<summary><span>2. XƯỞNG NẠP BÀI (BƯỚC 1–2–3 • TAB MÀU NỔI): 📄 XỬ LÝ FILE &amp; ✍️ VIẾT BÀI</span><span class="pill pill-green">Cô lập 100% • Bền F5</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Chế độ / Tab</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
-                '<tr><td><strong>Option 1 (Mặc định): 🎧 Chỉ Audio → AI 11 Khối</strong> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Không tải Video MP4 • Bóc băng tạo phác đồ 11 Khối xong <strong>tự xóa sạch Audio</strong> (0 MB rác Drive).</td><td>Tự động tích sẵn mỗi lần mở Tab Video. Phù hợp nạp các Playlist bài giảng dài 15–50 video để lấy trọn kiến thức 11 Khối vào Kho mà không tốn dung lượng Google Drive.</td></tr>' +
-                '<tr><td><strong>Option 2: 🎬 Tải Video MP4 + AI 11 Khối</strong></td><td>Tải luôn Video MP4 lưu vào Drive + viết đủ 11 Khối AI.</td><td>Khóa trần tự động <strong>Max 1080p</strong>: video gốc 2K/4K tự hạ xuống 1080p cho gọn nhẹ, video gốc 720p tải đúng 720p. Tự lưu vào nhánh <code>01_YOUTUBE</code> trên Kho Đa Drive.</td></tr>' +
-                '<tr><td><strong>Tab 1: 📡 Đang tải</strong></td><td>Hiển thị Playlist #1 đang kéo với đầy đủ danh sách video bên trong.</td><td>Mở sẵn toàn bộ tên video không cắt cụt. Video đang kéo hiển thị khung xanh dương lớn gồm: <strong>số video tải song song (2 luồng)</strong>, <strong>thanh progress bar dày</strong>, <strong>%</strong>, <strong>MB đã tải / tổng MB</strong>, <strong>tốc độ</strong> và <strong>ETA</strong>. Video lỗi ghim khung đỏ trên cùng kèm nút <strong>🔄 Thử lại</strong> riêng từng video.</td></tr>' +
-                '<tr><td><strong>Tab 2: 📥 Đang chờ</strong></td><td>Chứa các Playlist #2, #3... đang xếp hàng nối tiếp.</td><td>Dán thêm Playlist #2 khi Playlist #1 đang chạy → Playlist #2 nằm gọn tại đây. Tải xong hoàn chỉnh Playlist #1, Cloud Worker lập tức nhảy sang kéo Playlist #2 trong cùng phiên (0 giây đợi khởi động lại) trong khi AI 11 Khối chạy song song cho Playlist #1. Bấm <strong>⬆️ Tự chạy tuần tự FIFO</strong> nếu muốn đổi thứ tự.</td></tr>' +
-                '<tr><td><strong>Tab 3: ✅ Đã xong (NEW)</strong></td><td>Ẩn sạch các Playlist đã hoàn tất khỏi 2 tab làm việc chính.</td><td>Một Playlist chỉ tự chuyển vào đây khi <strong>cả Tải Video lẫn AI 11 Khối đều xong 100%</strong>. Xếp chuẩn <strong>Mới nhất → Cũ nhất</strong> kèm ngày giờ hoàn tất và nhãn <strong>NEW</strong> nổi bật.</td></tr>' +
-                '<tr><td><strong>Chạy xuyên đêm 0đ (Turbo Cache + Warm Standby)</strong></td><td>Tự khởi động khi bấm <strong>Tải ngay</strong> (không còn nút Đánh thức thủ công).</td><td>Nhờ bộ nhớ đệm GitHub Actions (Turbo Cache), lượt đầu mở máy mất ~10–15 giây; sau khi xong, máy giữ nóng <strong>Warm Standby 3 phút</strong> nên dán thêm Playlist mới sẽ tải liền sau ~3 giây. Có thể dán 5 Playlist rồi <strong>tắt điện thoại/PC đi ngủ</strong>, sáng dậy nhận đủ bài trong Kho.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Phân khu / Tính năng</th><th style="width:27%;">Màu nhận diện &amp; Vai trò</th><th style="width:50%;">Quy trình Bước 1 → Bước 2 → Bước 3</th></tr></thead><tbody>' +
+                '<tr><td><strong>Hộp Nhật Ký Hành Trình LIVE</strong> <span class="v963-new-badge">NEW</span></td><td>Ghim đầu Xưởng Nạp, tách chặt theo đúng Tab đang mở.</td><td>Hiển thị chính xác <strong>App đang làm gì</strong> theo thời gian thực; chạm mở xem 12 mốc lịch sử gần nhất (lưu bền qua F5) kèm nút <strong>Đọc</strong>, <strong>Drive ↗</strong> và <strong>🗑️ Xóa lịch sử đã xong</strong>.</td></tr>' +
+                '<tr><td><strong>📄 Xử Lý File (Xanh Dương)</strong></td><td>Chuyên OCR &amp; chuyển hóa PDF (≤250MB), Ảnh chụp sách, Word, TXT thành 11 Khối.</td><td><strong>Bước 1:</strong> Chọn/kéo thả file hoặc bấm <strong>📷 Chụp Sách</strong> (tự nén 1600px đóng thành 1 PDF). <strong>Bước 2:</strong> Bấm <strong>▶ Xử lý ngay</strong> (mặc định Cloud 24/7 tắt máy vẫn chạy; thanh tiến độ tải tệp tự hiện LIVE sang thiết bị khác). <strong>Bước 3:</strong> Theo dõi 4 tab <code>⚡ Chạy | 📥 Chờ | ✅ Xong | ❌ Lỗi</code>.</td></tr>' +
+                '<tr><td><strong>✍️ Viết Bài (Xanh Ngọc Teal)</strong> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Soạn bài Phác đồ 11 Khối từ 1 hoặc hàng chục chủ đề chạy tuần tự xuyên đêm.</td><td><strong>Bước 1:</strong> Gõ mỗi dòng <code>Chủ đề + Chuyên khoa</code> (VD: <em>Sốc sốt xuất huyết Nhi</em>, <em>Đau bụng cấp Ngoại</em> — hỗ trợ cả dấu <code>-</code>, <code>|</code>, <code>;</code>, <code>,</code>) → tự tách và hiện chip xem trước. <strong>Bước 2:</strong> Bấm <strong>▶ Xếp hàng viết bài</strong> (tách làn FIFO riêng &amp; tự chạy xen kẽ giữa các mẻ PDF dài nên không bị sách 600 trang khóa chờ; hoặc bấm <strong>⚡ Viết ngay</strong> từng dòng để viết tức thì qua Vercel).</td></tr>' +
+                '<tr><td><strong>Tab ✅ Xong (Đọc • Drive • Xóa lịch sử)</strong></td><td>Xác nhận trực quan bài vừa hoàn tất và mở ngay không cần tìm lại.</td><td>Mỗi bài xong có đủ nút <strong>📖 Đọc</strong> (bật popup Hồ sơ 11 Khối), <strong>📂 Drive ↗</strong> (hoặc nút cam <strong>☁️ Lưu Drive</strong> 1 chạm nếu bài cũ chưa có link) và nút <strong>🗑️ Xóa lịch sử</strong> để dọn sạch bảng chờ mẻ mới (vẫn giữ nguyên bài trong Kho Phác Đồ &amp; Google Drive).</td></tr>' +
               '</tbody></table></div>' +
-              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Dán link Playlist <em>"Định hướng Nhi Y6 (16 bài)"</em> → giữ nguyên mặc định <strong>🎧 Chỉ Audio → AI 11 Khối</strong> → bấm <strong>Tải ngay</strong>. Dán tiếp Playlist thứ 2 → nó tự vào tab <strong>📥 Đang chờ</strong>. Nếu bài #08 bị lỗi mạng, bấm đúng nút <strong>🔄 Thử lại</strong> trên bài #08 mà không cần tải lại 15 bài kia.</div>' +
             '</div>' +
           '</details>' +
 
-          /* --- MỤC 3: XƯỞNG NẠP TÀI LIỆU, OCR BẤT TỬ, VIẾT CHỦ ĐỀ & BẢNG LỊCH SỬ --- */
+          /* --- MỤC 3: XƯỞNG NẠP VIDEO & FACEBOOK --- */
           '<details class="v963-guide-sec">' +
-            '<summary><span>3. XƯỞNG NẠP TÀI LIỆU: OCR PDF/ẢNH BẤT TỬ, VIẾT CHỦ ĐỀ &amp; BẢNG LỊCH SỬ</span><span class="pill pill-purple">Mở đủ mẻ • Chống tắt MH • Sắp xếp</span></summary>' +
+            '<summary><span>3. 🎬 XƯỞNG NẠP VIDEO (ĐỎ CAM) &amp; 📘 FACEBOOK (XANH LAM)</span><span class="pill pill-amber">Full Playlist • Bóc băng 3 tầng</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Tính năng / Nút</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
-                '<tr><td><strong>📂 Chọn File &amp; 📷 Chụp Sách</strong></td><td>Nạp PDF (tới 250MB / 1.000+ trang), Word (.docx), Text và Ảnh chụp điện thoại.</td><td>Ảnh chụp điện thoại được nhận diện theo mọi định dạng, nén chuẩn 1600px chống tràn RAM và <strong>khóa lưu ngay vào bộ nhớ máy (IndexedDB) trước khi nối Drive</strong> nên không bao giờ bị mất tác vụ khi đổi tab hay F5.</td></tr>' +
-                '<tr><td><strong>OCR Nhanh 3× (4 ảnh song song) &amp; Checkpoint Bất Tử</strong> <span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Cắt mẻ 15 trang/lần, lưu 2 lớp (Máy + Drive) và tự tách 2→1 ảnh khi nghẽn.</td><td>Toàn bộ lưới mẻ <strong>luôn mở sẵn mặc định</strong> để theo dõi từng mẻ xanh/đỏ (chỉ thu gọn khi bạn chủ động bấm <strong>▾ Ẩn X mẻ</strong>). Chạm bất kỳ chip <code>✅ M3</code> hoặc <code>🔴 M12</code> nào để xem/copy văn bản OCR gốc hoặc bấm <strong>🔄 OCR lại riêng mẻ này</strong>.</td></tr>' +
-                '<tr><td><strong>Chống lỗi tắt màn hình (Foreground Shield) &amp; Chống tụt 100%</strong></td><td>Không đánh đỏ mẻ khi khóa màn hình và không báo 100% ảo trước khi lưu xong Kho.</td><td>Chuyển tab bên trong MedFlow vẫn OCR bình thường. Khi khóa màn hình hoặc chuyển sang Zalo/FB, hệ thống tự <strong>tạm hoãn an toàn</strong> và chạy tiếp ngay khi mở lại MedFlow. Thanh tiến độ giữ ở <strong>96%</strong> cho đến khi lưu xong thật vào Kho &amp; Drive mới bật <strong>100%</strong>; tự đối chiếu với Kho khi mở lại app nên không bao giờ tụt phần trăm.</td></tr>' +
-                '<tr><td><strong>✍️ Viết Chủ Đề &amp; 🌙 Xuyên Đêm 0đ (100 Chủ Đề + 100 PDF)</strong> <span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>AI biên soạn trọn bộ Phác đồ 11 Khối EBM trong ~15–25 giây.</td><td>Bấm tab <strong>Viết Chủ Đề</strong> → gõ tên bệnh (VD: <em>"Người già đau xương khớp"</em> hoặc <em>"Xử trí Sốc sốt xuất huyết Dengue"</em>) → chọn Chuyên khoa → bấm <strong>Viết bài</strong>. Tự quét song song 18 Key ưu tiên <code>gemini-2.5-flash</code> / <code>2.5-flash-lite</code> / <code>gemma-3-27b-it</code>.</td></tr>' +
-                '<tr><td><strong>📋 Bảng Lịch Sử (Thẻ gọn + 3 kiểu sắp xếp)</strong></td><td>Tra lại toàn bộ bài đã tạo ở Xưởng Nạp &amp; NotebookLM PC.</td><td>Trên điện thoại tự đổi sang dạng <strong>Thẻ (Card)</strong> rộng thoáng hết bị bẻ dọc chữ. Bấm 3 nút sắp xếp 1 chạm: <strong>🕒 Gần nhất → Cũ nhất</strong>, <strong>📅 Cũ → Gần nhất</strong>, hoặc <strong>🔤 A → Z</strong>.</td></tr>' +
-              '</tbody></table></div>' +
-              '<div class="v963-guide-ex">💡 <strong>Ví dụ chạy sách 600 trang:</strong> Chọn file PDF sách <em>EEG Primer (46 mẻ)</em> → bấm <strong>Tạo bài</strong>. Màn hình tự giữ sáng; nếu bận bấm <strong>Tạm dừng</strong> an toàn giữa 2 mẻ (hoặc tắt màn hình). Lần sau mở lại bấm <strong>Làm tiếp</strong> hoặc <strong>⚡ FIX ALL</strong>, hệ thống bỏ qua 100% mẻ xanh đã lưu trên Drive và chạy tiếp đúng mẻ còn thiếu.</div>' +
-            '</div>' +
-          '</details>' +
-
-          /* --- MỤC 4: KHO PHÁC ĐỒ, TAG CLOUD KHÔNG LẶP & ĐỌC NHANH GIƯỜNG BỆNH --- */
-          '<details class="v963-guide-sec">' +
-            '<summary><span>4. KHO PHÁC ĐỒ, TỦ HỒ SƠ, TAG CLOUD KHÔNG LẶP &amp; AI GOM PHẢN BIỆN</span><span class="pill pill-blue">18 Khoa • 5 Nguồn • 3 Khối</span></summary>' +
-            '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Chế độ / Nút</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
-                '<tr><td><strong>Chuyên khoa &amp; Mới nhất (5 nguồn)</strong></td><td>Duyệt kho theo 18 Chuyên khoa hoặc lọc riêng từng loại nguồn từ mới → cũ.</td><td>Mặc định mở theo <strong>Chuyên khoa</strong>. Bấm <strong>Mới nhất</strong> để chọn riêng 1 trong 5 nguồn (<em>PDF/OCR &amp; Word</em>, <em>YouTube</em>, <em>TikTok</em>, <em>Facebook</em>, <em>Viết Chủ Đề &amp; Sổ Tay</em>). Bài mới trong 7 ngày chưa mở có <strong>chấm xanh</strong> ở đầu tên.</td></tr>' +
-                '<tr><td><strong>Tìm viết tắt y khoa &amp; Bản Đồ Kho</strong></td><td>Hiểu 30+ từ viết tắt VN (<code>SXH</code>, <code>THA</code>, <code>DTD</code>, <code>NKQ</code>, <code>NMCT</code>, <code>TBMMN</code>...) &amp; xem tổng quan 3 tầng.</td><td>Gõ trực tiếp viết tắt hoặc bấm Micro <strong>🎙️</strong> để tìm bằng giọng nói; bấm <strong>🗺️ Bản Đồ Kho</strong> xem tỷ trọng từng nguồn &amp; nhảy thẳng tới từng kênh/bài.</td></tr>' +
-                '<tr><td><strong>Trình đọc 11–12 Khối &amp; 3 Khối sống còn</strong></td><td>Đọc phẳng tràn viền, đối chiếu <code>[Tr.XX]</code> và sao chép nhanh liều thuốc.</td><td>Trong bài đọc: bấm <strong>3 Khối</strong> để chỉ giữ K5 (Chẩn đoán) – K6 (Phác đồ &amp; Liều) – K7 (CCĐ &amp; Cờ đỏ); nhập cân nặng BN ở Khối 6 để tự nhân liều <code>mg/kg</code>; bấm <strong>Copy K6</strong> / <strong>Copy K8</strong>; bấm thẳng vào thẻ <code>[Tr.12]</code> để mở ảnh trang sách gốc kiểm chứng; dùng <strong>← Bài trước / Bài sau →</strong> để đọc liên mạch.</td></tr>' +
-                '<tr><td><strong>🏷️ Full Tag Cloud (Không lặp Tag Tự Tạo)</strong></td><td>Ghim riêng Tag Tự Tạo trên đỉnh và lọc sạch khỏi Tag AI bên dưới.</td><td>Bấm <strong>Full Cloud ▸</strong> trên Home hoặc nút <strong>Tag</strong> trong Kho: nhóm <strong>⭐ Tag Tự Thêm Của Bác Sĩ</strong> chỉ hiện <strong>đúng 1 lần duy nhất ở đỉnh</strong>, tách bạch hoàn toàn với 2 tab <strong>🇻🇳 Tag AI Tiếng Việt</strong> và <strong>🇬🇧 Tag AI Tiếng Anh</strong> bên dưới.</td></tr>' +
-                '<tr><td><strong>☑️ Chọn Nhiều → 🧠 AI Gom &amp; 📘 Sổ Tay</strong></td><td>Gộp 2–10 bài cùng chủ đề thành 1 bản đối chiếu phản biện 11 Khối hoặc Sổ Tay HTML.</td><td>Tick chọn nhiều bài trong Tag Cloud / Tìm kiếm Toàn MH → bấm <strong>🧠 AI Gom</strong> (ra bảng So sánh Giống/Khác + trích <code>[Nguồn #N]</code> bấm nhảy ngược được) hoặc <strong>📘 Sổ Tay</strong> để tải file HTML đọc ngoại tuyến.</td></tr>' +
-              '</tbody></table></div>' +
-              '<div class="v963-guide-ex">💡 <strong>Ví dụ thực tế:</strong> Cần đối chiếu phác đồ <em>Viêm phổi trẻ em</em> giữa bài giảng YouTube và sách PDF → gõ <code>viem phoi</code> trong Toàn MH → bấm <strong>☑️ Chọn</strong> tick 3 bài → bấm <strong>🧠 AI Gom</strong> để AI tổng hợp bảng so sánh liều Amoxicillin &amp; cờ đỏ chuyển tuyến.</div>' +
-            '</div>' +
-          '</details>' +
-
-          /* --- MỤC 5: PODCAST Y KHOA TIẾNG VIỆT HD --- */
-          '<details class="v963-guide-sec">' +
-            '<summary><span>5. PODCAST Y KHOA TIẾNG VIỆT HD (GIAO DIỆN SIÊU TINH GỌN)</span><span class="pill pill-purple">1.0x–2.5x • Hẹn tắt • Tải MP3</span></summary>' +
-            '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Cụm điều khiển</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
-                '<tr><td><strong>Thanh phát ghim đỉnh 3 dòng</strong></td><td>Gọn tối đa để danh sách bài bên dưới rộng thoáng gấp 3 lần.</td><td>Gồm tên bài đang phát, cụm 5 nút <code>⏮ | ▶ Phát | ⏸ | ⏹ | ⏭</code> và 4 nút ngăn kéo 1 chạm: <strong>Tốc độ</strong>, <strong>Hẹn tắt</strong>, <strong>Tải MP3</strong>, <strong>Tùy chọn</strong>. Phụ đề tự hiện khi đang phát.</td></tr>' +
-                '<tr><td><strong>Tốc độ 7 mức &amp; Hẹn giờ tắt</strong></td><td>Nghe nhanh 1.0x → 2.5x và tự tắt khi ngủ.</td><td>Chạm <strong>Tốc độ</strong> chọn <code>1.5x</code> / <code>2.0x</code> khi lái xe; chạm <strong>Hẹn tắt</strong> chọn <code>15p</code>, <code>30p</code> hoặc <code>Hết bài hiện tại</code> khi nghe trước lúc ngủ.</td></tr>' +
-                '<tr><td><strong>Nghe tiếp đúng câu &amp; Tải MP3</strong></td><td>Tự nhớ vị trí nghe dở và tải âm thanh ngoại tuyến.</td><td>Lần sau mở Podcast sẽ hiện thanh xanh <strong>Nghe tiếp (Câu X) → Tiếp tục</strong>. Chạm <strong>Tải MP3</strong> để đặt tên file âm thanh lưu về máy (hỗ trợ điều khiển từ màn hình khóa).</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Khu vực / Chế độ</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng tối ưu</th></tr></thead><tbody>' +
+                '<tr><td><strong>Bước 1: Dán Link &amp; 2 Chế Độ Tải</strong></td><td><strong>🎧 Chỉ Audio</strong> (mặc định, tự xóa Audio sau bóc băng — 0MB Drive) hoặc <strong>🎬 MP4 1080p</strong> (lưu MP4 Drive).</td><td>Dán 1 hoặc nhiều link YouTube / TikTok / Playlist (hỗ trợ quét kép có &amp; không Cookie để nhận đủ 100% video kể cả video giới hạn).</td></tr>' +
+                '<tr><td><strong>Bóc Băng 3 Tầng Tự Động</strong> <span class="v963-new-badge">NEW</span></td><td>Chấm dứt báo lỗi thiếu phụ đề trên video có lời thoại.</td><td>Worker tự chạy tuần tự 3 tầng: (1) Phụ đề YouTube gốc → (2) <strong>Groq Whisper</strong> → (3) <strong>18-Key Gemini Native Audio STT</strong> (tự nén đoạn 10 phút gửi trực tiếp qua dàn 18 Key khi YouTube chặn sub và Groq bận).</td></tr>' +
+                '<tr><td><strong>Bước 3: Hàng Đợi Strict FIFO</strong></td><td>3 tab <code>📡 Đang tải | 📥 Đang chờ | ✅ Đã xong</code>.</td><td>Playlist vào trước chạy xong 100% rồi tự nối sang Playlist kế tiếp trong cùng phiên Cloud (giữ nóng Warm Standby 3 phút). Video lỗi có nút <strong>Thử lại</strong> riêng từng bài.</td></tr>' +
+                '<tr><td><strong>📘 Facebook (Xanh Lam)</strong></td><td>Lưu nguồn Group / Page / Saved &amp; lọc bài hay.</td><td><strong>Bước 1:</strong> Thêm link nguồn FB. <strong>Bước 2:</strong> Đồng bộ, lọc nhóm <code>Hay / Tài liệu / Rác</code>, xem <strong>📰 Tin 30s</strong> hoặc chuyển thành bài 11 Khối vào Kho.</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
 
-          /* --- MỤC 6: TRỢ LÝ AI SUPER BRAIN, CÔNG CỤ TRỰC, SIÊU ÂM PRO & LUYỆN THI --- */
-          '<details class="v963-guide-sec">' +
-            '<summary><span>6. TRỢ LÝ AI SUPER BRAIN, CÔNG CỤ TRỰC OFFLINE, SIÊU ÂM PRO &amp; LUYỆN THI</span><span class="pill pill-amber">Offline &lt;50ms • 20 Phiếu Zalo</span></summary>' +
-            '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Phân khu</th><th style="width:27%;">Tính năng chính</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
-                '<tr><td><strong>🧠 Trợ Lý AI (Tab AI)</strong></td><td>Hỏi đáp bám sát chính kho phác đồ Super Brain + bổ sung Internet khi thiếu + Hội chẩn 2 AI.</td><td>Gõ câu hỏi (VD: <em>"Bé 5 tuổi 18kg bị béo phì cấp độ 1 xử trí thế nào?"</em>) hoặc bấm chip nhanh <strong>Tính liều Nhi / CĐPB nhanh / Bẫy &amp; CCĐ / Tư vấn 60s / Đố trực đêm</strong>. Bấm <strong>Drive</strong> lưu trọn phiên hỏi đáp.</td></tr>' +
-                '<tr><td><strong>⚡ Công Cụ Trực (Tab Trực — 100% Offline)</strong></td><td>Tính liều thực tế (mL si-rô/gói/viên/ống), Cấp cứu Broselow 10s, ABG Winter, Bơm tiêm điện, Tương kỵ IV, Sổ trực 24h &amp; 20 Phiếu Zalo.</td><td>Chạy tức thì không cần Internet. Trong <strong>Sổ trực 24h</strong>: thêm giường bệnh ẩn danh, bật hẹn giờ 30p/1h có chuông và bấm <strong>Xuất SBAR</strong> gửi bàn giao tua trực.</td></tr>' +
-                '<tr><td><strong>🩻 Siêu Âm Pro (5-in-1)</strong></td><td>Phân độ TI-RADS, BI-RADS, O-RADS, LI-RADS, Doppler, Sản khoa, Z-Score Tim Nhi &amp; Tạng.</td><td>Mở ngay từ nút <strong>Siêu Âm Pro</strong> trên Home, chọn thông số để tính điểm &amp; sao chép câu kết luận mẫu.</td></tr>' +
-                '<tr><td><strong>🎓 Luyện Thi FSRS &amp; Brand Studio</strong></td><td>Flashcard 1 tay 3 mức (Quên/Khó/Nhớ), Đề thi OSCE AI, Xuất Anki <code>.TSV</code> &amp; 50 khuôn bài Facebook/LinkedIn.</td><td>Vào <strong>Mở rộng</strong> luyện 3 phút mỗi ngày hoặc mở <strong>Công cụ bài viết → Xuất bản Post FB</strong> để tạo bài chia sẻ kiến thức chống sến.</td></tr>' +
-              '</tbody></table></div>' +
-            '</div>' +
-          '</details>' +
-
-          /* --- MỤC 7: CÀI ĐẶT, HỘP ĐEN RECORD GHI LỖI TỰ ĐỘNG & KHO ĐA DRIVE --- */
-          '<details class="v963-guide-sec">' +
-            '<summary><span>7. CÀI ĐẶT, HỘP ĐEN 🔴 RECORD GHI LỖI TỰ ĐỘNG, 4 ĐÈN &amp; KHO ĐA DRIVE</span><span class="pill pill-red">Mới V17.0 • Mọi tài khoản</span></summary>' +
-            '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Mục / Nút</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng &amp; Ví dụ minh họa</th></tr></thead><tbody>' +
-                '<tr><td><strong>🔴 Thanh Hộp Đen RECORD (Đỉnh Cài đặt)</strong> <span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Tự động ghi lại <strong>100% mọi lỗi hiển thị lẫn lỗi chạy ngầm</strong> trên mọi tài khoản (User &amp; Admin).</td><td>Mặc định luôn <strong>BẬT (<code>RECORD: ĐANG GHI</code>)</strong> và tự lưu qua F5. Tự động bắt lỗi JS, lỗi mạng/timeout, mọi phản hồi lỗi từ Apps Script, cảnh báo <code>Code.gs</code> cũ, lỗi từng mẻ OCR và lỗi video; tự che sạch API Key/Token/Mật khẩu. Khi cần nhờ AI sửa lỗi, chỉ việc bấm <strong>📋 Copy Log AI</strong> rồi dán thẳng vào chat AI (hoặc bấm <strong>🔍 Xem Log</strong> để lọc &amp; tải <code>.TXT</code>).</td></tr>' +
-                '<tr><td><strong>Kho Đa Drive Tuần Tự (#1 → #N)</strong></td><td>Gộp nhiều Gmail 15GB thành 1 kho chung không giới hạn, tự tràn sang kho sau khi đầy.</td><td>Bấm <strong>+ Drive</strong> thêm Gmail mới. Hệ thống luôn ghi vào kho <strong>#1</strong> trước; chỉ khi #1 còn dưới 500 MB mới tự tạo thư mục trên kho #2 rồi ghi tiếp. Dùng <strong>Quản lý</strong> để đổi thứ tự (<code>Lên / Xuống / Đặt #1</code>) hoặc đặt tên gợi nhớ.</td></tr>' +
-                '<tr><td><strong>Kiểm tra hệ thống (4 đèn) &amp; Sao lưu</strong></td><td>Soi sức khỏe 4 mắt xích: Máy chủ, 18 Khóa AI, Kho Đa Drive và Cloud Worker.</td><td>Mở <strong>Cài đặt → Kiểm tra hệ thống</strong>: cả 4 đèn xanh là hệ thống đạt chuẩn. Dùng <strong>Sao lưu</strong> lưu JSON lên Drive hoặc <strong>Xuất gọn</strong> mang cấu hình sang máy mới trong 2 giây.</td></tr>' +
-              '</tbody></table></div>' +
-              '<div class="v963-guide-ex">💡 <strong>Quy trình báo lỗi siêu tốc cho AI (0 cần gõ mô tả):</strong> Gặp bất kỳ trục trặc nào → mở <strong>Cài đặt</strong> → bấm <strong>📋 Copy Log AI</strong> trên thanh <strong>🔴 RECORD</strong> → dán thẳng vào khung chat AI. AI đọc được ngay bản Frontend/Server, đuôi link <code>/exec</code>, trạng thái 18 Key, Cloud Worker, mẻ OCR lỗi và toàn bộ chuỗi lỗi ngầm để sửa trúng đích 1 lần.</div>' +
-            '</div>' +
-          '</details>' +
-
-          /* --- MỤC 8: QUẢN TRỊ HỆ THỐNG (ADMIN) & NGUYÊN TẮC CẬP NHẬT CHUẨN --- */
-          '<details class="v963-guide-sec">' +
-            '<summary><span>8. QUẢN TRỊ HỆ THỐNG (ADMIN 8 TAB), 18 API KEY &amp; QUY TRÌNH CẬP NHẬT CHUẨN</span><span class="pill pill-amber">Chỉ Admin</span></summary>' +
-            '<div class="v963-guide-body">' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Tab Admin / Quy trình</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Cách dùng chuẩn không sai sót</th></tr></thead><tbody>' +
-                '<tr><td><strong>Tab 1–2: Tổng Quan &amp; Tài Khoản</strong></td><td>Xem phiếu báo lỗi Users, khóa Drive gốc, tạo tài khoản &amp; tạo <strong>Link mời 1 chạm</strong>.</td><td>Bấm <strong>Link mời</strong> gửi User mới link tự điền sẵn máy chủ &amp; tên đăng nhập. Bấm <strong>Nâng Max (9999)</strong> để mở giới hạn bài cho các User.</td></tr>' +
-                '<tr><td><strong>Tab 3: 20-Key Smart Pool &amp; Quét Trùng Project</strong> <span class="v963-new-badge">NEW</span></td><td>Quét song song 18 Key, ưu tiên model hạn mức lớn (<code>2.5-flash</code> → <code>2.5-flash-lite</code> → <code>gemma-3-27b-it</code>).</td><td>Mỗi Key nên tạo trên 1 Gmail/Google Cloud Project riêng để không bị Google gộp chung hạn mức 429. Bấm <strong>Xả Cooldown &amp; Lease</strong> + <strong>Test Nhanh Toàn Bộ Dàn Key</strong> để lọc Key sống.</td></tr>' +
-                '<tr><td><strong>Tab 5: Drive, Cookie 1-Click &amp; Cloud</strong></td><td>Gắn link <code>/exec</code> đồng bộ toàn bộ Users, nạp file <code>.json</code> Google Cloud OAuth &amp; nạp Cookie YouTube 18+.</td><td>Bấm <strong>Kiểm Tra Ping</strong> để xác nhận đúng bản <code>MEDFLOW_V18.0_PRO...</code>. Khi cập nhật <code>Code.gs</code> trên Google Apps Script: dán code → bấm <strong>Lưu (Ctrl+S)</strong> → <strong>Triển khai → Quản lý các bản triển khai → Chỉnh sửa (✏️) → BẮT BUỘC chọn "Phiên bản mới" → Triển khai</strong> (giữ nguyên link <code>/exec</code> cũ!).</td></tr>' +
-              '</tbody></table></div>' +
-            '</div>' +
-          '</details>' +
-
+          /* --- MỤC 4: TRỢ LÝ AI & CHAT SO SÁNH ĐA MODEL TỰ ĐỘNG TÔ ĐIỂM KHÁC --- */
           '<details class="v963-guide-sec" open>' +
-            '<summary><span>9. TRUNG TÂM 🧰 MỞ RỘNG PRO (20 CÔNG CỤ — ĐỒNG NHẤT PC ↔ MOBILE) <span class="v963-new-badge">NEW V17.6</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></span><span class="pill pill-purple">GĐ2 → GĐ4</span></summary>' +
+            '<summary><span>4. 🧠 TRỢ LÝ AI SUPER BRAIN &amp; CHAT SO SÁNH ĐA MODEL TỰ ĐỘNG TÔ ĐIỂM KHÁC</span><span class="pill pill-purple">Mới V20.0–V20.4</span></summary>' +
             '<div class="v963-guide-body">' +
-              '<div style="font-size:12.5px;margin-bottom:7px;">Trên <strong>PC</strong> bấm <strong>🧰 Mở Rộng Pro</strong> ở thanh trái; trên <strong>Điện thoại</strong> bấm <strong>Mở Rộng</strong> ở Home. Toàn bộ công cụ nâng cao đều tập trung tại đây có ô tìm kiếm &amp; 6 nút lọc nhóm:</div>' +
-              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:28%;">Công cụ trong 🧰 Mở Rộng Pro</th><th style="width:24%;">Nhóm &amp; Nơi gọi nhanh</th><th style="width:48%;">Công dụng thực chiến</th></tr></thead><tbody>' +
-                '<tr><td><strong>🕸️ Đồ Thị Tri Thức Liên Kết Chéo</strong> <span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Học &amp; Kho (Canvas 2D Offline)</td><td>Hiển thị mạng lưới <em>Triệu chứng ↔ Bệnh lý ↔ Thuốc ↔ Xét nghiệm</em>; chạm 1 hoạt chất (VD: <em>Ceftriaxone</em>) bung mọi phác đồ dùng thuốc đó &amp; bấm Đọc ngay.</td></tr>' +
-                '<tr><td><strong>⚠️ Phát Hiện Mâu Thuẫn Trong Kho</strong> <span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Giường bệnh + nút trong Bài đọc</td><td>Đối chiếu các bài cùng bệnh/ICD-10 (tối đa 4 bài/cụm, 0 đốt quota) cảnh báo lệch liều mg/kg, thuốc đầu tay hoặc ngưỡng chẩn đoán.</td></tr>' +
-                '<tr><td><strong>📡 Radar PubMed &amp; Bộ Y Tế (Hàng Tuần)</strong> <span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Hệ thống (0đ GitHub Actions)</td><td>Tự quét PubMed Guideline &amp; tin Bộ Y Tế/WHO mỗi sáng Chủ nhật theo từ khóa MeSH bạn cài + nút 1 chạm nạp vào Kho Xuyên Đêm 0đ.</td></tr>' +
-                '<tr><td><strong>⚖️ Đối Chiếu 2 Phác Đồ Song Song</strong> <span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Giường bệnh (Guideline Diff)</td><td>Chọn 2 bài bất kỳ (VD: BYT cũ vs WHO/ESC mới) → bảng 2 cột tô đỏ/xanh chính xác từng điểm thay đổi liều thuốc &amp; ngưỡng chẩn đoán.</td></tr>' +
-                '<tr><td><strong>📈 Biểu Đồ Quota &amp; Dự Báo Hạn Mức</strong> <span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Hệ thống + Admin mục 3</td><td>Biểu đồ đường Request/phút (30p), tỷ lệ thành công theo Model (<code>2.5-pro / 3-flash / 2.5-flash</code>) &amp; dự báo giờ chạm trần ngày từng Key.</td></tr>' +
-                '<tr><td><strong>🏆 Gộp Bài Trùng → Golden Protocol</strong> <span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Học &amp; Kho</td><td>Quét tự động cụm ≥ 2 bài cùng bệnh/ICD-10 &amp; gộp thành 1 Phác Đồ Chuẩn Duy Nhất giữ nguyên trích dẫn ngược <code>[Nguồn #1..#N]</code>.</td></tr>' +
-                '<tr><td><strong>🎙️ Giọng Nói Toàn App &amp; 🚗 Lái Xe 2 Chiều</strong> <span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Giọng nói (Nút 🎙️ nổi toàn app)</td><td>Chạm mọi ô nhập liệu đều có nút 🎙️ Nói tiếng Việt; chế độ Lái Xe nghe khẩu lệnh đọc phác đồ/liều/cờ đỏ/hỏi AI rảnh tay.</td></tr>' +
-                '<tr><td><strong>💊 Quét Nhãn Thuốc / Vỏ Hộp Camera</strong> <span class="v963-new-badge">NEW</span> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Giường bệnh (Pill Scanner)</td><td>Chụp 1–5 vỉ/hộp thuốc bệnh nhân mang tới → nhận diện hoạt chất, hàm lượng &amp; bật khung đỏ cảnh báo uống trùng hoạt chất giữa các đơn.</td></tr>' +
-                '<tr><td><strong>🔀 Sơ Đồ Quy Trình Mermaid K5–K6–K7</strong> <span class="v963-new-badge">NEW</span></td><td>Giường bệnh + nút trong Bài đọc</td><td>Dựng lưu đồ màu sắc từ Khối 5–6–7 (Offline nhanh hoặc AI vẽ sâu) &amp; tải ảnh <strong>PNG 2× HD</strong> / <strong>SVG</strong>.</td></tr>' +
-                '<tr><td><strong>📝 Mẫu Ghi Chú <code>/sieuam</code>, 🕘 Phiên Bản Diff, 🔤 Từ Điển Khoa &amp; 🔺 Tháp Bằng Chứng</strong> <span class="v963-new-badge">NEW</span></td><td>Giường bệnh &amp; Kho Phác Đồ</td><td>Gõ <code>/</code> chèn biểu mẫu khám nhanh; lưu/khôi phục phiên bản v1/v2 có Diff; trích bảng viết tắt từng chuyên khoa; lọc Kho theo 4 tầng chứng cứ.</td></tr>' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Tính năng</th><th style="width:27%;">Cơ chế hoạt động</th><th style="width:50%;">Cách dùng &amp; Lưu ý trực quan</th></tr></thead><tbody>' +
+                '<tr><td><strong>Thanh Tick Chọn Model Động (<code>Model:</code>)</strong> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Tự sinh danh sách từ model Gemini sống + mọi hãng mới nạp vào AI Key Hub.</td><td>Tick <strong>1 model</strong> để chat bình thường. Tick <strong>2–3 model</strong> để chạy song song <strong>chính xác đúng các model đã tick</strong> (không tự tráo sang AI khác chưa tick). Khi sau này bạn thêm Groq / OpenRouter / Mistral / NVIDIA vào Key Hub, chip mới sẽ tự xuất hiện tại đây.</td></tr>' +
+                '<tr><td><strong>Tự Động Làm Nổi Bật Điểm Khác Nhau (2 Lớp)</strong> <span class="v963-new-badge">NEW V20.4</span></td><td>Lớp 1 quét tức thì 0ms + Lớp 2 AI đối chiếu lâm sàng chạy ngầm ~3–5s.</td><td>Mọi điểm khác biệt về <strong>liều thuốc mg/kg, ngưỡng chẩn đoán, chống chỉ định, cờ đỏ và ý riêng</strong> được làm nổi bật đồng thời ở 4 vị trí: (1) <strong>Banner Tổng Hợp</strong> trên đỉnh; (2) huy hiệu <strong>⚠️ N khác</strong> trên từng Tab; (3) <strong>Khung tóm tắt riêng</strong> đầu mỗi Tab/Cột; (4) <strong>tô viền đỏ/vàng + đánh dấu <code>&lt;mark&gt;</code> trực tiếp trong đoạn văn</strong>.</td></tr>' +
+                '<tr><td><strong>2 Chế Độ Xem + Thanh Công Cụ Gọn</strong></td><td>Chuyển mượt giữa <strong>📑 Xem từng Tab</strong> và <strong>◫ Chung 1 màn hình</strong>.</td><td>Trên Mobile mặc định dạng <strong>Tab toàn chiều rộng</strong> + bảng cuộn ngang dễ đọc không vỡ chữ; trên PC mặc định chia cột bằng nhau (2 hoặc 3 cột). Có nút bật/tắt <strong>🎨 Tô điểm khác</strong>, nút <strong>🔍 Soi lại</strong> và ngăn <strong>⋯</strong> gom gọn <em>Lưu Drive / Xóa tin / Xóa tất cả</em>.</td></tr>' +
+              '</tbody></table></div>' +
+            '</div>' +
+          '</details>' +
+
+          /* --- MỤC 5: AI KEY HUB ĐA HÃNG 1-CLICK & MA TRẬN MODEL 2026 --- */
+          '<details class="v963-guide-sec">' +
+            '<summary><span>5. 🔑 AI KEY HUB ĐA HÃNG 1-CLICK, SOI THẬT 2-TOKEN &amp; MA TRẬN FULL 18 KEY × MỌI MODEL</span><span class="pill pill-blue">Tận dụng 100% Model</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Thành phần</th><th style="width:27%;">Phân bổ thông minh</th><th style="width:50%;">Cách quản lý &amp; Mở rộng quy mô</th></tr></thead><tbody>' +
+                '<tr><td><strong>Tự Dò 100% Model Sống &amp; Né 503</strong></td><td>Quét <code>/v1beta/models</code> + Groq Live mỗi 6 giờ, khóa chặn model <code>0/0</code> &amp; <code>-latest</code>.</td><td>Tận dụng trọn vẹn mọi model còn hạn mức trên 18 Key: <strong>Elite</strong> (<code>Gemini 4 Hydrogen</code>, <code>3.8 Flash</code>, <code>3.6 Flash</code>, <code>3 Flash</code>), <strong>Flash Lite 500 RPD</strong> (<code>3.5 Lite</code>, <code>3.1 Lite</code>, <code>2.5 Lite</code>), <strong>Gemma 4 14.4K RPD</strong> (<code>31B</code>, <code>26B</code> — tự cắt gọn chống trần 16K TPM) và <code>Robotics ER 2 Preview</code>. Tự nhảy nhanh qua model báo <code>503</code> trong &lt;2 giây.</td></tr>' +
+                '<tr><td><strong>Ma Trận Tầng Model × Full 18 Key (Tối Đa Công Suất)</strong> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Google tính RPM/RPD độc lập cho từng cặp <code>(Key × Model)</code> nên dùng đủ 18/18 Key cho mọi tác vụ kèm lệch pha Worker &amp; điều tiết RPM toán học.</td><td>• <strong>Tầng S Elite (<code>Hydrogen, 3.8/3.6/3 Flash</code> — 1.440 RPD):</strong> Dành riêng cho <strong>Phác đồ 11 Khối</strong>, <strong>✨ AI Làm Sâu</strong> và <strong>Chat chính</strong> (giãn nhịp ≥12.5s/Key).<br>• <strong>Tầng A Workhorse (<code>3.5 &amp; 3.1 Flash Lite</code> — 18.000+ RPD, 540 RPM):</strong> Dùng đủ <strong>18/18 Key</strong> cho <strong>Vision OCR 6×</strong> &amp; Audio STT (0 tranh quota Tầng S!).<br>• <strong>Tầng B Siêu RPD (<code>Gemma 4 31B/26B</code> — 518.400 RPD):</strong> Tác vụ nhanh, Chat tốc độ cao &amp; dự phòng Vision OCR.</td></tr>' +
+                '<tr><td><strong>Bảng Quản Lý Đa Hãng &amp; Dán 1-Click</strong></td><td>Bộ lọc <code>Tất cả | Gemini | Groq | OpenRouter | Mistral | NVIDIA | Khác</code>.</td><td>Chạm <strong>🔑 X/18</strong> trên đỉnh: thấy rõ <strong>Tên Gmail ↔ Hãng ↔ Key ẩn ↔ Làn (đổi 1 chạm) ↔ % Pin</strong>. Dán theo cú pháp <code>email@gmail.com | API_KEY</code> → tự nhận hãng qua tiền tố (<code>AIza</code>, <code>gsk_</code>, <code>sk-or-v1-</code>, <code>nvapi-</code>). Bấm <strong>🔬 Soi Thật 2-Token</strong> xem mã HTTP gốc từ Google (<code>🟢 200</code>, <code>🟠 503</code>, <code>🟡 429 RPM</code>, <code>🔴 429 RPD</code>).</td></tr>' +
+              '</tbody></table></div>' +
+            '</div>' +
+          '</details>' +
+
+          /* --- MỤC 6: KHO PHÁC ĐỒ, TRÌNH ĐỌC 11 KHỐI & AI LÀM SÂU ELITE --- */
+          '<details class="v963-guide-sec">' +
+            '<summary><span>6. 📚 KHO PHÁC ĐỒ, TRÌNH ĐỌC 11 KHỐI TINH GỌN &amp; ✨ AI LÀM SÂU ELITE</span><span class="pill pill-blue">18 Khoa • 5 Nguồn • 3 Khối</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Chức năng</th><th style="width:27%;">Vị trí &amp; Vai trò</th><th style="width:50%;">Cách dùng nhanh tại giường bệnh</th></tr></thead><tbody>' +
+                '<tr><td><strong>Tủ Hồ Sơ &amp; Tag Cloud Không Lặp</strong></td><td>Mặc định Chuyên khoa; nút <strong>Mới nhất</strong> lọc 5 nguồn.</td><td>Bài mới chưa đọc trong 7 ngày có chấm xanh. Mở <strong>Full Cloud ▸</strong> xem riêng <strong>⭐ Tag Tự Thêm</strong> ở đỉnh không lặp với Tag AI bên dưới.</td></tr>' +
+                '<tr><td><strong>Thanh Đọc Bài Tinh Gọn (5 Nút + ⋯)</strong></td><td><code>3 Khối | Copy K6 | Copy K8 | 📂 Drive | 🗑️ Xóa | ⋯</code></td><td>Bấm <strong>3 Khối</strong> giữ gọn K5–K6–K7; nhập cân nặng ở K6 tự nhân liều <code>mg/kg</code>; bấm <strong>[Tr.XX]</strong> xem trang sách gốc; mở <strong>⋯</strong> cho <em>Sơ đồ K5–K6, Phiên bản, Soi mâu thuẫn</em>; bấm <strong>🗑️ Xóa</strong> để xóa triệt để cả Drive + Sheets + App.</td></tr>' +
+                '<tr><td><strong>✨ AI Làm Sâu Từng Khối (Vercel Elite)</strong> <span class="v963-new-badge">NEW V20.0</span></td><td>Gắn trên từng khối K1..K11 trong bài đọc.</td><td>Chạy trực tiếp qua cổng Vercel 0-urlfetch trên nhóm <strong>Model Elite mạnh nhất</strong> (<code>Hydrogen / 3.8 Flash</code>) xuất tối đa 12K token, xem trước bản làm sâu rồi bấm lưu đè vào Kho &amp; Drive.</td></tr>' +
+                '<tr><td><strong>☑️ Chọn Nhiều → 🧠 AI Gom &amp; 📘 Sổ Tay</strong></td><td>Gộp 2–10 bài cùng chủ đề thành 1 bản phản biện hoặc Sổ Tay HTML.</td><td>Tick nhiều bài trong tìm kiếm / Tag Cloud → bấm <strong>🧠 AI Gom</strong> (ra bảng So sánh Giống/Khác + trích ngược <code>[Nguồn #N]</code>) hoặc <strong>📘 Sổ Tay</strong> đọc ngoại tuyến.</td></tr>' +
+              '</tbody></table></div>' +
+            '</div>' +
+          '</details>' +
+
+          /* --- MỤC 7: PODCAST, CÔNG CỤ TRỰC, SIÊU ÂM PRO & MỞ RỘNG PRO --- */
+          '<details class="v963-guide-sec">' +
+            '<summary><span>7. 🎧 PODCAST HD, ⚡ CÔNG CỤ TRỰC OFFLINE, 🩻 SIÊU ÂM PRO &amp; 🧰 MỞ RỘNG PRO (20+ CÔNG CỤ)</span><span class="pill pill-purple">Offline &lt;50ms • PC ↔ Mobile</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Phân khu</th><th style="width:27%;">Tính năng nổi bật</th><th style="width:50%;">Công dụng thực chiến</th></tr></thead><tbody>' +
+                '<tr><td><strong>🎧 Podcast Y Khoa Tiếng Việt HD</strong></td><td>Thanh phát ghim đỉnh 3 dòng, 7 tốc độ <code>1.0x–2.5x</code>, hẹn tắt, tải MP3.</td><td>Tự nhớ câu nghe dở (hiện thanh <em>Nghe tiếp</em>), hỗ trợ điều khiển màn hình khóa khi tắt màn hình.</td></tr>' +
+                '<tr><td><strong>⚡ Công Cụ Trực (Tab Trực — 100% Offline)</strong></td><td>Tính liều thực tế (mL/gói/viên/ống), Broselow 10s, ABG Winter, Bơm tiêm điện, Tương kỵ IV, Sổ trực 24h &amp; 20 Phiếu Zalo.</td><td>Chạy tức thì không cần mạng; Sổ trực 24h hỗ trợ giường ẩn danh, hẹn giờ có chuông &amp; xuất bàn giao <strong>SBAR</strong> 1 chạm.</td></tr>' +
+                '<tr><td><strong>🩻 Siêu Âm Pro (5-in-1)</strong></td><td>TI-RADS, BI-RADS, O-RADS, LI-RADS, Doppler, Sản khoa &amp; Z-Score Tim Nhi.</td><td>Mở ngay từ Home, chọn tiêu chí tự tính điểm phân độ &amp; copy kết luận mẫu.</td></tr>' +
+                '<tr><td><strong>🧰 Trung Tâm Mở Rộng Pro</strong></td><td>20+ công cụ nâng cao có ô tìm kiếm &amp; lọc nhóm (đồng nhất PC ↔ Mobile).</td><td>Gồm: <strong>🕸️ Đồ Thị Tri Thức</strong>, <strong>⚠️ Soi Mâu Thuẫn Kho</strong>, <strong>⚖️ Đối Chiếu 2 Phác Đồ (Guideline Diff)</strong>, <strong>📡 Radar PubMed &amp; BYT Hàng Tuần</strong>, <strong>🏆 Gộp Golden Protocol</strong>, <strong>💊 Quét Nhãn Thuốc Camera</strong>, <strong>🔀 Sơ Đồ Mermaid PNG/SVG</strong>, <strong>🚗 Lái Xe 2 Chiều</strong>, <strong>📝 Mẫu /sieuam</strong>, <strong>🔤 Từ Điển Khoa</strong>, <strong>🎓 Luyện Thi FSRS &amp; OSCE AI</strong>, <strong>Doctor Brand Studio (50 khuôn)</strong>.</td></tr>' +
+              '</tbody></table></div>' +
+            '</div>' +
+          '</details>' +
+
+          /* --- MỤC 8: GOOGLE DRIVE RIÊNG (KHÓA BẢO VỆ 1-CLICK) & HỘP ĐEN LOG --- */
+          '<details class="v963-guide-sec">' +
+            '<summary><span>8. ☁️ GOOGLE DRIVE RIÊNG TỪNG USER (KHÓA BẢO VỆ 1-CLICK) &amp; HỘP ĐEN 🔴 LOG</span><span class="pill pill-red">0 Ghi Nhầm Admin</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Tính năng</th><th style="width:27%;">Cơ chế bảo vệ &amp; tự động</th><th style="width:50%;">Cách thao tác 1 chạm</th></tr></thead><tbody>' +
+                '<tr><td><strong>Khóa Bảo Vệ Drive Riêng Tuyệt Đối</strong> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Mọi dữ liệu của User đã gắn Drive chỉ ghi vào <code>MedFlow_Cua_Toi</code> của chính User đó.</td><td>Nếu Token OAuth tạm hết hạn, hệ thống <strong>chặn tuyệt đối ghi nhầm sang Drive Admin</strong> và bật thanh đỏ trên đỉnh kèm nút <strong>🔗 Nối lại Drive 1-Click</strong>.</td></tr>' +
+                '<tr><td><strong>Tự Phân Loại Nối Lại vs Đổi Drive Mới</strong></td><td>Kho Đa Drive tuần tự <code>#1 → #N</code> (hiện đơn vị MB khi &lt;100MB, tràn sang #2 khi &lt;500MB).</td><td>• <strong>Chọn lại đúng Gmail cũ:</strong> Tự cập nhật Token vào đúng kho #1, giữ nguyên 100% file &amp; link cũ.<br>• <strong>Chọn Gmail mới:</strong> Tự đặt Gmail mới làm <code>#1 Đang ghi</code>, giữ Gmail cũ ở <code>#2</code> và hiện bảng chọn 1 chạm <strong>☁️ Đồng bộ toàn bộ 11 Khối sang Drive mới</strong> hoặc <em>Chỉ lưu bài mới từ giờ</em>.<br><em>Mẹo giữ Token lâu dài:</em> Đặt Google Cloud OAuth Consent Screen ở chế độ <strong>In production</strong> (tránh hết hạn 7 ngày của Testing).</td></tr>' +
+                '<tr><td><strong>Hộp Đen 🔴 Log (Thanh Đỉnh)</strong></td><td>Tự ghi ngầm 100% lỗi UI/Fetch/Apps Script/OCR/Video, tự che sạch Key &amp; mật khẩu.</td><td>Chạm chấm đỏ <strong>🔴 N</strong> trên thanh đỉnh bất cứ lúc nào → bấm <strong>📋 Copy Log AI</strong> để dán kiểm tra lỗi nhanh hoặc tải tệp <code>.TXT</code>.</td></tr>' +
+              '</tbody></table></div>' +
+            '</div>' +
+          '</details>' +
+
+          /* --- MỤC 9: QUẢN TRỊ HỆ THỐNG (ADMIN) & CẬP NHẬT 1-CLICK ZIP --- */
+          '<details class="v963-guide-sec">' +
+            '<summary><span>9. 👑 QUẢN TRỊ HỆ THỐNG (ADMIN) &amp; QUY TRÌNH CẬP NHẬT 1-CLICK TỪ ZIP (2 PHÚT)</span><span class="pill pill-amber">Chỉ Admin</span></summary>' +
+            '<div class="v963-guide-body">' +
+              '<div class="v93-md-tbl-wrap"><table class="v964-eu-tbl"><thead><tr><th style="width:23%;">Mục Admin</th><th style="width:27%;">Chức năng</th><th style="width:50%;">Quy trình chuẩn 0 sai sót</th></tr></thead><tbody>' +
+                '<tr><td><strong>Tab 1: Cập Nhật 1-Click Từ File ZIP</strong> <span class="v173-star-badge">⭐ QUAN TRỌNG</span></td><td>Đẩy 100% tệp (gồm <code>.github/workflows</code>, <code>api/ai-proxy.js</code>, <code>cloud_worker/</code>, <code>index.html</code>) trong 1 commit duy nhất.</td><td>1) Bấm <strong>📦 Chọn File ZIP &amp; Tự Đẩy Full Lên GitHub</strong> (hoặc giải nén trên Windows rồi nhấp đúp tệp <code>1_CLICK_DAY_FULL_LEN_GITHUB_0_SOT_FILE.bat</code>), đợi ~40 giây Vercel xuất bản.<br>2) Bấm <strong>📋 Copy Code.gs Từ ZIP</strong> → dán đè vào Apps Script → <strong>Ctrl+S</strong> → <strong>Triển khai → Quản lý → ✏️ → chọn "Phiên bản mới" → Triển khai</strong> (giữ nguyên link <code>/exec</code>).</td></tr>' +
+                '<tr><td><strong>Tab 2–3: Tài Khoản, Link Mời &amp; Key Hub</strong></td><td>Tạo tài khoản User, gửi <strong>Link mời 1 chạm</strong>, quản lý <strong>AI Key Hub</strong> &amp; quét trùng Project.</td><td>Bấm <strong>Link mời</strong> gửi User link tự điền máy chủ + tài khoản; quản lý toàn bộ Key Gemini + các hãng ngoài kèm tên Gmail ngay trong <strong>AI Key Hub</strong>.</td></tr>' +
+                '<tr><td><strong>Tab 5: Drive Gốc, OAuth JSON &amp; Cookie 1-Click</strong></td><td>Gắn link <code>/exec</code>, nạp <code>client_secret.json</code> và cập nhật Cookie YouTube 18+.</td><td>Bấm <strong>Kiểm Tra Ping</strong> xác nhận đúng bản <code>' + verLbl + '</code>; nạp Cookie 1-Click khi cần tải video riêng tư/hội viên/18+.</td></tr>' +
               '</tbody></table></div>' +
             '</div>' +
           '</details>' +
@@ -24100,92 +24174,25 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           /* ===================== PHẦN 2 (MẶC ĐỊNH ẨN — UNHIDE ĐỂ XEM): KỸ THUẬT & NHẬT KÝ PHIÊN BẢN ===================== */
           '<div class="v964-tech-toggle-bar">' +
             '<div>' +
-              '<strong style="font-size:13.5px;color:#334155;">Nhật Ký Cập Nhật Phiên Bản &amp; Kiến Trúc Kỹ Thuật (V18.0 PRO — Full)</strong>' +
+              '<strong style="font-size:13.5px;color:#334155;">Nhật Ký Cập Nhật Phiên Bản &amp; Kiến Trúc Kỹ Thuật (' + verLbl + ')</strong>' +
               '<div class="muted" style="font-size:12px;">Đang ẩn gọn để tập trung vào hướng dẫn sử dụng phía trên.</div>' +
             '</div>' +
             '<button type="button" class="btn btn-sm btn-purple" id="btnV964ToggleTechGuide" style="font-weight:800;">Hiện Nhật Ký &amp; Kỹ Thuật</button>' +
           '</div>' +
           '<div id="v964TechGuideWrap" class="v964-tech-wrap">' +
             '<div class="v963-guide-hero" style="margin-top:0;">' +
-              '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (CẬP NHẬT ĐẾN V18.0 PRO — FULL)</strong>' +
+              '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; KIẾN TRÚC KỸ THUẬT (ĐẾN ' + verLbl + ')</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V20.3</span> <strong>Đồng Bộ Thời Gian Thực Đa Thiết Bị (PC ↔ Mobile LIVE — 0 UrlFetch):</strong> Bổ sung bảng <code>12_UserLiveState</code> + bộ nhớ đệm RAM và luồng đồng bộ hợp nhất <code>getUnifiedLiveSyncV203</code> (chu kỳ 5.5s khi đang chạy / tự đồng bộ tức thì khi mở lại màn hình) để cùng 1 tài khoản trên PC và Điện thoại hiển thị y hệt nhau từ <strong>Chat AI, chọn Model, Viết Bài, Xử Lý File, tiến độ upload tệp, Tải Video</strong> đến <strong>Kho Phác Đồ</strong>.</li>' +
-                '<li><span class="v963-new-badge b-green">V20.0 – V20.2</span> <strong>Full Model 2026 Tự Dò + AI Key Hub Đa Hãng 1-Click + Chat AI So Sánh Đa Model Chuẩn Xác (Tab Toàn Chiều Rộng):</strong> Tự dò toàn bộ model sống trên 18 Key (Hydrogen, 3.8 Flash, 3.5 Lite 500 RPD, Gemma 4 31B 14.4K RPD + Groq Live), phân làn 3–8–7, né 503 tức thì, nút <strong>✨ AI Làm Sâu</strong> dùng nhóm model Elite qua Vercel 0-urlfetch, Chat AI chạy chính xác đúng các model được tick và hiển thị tab toàn chiều rộng dễ đọc kèm <strong>🔍 Soi điểm lệch</strong>.</li>' +
-                '<li><span class="v963-new-badge b-green">V19.7 – V19.9</span> <strong>Cải Cách Giao Diện Quy Trình Bước 1–2–3 + Tab Nút Nổi Đa Màu + Auto-Update 3 Lớp + Drive 1-Click + Hộp Hành Trình LIVE:</strong> Toàn bộ Xưởng Nạp dùng Tab nút nổi mã màu riêng biệt (<code>Tài Liệu</code> Tím Indigo • <code>Xử Lý File</code> Xanh Dương • <code>Viết Bài</code> Xanh Ngọc • <code>Video</code> Đỏ Cam • <code>Facebook</code> Xanh Lam) theo quy trình <strong>Bước 1 → Bước 2 → Bước 3</strong> siêu gọn không chữ thuyết minh thừa; thêm <strong>Hộp Nhật Ký Hành Trình LIVE</strong> bền qua F5 và tab <strong>✅ Xong (Đọc / Drive)</strong>; tự động cập nhật bản mới khi đăng nhập, nối/đổi Drive 1-Click tự phân loại, xóa thẻ Log trùng trên Home và tinh gọn thanh công cụ Chat AI + Trình đọc phác đồ.</li>' +
-                '<li><span class="v963-new-badge b-green">V19.0 – V19.6</span> <strong>Cổng AI Vercel 0-UrlFetch (<code>/api/ai-proxy</code>) + Python Quét Bù 11 Khối Video + Sao Lưu Nén Gọn:</strong> Tách hoàn toàn <strong>Chat AI, Vision OCR, Chạy AI 11 Khối (FIX ALL) &amp; Đánh Thức Cloud Worker</strong> ra khỏi giới hạn 20.000 lượt <code>urlfetch</code>/ngày của Google Apps Script bằng Vercel Serverless Node.js gọi thẳng 18 Gemini API Key; bổ sung <strong>Python <code>READY_FOR_AI</code> 11K Sweeper</strong> chạy song song 6 luồng trên Cloud Worker tự quét hoàn tất mọi video tải dở chưa chạy 11 Khối; sửa lỗi tràn kích thước tệp sao lưu Drive cho kho 890–3.000 bài và hạ <code>z-index</code> nút <code>🔑 20K</code> không che popup.</li>' +
-                '<li><span class="v963-new-badge b-green">V18.0</span> <strong>2 Cloud Worker Song Song Độc Lập + 100% Auto-Ingest Mọi Loại File (PDF 250MB • Ảnh • Word/TXT) + Thanh Giám Sát 20 API Key LIVE:</strong> Tách riêng <strong>🎬 Video Worker</strong> (Strict FIFO, bỏ nút Ưu tiên, 3× tải song song + 6× AI 11K Python 0-urlfetch) và <strong>📄 Document &amp; Topic Worker</strong> (OCR 6× + lưu khóa <code>00_OCR_MASTER</code> trước Bước 4 + 18-Key 2 vòng chống 429); gộp gọn Tab Tài Liệu còn đúng <strong>2 ngăn sạch sẽ</strong> (<em>Nạp Tài Liệu Cloud 24/7</em> hỗ trợ kéo thả PDF tới 250 MB đẩy thẳng Drive, ảnh tự đóng gói PDF, Word/TXT tự rút chữ đẩy Cloud; <em>Viết Chủ Đề 1–100 bài</em> tách bạch 100% không lẫn thẻ PDF); bổ sung <strong>🔑 Thanh Giám Sát 20 API Key LIVE siêu mỏng cố định trên đỉnh</strong> (chấm màu thời gian thực + bảng chi tiết + nút Ẩn/Hiện) và đồng hồ đếm ngược lúc khởi động Worker.</li>' +
-                '<li><span class="v963-new-badge b-green">V17.7 – V17.9</span> <strong>Turbo OCR 3 Luồng × 6 Key + 0 Văng Login (HMAC 180 Ngày) + Tự Đẩy <code>gas_config.json</code> Vào Kho Vercel + Video 3×:</strong> Sửa triệt để lỗi tự văng đăng nhập bằng Token ký số HMAC-SHA256 (không phụ thuộc 9KB PropertiesService) + tự đồng bộ server trước khi login; nút Broadcast tự ghi thẳng <code>baigiaidenroi-com/medflow/gas_config.json</code> và khóa sẵn link <code>...VBaUpL/exec</code> trong toàn bộ app; OCR chạy song song <strong>3 luồng × 2 ảnh = 6 trang cùng lúc</strong>, hiển thị live <code>X/15 tr (Y%)</code> ngay trên chip mẻ, sửa lỗi hiện <code>Mẻ 102</code> và chặn treo 691s (giới hạn rescue 18s/42s); tăng tốc Cloud Worker lên <strong>3 Video song song + <code>--concurrent-fragments 4</code> + 6 luồng AI 11K</strong>.</li>' +
-                '<li><span class="v963-new-badge b-green">V17.6</span> <strong>GĐ4 Hoàn Thiện Toàn Diện (Đồ Thị Tri Thức + Soi Mâu Thuẫn + Radar PubMed/BYT 0đ + Full Cẩm Nang A–Z):</strong> Bổ sung <strong>🕸️ Đồ Thị Tri Thức Liên Kết Chéo</strong> trên Canvas 2D (0 gọi API, chạm 1 thuốc/triệu chứng/CLS thấy ngay mọi phác đồ liên kết); <strong>⚠️ Phát Hiện Mâu Thuẫn Tự Động Trong Kho</strong> (gắn cả nút <code>⚠️ Soi mâu thuẫn</code> trong bài đọc, có kiểm soát quota tối đa 4 bài/cụm); <strong>📡 Radar Quét PubMed &amp; Bộ Y Tế Định Kỳ Hàng Tuần</strong> chạy 0đ trên GitHub Actions kèm nút 1 chạm nạp vào Xuyên Đêm; và cập nhật trọn bộ <strong>Cẩm Nang FULL V17.6 PRO</strong>.</li>' +
-                '<li><span class="v963-new-badge b-green">V17.5</span> <strong>GĐ3 Phân Tích Sâu &amp; Quản Trị Phác Đồ (Gom gọn trong 🧰 Mở Rộng Pro):</strong> Thêm <strong>⚖️ Bảng Đối Chiếu 2 Phác Đồ Song Song (Guideline Diff)</strong> 2 cột tô xanh/đỏ điểm đổi ngưỡng &amp; thuốc đầu tay; <strong>🕘 Lịch Sử Phiên Bản &amp; Diff + Khôi Phục 1 Chạm</strong> gắn thẳng trong bài đọc; <strong>📈 Quota Telemetry Dashboard</strong> vẽ biểu đồ đường Request/phút (Canvas 2D), tỷ lệ thành công theo Model &amp; dự báo giờ chạm trần ngày từng Key; <strong>🏆 Tự Động Gộp Bài Trùng → Golden Protocol</strong>; và <strong>🔤 Từ Điển Thuật Ngữ &amp; Viết Tắt Riêng Từng Chuyên Khoa</strong> (tự trích từ sách PDF &amp; đồng bộ PC ↔ Mobile).</li>' +
-                '<li><span class="v963-new-badge b-green">V17.4</span> <strong>Trung Tâm Mở Rộng Pro (Đồng Nhất PC ↔ Mobile) &amp; 5 Công Cụ GĐ2:</strong> Gom toàn bộ tính năng mở rộng vào 1 màn hình <strong>🧰 Mở Rộng Pro</strong> có tìm kiếm &amp; lọc nhóm trên cả PC lẫn Điện thoại; bổ sung <strong>🎙️ Giọng Nói Toàn App</strong> (chỗ nào nhập được là nói được) + <strong>🚗 Lái Xe Rảnh Tay 2 Chiều</strong>, <strong>💊 Quét Nhãn Thuốc / Vỏ Hộp Camera</strong> (cảnh báo đỏ trùng hoạt chất), <strong>🔀 Sơ Đồ Quy Trình Mermaid K5–K6–K7</strong> (tải PNG/SVG), <strong>📝 Mẫu Ghi Chú /phím tắt</strong> (<code>/sieuam</code>, <code>/thankinh</code>... đồng bộ PC ↔ Mobile) và <strong>🔺 Tháp Bằng Chứng 4 Tầng</strong>.</li>' +
-                '<li><span class="v963-new-badge b-green">V17.3</span> <strong>Nhóm Bắt Buộc Hoàn Thiện (GĐ1):</strong> Diệt 100% popup <em>Change your password</em> của Chrome; <strong>Delta Sync PC ↔ Mobile 100%</strong> trong 2–3 giây cho 890→3.000 bài + tắt spam 45s (bảo toàn <code>urlfetch</code>) + hợp nhất cấp trường Workspace; <strong>OCR nhanh gấp 2,5–3×</strong> (4 ảnh song song + lưu Drive bất đồng bộ + tự tách 4→2→1) &amp; <strong>Checkpoint Bất Tử 3 lớp</strong> (F5 không bao giờ làm lại từ đầu); bổ sung nút <strong>🔎 Quét Key Trùng Project</strong> trong Admin mục 3 và nút <strong>📘 Xem Cẩm Nang Đầy Đủ</strong> ngay trong popup Có gì mới.</li>' +
-                '<li><span class="v963-new-badge b-green">V17.1 – V17.2</span> <strong>Xuyên Đêm 0đ (100 Chủ Đề + 100 File PDF trên GitHub Actions) + Best-Quality Model 16K + Auto-Taxonomy + Chat AI Nhanh:</strong> Thêm tab <strong>🌙 Xuyên Đêm 0đ</strong> chạy PyMuPDF + 20-Key Smart Pool xuyên đêm khi tắt máy; thang <code>gemini-2.5-pro / 3-flash / 2.5-flash (thinking 1536)</code> xuất 16.384 tokens; tự phát sinh chuyên khoa mới (YHCT, PHCN, Cơ Xương Khớp, Ung Bướu, Dinh Dưỡng...); và sửa triệt để timeout 56s của Chat AI.</li>' +
-                '<li><span class="v963-new-badge b-green">V17.0</span> <strong>Hộp Đen 🔴 RECORD Ghi Lỗi Tự Động (Mọi Tài Khoản) + Cẩm Nang A–Z V17.0 PRO + Miễn Dịch 429 Đa Model:</strong> Gắn thanh <strong>🔴 RECORD</strong> ngay đỉnh Cài đặt của mọi User &amp; Admin (mặc định bật, tự bắt 100% lỗi hiển thị lẫn lỗi chạy ngầm JS/Fetch/Apps Script/OCR/Video, tự che sạch Key/Token/Mật khẩu, nút <strong>📋 Copy Log AI</strong> 1 chạm &amp; trình xem/lọc/tải <code>.TXT</code>); nâng cấp bộ dò <code>Code.gs</code> cũ chính xác tuyệt đối; đưa <code>gemma-3-27b-it</code> lên trước <code>gemini-3-flash-preview</code> cho Chat/Viết Bài cùng 8 đợt quét song song 18 Key; và viết lại toàn bộ Cẩm nang Hướng dẫn A–Z V17.0 PRO kèm ví dụ minh họa.</li>' +
-                '<li><span class="v963-new-badge b-green">V16.8 – V16.9</span> <strong>2 Chế Độ Tải Video (Chỉ Audio Tự Xóa / MP4 Max 1080p) + Xóa Khung Đường Ống AI + OCR Foreground Shield:</strong> Hiển thị 2 lựa chọn ngay trên nút Tải ngay (mặc định tick sẵn <em>Chỉ Audio → AI 11 Khối → tự xóa Audio</em>; Option 2 tải MP4 trần 1080p); Tab <strong>✅ Đã xong</strong> xếp Mới nhất → Cũ nhất kèm nhãn <strong>NEW</strong>; xóa hộp Đường ống AI rối mắt ở Tab Video; và bổ sung <strong>OCR Foreground Shield</strong> tự tạm hoãn an toàn khi khóa màn hình điện thoại rồi tự chạy tiếp khi mở lại.</li>' +
-                '<li><span class="v963-new-badge b-green">V16.5 – V16.7</span> <strong>Turbo Cloud 0đ (Cache ~10–15s + Warm Standby 3 Phút) + Video 3 Tab (Đang tải / Đang chờ / Đã xong) + Quét Playlist 4 Tầng + Lưới OCR Luôn Mở:</strong> Thêm bộ nhớ đệm Python venv &amp; PO Token trên GitHub Actions, giữ nóng 3 phút nối Playlist #2 trong ~3s, tải song song 2 video; tách gọn 3 tab Video (0 trộn OCR), xóa nút Đánh thức thủ công; thay quét Playlist 4 tầng bất tử; lưới 46+ mẻ OCR mặc định luôn mở và chống tụt 100% khi thoát app.</li>' +
-                '<li><span class="v963-new-badge b-green">V16.2 – V16.4</span> <strong>Quét Song Song Đủ 18 API Key Vượt 429 + OCR Tự Tách 2→1 Ảnh + Bảng Lịch Sử Dạng Thẻ Có Sắp Xếp + Home Gọn &amp; Tag Cloud Không Lặp:</strong> Đảo thang model sang <code>gemini-2.5-flash</code> / <code>2.5-flash-lite</code> quét song song qua <code>UrlFetchApp.fetchAll</code>; tự tách 2→1 ảnh khi OCR nghẽn &amp; gỡ khóa ma; đổi Bảng Lịch Sử sang Card trên di động kèm 3 nút sắp xếp (Gần nhất / Cũ nhất / A→Z); ẩn mảng Tag Cloud trên Home và lọc trùng 100% Tag Tự Tạo trong Full Cloud.</li>' +
-                '<li><span class="v963-new-badge b-green">V14.2 – V16.1</span> <strong>Nền Tảng 18 Key Xoay Vòng Độc Quyền + AI 11 Khối Song Song 2 Key + Chuyển Máy Chủ Hạn Mức Cao + OAuth Production:</strong> Mở rộng pool 18 API Key, chia song song Khối 1–5 và Khối 6–11 chạy cùng lúc (~15–20s), lưu sớm ảnh nguồn xuống IndexedDB chống F5 và chuẩn hóa Google Drive OAuth chế độ Production.</li>' +
-                '<li><span class="v963-new-badge b-green">V14.1</span> <strong>Podcast Y Khoa Siêu Tinh Gọn &amp; Chuẩn Hóa Toàn Bộ Hướng Dẫn:</strong> Nén thanh phát Podcast ghim đỉnh còn 3 dòng gọn (~130px), gom Tốc độ 7 mức / Hẹn tắt / Tải MP3 / Tùy chọn vào 4 nút ngăn kéo 1 chạm, ẩn phụ đề khi chưa phát và thu gọn bộ lọc bài vào nút <code>Lọc ▾</code> giúp khung danh sách bài rộng gấp 3 lần; đồng thời viết lại toàn bộ Cẩm nang Hướng dẫn trong app chuẩn hóa đến V14.1 PRO.</li>' +
-                '<li><span class="v963-new-badge b-green">V14.0 (GĐ4)</span> <strong>Bảng Kiểm Tra 4 Đèn, Khóa AI Nghỉ 30 Phút, Hàng Đợi Ngoại Tuyến &amp; Link Mời 1 Chạm:</strong> Kiểm tra nhanh Máy chủ, Khóa AI, Toàn bộ Kho Đa Drive và Worker bằng 4 đèn Xanh/Vàng/Đỏ; khóa Gemini API lỗi tự nghỉ 30 phút xuống cuối hàng; hiện thanh Hàng đợi ngoại tuyến trên Home; thêm nút Xuất sao lưu gọn cho máy mới, Link mời cấu hình sẵn cho Admin, xác nhận xóa 2 phạm vi rõ ràng, Hướng dẫn nhanh 60s và thông báo Có gì mới 1 lần.</li>' +
-                '<li><span class="v963-new-badge b-green">V13.9 (GĐ3)</span> <strong>OCR Wake Lock / Tạm Dừng / ETA, Nén Ảnh Camera 1600px, Tab Video Dọn Xong &amp; Podcast Hẹn Giờ:</strong> Giữ sáng màn hình khi chạy OCR PDF, thêm Tạm dừng an toàn giữa 2 mẻ, tính ETA thực tế, Thử lại riêng mẻ lỗi, chống nạp trùng PDF, tự dọn checkpoint 7 ngày; nén ảnh chụp sách về 1600px; thêm nút Dọn xong (giữ 100% bài trong Kho) và Resume thông minh bỏ qua link chết/Hội viên ở Tab Video; thêm hẹn giờ tắt (15p/30p/Hết bài) và nhớ câu nghe dở ở Podcast.</li>' +
-                '<li><span class="v963-new-badge b-green">V13.8 (GĐ2)</span> <strong>Đọc &amp; Tra Cứu Nhanh Giường Bệnh:</strong> Kéo xuống làm mới (Pull-to-Refresh), cuộn phân trang tự động 25 bài (IntersectionObserver), nhớ vị trí cuộn dở từng bài, thanh Bài trước/Bài sau, nút 1 chạm 3 Khối sống còn, Copy K6/K8, từ điển 30+ viết tắt y khoa Việt Nam (SXH, THA, NKQ...), lịch sử 8 từ khóa, chấm xanh bài mới chưa đọc và nút Dán nhanh.</li>' +
-                '<li><span class="v963-new-badge b-green">V13.7 (GĐ1)</span> <strong>Di Động Tinh Gọn, Đồng Bộ Tự Động &amp; Kho Đa Drive Tuần Tự #1→#N:</strong> Tự động đồng bộ máy chủ &amp; dữ liệu khi đăng nhập/quay lại tab sau 5p, chỉ giữ 1 nút Cập nhật trên thanh đỉnh (4 nút gọn), tự sao lưu JSON ngầm mỗi ngày; Kho Đa Drive chạy tuần tự từ trên xuống (#1 đầy dưới 500MB mới tạo thư mục lười trên #2→#N), thêm nút Lên/Xuống/Đặt #1/Đổi tên và cảnh báo &lt;2 GB; tinh gọn Cài đặt 4 khối; Tủ Hồ Sơ mặc định Chuyên khoa kèm mục Mới nhất chia cố định 5 loại nguồn.</li>' +
-                '<li><span class="v963-new-badge b-green">V13.6</span> <strong>Xưởng Nạp Tràn Viền 100% &amp; Sửa Dứt Điểm Tab Tài Liệu / Viết Chủ Đề:</strong> Xóa toàn bộ viền khung lồng nhau trên Xưởng Nạp, hợp nhất Tab Video thành 1 giao diện sạch không trùng lặp; sửa dứt điểm lỗi biến trong <code>nlmRenderMultiActiveBars</code> và tăng tốc Viết Chủ Đề bằng dòng Flash.</li>' +
-                '<li><span class="v963-new-badge">NEW V13.5 P2</span> <strong>Kho Đa Drive 15GB (Multi-Drive Pool): Gộp nhiều tài khoản Google Drive 15GB miễn phí thành một kho lưu trữ thống nhất, tự đo dung lượng thực qua Drive API v3, tự động xoay vòng sang Drive kế tiếp khi đầy (ngưỡng 500MB), đọc và khôi phục xuyên kho, thêm/chuyển/gỡ từng Drive ngay trên giao diện.</strong></li>' +
-          '<li><span class="v963-new-badge b-green">V13.5 P1</span> <strong>Nút Đồng Bộ &amp; Sao Lưu JSON lên Drive Chính Chủ gọn góc trên phải (cảnh báo nhẹ không chặn luồng nếu đang có OCR chạy dở) + Podcast Y Khoa ghim đỉnh di động (Phát/Tạm dừng/Dừng/Bài trước/Bài kế, 7 tốc độ 1 chạm 1.0x–2.5x, Đặt tên &amp; Tải MP3, danh sách cuộn độc lập bên dưới) + Khóa hàng đợi tuần tự tối đa 1 PDF nặng, tự hạ 4–6 tờ/mẻ cho PDF chụp tay 2 trang &amp; Bước 4 AI 11 Khối Map-Reduce có checkpoint khi vượt 28.000 ký tự.</strong></li>' +
-          '<li><span class="v963-new-badge b-green">V13.3</span> <strong>Chuyển OAuth Callback Sang Vercel (<code>https://medflow-studio.vercel.app/</code>) — Diệt 100% Lỗi <em>"Rất tiếc, không thể mở tệp"</em> Khi Có Nhiều Gmail Trên Điện Thoại + Đồng Bộ Máy Chủ Siêu Tốc <code>fastPing</code> (&lt;1 Giây):</strong> (1) Khi User bấm <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong>, Google trả thẳng về <code>https://medflow-studio.vercel.app/</code> thay vì <code>script.google.com/accounts/...</code> nên không bao giờ bị Google chặn đa tài khoản trên Brave/Chrome/iOS, đồng thời sau này đổi link Apps Script cũng không phải sửa lại Google Cloud; (2) Thay toàn bộ 4 link mặc định <code>9.3.3</code> cũ bằng link chuẩn <code>...XBfvQ/exec</code>, thêm dự phòng GitHub Raw cho <code>gas_config.json</code>, bật <code>fastPing</code> trả lời dưới 1 giây (hết hẳn lỗi quá thời gian 22s khi Termux đang bận) và nhận diện chuẩn bản <code>V13.x</code>!</li>' +
-                '<li><span class="v963-new-badge b-green">V13.2</span> <strong>Vá Lỗi OAuth Callback (<code>ReferenceError: payload</code>) + Tự Tạo Sạch <code>MedFlow_Cua_Toi</code> &amp; 10 Thư Mục Con Cho Drive Chính Chủ:</strong> Khi User bấm <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong> (kể cả khi trước đó đã dán link thư mục chia sẻ cũ), hệ thống tự bỏ qua link cũ, tự tạo thư mục <code>MedFlow_Cua_Toi</code> + 10 nhánh chuẩn với <strong>Chủ sở hữu = Chính User (0 tốn Drive Admin)</strong>, gắn đúng <code>?authuser=</code> mở trúng Gmail và bổ sung nút <strong><code>🔌 Ngắt Drive</code></strong> + test ghi thật qua Drive v3 API!</li>' +
-                '<li><span class="v963-new-badge b-green">V13.1</span> <strong>Nâng Ngưỡng Lưu File PDF Gốc Lên 250MB (Blob Gốc 0 Nhân Đôi RAM) + 1-Click Nạp JSON Google Drive OAuth &amp; Drive Chính Chủ Cho Toàn Bộ Mẻ OCR:</strong> (1) Chấm dứt hoàn toàn lỗi <em>"File gốc quá lớn nên chưa lưu trên máy"</em> với sách 600+ trang (40–250MB) bằng cách lưu thẳng đối tượng <code>File/Blob</code> xuống đĩa IndexedDB; trường hợp đổi sang máy mới chưa có file gốc, bấm <code>▶ Làm tiếp</code> sẽ <strong>bật ngay cửa sổ chọn lại file PDF 1 chạm</strong> để nối tiếp đúng mẻ đang dở; (2) Nâng cấp toàn bộ 6 lệnh lưu/quét mẻ OCR trên <code>Code.gs</code> hỗ trợ <strong>Google Drive Chính Chủ (OAuth v3)</strong> để 100% file &amp; thư mục đứng tên <strong>Chủ sở hữu = Chính User (0 tốn dung lượng Admin)</strong>; (3) Thêm nút <strong><code>📂 Nạp 1-Click File client_secret.json</code></strong> cho Admin (0 cần copy tay Client ID/Secret) và đưa nút <strong><code>🚀 1-Click Kết Nối Drive Chính Chủ</code></strong> lên ngay đầu Cổng Người Dùng!</li>' +
-                '<li><span class="v963-new-badge b-green">V13.0</span> <strong>Động Cơ Siêu Sách 600–1.000+ Trang + Tự Quay Lại OCR Bù Mẻ Thiếu (Self-Healing) + Nút <code>☑️ Chọn Hết</code> 1 Chạm Khi Tìm Kiếm:</strong> (1) Gỡ bỏ hoàn toàn model <code>gemini-2.0-flash</code> đã khai tử (hết lỗi <code>HTTP 403</code> giả), ưu tiên thang <strong>Flash Ngữ Cảnh 1M Token</strong> cho sách dày, tự gom Map-Reduce tối ưu còn tối đa <strong>8 chặng (135k ký tự/chặng)</strong> có nhịp nghỉ chống nghẽn RPM + nén phân bổ đều từ trang đầu tới trang 600 + tự tách <strong>2 lượt Khối 1–5 &amp; Khối 6–11</strong> nếu sách quá lớn; (2) Bổ sung chốt <strong>Tự Quay Lại OCR Bù Mẻ Thiếu</strong> — tự rà soát lại mọi mẻ chưa xong (tối đa 2 lượt bù tự động) và cấm tuyệt đối nhảy sang Bước 4 khi còn bất kỳ mẻ nào chưa OCR xong (sửa luôn nút <em>OCR lại riêng mẻ này</em>); (3) Nâng cấp nút <strong><code>☑️ Chọn</code></strong> trong tìm kiếm Toàn Màn Hình thành <strong>Chọn Tất Cả / Bỏ Chọn Tất Cả</strong> toàn bộ bài khớp từ khóa chỉ với 1 chạm (trong khi vẫn bấm tick tay từng bài bình thường)!</li>' +
-                '<li><span class="v963-new-badge b-green">V12.9</span> <strong>Khóa Cứng Thư Mục Google Drive Riêng Từng User (Test Quyền Ghi Thật + Tự Dựng 10 Nhánh Thư Mục + Bảng Kiểm Tra Cho Admin):</strong> Đưa thẻ <strong>📂 Khóa Cứng Google Drive Riêng Của Tôi</strong> lên ngay đầu Cổng Người Dùng (<code>⚙️ Cài Đặt &amp; Drive</code>) — User chỉ cần dán link thư mục đã bật <em>"Bất kỳ ai có đường liên kết → Người chỉnh sửa"</em> 1 lần duy nhất rồi bấm <strong><code>🔒 Lưu &amp; Khóa Cứng Drive</code></strong> → máy chủ <strong>test ghi file thật</strong> (chặn ngay link chỉ xem), tự dựng đủ 10 thư mục chuẩn và khóa vĩnh viễn cho mọi dữ liệu phát sinh về sau; hiển thị trạng thái Drive riêng ngay trên thanh <code>Hi, [Tên]</code> &amp; trong bảng <strong>Quản Lý Tài Khoản của Admin</strong> kèm 2 nút 1 chạm <strong><code>🧪 Test Drive</code></strong> và <strong><code>🔗 Gắn Hộ Drive</code></strong>!</li>' +
-                '<li><span class="v963-new-badge b-green">V12.8</span> <strong>Thanh Chào Tài Khoản Trực Quan Ngay Home (<code>👑 Hi, Admin</code> / <code>👤 Hi, [Tên]</code>) + Bộ Chuyển Đổi Tài Khoản 1 Chạm + Sửa Dứt Điểm Đồng Bộ Apps Script Cho Mobile Admin &amp; Users:</strong> Gắn ngay thanh nhận diện tài khoản trực quan ở đỉnh <strong>Home Mobile</strong> và <strong>Thanh Đỉnh Mọi Tab</strong> giúp luôn biết rõ đang dùng <code>Admin</code> hay <code>User</code> nào, kèm nút <strong><code>🔄 Đổi Acc</code></strong> mở danh sách tài khoản đã đăng nhập trên máy (chạm 1 phát đổi acc sạch RAM, điền sẵn username) và nút <strong><code>☁️ Đồng bộ</code></strong> (áp dụng cho cả <strong>Mobile Admin</strong> lẫn <strong>Users</strong>); sửa lỗi hộp báo cáo GitHub bị <code>checkConnection()</code> ghi đè mất dấu, tự dò đúng nhánh <code>main/master</code> &amp; thư mục chứa <code>index.html</code> khi tự đẩy <code>gas_config.json</code> lên GitHub, đồng thời thêm nút <strong><code>⬇️ Tải gas_config.json Chuẩn</code></strong> và không còn ghi đè ngược link <code>9.3.3</code> cũ khi upload bản mới!</li>' +
-                '<li><span class="v963-new-badge b-green">V12.7</span> <strong>Cách Ly Tuyệt Đối 100% Dữ Liệu Từng Tài Khoản (Bao Gồm Cả Admin) + Đồng Bộ Làm Việc Xuyên Thiết Bị (PC ↔ Mobile):</strong> Diệt sạch 6 điểm rò rỉ dữ liệu giữa Admin và User trên cùng trình duyệt &amp; máy chủ: (1) Tự động gắn nhãn <code>u:&lt;userId&gt;::</code> cho toàn bộ 20+ khóa <code>localStorage</code> cá nhân (Sổ Tay, AI Gom, Bộ sưu tập, 15 Gần đây, Sổ trực 24h, Hồ sơ ca khám, FSRS, AI Chat, Sổ bẫy); (2) Tách riêng hoàn toàn kho <code>IndexedDB</code> lưu Checkpoint &amp; file PDF OCR theo từng User (<code>medflow_ocr_checkpoints_v127_&lt;uid&gt;</code>) + xóa sạch RAM khi đăng xuất; (3) Cách ly tuyệt đối trên <code>Code.gs</code> cho <strong>Super Brain (<code>07_SUPER_BRAIN</code> riêng)</strong>, <strong>Xưởng Nạp OCR</strong>, <strong>Facebook Saved &amp; Khu Cách Ly</strong>, <strong>Web Uy Tín riêng</strong> và <strong>Sao lưu / Khôi phục Drive</strong> (Admin cũng chỉ thấy &amp; sao lưu dữ liệu riêng của Admin!); (4) Bổ sung cơ chế <strong>Đồng Bộ Không Gian Làm Việc Lên Drive (<code>00_USER_WORKSPACE_STATE_&lt;uid&gt;.json</code>) + Tự Nạp Các Mẻ OCR Từ Drive Khi Đăng Nhập</strong> — mở bất kỳ máy tính hay điện thoại nào đều nhớ y nguyên 100% công việc để tiếp tục ngay!</li>' +
-                '<li><span class="v963-new-badge b-green">V12.6</span> <strong>Thuật Toán Tách Sách Chụp 2 Trang (Trái → Phải) + Chống Nghiêng Auto-Deskew + Phát Hiện Lớp Chữ Lỗi CamScanner &amp; Chống Cắt Cụt OCR 100%:</strong> Giải quyết dứt điểm lỗi mất nửa dưới / mất hẳn Mặt Phải (Trang 2) trên PDF sách chụp tay bằng di động: (1) <strong>Bộ phát hiện độ phủ không gian lớp chữ</strong> tự loại bỏ lớp text OCR lởm khởm có sẵn trong PDF CamScanner để chạy Vision toàn mặt; (2) <strong>Thuật toán tìm gáy sách bằng Năng Lượng Biên Ngang (Minimum-Edge-Energy Gutter Finder)</strong> tìm chính xác rãnh giữa kể cả khi gáy lệch 40%–45% hay có bóng tối, tự tách riêng <strong>Trang Trái (Trang 1)</strong> và <strong>Trang Phải (Trang 2)</strong> ở độ phân giải gấp đôi (<strong>2800px → mỗi mặt ~1400px</strong>); (3) <strong>Auto-Deskew xoay thẳng độc lập từng mặt (-4.5°..+4.5°)</strong> + khử bóng gáy sâu; (4) Nâng <code>maxOutputTokens: 8192</code>, tắt thinking thừa trên Flash OCR, trả về mảng <code>items</code> khớp 1-1 không lệch trang và <strong>tự cắt đôi Trên/Dưới OCR lại nếu gặp trang quá dày chữ bị <code>MAX_TOKENS</code></strong>!</li>' +
-                '<li><span class="v963-new-badge b-green">V12.5</span> <strong>Đồng Bộ Tự Động Link Apps Script Từ Admin Tới 100% Tài Khoản Users (3 Lớp Bất Tử):</strong> (1) Khi Admin bấm <strong><code>📡 Lưu &amp; Đồng Bộ Toàn Bộ Users</code></strong>, máy chủ tự khóa link chuẩn trên <code>PropertiesService</code> VÀ tự đẩy file <strong><code>gas_config.json</code></strong> thẳng lên GitHub/Vercel (không cache) — mọi User chỉ cần mở lại app là tự động nhận link GAS mới nhất; (2) Mọi phản hồi <code>ping / authStatus / syncAll</code> đều đính kèm <code>canonicalGasUrl</code> để trình duyệt User tự chuyển hướng ngầm; (3) Hỗ trợ <strong>Link Tự Đồng Bộ 1 Chạm (<code>?gas=...</code>)</strong> gửi qua Zalo + nút <strong><code>🔄 Đồng Bộ Máy Chủ Mới Nhất</code></strong> ngay trong Cổng Người Dùng!</li>' +
-                '<li><span class="v963-new-badge b-green">V12.4</span> <strong>Chống Hoàn Thành Ảo (Zero-Fake Gate) + Lưu Cả File PDF Gốc Vào IndexedDB Chống F5 + Quét &amp; Tiếp Tục Trực Tiếp Từ Google Drive:</strong> Diệt tận gốc 2 lỗi nghiêm trọng gây ra <em>"xong ảo"</em> ở Mẻ 2+ (cấm nuốt lỗi Vision OCR — gặp lỗi 429/mạng tự thử lại 2 lần có nhịp nghỉ 2 giây rồi <strong>dừng đúng tại mẻ lỗi tô đỏ</strong> chứ tuyệt đối không bỏ qua thành xanh; đồng thời <strong>chặn cứng kết quả giả <code>[[SUPER_BRAIN_SECTION]] KHÔNG TÌM THẤY...</code></strong> bằng cách bơm văn bản OCR vào <code>ragChunks</code> khi dự phòng và kiểm duyệt độ dài/nội dung trước khi chốt); lưu luôn <strong>file PDF/ảnh gốc vào kho IndexedDB (<code>raw_files</code>)</strong> + giữ nguyên thẻ lịch sử qua F5 nên <strong>tải lại trang 100% không mất file &amp; bấm <code>▶ Làm tiếp</code> chạy tiếp ngay không cần chọn lại file</strong>; bổ sung nút <strong><code>☁️ Quét Drive &amp; Tiếp Tục</code></strong> kiểm tra tận nơi trên Google Drive đang có những mẻ nào, bấm vào từng chip <strong><code>✅ M1</code></strong> xem trực tiếp file thật trên Drive (có nút <code>🔄 OCR lại riêng Mẻ này</code>), và sửa gọn thanh đỉnh trình đọc không còn chồng chữ trên Mobile!</li>' +
-                '<li><span class="v963-new-badge b-green">V12.3</span> <strong>Quy Trình Cắt Mẻ 15 Trang Tuần Tự + Lưu Checkpoint Từng Bước (IndexedDB + Google Drive) + Giao Diện Tiến Độ 5 Chặng Trực Quan + Diệt Tận Gốc Lỗi <code>HTTP 400 API key not valid</code>:</strong> Vá triệt để lỗi gốc <code>__SERVER_POOL__</code> bị gửi nhầm làm API Key trên Mobile (dứt điểm 100% lỗi <code>Key #3 HTTP 400</code> ở phút 95%!); nâng cấp quy trình xử lý sách/PDF dày sang <strong>5 chặng trực quan</strong>: (1) <strong>✂️ Cắt Mẻ 15 trang</strong> (cắt file PDF thật từng mẻ bằng <code>pdf-lib</code>), (2) <strong>🔬 OCR Tuần Tự Từng Mẻ bằng PaddleOCR Core</strong> (XY-Cut đa cột • Khử bóng • Hybrid Vision) — xong mẻ nào <strong>lưu ngay Checkpoint IndexedDB + lưu ngay file PDF cắt &amp; file <code>Me_XX_OCR.txt</code> lên Google Drive</strong> (rớt mạng/lỗi giữa chừng bấm <code>▶ Làm tiếp</code> đi tiếp đúng mẻ đang dở, <strong>0 bao giờ mất công OCR cũ</strong>!), (3) <strong>🧩 Gộp Thành 1 File OCR Hoàn Chỉnh</strong> (khử lặp trang gối đầu + lưu <code>FULL_OCR_HOAN_CHINH.txt</code> lên Drive), (4) <strong>🧠 AI Biên Soạn 11 Khối</strong> (tự động Map-Reduce cho sách dày &gt;95k ký tự, giữ trọn 100% nội dung cuốn sách), (5) <strong>☁️ Mở Full Tràn Viền &amp; Lưu Kho/Drive</strong> — hiển thị ngay lưới chip từng mẻ bấm xem trực tiếp OCR của từng mẻ!</li>' +
-                '<li><span class="v963-new-badge b-green">V12.2</span> <strong>Đại Tu Toàn Bộ Quy Trình OCR Theo Kiến Trúc PaddleOCR / PP-StructureV3 (XY-Cut Đa Cột • Khử Bóng Sách • Cắt Mảnh Độ Phân Giải Cao • Chạy Song Song Đa Key &amp; Soi OCR Gốc):</strong> Port nguyên bản thuật toán <strong>Recursive XY-Cut</strong> (<code>ppstructure/recovery/xycut.py</code>) vào trình duyệt giúp đọc chính xác 100% thứ tự cột trái → cột phải &amp; khôi phục bảng Markdown cho sách/Guideline PDF 2–3 cột; tích hợp bộ tiền xử lý ảnh <strong>Paddle DocPreprocessor trên Canvas</strong> (chuẩn hóa độ phân giải 1800px, <strong>khử bóng gáy sách &amp; ánh đèn vàng</strong> bằng Morphological Background Division, làm sắc nét dấu tiếng Việt bằng Unsharp Mask, và <strong>tự cắt mảnh chồng lấn 12%</strong> cho ảnh dài); bổ sung <strong>Phân Loại Trang Lai (Hybrid Visual Detector)</strong> không bỏ sót sơ đồ/bảng ảnh nhúng trong PDF; nâng cấp Vision OCR máy chủ chạy <strong>song song nhiều Key qua <code>UrlFetchApp.fetchAll</code></strong> (nhanh gấp 3–4 lần) kèm <strong>chốt kiểm định chất lượng <code>drop_score</code> tự OCR lại trang lỗi</strong>; thêm tùy chọn <strong>Phạm vi trang (VD: 1-35)</strong>, <strong>Chế độ Chỉ OCR Sạch</strong>, nút <strong><code>🔬 OCR</code> soi/copy văn bản gốc từng trang</strong> và tích hợp sẵn module <strong><code>MedFlowPaddleOCREngine</code></strong> trong Python Cloud Worker!</li>' +
-                '<li><span class="v963-new-badge b-green">V12.1</span> <strong>Nạp File / E-book Bất Tử (Tự Dự Phòng Khi Apps Script Bản Cũ) + Diệt Tận Gốc Giật Cục 60fps:</strong> Bổ sung kênh dự phòng kép cho <code>generateFileEbmDirect</code> (tự chuyển mượt sang <code>clinicalChatRagMultiModel</code>) và <code>medNlmQuickVisionOcr</code> (tự chuyển sang <code>analyzeMedicalImageVision</code>) giúp nạp file PDF/E-book/Word/Ảnh <strong>chạy thành công 100% kể cả khi Apps Script chưa kịp bấm Triển khai phiên bản mới</strong>; viết lại cơ chế cập nhật thanh tiến độ <strong>tại chỗ (In-Place DOM Patch)</strong> không vẽ lại <code>innerHTML</code> mỗi giây — hết sạch giật cục màn hình, không đóng bất ngờ menu <code>⋯</code> và nhả luồng UI mượt mỗi 4 trang khi quét E-book lớn!</li>' +
-                '<li><span class="v963-new-badge b-green">V12.0</span> <strong>Đại Tu Triệt Để Cả 2 Tab Xưởng Nạp Chạy Mượt Như AI Gom Nhóm + Bộ Xoay Key Tự Né Key Hỏng 100% + Cắt Sạch 100% Lời Chào AI:</strong> Vá tận gốc lỗi <code>HTTP 400 API key not valid</code> khiến dàn 6–7 Key bị kẹt lặp lại ở Key #3/#4 — nay máy chủ tự lọc <strong>ưu tiên toàn bộ Key khỏe lên đầu</strong> và tự bỏ qua Key lỗi trong &lt;200ms (không tốn lượt thử, không đứng chờ); thống nhất cả <strong>📂 Nạp File / Ảnh</strong> (PDF, Word, Text, Chụp Sách) lẫn <strong>✍️ Viết Chủ Đề</strong> dùng chung <strong>Động Cơ Siêu Mượt 1 Lượt (giống hệt AI Gom Nhóm)</strong> — rút chữ &amp; Vision OCR siêu tốc không tạo 10 thư mục chờ, chạy song song nhiều bài, <strong>tự động bật Full nội dung tràn viền ngay khi xong</strong> &amp; tự lưu ngầm Drive + Tủ Hồ Sơ; cắt sạch 100% lời chào AI (<em>"Chào bạn, tôi là Giáo sư..."</em>) ở cả máy chủ lẫn trình duyệt, và sửa gọn hiển thị tên file trên Mobile!</li>' +
-                '<li><span class="v963-new-badge b-green">V11.5</span> <strong>Bản Đồ Kho 3 Tầng Trực Quan (Scale 10.000+ Bài) + Chạy Song Song Nhiều Chủ Đề + Thanh Kiểm Soát Chạy Ngầm Live + Xóa Sạch Trùng Lặp Ở Mở Rộng:</strong> Gỡ bỏ hoàn toàn 3 nút trùng với màn hình Home khỏi mục <strong>🧰 Mở Rộng &amp; Nhóm</strong>; đại tu <strong>🗺️ Bản Đồ Kho Tri Thức</strong> thành <strong>3 tầng trực quan (Tầng 1: Thanh tỷ trọng màu + Lưới TẤT CẢ nguồn YouTube / Xưởng Nạp / FB / PDF / TikTok trên 1 màn hình → Tầng 2: Danh sách Kênh/Thư mục → Tầng 3: Bài viết phân trang 25 bài/lượt)</strong> hết cảnh cuộn mỏi tay qua hàng nghìn video YouTube; cho phép <strong>✍️ Viết nhiều Chủ Đề chạy song song cùng lúc</strong> trên nhiều thẻ tiến độ độc lập (mỗi bài dùng 1 API Key riêng, có nút <strong><code>⋯</code></strong> chọn <code>🔄 Chạy lại</code> / <code>📖 Đọc</code> / <code>❌ Hủy</code>); ra mắt <strong>Thanh Kiểm Soát Chạy Ngầm Live</strong> nổi gọn phía trên thanh đáy — bấm <strong>Chạy ngầm</strong> không bao giờ biến mất mà luôn hiện <code>%</code>, tên Model &amp; danh sách điều khiển tất cả tác vụ đang chạy!</li>' +
-                '<li><span class="v963-new-badge b-green">V11.4</span> <strong>Lõi Siêu Tốc Turbo Core — Diệt Tận Gốc Lỗi <code>Quá thời gian phản hồi (60s)</code> Ở Cả 2 Tab Xưởng Nạp Bài:</strong> Tối ưu hóa <code>getOrCreateInfra_()</code> &amp; <code>medNlmGetJobFolders_()</code> cắt giảm từ <strong>62 lệnh Drive/Sheets tuần tự xuống còn 1–4 lệnh</strong> (tốc độ phản hồi toàn hệ thống tăng gấp <strong>10–20 lần</strong>, từ 45–70 giây xuống còn <strong>1.5–3 giây</strong>); tách <code>medNlmSaveRawSource</code> sang chạy ngầm không chặn luồng OCR; chặn xung đột polling 5.5s; đồng thời bổ sung <strong>kênh xử lý trực tiếp siêu tốc <code>generateFileEbmDirect</code> (~15–25s)</strong> làm dự phòng tự động cho cả tab <strong>📂 Nạp File / Ảnh</strong> lẫn <strong>✍️ Viết Chủ Đề</strong> (hiện Progress Bar + tên Model Gemini thật, tự bung Full Tràn Viền &amp; tự lưu Drive + Tủ Hồ Sơ)!</li>' +
-                '<li><span class="v963-new-badge b-green">V11.3</span> <strong>Bộ Công Cụ Siêu Âm Pro (TI-RADS • BI-RADS • O-RADS • Doppler • Sản Khoa • Tạng) + Viết Chủ Đề 15 Giây + Fix Popup Cẩm Nang Full Tràn Viền + Cài App PWA &amp; Khóa Drive Gốc Trong Admin:</strong> Viết lại hoàn toàn <strong>✍️ Viết Chủ Đề (0 file)</strong> chạy thẳng 1 lượt ~15 giây giống hệt AI Gom (hiện Progress Bar + Model Gemini thật, 0 tạo thư mục chờ 75s, tự lưu vào Tủ Hồ Sơ &amp; Drive); sửa dứt điểm lỗi <strong>Popup Hướng Dẫn bị ẩn sau Admin</strong> (nâng <code>z-index: 9750</code>) và tự động chuyển toàn bộ bảng 4 cột trong Cẩm Nang thành thẻ đọc phẳng tràn viền sắc nét trên Mobile; đưa thẻ <strong>📲 Cài App PWA về màn hình chính</strong> &amp; ô <strong>📂 Gắn/Khóa Link Drive Gốc Toàn App</strong> lên ngay đầu Trung Tâm Quản Trị; tái bố trí <strong>Mobile Home chuẩn Bác sĩ Siêu âm</strong> (<code>🩻 Siêu Âm Pro</code> • <code>☑️ Chọn Nhiều &amp; Gộp</code> • <code>🗺️ Bản Đồ Kho</code> • <code>📚 AI Gom &amp; Sổ Tay</code> • <code>📋 Sổ Trực 24h</code> • <code>🧰 Mở Rộng</code> — đưa Ôn Thi &amp; Podcast gọn vào Mở Rộng); bắt buộc <strong>gõ tên Sổ Tay / AI Gom</strong> trước khi tạo, tự động lưu cả <strong>Drive + Tủ Hồ Sơ</strong> và hiển thị đầy đủ 100% mọi Sổ Tay đã tạo!</li>' +
-                '<li><span class="v963-new-badge b-green">V11.2</span> <strong>Giai Đoạn 3 Hoàn Thiện — Sổ Trực 24h &amp; Hẹn Giờ + Camera XN/Toa 3s + 20 Phiếu Zalo &amp; ICD-10 + Podcast 60s + FSRS 3 Mức + Xuất Ảnh PNG &amp; Radar Phác Đồ Cũ:</strong> Ra mắt <strong>📋 Sổ Tua Trực 24h Ẩn Danh</strong> (tự xóa sau 48h, tick checklist từng giường, <strong>⏱️ hẹn giờ 15p/30p/1h/2h có chuông rung</strong> &amp; xuất bàn giao <strong>SBAR gửi Zalo 1 chạm</strong>); nâng cấp <strong>🩻 Camera Chụp Phiếu XN / Toa Thuốc 3 Giây</strong> (chụp thẳng camera sau, tự điền Hồ sơ ca khám &amp; hiện tên Model Gemini thật); bổ sung <strong>💬 20 Mẫu Phiếu Dặn Dò Zalo chuẩn</strong> + <strong>🗣️ Dịch Kết Quả CĐHA sang ngôn ngữ bình dân cho người nhà</strong> + <strong>🏥 Tra Mã ICD-10 Hai Chiều BHYT (65+ mã phổ biến)</strong>; thêm <strong>⚡ Podcast Tóm Tắt Siêu Nhanh 60 Giây</strong>; nâng cấp <strong>🎓 Flashcard 1 Tay thành 3 mức FSRS</strong> (<code>Quên 10p</code> • <code>Khó 2 ngày</code> • <code>Nhớ 14 ngày</code>); tích hợp <strong>🖼️ Xuất Thẻ Ảnh PNG 15 Giây</strong> và <strong>🚨 Cảnh báo Phác Đồ Cũ &gt;3 năm (Guideline Drift Radar)</strong> kèm nút 1 chạm hỏi AI cập nhật 2025–2026!</li>' +
-                '<li><span class="v963-new-badge b-green">V11.1</span> <strong>Giai Đoạn 2 — Đọc Phẳng Tràn Viền Toàn App + Minh Bạch Model Gemini Mọi Nơi + Truy Xuất Ngược <code>[Nguồn #N • Tr.XX]</code> &amp; 4 Vũ Khí Giường Bệnh 100% Offline:</strong> Áp dụng chuẩn đọc <strong>Full Tràn Viền không khung box</strong> cho toàn bộ mọi văn bản trong app (Kho Phác Đồ, Xưởng Nạp Bài, AI Gom, AI Chat, Trực Đêm, 15 Nguồn); luôn hiển thị <strong>tên Model Gemini thật đang chạy</strong> ngay trên Progress Bar AI Gom, đầu bài tổng hợp, Hỏi AI bài đọc, CĐPB &amp; OpenFDA; trong <strong>AI Gom Nhóm</strong> tự động trình bày <strong>gạch đầu dòng thoáng mắt</strong> và biến mọi thẻ <strong><code>📚 Nguồn #N • Tr.XX</code></strong> thành <strong>nút bấm truy xuất ngược</strong> mở thẳng đúng trang gốc OCR/Ảnh hoặc bài phác đồ gốc để kiểm chứng 1 chạm; ra mắt <strong>4 Vũ Khí Giường Bệnh 100% Offline (&lt;10ms)</strong>: (1) <strong>💊 Quy Đổi Liều Thực Tế (mL Si-rô / Gói / Viên / Ống) + Biệt Dược VN</strong>, (2) <strong>🚨 Thẻ Cấp Cứu 10s (Broselow) + Tap Counter nhịp thở/tim IMCI</strong>, (3) <strong>🫀 Z-Score Siêu Âm Tim Nhi (Haycock BSA) &amp; Bù Dịch SXH/DKA/Hạ Na+</strong>, (4) <strong>🧪 Tương Kỵ IV (Y-Site) &amp; Thuốc Thai Kỳ/Cho Con Bú</strong>!</li>' +
-                '<li><span class="v963-new-badge b-green">V11.0</span> <strong>Giai Đoạn 1 — Tái Thiết Kế Mobile Home 0 Trùng Lặp + Thanh Hồ Sơ Ca Đang Khám + Nhảy Nhanh K1–K12 + 💬 Hỏi AI Bài Đang Đọc + Sửa Dứt Điểm Viết Chủ Đề:</strong> Vá triệt để lỗi <code>medNlmUpsertTxtInFolder_</code> ngay từ tầng trình duyệt (tự bắt <code>{ok:false}</code> và chạy dự phòng mượt kể cả khi Apps Script chưa kịp bấm triển khai); bổ sung nút cỡ chữ <strong><code>A+</code> (3 nấc cho BS lớn tuổi)</strong> trên thanh đỉnh; <strong>Mobile Home mới xóa sạch 4 nút trùng với thanh đáy</strong>, thay bằng <strong>Thanh Hồ Sơ Ca Đang Khám</strong> (Tuổi • kg • cm • Creatinin → tự tính <strong>BSA Haycock/Mosteller, BMI, eGFR</strong> &amp; đổ thẳng vào toàn bộ máy tính/phác đồ), lối tắt <strong><code>🕒 15 Gần đây</code> + <code>★ Đã Ghim</code></strong> và <strong>6 nút tác chiến thực tế</strong> (<code>💊 Tính Liều</code> • <code>🚨 Trực Đêm</code> • <code>📋 SBAR/SOAP</code> • <code>🎓 Ôn Thi 1 Tay</code> • <code>🎧 Podcast HD</code> • <code>🧰 Mở Rộng</code>); gom gọn header <strong>Tủ Hồ Sơ</strong> trên Mobile thành 1 hàng trượt ngang; thêm nút <strong><code>📑 K1–12</code> nhảy khối nhanh</strong>, <strong><code>💬 Hỏi AI</code> trực tiếp trên bài đang đọc</strong> và hộp <strong><code>📌 Ghi chú cá nhân</code></strong> ngay đầu mỗi phác đồ!</li>' +
-                '<li><span class="v963-new-badge b-green">V10.7</span> <strong>Diệt Tận Gốc Lag Tìm Kiếm (Pre-Index Nền + Phân Trang 30 Thẻ) + Progress Bar AI Gom Nhóm + Tự Mở Full Tràn 2 Mép + Sắp Xếp Lại Thanh Nút Ngắn Gọn:</strong> Lập chỉ mục nền chia nhỏ 12 bài/lần ngay sau khi mở app giúp <strong>gõ từ khóa mượt 0 lag ngay từ ký tự đầu</strong>; phân trang 30 thẻ trong Toàn Màn Hình thay vì đổ 240 thẻ cùng lúc; thêm <strong>Progress Bar tiến độ trực tiếp (0% → 100% + đồng hồ giây)</strong> khi chạy <strong>AI Gom Nhóm</strong> và <strong>tự mở full nội dung ngay khi xong</strong>; vá triệt để thẻ <code>&lt;/details&gt;</code> bị thiếu làm nguồn che màn hình (thu gọn Danh mục N nguồn về <strong>đúng 1 dòng đóng sẵn</strong>, văn bản hiển thị <strong>tràn sát 2 mép màn hình 98% chiều rộng</strong> và cắt sạch lời chào AI thừa); sắp lại thanh đáy chọn nhóm ngắn gọn ưu tiên: <strong><code>🧠 AI Gom</code> → <code>📚 Bộ ST</code> → <code>🏷️ Gắn Tag</code> → <code>📘 Sổ Tay</code></strong> rồi mới tới các nút phụ!</li>' +
-                '<li><span class="v963-new-badge b-green">V10.6</span> <strong>Sửa Dứt Điểm Lỗi Khởi Tạo ✍️ Viết Chủ Đề (0 File) — Tốc Độ 3–5 Giây &amp; Tự Dự Phòng Chống Timeout:</strong> Vá lỗi gọi nhầm tên hàm <code>medNlmUpsertTxtInFolder_</code> và loại bỏ hoàn toàn vòng khóa kép (double ScriptLock + double Drive folder lookup) trong <code>handleMedNlmInitTopicOnlyJob_</code> giúp khởi tạo chủ đề chỉ mất <strong>3–5 giây</strong> thay vì treo 45s; bổ sung quy chuẩn EBM riêng cho bài viết chủ đề 0-file và cơ chế <strong>tự động dự phòng <code>medNlmInitJob</code></strong> nếu mạng/máy chủ bận!</li>' +
-                '<li><span class="v963-new-badge b-green">V10.5</span> <strong>Diệt Sạch Lag Khi Gõ Từ Khóa Tìm Kiếm (Cached Index + Debounce) + Thanh Top Toàn MH 1 Hàng + AI Gom Nhóm Phẳng Không Khung Box + Sửa Dứt Điểm Kẹt Tủ Hồ Sơ:</strong> Lập chỉ mục tìm kiếm cục bộ (<code>_v105Idx</code>) kết hợp độ trễ thông minh <code>220ms</code> (gõ chữ mượt tức thì &lt;10ms, không còn treo bàn phím từng ký tự); xóa chữ <code>Lọc / Ẩn Lọc</code> rườm rà thu gọn thanh đỉnh Toàn Màn Hình về <strong>đúng 1 hàng siêu mỏng</strong> (nút icon <code>🎛️</code>); gỡ bỏ toàn bộ border &amp; box lồng nhau trong <strong>AI Gom Nhóm &amp; Sổ Tay</strong> để hiển thị phẳng tràn 98% bề ngang tối đa chữ; và sửa triệt để lỗi kẹt trong <strong>Tủ Hồ Sơ → Theo Nguồn / Chuyên Khoa</strong> (luôn mở lại cây danh mục khi chuyển tab, gắn nút <strong><code>← Quay lại danh sách</code></strong> nổi bật &amp; hỗ trợ phím Back Android)!</li>' +
-                '<li><span class="v963-new-badge b-green">V10.4</span> <strong>Cô Lập Tab Xưởng Nạp + Popup Đọc Tức Thì (&lt;20ms) + Nguồn Riêng 📥 Xưởng Nạp Bài (2 Hồ Sơ) + Popup 15 Phác Đồ Gần Đây:</strong> File đang xử lý ở <strong>📂 Nạp File / Ảnh</strong> chỉ hiện trong tab Nạp File, bài ở <strong>✍️ Viết Chủ Đề</strong> chỉ hiện trong tab Viết Chủ Đề; <strong>ẩn sạch hộp <code>Bài Chủ Đề (0)</code> / danh sách cũ dư thừa</strong> dưới Xưởng Nạp — chỉ hiện gọn các <strong>✨ Bài Mới Tạo</strong> vừa chạy xong (và tự dọn sạch ngay sau khi bấm <strong>📥 Lưu Kho</strong>); mở Popup đọc bài mới tạo <strong>tức thì &lt;20ms</strong> nhờ bộ nhớ đệm cục bộ &amp; tự tải trước nền; tách riêng 1 nguồn mới <strong><code>📥 Xưởng Nạp Bài</code></strong> trong <strong>Tủ Hồ Sơ → Theo Nguồn</strong> gồm đúng 2 hồ sơ <strong><code>📂 Nạp File / Ảnh</code></strong> và <strong><code>✍️ Viết Chủ Đề</code></strong>; đồng thời nâng cấp mục <strong>🕒 Gần đây</strong> trên Mobile Home thêm nút bấm mở <strong>Popup 15 Phác Đồ Đã Xem Gần Đây Nhất</strong>!</li>' +
-                '<li><span class="v963-new-badge b-green">V10.3</span> <strong>Giữ Chính Xác 100% Tên File Gốc + Ẩn Thẻ 100% Khỏi Vùng Chạy + Lưu Kho 3-Trong-1 + Tìm Kiếm Live Highlight &amp; Popup Chọn Nhóm Toàn Màn Hình:</strong> Mọi bài tạo từ file đều giữ <strong>đúng nguyên vẹn tên file đưa vào</strong> (không cắt số/gạch dưới, không chèn tiền tố <code>[Phác đồ]</code>); file chạy xong 100% <strong>tự ẩn khỏi khung tiến độ</strong> và chỉ hiện gọn trong mục <strong>📂 Bài Đã Tạo</strong>; bấm <strong>📥 Lưu Kho</strong> đồng bộ 3-trong-1 (<strong>Kho Phác Đồ + Super Brain + Google Drive</strong>); nâng cấp <strong>Tìm kiếm Live</strong> hiện nguồn chứa từ khóa kèm <strong>tô vàng nổi bật từ khóa (Highlight)</strong> + trích đoạn khớp; bấm <strong>Xem toàn bộ kết quả</strong> mở ngay <strong>Popup Toàn Màn Hình</strong> gom đủ bài khớp, có <strong>chọn nhóm nhiều bài (checkbox) + thanh nút xử lý đáy màn hình</strong>, chạm từng bài bung <strong>Popup Đọc xếp chồng có nút ✕ / Esc / Back Android</strong> quay về đúng danh sách kết quả!</li>' +
-                '<li><span class="v963-new-badge b-green">V10.2</span> <strong>Đại Tu Giao Diện Xưởng Nạp Bài Siêu Tinh Gọn (3 Chạm Là Xong — 0 Chữ Giải Thích Thừa — Chuẩn BS Lớn Tuổi):</strong> Thay 3 hộp tab dày cộp vỡ chữ thành <strong>1 thanh 3 ngăn gọn sắc nét</strong> (<code>📄 Tài Liệu</code> • <code>🎬 Video</code> • <code>📘 Facebook</code>); cắt bỏ 100% đoạn văn giải thích rườm rà; <strong>Tài Liệu</strong> chỉ còn <strong>2 nút lớn (📂 Chọn File / 📷 Chụp Sách) + 1 nút xanh lớn 🚀 TẠO BÀI NGAY</strong> (toàn bộ Loại tài liệu, Tag, Model, NotebookLM PC gom gọn vào ngăn <code>⚙️ Tùy chọn</code> đóng sẵn); <strong>Thẻ tiến độ nén còn 3 dòng sạch thoáng</strong> kèm menu <code>⋯</code> (ẩn nút kỹ thuật &amp; chạy lại L1–L5 gọn vào trong); <strong>chạm bất kỳ bài đã tạo trên Di động bung Popup Đọc Phẳng tràn 100% màn hình có nút ✕ / Back Android</strong>; đồng thời tinh gọn triệt để <strong>Tab Video &amp; Facebook</strong> chỉ còn ô dán link + 1 nút chạy lớn!</li>' +
-                '<li><span class="v963-new-badge b-green">V10.1</span> <strong>Giai Đoạn 3 Hoàn Thiện — Best-First Model Router (Try 3 Lần Mới Hạ Bậc • 1 Tài Liệu 1 Key) + Đối Chiếu <code>[Tr.XX]</code> Bất Tử (Tô Vàng + Phóng To Ảnh) + Mobile Clinical Superpowers:</strong> Đại tu lõi AI luôn ưu tiên <strong>Model XỊN NHẤT đang sống trên dàn Key</strong> (<code>gemini-3.1-pro-preview</code> → <code>gemini-3-pro-preview</code> → <code>gemini-2.5-pro</code> → <code>gemini-3-flash-preview</code> → <code>gemini-2.5-flash</code> → <code>Lite</code>), <strong>cố định 1 tài liệu = 1 Key riêng</strong> (nhiều tài liệu tự chạy song song trên nhiều Key), <strong>thử 3 lần trên model xịn nhất rồi mới hạ bậc</strong>, lọc sạch thinking trace của dòng Pro &amp; hiển thị rõ <code>✨ Model (Key #X)</code>; <strong>bấm <code>[Tr.XX]</code> chạy được 100% cả khi Apps Script chưa kịp bấm Triển khai bản mới</strong> (tự fallback đọc <code>FULL_TEXT_OCR</code> từ Drive, <strong>tự tô vàng đoạn khớp</strong> &amp; chạm phóng to ảnh trang scan); bổ sung <strong>📷 Chụp Liên Hoàn Nhiều Trang Sách</strong>, <strong>⚡ Flashcard 1 Tay (3 Phút)</strong>, <strong>🎧 Podcast Media Session</strong> điều khiển màn hình khóa khi tắt màn hình, <strong>Sync Outbox chống mất Tag khi rớt 4G</strong> và <strong>PWA Web Share Target</strong> chia sẻ thẳng link YouTube/FB từ Android vào MedFlow!</li>' +
-                '<li><span class="v963-new-badge b-green">V10.0</span> <strong>Giai Đoạn 2 — Đại Tu Giao Diện Di Động 3 Tầng (Giữ Nguyên 100% Giao Diện PC):</strong> Xây dựng <strong>Tầng 1 Bệ Phóng Di Động</strong> siêu sạch với Topbar 1 hàng 42px (ẩn hoàn toàn Radar 6 ô, Cookie, API Key, nút kỹ thuật vào duy nhất <strong>1 chấm đèn <code>🟢 6/6</code> góc phải</strong> + nút <code>🌙</code> bật <strong>True OLED Dark Mode</strong> trực đêm), thanh tìm kiếm + Mic 🎙️, <strong>Tag Cloud xuất hiện ngay Tầng 1</strong> (ghim dải <strong><code>★ Tag Tự Thêm</code> màu vàng hổ phách</strong> + nút Mở Full Cloud), lối tắt <strong>🕒 Vừa đọc</strong> và <strong>6 Nút Bấm Lớn có mô tả</strong> (Kho Phác Đồ • Xưởng Nạp Bài • Công Cụ Trực • Trợ Lý AI • Luyện Thi • Mở Rộng &amp; Nhóm); <strong>Tầng 2 Đi Sâu Chức Năng</strong> có thanh <code>← Home</code> + <strong>Smart Auto-Hide Header</strong> khi cuộn đọc + <strong>Lưới 3×3 Công Cụ Trực</strong> kèm thanh <strong>⚖️ Cân nặng ca khám</strong> dùng chung + <strong>khóa bàn phím ảo mặc định (<code>✏️ Sửa / 🔒 Khóa Đọc</code>)</strong> trong Xưởng Nạp Bài; <strong>Tầng 3 Popup Full Màn Hình</strong> tích hợp <strong>Bottom Sheet <code>🧰</code></strong> trượt từ đáy chứa đủ công cụ bài đọc và <strong>Back Stack đồng nhất (<code>✕</code> / <code>Esc</code> / nút Back Android)</strong> lùi chính xác từng tầng về Tầng 1!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.9.6</span> <strong>Giai Đoạn 1: Hiện Đúng Tên Model Gemini Thật + Loại Tài Liệu 3 Tầng (Auto &amp; Gõ Tay Tự Do) + Diệt Lời Chào "Chào các em..." + Chạy Lại Riêng Từng Lượt:</strong> Bỏ nhãn mơ hồ "Cloud Deep 5-Pass", hiển thị rõ <strong>tên chính xác Model Gemini đang xử lý &amp; tạo bài</strong> (VD: <code>✨ gemini-3-flash-preview</code>) ngay trên động cơ, thanh tiến độ, đầu bài đọc &amp; thẻ Kho Phác Đồ; nâng cấp <strong>Mục 2 Chọn Loại Tài Liệu</strong> với mặc định <strong><code>🤖 Tự động nhận diện (Auto)</code></strong> (không chạm = AI tự phân loại) + <strong>ô gõ tay tự do hình thức tài liệu</strong> (ưu tiên 100%, tự sinh cấu trúc khối đúng bản chất kể cả Toán XSTK / Slide / Atlas) + chip lịch sử gõ tay + gắn sẵn <strong>Tag Tự Thêm <code>★</code></strong> ngay lúc nạp; cấm tuyệt đối &amp; tự cắt lời chào "Chào các em..." của AI; đồng thời bổ sung dải nút <strong><code>🔄 L1</code> → <code>🔄 L5</code></strong> để chạy đè lại riêng bất kỳ lượt nào bị rỗng/chưa ưng mà không phải chạy lại cả bài!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.9.5</span> <strong>Bấm Trực Tiếp Thẻ <code>[Tr.XX]</code> Mở Popup Nguồn Gốc (Có <code>Esc</code> Quay Lại) + Phân Biệt Rõ Đang Chạy vs Treo + Nút Đổi Động Cơ 1-Click:</strong> Chạm vào bất kỳ thẻ trích dẫn <code>[Tr.11]</code>, <code>[Tr.12-14]</code>, <code>[Tr.23, 24]</code> nào trong Xưởng Nạp Bài hoặc Kho Phác Đồ sẽ <strong>bung ngay Popup Đối Chiếu Nguồn Gốc</strong> hiện đúng văn bản OCR trang đó + ảnh trang scan JPEG (nếu có) + nút lật <code>◀ Trang trước / Trang sau ▶</code> + phím <strong><code>Esc</code> / <code>✕</code></strong> đóng quay về đúng dòng đang đọc; <strong>sửa dứt điểm nhầm nhãn "nhịp NotebookLM" khi Cloud Deep chạy</strong>, chống xung đột khóa ghi 5 phút, hiển thị rõ <strong>đèn trạng thái Live</strong> (<code>🟢 ĐANG CHẠY THẬT • ⏱ Xs</code> / <code>🟡 ĐANG CHỜ</code> / <code>🔴 CÓ THỂ ĐÃ TREO &gt;3 phút</code>) kèm nút <strong><code>📓 Chuyển NotebookLM</code></strong> và <strong><code>☁️ Chạy Tiếp 5-Pass</code></strong> ngay trên thanh tiến độ!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.9.4</span> <strong>Fix Triệt Để Vision OCR Key <code>AQ.</code> + Lưu Đủ 100% File Gốc/Ảnh/OCR/Mẻ Cắt Trên Drive Để Double-Check + Diệt Hẳn Lỗi Báo Ảo <code>Keys DIE</code> Trên Acc User:</strong> Sửa lỗi <code>medNlmBuildVisionReq_</code> ép Key <code>AQ.</code> chạy cứng cổng <code>vertex</code> (giờ tự ưu tiên đúng Model &amp; Endpoint sống như <code>gemini-3-flash-preview / aistudio</code> và tự fallback xoay vòng 2 cổng + model dự phòng); <strong>bỏ đếm nhãn <code>=== [TRANG X] ===</code> làm nội dung OCR</strong> nên tuyệt đối không bao giờ đẩy bài OCR trống sang Bước 4 <strong>Xé Lẻ 5 Lượt</strong> sinh bài <code>[Tài liệu nguồn không đề cập]</code>; <strong>lưu giữ 100% không xóa</strong> toàn bộ file gốc (<code>01_Nguon_Goc</code>), ảnh từng trang scan (<code>01_Anh_Trang_Scan_JPEG</code>), log OCR thô từng lô (<code>02_OCR_Tho_Tung_Lo</code>), <strong><code>00_BAO_CAO_KIEM_DINH_OCR.txt</code></strong> từng trang và các mẻ cắt 15 trang <code>Me_01...txt</code> trên Drive; đồng thời sửa lỗi đánh dấu nhầm lỗi tạm thành <code>DIE</code> giúp mọi tài khoản User hiện đúng <code>🔑 Keys: 6/6 ✓</code>!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.9.3</span> <strong>Đại Tu Quy Trình OCR Tài Liệu Lớn + Tag Tự Thêm Nổi Bật Tức Thì + Trình Đọc Xưởng Nạp Bài Phẳng Max Diện Tích + Topbar Siêu Mỏng 1 Hàng:</strong> Diệt vĩnh viễn lỗi <code>Argument too large: value</code> bằng cơ chế ghi Drive trước &amp; canh ngưỡng 90KB cho CacheService; <strong>khám mật độ chữ từng trang ngay tại trình duyệt</strong> (trang chữ rút text thuần không gửi Base64 PDF; trang scan/slide nền tối như Điện não đồ tự nén JPEG 1-Canvas gửi lô 2–3 ảnh chạy <strong>Gemini Vision OCR song song</strong>; sách &gt;15 trang chạy <strong>cuốn chiếu 10 trang/nhịp chống tràn RAM</strong> rồi mới ghép &amp; chia mẻ 15 trang gối đầu 1 trang); <strong>Tag bác sĩ tự thêm</strong> (như <code>#TOAN</code>) ghim ngay đỉnh Popup Tag Cloud với <strong>màu vàng hổ phách <code>★</code> nổi bật</strong>, hiện tức thì &amp; giữ 100% sau F5; gỡ bỏ 4 tầng khung box/border trong trình đọc Xưởng Nạp Bài để đạt <strong>max diện tích đọc</strong>, diệt triệt để lỗi lòi <code>&lt;br&gt;</code> &amp; dấu chấm <code>• KHỐI</code> thừa; đồng thời nén Topbar chính và thanh <strong>Sửa nhanh</strong> thành đúng <strong>1 hàng siêu mỏng không vỡ chữ</strong>!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.9.2</span> <strong>GĐ3 Hoàn Thiện Toàn Diện (Popup AI Tổng Hợp Full MH Icon Gọn + Mobile Pro + Viết Chủ Đề EBM + AI Làm Sâu Từng Khối):</strong> Đại tu <strong>Popup AI Tổng Hợp &amp; Sổ Tay tràn 100% màn hình</strong> với thanh công cụ <strong>1 dòng icon nhỏ gọn</strong> (<code>✏️</code> <code>☁️</code> <code>📥</code> <code>📘</code> <code>📋</code> <code>🖨️</code> <code>✕</code>), thanh nhảy nhanh từng mục, <strong>tách riêng từng Khối (So sánh / Phản biện / Khối 1–11) thành thẻ viền màu thoáng sạch</strong> và tự đổi bảng so sánh thành thẻ dọc dễ đọc trên điện thoại; sửa triệt để lỗi Di động báo ảo <code>Keys: 0 Key</code> &amp; thiếu bài (đồng bộ <code>pull</code> song song ngay khi mở App); gắn <strong>nút ✕ tròn đỏ trên mọi Popup + bắt nút Back Android</strong>; thu gọn Tag Cloud &amp; Toàn Màn Hình Di động; thêm <strong>Chuyên khoa gõ tay tự do</strong>, rẽ nhánh <strong>0 file = bỏ qua OCR chạy thẳng AI Cloud Deep 5-Pass EBM</strong>, gắn nút <strong>✨ AI Làm Sâu</strong> riêng cho từng Khối 1→12, cùng nút <strong>⚖️ Cân nặng ca khám</strong> &amp; <strong>📊 Cut-Off</strong> trên Popup Di động!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.9.1</span> <strong>GĐ2 Hệ Sinh Thái Chọn Nhiều (Tag Cloud + Tìm Kiếm) → Sổ Tay Xem Ngay &amp; AI Gom Kiến Thức Phản Biện 11 Khối:</strong> Cả <strong>🏷️ Tag Cloud</strong> lẫn <strong>🔍 Ô Tìm Kiếm</strong> đều mở chung Hub <strong>Chọn Nhiều Nguồn</strong>; nút <strong>📘 Sổ Tay Bỏ Túi</strong> vừa tải <code>.HTML</code> về máy vừa <strong>tự bung Popup xem trực tiếp Full Màn Hình</strong> (sửa tên, In/PDF, 1-Click lưu Drive); nút <strong>🧠 AI Gom Kiến Thức &amp; Phản Biện</strong> hợp nhất 2–10 bài thành <strong>Bảng So Sánh Giống/Khác + Biện Luận Nguồn Uy Tín Hơn (kèm Google Search Grounding) + 11 Khối chuẩn gắn trích dẫn <code>[Nguồn #N]</code></strong>, lưu khoa học vào Drive nhánh <code>06_DOI_CHIEU_TONG_ON / 01_TONG_HOP_AI_11_KHOI | 02_SO_TAY_BO_TUI_HTML / [Chuyên Khoa] / [YYYY-MM]</code> + lưu đệm Offline trong <code>⚙️ Kho → 📚 Thư Viện AI Tổng Hợp</code>!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.9.0</span> <strong>GĐ1 Tủ Hồ Sơ Ngăn Kéo Sạch, Popup Đọc Di Động, Lưu Tag Chuẩn &amp; Diệt Sạch Lỗi Rớt Dấu:</strong> PC mặc định Tủ Hồ Sơ chỉ hiện <strong>Topic Lớn</strong> (bấm mở bung <strong>Sub-topic + toàn bộ bài trong Topic Lớn</strong>, bấm Sub-topic lọc đúng bài); Di động chỉ hiện Tủ Hồ Sơ, chạm bài bung <strong>Popup Đọc Full Màn Hình</strong> ưu tiên sẵn <strong>⚡ 15 Giây + Khối 4–7 + Khối 8–9</strong> + thanh ngón cái đáy màn hình mở gọn <code>K1–3</code>, <code>OSCE</code>, <code>Feynman</code>, <code>15 Nguồn</code>, <code>Word/Anki</code>; sửa triệt để <strong>lưu/xóa Tag cố định &amp; đồng bộ Tag Cloud</strong> (hỗ trợ cả Việt/Anh/viết tắt, không tự đẻ lại tag đã xóa); và diệt sạch 100% lỗi rớt dòng lẻ <code>*</code>, <code>• [ ]</code>, <code>- [ ]</code> kèm tô <strong>Đỏ Đậm</strong> mọi Chống chỉ định &amp; Chuyển tuyến khẩn!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.8.7</span> <strong>Fix Dứt Điểm Hàng Đợi Playlist, Hiện Full Link Video Chờ Tải &amp; Resume &lt;3 Giây:</strong> Vá triệt để lỗi biến <code>isNoSpeech is not defined</code> làm trắng danh sách Playlist và liệt nút <strong>👁️ Hiện / 🧹 Ẩn list 100%</strong>; hiển thị <strong>Danh Sách Chi Tiết Toàn Bộ Video Đang Chờ Tải</strong> ngay trong khung Monitor Live (rõ tên Video, tên Playlist chứa bài, <strong>🔗 Link YouTube gốc ↗</strong>, <code>▶ Tải Ngay</code>, <code>✕ Hủy</code>); bổ sung bộ lọc <strong>📂 Mọi loại | 📋 Chỉ Playlist | 🎬 Chỉ Video lẻ</strong> để dễ quản lý quy mô lớn; và tăng tốc <code>auditAndResumeAll</code> phản hồi dưới 3 giây (hết lỗi timeout 60s)!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.8.6</span> <strong>Vá Sạch 4 Lỗi Ẩn Hệ Thống (pcOn, Cookie InnerTube &amp; 3 Nút IIFE):</strong> Sửa triệt để lỗi <code>pcOn is not defined</code> trong <code>renderPcWorkerStatus</code> (chấm dứt lỗi đỏ khi lưu Cookie 1-Click và lỗi Tủ Hồ Sơ hiện trống 0 bài dù kho có 336 bài); nâng cấp kiểm tra Cookie bằng <strong>YouTube InnerTube API + chữ ký SHA-1 SAPISIDHASH</strong> &amp; lọc trùng tên cookie ưu tiên <code>.youtube.com</code> (không bao giờ báo oan <code>DEAD</code> cho Cookie mới xuất từ IP Việt Nam); cô lập <code>try/catch</code> từng mô-đun trong <code>renderAll()</code>; và vá sạch 4 nút bấm lỗi phạm vi (<code>Cập nhật Cookie</code> ở khung lỗi đỏ, <code>🔄 Cập nhật ngay</code>, <code>💾 Tạo Snapshot Ngay</code>, <code>🗂️ Mở Cây 11 Nhánh Drive</code>).</li>' +
-                '<li><span class="v963-new-badge b-green">V9.8.5</span> <strong>Vá Dứt Điểm Lỗi <code>vqVals is not defined</code> Khi Lưu Cookie 1-Click &amp; Khung Video Lỗi Full Trên Đỉnh Xưởng Nạp Bài:</strong> Sửa lỗi biến <code>vqVals</code> trong cả 2 hàm <code>handleOneClickCookieAndCleanAll_</code> và <code>dedupeAndCleanAllUsersQueues_</code> (giữ nguyên trạng thái ONLINE của Android Termux khi lưu Cookie mới); đồng thời bổ sung khung đỏ <strong>🔴 VIDEO ĐANG BỊ LỖI — HIỂN THỊ FULL</strong> ghim ngay trên đỉnh Xưởng Nạp Bài (hiện trọn tên video, tên Playlist, lý do lỗi đầy đủ và nút <code>🔗 Gốc</code>, <code>▶ Tải Lại</code>, <code>✕ Bỏ Qua</code> từng video).</li>' +
-                '<li><span class="v963-new-badge b-green">V9.8.4</span> <strong>Xử Lý Triệt Để Cookie 18+ Thật, Clip Siêu Âm Không Lời &amp; Xả Hàng Đợi AI:</strong> Sửa lỗi báo ảo <code>LIVE 100%</code> bằng kiểm tra trực tiếp <code>youtube.com/account</code> (phân biệt rõ <code>🟢 LIVE THẬT</code> / <code>🟡 CHƯA XÁC THỰC</code> / <code>🔴 DEAD</code>); tự động chốt <strong>🔇 Clip không lời thoại ✓</strong> cho các video quay màn hình siêu âm im lặng (dưới 20 từ sau khi Whisper chạy xong — chấm dứt vòng lặp lỗi 4 video); nâng cấp vượt 18+ chuẩn <code>web,tv_simply,web_safari</code> kèm báo động thật <code>AGE_AUTH_FAIL</code>; và tự bơm <strong>Auto-AI mỗi 90 giây giữa các lô video</strong> để xả nhanh hàng đợi chờ AI!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.8.3</span> <strong>Tự Đẩy Video Lỗi/Đang Tải/Sắp Tải Lên Đầu &amp; Tiến Độ Live Từng Video:</strong> Tự động xếp video <strong>🔥 Đang tải → 🔴 Lỗi → ⏳ Sắp tải</strong> lên ngay trên cùng danh sách (video đã xong xếp gọn dưới vạch ngăn); gắn <strong>thanh tiến độ trực quan (% / MB / tốc độ / ETA / trạng thái Termux)</strong> ngay trong từng dòng video &amp; khung Monitor trên cùng; <strong>Fast-Resume bỏ qua quét lại 137 video</strong> (chạy ngay các video lỗi trong 0,5s), sửa nhịp tim 5s &amp; tối ưu vượt lỗi 18+ dùng Cookie chuẩn!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.8.2</span> <strong>GĐ3 Hoàn Thiện Toàn Bộ (Podcast Giọng Việt Chuẩn HD + Kiểm Tra Link YT Thông Minh + Watchlist Chọn Video):</strong> Sửa dứt điểm lỗi giọng nước ngoài đọc tiếng Việt bằng <strong>Proxy MP3 Giọng Tiếng Việt Chuẩn HD (0đ, chạy mọi máy Win 10 / Supermium / Mobile)</strong> kèm trình chọn bài theo Chuyên khoa/Kênh/Bộ sưu tập/Tag &amp; phụ đề chạy trực tiếp; nâng cấp <strong>🔍 Kiểm Tra Link YouTube Gốc</strong> theo 4 chế độ (<strong>Theo Kênh • Theo Playlist • Link/Video ID trực tiếp • Toàn kho</strong>); và nâng cấp <strong>⭐ Kênh Y Khoa Yêu Thích (Watchlist)</strong> (đặt nổi bật ở cả Tab 1 lẫn <code>⚙️ Kho</code>): bấm <strong>🔎 Xem Danh Sách Video</strong> hiện thumbnail + link xem thử + nhãn <code>🆕 Mới</code> để bác sĩ tick chọn xong mới chuyển vào Xưởng Nạp Bài!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.8.1</span> <strong>GĐ2 Đại Tu Doctor Brand Studio Toàn Diện:</strong> Nâng lên <strong>50 Khuôn Bài Gây "Wow" độc đáo (0 trùng lặp)</strong> chia 5 nhóm + ô lọc nhanh; thêm <strong>Preview bài Facebook/LinkedIn trực tiếp</strong> (kèm ảnh); <strong>🧬 Phân tích bài mẫu → Xuất &amp; Lưu Super Style Prompt cố định</strong> vào lựa chọn <strong>Giọng Văn Cá Nhân Của Tôi</strong>; <strong>#️⃣ Hashtag cố định nhập tay</strong> tự gắn mọi bài; <strong>Gợi ý ảnh/Infographic chỉnh sửa được → 1 nút Xuất Super Prompt hoặc Tạo Ảnh 1080px / Infographic 2 Cột / 5 Slides có Preview</strong>; <strong>🛡️ Bộ Chấm Điểm Chống Sến Live</strong> hiện rõ có thanh màu; <strong>🗓️ Lịch Đăng 30 Ngày</strong> duyệt nhiều tháng; và kiến trúc <strong>Sub-Tool Stack</strong> giúp bấm <code>Esc</code>/<code>✕</code> luôn quay về đúng màn hình Brand Studio!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.8.0</span> <strong>GĐ1 Đại Tu Công Cụ Khoa Học &amp; Tủ Hồ Sơ 30/70:</strong> Chia Tủ Hồ Sơ <strong>30% Chuyên Khoa / 70% Danh Sách Bài</strong>; gom toàn bộ nút lẻ trên đầu bài vào 1 nút <strong>🧰 CÔNG CỤ BÀI VIẾT</strong> lớn, nền trắng chữ đậm màu sắc phân loại khoa học (hiện đầy đủ tên <code>⚡ Dò Live Model</code>); gom <strong>OSCE AI, Bảng PICO, HTML Sinh Viên &amp; Khôi Phục 7 Bản Backup Drive</strong> về đúng nút <strong>⚙️ Kho</strong>; làm <strong>Thanh Cân Nặng Khối 6 TO &amp; NỔI BẬT</strong>; bổ sung nút <strong>🔤 Từ điển viết tắt (N)</strong> (chạm trực tiếp hiện nghĩa) &amp; nâng cấp <strong>🔗 Radar Chéo Nguồn</strong> hỗ trợ tick chọn <strong>so sánh nhiều bài cùng lúc + Lưu Sổ Tay HTML</strong>!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.7.3</span> <strong>Phase 4 Hoàn Thiện Toàn Diện:</strong> Chia Tủ Hồ Sơ <strong>40% Chuyên Khoa / 60% Danh Sách Bài</strong> (xóa thanh lọc thừa), bỏ tìm trong bài không cần thiết; mở rộng <strong>🔗 Radar Cùng Chủ Đề Chéo Nguồn</strong> so chiếu cả khác kênh YouTube; thêm <strong>📘 Sổ Tay Bỏ Túi</strong>, <strong>🎓 Xuất HTML Read-Only Sinh Viên</strong> &amp; <strong>📊 Bảng PICO</strong> ngay trong Bulk Select; bổ sung <strong>🎧 Podcast Y Khoa Liên Hoàn</strong>, <strong>🖼️ Tạo Ảnh Quote 1080×1080px PNG</strong>, <strong>🎬 Kịch Bản Reels/Shorts 60s</strong>, <strong>🗓️ Lịch Đăng 30 Ngày</strong>, <strong>🛡️ Điểm Chống Sến</strong>, <strong>🩺 Phòng Thi Vấn Đáp OSCE AI</strong>, <strong>🧠 Mindmap SVG</strong>, <strong>📰 Điểm Báo Tuần</strong>, <strong>💬 Kho FAQ Bệnh Nhân</strong>, <strong>☁️ Khôi Phục 1-Click Từ 7 Bản Backup Drive</strong>, <strong>🔍 Kiểm Tra Link Gốc</strong>, <strong>⭐ Kênh Watchlist</strong> &amp; <strong>Tự chuẩn hóa tên/năm PDF trang 1</strong>!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.7.2</span> <strong>Phase 3 Bộ Công Cụ Lâm Sàng Giường Bệnh (10 Tính Năng) + 5 Nâng Cấp UX:</strong> Tiêu đề tiếng Anh tự hiện <strong>bản dịch Tiếng Việt màu xanh ngọc</strong> bên dưới; Xóa hẳn <code>📑 Nhảy nhanh</code>; Sửa kéo giãn/co cột 2 chiều mượt mà (210–660px, nhấp đúp đặt lại); Tag Cloud phóng to tỷ lệ thuận <code>12px → 28px</code>; Focus Reading ⛶ tràn <strong>100% chiều ngang màn hình</strong>; Thêm <strong>⚖️ Ô Cân Nặng BN tự nhân liều mg/kg ngay Khối 6</strong>, <strong>📄 Phiếu Dặn Dò A5</strong>, <strong>✅ Checklist đi buồng lưu mốc giờ</strong>, <strong>🦠 Ma Trận Kháng Sinh</strong>, <strong>Từ điển viết tắt tự động</strong>, <strong>🌅 Giao Ban 30s</strong>, <strong>📊 Sinh Hiệu &amp; XN Theo Tuổi</strong>, <strong>🛡️ Rx Safety Audit</strong>, <strong>💉 Bơm Tiêm Điện (µg/kg/phút ↔ mL/h) &amp; Đổi Đơn Vị</strong>, và <strong>⏱️ Đồng Hồ CPR / Sốc Phản Vệ</strong>!</li>' +
-                '<li><span class="v963-new-badge b-green">V9.7.1</span> <strong>Phase 2 Tổ Chức Kho 1.000+ Bài &amp; Fix Khối 11 OSCE:</strong> Tách từng <strong>Ca Bệnh OSCE</strong> thành khung riêng biệt, xóa sạch <code>###</code> &amp; dấu chấm thừa, <strong>Tiêu đề Ca Bệnh IN ĐỎ ĐẬM</strong>; thêm <strong>📚 Bộ Sưu Tập Cá Nhân</strong>, <strong>⭐ Lưu Góc Nhìn (Saved Views)</strong>, <strong>🔍 Tìm &amp; Tô Sáng Trong Bài</strong> (<code>Ctrl+Shift+F</code>), <strong>🕒 10 Bài Vừa Đọc</strong>, <strong>🔗 Radar Cùng Chủ Đề Chéo Nguồn</strong>, <strong>📘 Xuất Sổ Tay Bỏ Túi Theo Tag</strong>, <strong>☑️ Chọn Hàng Loạt (Bulk Select)</strong> &amp; <strong>📝 Ghi Chú Lâm Sàng Cá Nhân Nổi</strong> trên từng Khối (tự lưu Sheets &amp; giữ nguyên khi chạy lại AI).</li>' +
-                '<li><span class="v963-new-badge b-green">V9.7.0</span> <strong>Phase 1 Giao Diện Siêu Tinh Gọn:</strong> Tủ Hồ Sơ mặc định <strong>Chuyên Khoa 50/50</strong> (kèm vạch tiến độ 3px &amp; chế độ <code>≡ Gọn 1 dòng</code>), gom dải ngang Kho vào nút <code>⚙️ Kho</code>, Tab 1 gọn 1 dòng (Đèn Worker + Link Drive nổi bật + Popup Luồng 2), <strong>1 Nút ▶ Resume lớn trên Topbar</strong>, Auto-Hide Top Radar khi rảnh, <strong>Chế độ Đọc Tập Trung ⛶ (Kindle)</strong>, Kéo giãn cột, Cỡ chữ <code>A-/A+</code>, Mục lục nổi Mini-TOC, Xem nhanh 3 dòng &amp; Cảnh báo phác đồ cũ &gt;3 năm.</li>' +
-                '<li><span class="v963-new-badge b-green">V9.6.4</span> <strong>Tách Hướng Dẫn 2 Tầng (End-User BS Lớn Tuổi lên đầu + Ẩn/Hiện Phần Kỹ Thuật)</strong> + nút <strong>📘 Hướng Dẫn</strong> ngay trên Topbar + vá lỗi biến <code>vqVals</code> &amp; đếm chính xác số video tồn trong <code>auditAndResumeAll</code>.</li>' +
-                '<li><span class="v963-new-badge b-green">V9.6.3</span> <strong>Nâng Cấp Full 11 Khối + Ghi Đè In-Place Google Drive Hàng Loạt</strong> (giữ nguyên File ID &amp; Link, bảo toàn Tags/Post FB) + <strong>Auto-Backup Snapshot hàng ngày</strong> vào <code>00_TONG_HOP_TOAN_KHO/BACKUP_SNAPSHOTS</code> (giữ 7 bản) + Fix sạch Khối 2 (0 dấu <code>-</code> thừa, 0 chấm <code>•</code> trống).</li>' +
-                '<li><span class="v963-new-badge b-green">V9.6.2</span> <strong>Tag Cloud Song Ngữ Chuẩn 1:1 (100% Việt Có Dấu ↔ 100% Pure English)</strong> + Popup danh sách bài theo Tag + Bản Đồ Kho Topbar + Xóa sạch LaTeX <code>$&gt; 5\\text{ cm}$</code>, <code>###</code>, <code>**</code> + Tách hộp cuộn dọc nguồn Tab 4 theo từng Phân khu.</li>' +
-                '<li><span class="v963-new-badge b-green">V9.6.0–V9.6.1</span> <strong>Doctor Brand Studio (15 khuôn độc đáo chống sến) + Chuỗi 7 Ngày FB từ Playlist</strong> + Nhãn Năm <code>📅 2025/2026</code> + Speed Round 10s + Copy từng khối + Gộp kênh trùng <code>@handle</code> + Watchdog Termux 20p (Email/Telegram) + Termux tự kết nối/tự Resume/tự dọn rác 24h.</li>' +
-                '<li><strong>Cây Google Drive 11 Nhánh Chuẩn:</strong> <code>00_TONG_HOP_TOAN_KHO</code> (+<code>BACKUP_SNAPSHOTS</code>), <code>01_YOUTUBE</code>, <code>02_TIKTOK</code>, <code>03_FACEBOOK_GROUPS</code>, <code>04_FACEBOOK_SAVED</code>, <code>05_PDF_VA_TAI_LIEU</code>, <code>06_DOI_CHIEU_TONG_ON</code>, <code>07_SUPER_BRAIN</code>, <code>08_HOI_CHAN_AI_CHAT</code>, <code>09_CA_BENH_NHOM</code>, <code>10_BAI_DANG_MXH_THUONG_HIEU</code>.</li>' +
-                '<li><strong>Kiến trúc vận hành 24/7 (0đ):</strong> Frontend Vercel PWA ↔ Google Apps Script + Google Sheets + Google Drive (Phương án B OAuth / Thư mục chia sẻ) ↔ Android Termux Worker (3 luồng tải + <code>aria2c 8×</code> + Async Drive Upload + 3 luồng AI + Groq Whisper) ↔ Tampermonkey V9.3.4 (tùy chọn PC cho NotebookLM Chrome).</li>' +
+                '<li><span class="v963-new-badge">NEW V20.6</span> <strong>Ma Trận Full 18 Key × Mọi Model (Tối Đa Hóa 100% Công Suất) &amp; Vá Triệt Để OCR:</strong> Mở khóa đủ <strong>18/18 Key</strong> cho mọi tác vụ bằng cơ chế <strong>Phân Tầng Model + Điều Tiết RPM Theo Từng Cặp (Key × Model)</strong> (<code>Elite</code> 1.440 RPD cho Bài 11K / AI Làm Sâu / Chat chính • <code>Flash Lite</code> 18.000+ RPD cho OCR 6× &amp; Audio STT • <code>Gemma 4</code> 518.400 RPD cho tác vụ nhanh &amp; dự phòng Vision); tự động dẹp model <code>gemini-2.5-flash</code> đã 404 khỏi OCR máy, vá lỗi lặp đoạn khi tách ảnh OCR và hiển thị đúng tên model thật đang OCR trên Cloud.</li>' +
+                '<li><span class="v963-new-badge b-green">V20.5</span> <strong>Đại Tu Toàn Bộ Cẩm Nang Đầy Đủ A–Z &amp; Hướng Dẫn 60s Chuẩn V20.5 PRO + Vá Tệp <code>.bat</code> Windows:</strong> Viết lại toàn bộ 9 mục Cẩm nang trong app, 5 bước Hướng dẫn nhanh 60s (sửa luôn lỗi nút Tiếp dừng ở bước 4/4) và tệp <code>HUONG_DAN_SU_DUNG_FULL_MEDFLOW_V20_5_PRO.md</code> đồng bộ khớp 100% đến V20.5 PRO; đồng thời sửa lỗi đường dẫn <code>Replace(\'\\\\\',\'/\')</code> trong tệp <code>1_CLICK_DAY_FULL_LEN_GITHUB_0_SOT_FILE.bat</code>.</li>' +
+                '<li><span class="v963-new-badge b-green">V20.4</span> <strong>Tự Động Làm Nổi Bật Điểm Khác Nhau Giữa Các Model Chat AI (2 Lớp: 0ms Tức Thì + AI Đối Chiếu Chuyên Sâu):</strong> Banner tổng hợp điểm lệch liều/ngưỡng/cờ đỏ + kết luận chốt, huy hiệu <code>⚠️ N khác</code> trên từng Tab, hộp tóm tắt riêng đầu mỗi Tab/Cột và tô viền + <code>&lt;mark&gt;</code> trực tiếp trong đoạn văn (có nút bật/tắt <strong>🎨 Tô điểm khác</strong> và chuyển nhanh <strong>📑 Từng Tab ↔ ◫ Chung 1 màn hình</strong>).</li>' +
+                '<li><span class="v963-new-badge b-green">V20.3</span> <strong>Đồng Bộ Thời Gian Thực Đa Thiết Bị (PC ↔ Mobile LIVE — 0 UrlFetch):</strong> Bảng <code>12_UserLiveState</code> + RAM Cache + luồng hợp nhất <code>getUnifiedLiveSyncV203</code> đồng bộ y hệt nhau theo thời gian thực cho Chat AI, Model đã tick, tiến độ tải tệp, Viết Bài, Xử Lý File, Video và Kho Phác Đồ.</li>' +
+                '<li><span class="v963-new-badge b-green">V20.0 – V20.2</span> <strong>Full Model 2026 Tự Dò + AI Key Hub Đa Hãng 1-Click + Chat So Sánh Đa Model Chuẩn Xác + Né 503 Tức Thì:</strong> Tự dò model sống (<code>Hydrogen, 3.8 Flash, 3.5 Lite 500 RPD, Gemma 4 31B 14.4K RPD, Groq Live</code>), phân làn cứng 3–8–7, <strong>✨ AI Làm Sâu</strong> chạy Elite qua Vercel 0-urlfetch, thanh pin 2.5px trên đỉnh + <strong>🔬 Soi Thật 2-Token</strong>, khóa chuẩn chỉ chạy đúng model được tick và Tab toàn chiều rộng + bảng cuộn ngang.</li>' +
+                '<li><span class="v963-new-badge b-green">V19.5 – V19.9</span> <strong>Cải Cách Giao Diện Bước 1–2–3 + Tab Nút Nổi Đa Màu + Khóa Drive Riêng 1-Click + Tự Cập Nhật 3 Lớp + Hộp Hành Trình Đúng Tab + Bóc Băng 18-Key Gemini Audio STT:</strong> Tách 2 tab <strong>Xử Lý File</strong> &amp; <strong>Viết Bài</strong>, tách thông minh <code>Chủ đề + Chuyên khoa</code>, khóa hàng đợi bền qua F5, tab <strong>✅ Xong (Đọc / Drive / Xóa lịch sử)</strong>, chạy xen kẽ Viết Bài giữa các mẻ PDF, gỡ thẻ Log trùng ở Home và dự phòng bóc băng 18 Key Gemini khi Groq bận.</li>' +
+                '<li><span class="v963-new-badge b-green">V18.0 – V19.4</span> <strong>Cổng AI Vercel 0-UrlFetch (<code>/api/ai-proxy</code>) + 2 Cloud Worker Song Song (Video + Tài Liệu) + 1-Click Deploy ZIP + Quét Full Playlist (Cookie Boost):</strong> Tách toàn bộ tác vụ AI ra khỏi giới hạn <code>urlfetch</code> của Apps Script, chạy 2 máy ảo GitHub Actions độc lập và cập nhật 100% file từ ZIP trong 1 commit.</li>' +
+                '<li><span class="v963-new-badge b-green">V14.0 – V17.9</span> <strong>Nền Tảng 18 Key Pool, Hộp Đen 🔴 RECORD, Trung Tâm 🧰 Mở Rộng Pro (20+ Công Cụ), Kho Đa Drive #1→#N, Podcast HD, Siêu Âm Pro, Sổ Trực 24h &amp; HMAC 180 Ngày.</strong></li>' +
+                '<li><strong>Cây Google Drive 11 Nhánh Chuẩn (<code>MedFlow_Cua_Toi</code>):</strong> <code>00_TONG_HOP_TOAN_KHO</code> (+<code>BACKUP_SNAPSHOTS</code>), <code>01_YOUTUBE</code>, <code>02_TIKTOK</code>, <code>03_FACEBOOK_GROUPS</code>, <code>04_FACEBOOK_SAVED</code>, <code>05_PDF_VA_TAI_LIEU</code>, <code>06_DOI_CHIEU_TONG_ON</code>, <code>07_SUPER_BRAIN</code>, <code>08_HOI_CHAN_AI_CHAT</code>, <code>09_CA_BENH_NHOM</code>, <code>10_BAI_DANG_MXH_THUONG_HIEU</code>.</li>' +
+                '<li><strong>Kiến trúc vận hành 2026 (0đ):</strong> Vercel PWA + <code>/api/ai-proxy</code> (0-urlfetch) ↔ Google Apps Script + 12 bảng Google Sheets (<code>12_UserLiveState</code>) + Google Drive riêng từng User ↔ 2 Cloud Worker GitHub Actions song song (<code>VIDEO</code> &amp; <code>DOCS</code>).</li>' +
               '</ul>' +
             '</div>' +
           '</div>'
@@ -33272,7 +33279,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.3 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.6 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -35219,7 +35226,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var dualHtml = isMultiMsg
             ? (function () {
                 var isMobV = window.innerWidth <= 860;
-                var showAllMob = Boolean(window._v202MobStackAll);
+                // Mac dinh: Mobile = Tung Tab, PC = Chung 1 man hinh (nguoi dung co the chuyen doi linh hoat tren CA 2!)
+                var viewMode = window._v204CmpViewMode || (isMobV ? 'TABS' : 'ALL');
+                var hlEnabled = (window._v204HighlightDiffOn !== false);
                 if (!window._v202ActiveCmpTab) window._v202ActiveCmpTab = {};
                 var firstOkIdx = m.compareAnswers.findIndex(function (a) { return a && a.ok; });
                 if (firstOkIdx < 0) firstOkIdx = 0;
@@ -35227,11 +35236,94 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                   ? window._v202ActiveCmpTab[idx]
                   : firstOkIdx;
 
+                var okCountCmp = m.compareAnswers.filter(function (a) { return a && a.ok; }).length;
+                // Tang 1 (0ms Instant Local Diff) + Tang 2 (AI Structured Clinical Diff neu da co!)
+                var localDiff = (okCountCmp >= 2 && typeof analyzeV204LocalMultiDiff === 'function')
+                  ? analyzeV204LocalMultiDiff(m.compareAnswers)
+                  : null;
+                var aiStruct = (m.compareDiffData && typeof m.compareDiffData === 'object') ? m.compareDiffData : null;
+
+                var getPerModelDiffInfo = function (ai) {
+                  var locM = (localDiff && localDiff.perModel && localDiff.perModel[ai]) ? localDiff.perModel[ai] : { critDoses: [], uniqueBullets: [], uniqLineMap: {}, critLineMap: {} };
+                  var aiM = (aiStruct && Array.isArray(aiStruct.perModel)) ? aiStruct.perModel.find(function (x) { return Number(x.index) === ai; }) : null;
+                  var alerts = (aiM && aiM.uniqueAlerts && aiM.uniqueAlerts.length) ? aiM.uniqueAlerts : locM.uniqueBullets;
+                  var phrases = [];
+                  if (aiM && Array.isArray(aiM.highlightPhrases)) phrases = phrases.concat(aiM.highlightPhrases);
+                  if (Array.isArray(locM.critDoses)) phrases = phrases.concat(locM.critDoses);
+                  var hasCrit = Boolean((locM.critDoses && locM.critDoses.length) || (aiStruct && aiStruct.hasCriticalDiff && aiM && aiM.uniqueAlerts && aiM.uniqueAlerts.length));
+                  return {
+                    alerts: alerts || [],
+                    phrases: phrases,
+                    critDoses: locM.critDoses || [],
+                    uniqLineMap: locM.uniqLineMap || {},
+                    critLineMap: locM.critLineMap || {},
+                    hasCrit: hasCrit,
+                    count: (alerts ? alerts.length : 0) + (locM.critDoses ? locM.critDoses.length : 0)
+                  };
+                };
+
+                // Banner Tong Hop Diem Khac Nhau (hien o dinh cho CA 2 che do: Tung Tab & Chung 1 man hinh!)
+                var unifiedBannerHtml = '';
+                if (okCountCmp >= 2) {
+                  var isAutoPending = Boolean(m._v204DiffAutoLoading && !aiStruct && !m.compareDiffMd);
+                  var isCritBanner = Boolean((aiStruct && aiStruct.hasCriticalDiff) || (localDiff && localDiff.hasDoseConflict));
+                  var rowsHtml = '';
+                  if (aiStruct && Array.isArray(aiStruct.discrepancies) && aiStruct.discrepancies.length) {
+                    rowsHtml = aiStruct.discrepancies.map(function (d) {
+                      var isH = d.severity === 'HIGH';
+                      return '<div class="v204-diff-row' + (isH ? ' is-high' : '') + '">' +
+                        '<div style="font-weight:900;font-size:12px;color:' + (isH ? '#b91c1c' : '#92400e') + ';">' + (isH ? '🔴 ' : '🟡 ') + MOD_01_UTILS.esc(d.topic) + '</div>' +
+                        '<div style="font-size:12px;margin-top:2px;">' + MOD_01_UTILS.esc(d.compare) + '</div>' +
+                        (d.recommendation ? ('<div style="font-size:11.5px;margin-top:2px;color:#065f46;font-weight:700;">🎯 Chốt: ' + MOD_01_UTILS.esc(d.recommendation) + '</div>') : '') +
+                      '</div>';
+                    }).join('');
+                    if (aiStruct.verdict) {
+                      rowsHtml += '<div style="margin-top:5px;padding:5px 8px;border-radius:7px;background:#ecfdf5;border:1px solid #a7f3d0;font-size:12px;color:#065f46;font-weight:700;">✅ Kết luận chung: ' + MOD_01_UTILS.esc(aiStruct.verdict) + '</div>';
+                    }
+                  } else if (m.compareDiffMd) {
+                    rowsHtml = formatChatBodyHtml(m.compareDiffMd, m.sbChunks);
+                  } else if (localDiff && localDiff.summaryPairs && localDiff.summaryPairs.length) {
+                    rowsHtml = localDiff.summaryPairs.slice(0, 4).map(function (sp) {
+                      return '<div class="v204-diff-row' + (sp.isCrit ? ' is-high' : '') + '">' +
+                        '<strong style="color:' + (sp.isCrit ? '#b91c1c' : '#92400e') + ';">' + (sp.isCrit ? '🔴 Khác định lượng/ngưỡng: ' : '🟡 Khác biệt: ') + '</strong>' +
+                        MOD_01_UTILS.esc(sp.text) +
+                      '</div>';
+                    }).join('');
+                  }
+
+                  if (rowsHtml || isAutoPending) {
+                    unifiedBannerHtml =
+                      '<div class="v204-diff-banner' + (isCritBanner ? ' is-crit' : '') + '">' +
+                        '<div class="v204-diff-banner-head">' +
+                          '<span>' + (isCritBanner ? '🚨 ĐIỂM KHÁC NHAU QUAN TRỌNG GIỮA CÁC MODEL' : '⚡ ĐIỂM KHÁC NHAU GIỮA CÁC MODEL') + '</span>' +
+                          (isAutoPending ? '<span style="font-size:10.5px;font-weight:700;">⏳ Đang đối chiếu AI chuyên sâu...</span>' : (aiStruct ? '<span style="font-size:10px;opacity:0.85;">✓ Đã đối chiếu AI</span>' : '<span style="font-size:10px;opacity:0.85;">⚡ Quét nhanh tức thì</span>')) +
+                        '</div>' +
+                        (rowsHtml ? ('<div class="v204-diff-banner-body">' + rowsHtml + '</div>') : '') +
+                      '</div>';
+                  }
+                }
+
                 var renderOneCard = function (ans, ai) {
-                  var colB = ans.ok
+                  var dInfo = (ans.ok && okCountCmp >= 2) ? getPerModelDiffInfo(ai) : null;
+                  var perModelCallout = '';
+                  if (hlEnabled && dInfo && dInfo.alerts.length) {
+                    perModelCallout =
+                      '<div class="v204-per-model-box' + (dInfo.hasCrit ? ' is-crit' : '') + '">' +
+                        '<div class="v204-pm-title">' + (dInfo.hasCrit ? '🔴 Điểm khác biệt / Chỉ model này nêu:' : '✦ Ý riêng chỉ model này nêu:') + '</div>' +
+                        '<ul class="v204-pm-list">' +
+                          dInfo.alerts.slice(0, 3).map(function (al) { return '<li>' + MOD_01_UTILS.esc(al) + '</li>'; }).join('') +
+                        '</ul>' +
+                      '</div>';
+                  }
+                  var rawColHtml = ans.ok
                     ? ((ans.sbText && !/KHÔNG TÌM THẤY|không có thông tin liên quan/i.test(ans.sbText) ? ('<div class="sb-zone-in">' + formatChatBodyHtml(ans.sbText, m.sbChunks) + '</div>') : '') +
                        (ans.extText ? ('<div class="sb-zone-ext">' + formatChatBodyHtml(ans.extText, m.sbChunks) + '</div>') : (!ans.sbText ? formatChatBodyHtml(ans.text, m.sbChunks) : '')))
                     : ('<div style="padding:8px 10px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-weight:700;font-size:12.5px;line-height:1.5;">⚠️ ' + MOD_01_UTILS.esc(ans.error || 'Model đang tạm bận') + '</div>');
+
+                  var colB = (ans.ok && hlEnabled && dInfo && typeof applyV204DiffHighlightsToHtml === 'function')
+                    ? applyV204DiffHighlightsToHtml(rawColHtml, dInfo)
+                    : rawColHtml;
+
                   var secStr = ans.ms ? ((ans.ms / 1000).toFixed(1) + 's') : '';
                   var colColor = ans.color || '#2563eb';
                   return '<div class="v200-cmp-col" style="border-top-color:' + MOD_01_UTILS.esc(colColor) + ';">' +
@@ -35242,23 +35334,28 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                         (ans.ok ? ('<button type="button" class="btn btn-sm" data-v200-copy-ans="' + idx + '::' + ai + '" style="padding:2px 8px;font-size:11px;font-weight:800;">📋 Copy</button>') : '') +
                       '</span>' +
                     '</div>' +
+                    perModelCallout +
                     '<div>' + colB + '</div>' +
                   '</div>';
                 };
 
-                var okCountCmp = m.compareAnswers.filter(function (a) { return a && a.ok; }).length;
-                var tabsBarHtml = (isMobV && !showAllMob)
+                var tabsBarHtml = (viewMode === 'TABS')
                   ? ('<div class="v202-cmp-tabs">' + m.compareAnswers.map(function (ans, ai) {
                       var cBg = ans.color || '#2563eb';
                       var secS = ans.ms ? ((ans.ms / 1000).toFixed(1) + 's') : '';
+                      var diT = (ans.ok && okCountCmp >= 2) ? getPerModelDiffInfo(ai) : null;
+                      var diffPill = (diT && diT.alerts.length)
+                        ? (' <span class="v204-ctab-badge' + (diT.hasCrit ? ' is-crit' : '') + '">' + (diT.hasCrit ? '⚠️ ' : '✦ ') + diT.alerts.length + ' khác</span>')
+                        : '';
                       return '<button type="button" class="v202-ctab' + (ai === actTab ? ' active' : '') + '" style="--ctab-bg:' + MOD_01_UTILS.esc(cBg) + ';" data-v202-pick-ctab="' + idx + '::' + ai + '">' +
                         (ans.ok ? '🟢' : '🟠') + ' ' + MOD_01_UTILS.esc(ans.label || ('Model ' + (ai + 1))) +
+                        diffPill +
                         (secS ? (' <span class="v202-ctab-sec">' + secS + '</span>') : '') +
                       '</button>';
                     }).join('') + '</div>')
                   : '';
 
-                var bodyGridHtml = (isMobV && !showAllMob)
+                var bodyGridHtml = (viewMode === 'TABS')
                   ? renderOneCard(m.compareAnswers[actTab], actTab)
                   : ('<div class="v200-cmp-grid ' + (m.compareAnswers.length === 3 ? 'is-cols-3' : 'is-cols-2') + '">' +
                       m.compareAnswers.map(renderOneCard).join('') +
@@ -35267,14 +35364,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 return '<div class="v200-cmp-wrap">' +
                   '<div class="v200-cmp-bar">' +
                     '<span style="font-size:12px;font-weight:900;color:#1e3a8a;">⚡ So sánh ' + m.compareAnswers.length + ' Model (' + okCountCmp + '/' + m.compareAnswers.length + ' phản hồi)</span>' +
-                    '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
-                      (okCountCmp >= 2 ? ('<button type="button" class="btn btn-sm btn-amber" data-v200-diff-msg="' + idx + '" style="padding:2px 8px;font-size:11px;font-weight:800;">🔍 Soi điểm lệch</button>') : '') +
-                      (isMobV ? ('<button type="button" class="btn btn-sm" data-v200-tog-split="1" style="padding:2px 8px;font-size:11px;font-weight:800;">' + (showAllMob ? '📑 Xem từng Tab' : '☰ Xem tất cả') + '</button>') : '') +
+                    '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+                      (okCountCmp >= 2 ? ('<button type="button" class="btn btn-sm ' + (hlEnabled ? 'btn-amber' : '') + '" data-v204-tog-hl="1" style="padding:2px 7px;font-size:10.5px;font-weight:800;">🎨 Tô điểm khác: ' + (hlEnabled ? 'BẬT' : 'TẮT') + '</button>') : '') +
+                      (okCountCmp >= 2 ? ('<button type="button" class="btn btn-sm" data-v200-diff-msg="' + idx + '" style="padding:2px 7px;font-size:10.5px;font-weight:800;">🔍 ' + (aiStruct ? 'Soi lại' : 'Soi AI') + '</button>') : '') +
+                      '<button type="button" class="btn btn-sm btn-primary" data-v200-tog-split="1" style="padding:2px 8px;font-size:10.5px;font-weight:800;">' + (viewMode === 'TABS' ? '◫ Chung 1 màn hình' : '📑 Xem từng Tab') + '</button>' +
                     '</div>' +
                   '</div>' +
+                  unifiedBannerHtml +
                   tabsBarHtml +
                   bodyGridHtml +
-                  (m.compareDiffMd ? ('<div class="v200-diff-box"><strong style="color:#92400e;display:block;margin-bottom:4px;">🔍 ĐỐI CHIẾU HỘI CHẨN ĐA MODEL:</strong>' + formatChatBodyHtml(m.compareDiffMd, m.sbChunks) + '</div>') : '') +
                 '</div>';
               })()
             : (m.secondOpinion
@@ -35398,7 +35496,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           };
         });
         Array.prototype.forEach.call(box.querySelectorAll('[data-v200-tog-split]'), function (bt) {
-          bt.onclick = function () { window._v202MobStackAll = !window._v202MobStackAll; renderChatMessages(); };
+          bt.onclick = function () {
+            var curM = window._v204CmpViewMode || (window.innerWidth <= 860 ? 'TABS' : 'ALL');
+            window._v204CmpViewMode = (curM === 'TABS') ? 'ALL' : 'TABS';
+            renderChatMessages();
+          };
+        });
+        Array.prototype.forEach.call(box.querySelectorAll('[data-v204-tog-hl]'), function (bh) {
+          bh.onclick = function () {
+            window._v204HighlightDiffOn = (window._v204HighlightDiffOn === false);
+            renderChatMessages();
+          };
         });
         Array.prototype.forEach.call(box.querySelectorAll('[data-v202-pick-ctab]'), function (tb) {
           tb.onclick = function () {
@@ -35415,12 +35523,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (!mm || !mm.compareAnswers) return;
             var self = this; self.disabled = true; self.textContent = '⏳ Đang soi...';
             callV200CompareDiffApi(mm.compareQuestion || '', mm.compareAnswers).then(function (dr) {
-              if (!dr || !dr.ok || !dr.diffMarkdown) throw new Error((dr && dr.error) || 'Lỗi đối chiếu');
-              mm.compareDiffMd = dr.diffMarkdown;
-              saveChatState();
+              if (!dr || !dr.ok) throw new Error((dr && dr.error) || 'Lỗi đối chiếu');
+              mm.compareDiffMd = dr.diffMarkdown || '';
+              if (dr.diffStructured) mm.compareDiffData = dr.diffStructured;
+              mm._v204DiffAutoLoading = false;
+              saveChatState(true);
               renderChatMessages();
             }).catch(function (e) {
-              self.disabled = false; self.textContent = '🔍 Soi điểm lệch';
+              self.disabled = false; self.textContent = '🔍 Soi AI';
               MOD_01_UTILS.toast('❌ ' + (e && e.message || e), 'err');
             });
           };
@@ -35538,14 +35648,20 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             compareAnswers: Array.isArray(r.answers) ? r.answers : null,
             compareQuestion: q,
             compareDiffMd: '',
+            compareDiffData: null,
+            _v204DiffAutoLoading: Boolean(r.multiCompare && Array.isArray(r.answers) && r.answers.filter(function (a) { return a && a.ok; }).length >= 2),
             sbChunks: r.sbChunks || [],
             answeredAt: r.answeredAt || MOD_01_UTILS.nowIso(),
             ts: Date.now()
           });
+          var justPushedMsg = sess.messages[sess.messages.length - 1];
           sess.updatedAt = Date.now();
           saveChatState(true);
           renderChatSessionsList();
           renderChatMessages();
+          if (justPushedMsg && justPushedMsg._v204DiffAutoLoading && typeof triggerV204AutoDiffAudit === 'function') {
+            triggerV204AutoDiffAudit(sess, justPushedMsg);
+          }
         }).catch(function (e) {
           clearTimeout(chatTimeoutId);
           if (myTok !== _chatReqToken) return;
@@ -36572,7 +36688,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bAutoBk) bAutoBk.onclick = function () { runAutoBackupSnapshotNowV963(this); };
         var bUpGuide = document.getElementById('btnUserPortalOpenGuide');
         if (bUpGuide) bUpGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V9.6.3 PRO (Đầy Đủ & Tính Năng Mới)', '<div id="v963ModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V20.6 PRO (Đầy Đủ A–Z)', '<div id="v963ModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v963ModalGuideHost')); }, 40);
         };
@@ -38342,36 +38458,39 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function openQuick60sGuideModalV140() {
+        var verM = String((MOD_00_CONFIG && MOD_00_CONFIG.BUILD_ID) || 'V20.5').match(/V\d+(?:\.\d+)?/i);
+        var verLbl = verM ? (verM[0].toUpperCase() + ' PRO') : 'V20.5 PRO';
         var steps = [
           {
-            tab: '1. Tra bài',
-            title: 'Tra cứu giường bệnh 10 giây & Home gọn sạch',
-            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Gõ thẳng <strong>từ viết tắt y khoa</strong> trên thanh tìm kiếm Home (VD: <strong>SXH, THA, NKQ, NMCT, TBMMN</strong>) hoặc bấm <strong>Full Cloud ▸</strong> xem Tag Tự Tạo riêng ở đỉnh (không lặp).</li><li>Trong Tủ Hồ Sơ: mặc định là <strong>Chuyên khoa</strong>; bấm <strong>Mới nhất</strong> để lọc riêng 5 loại nguồn từ mới → cũ.</li><li>Trong bài phác đồ: bấm <strong>3 Khối</strong> (K5–K6–K7), nhập cân nặng ở K6 tự nhân liều <code>mg/kg</code>, hoặc bấm <strong>Copy K6 / K8</strong>.</li></ul>'
+            tab: '1. Nạp 1-2-3',
+            title: 'Xưởng Nạp Bước 1–2–3 (Tab Nút Nổi Đa Màu • Bền F5)',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li><strong>📄 Xử Lý File (Xanh Dương):</strong> Chọn PDF (≤250MB), Chụp Sách, Word/TXT → bấm <strong>▶ Xử lý ngay</strong> chạy Cloud 24/7.</li><li><strong>✍️ Viết Bài (Xanh Ngọc):</strong> Gõ mỗi dòng <code>Chủ đề + Chuyên khoa</code> (VD: <em>Sốc SXH Nhi</em>) → tự tách &amp; xếp hàng xuyên đêm (không bị PDF dài khóa kẹt).</li><li><strong>🎬 Video (Đỏ Cam):</strong> Chọn <strong>Chỉ Audio</strong> (tự xóa, 0MB Drive) hoặc <strong>MP4 1080p</strong>; bóc băng 3 tầng có <strong>18-Key Gemini Audio STT</strong>.</li><li>Mỗi tab có <strong>Hộp Hành Trình LIVE</strong> riêng và tab <strong>✅ Xong</strong> đủ nút <strong>📖 Đọc</strong>, <strong>📂 Drive</strong>, <strong>🗑️ Xóa lịch sử</strong>.</li></ul>'
           },
           {
-            tab: '2. Nạp 24/7',
-            title: '2 Cloud Worker Song Song: Video FIFO + Auto-Ingest Mọi Tài Liệu',
-            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li><strong>🎬 Video Worker (Strict FIFO):</strong> Dán 1 hay nhiều Playlist → bấm <strong>Tải ngay</strong> → Playlist vào trước chạy đủ 100% trước (3× tải + 6× AI 11K), tắt máy đi ngủ vẫn xong.</li><li><strong>📄 Nạp Tài Liệu (Cloud 24/7):</strong> Kéo thả hoặc chọn <strong>PDF (tới 250 MB)</strong>, <strong>Chụp Sách</strong> (tự đóng gói PDF) hoặc <strong>Word/TXT</strong> → tự đẩy thẳng lên Doc Worker OCR 6× (hiện lưới mẻ <code>M1..MN</code>) &amp; viết 11 Khối.</li><li><strong>✍️ Viết Chủ Đề (1–100 bài):</strong> Gõ 1 dòng hoặc dán 100 chủ đề → tự chạy tuần tự 24/7 trên Cloud (0 tốn <code>urlfetch</code>).</li></ul>'
+            tab: '2. Chat AI',
+            title: 'Chat So Sánh Đa Model & Tự Động Tô Điểm Khác (V20.4)',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Tick <strong>2–3 model</strong> trên thanh <code>Model:</code> để chạy song song chính xác đúng model đã tick (không tự tráo AI khác).</li><li>Hệ thống tự soi 2 lớp (0ms tức thì + AI đối chiếu ngầm) và làm nổi bật điểm lệch <strong>liều mg/kg, ngưỡng, cờ đỏ, ý riêng</strong> ở Banner đỉnh, nhãn <code>⚠️ N khác</code> trên từng Tab và tô sáng trực tiếp trong câu chữ.</li><li>Chuyển mượt giữa <strong>📑 Xem từng Tab</strong> và <strong>◫ Chung 1 màn hình</strong>, kèm nút <strong>🎨 Tô điểm khác</strong>.</li></ul>'
           },
           {
-            tab: '3. FIX ALL',
-            title: '1 chạm FIX ALL & Hộp Đen 🔴 RECORD gửi lỗi cho AI',
-            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Mở app thấy có bài chờ hoặc lỗi → bấm <strong>⚡ FIX ALL</strong> 1 chạm duy nhất để tự chạy song song Video + AI 11 Khối (5 luồng) + tự sửa ngầm các mẻ OCR đỏ.</li><li>Gặp bất kỳ lỗi nào → vào <strong>Cài đặt → thanh 🔴 RECORD</strong> (luôn tự ghi cả lỗi hiển thị lẫn lỗi ngầm) → bấm <strong>📋 Copy Log AI</strong> rồi dán thẳng vào chat AI, không cần mô tả lại.</li><li>Vào <strong>Cài đặt → Kiểm tra hệ thống (4 đèn)</strong> để soi nhanh Máy chủ, 18 Key, Kho Đa Drive và Cloud Worker.</li></ul>'
+            tab: '3. Key Hub',
+            title: '🔑 Thanh Pin 18 Key LIVE, AI Key Hub & Model 2026',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Chạm <strong>🔑 X/18</strong> trên đỉnh mở <strong>AI Key Hub</strong> quản lý rõ <code>Gmail ↔ Hãng ↔ Làn ↔ % Pin</code> và bấm <strong>🔬 Soi Thật 2-Token</strong> xem mã HTTP gốc từ Google.</li><li>Phân làn cứng <strong>3–8–7</strong> (Chat/Làm Sâu dùng model <strong>Elite</strong>; OCR dùng <strong>Flash Lite 500 RPD</strong>; tác vụ nhanh dùng <strong>Gemma 4 14.4K RPD</strong>) &amp; tự nhảy nhanh qua <code>503</code>.</li><li>Khi dán thêm hãng ngoài (<code>Groq / OpenRouter / Mistral / NVIDIA</code>), chip model tự xuất hiện trên thanh Chat AI.</li></ul>'
           },
           {
-            tab: '4. 20 Key LIVE',
-            title: '🔑 Thanh 20 API Key LIVE & 🧰 Mở Rộng Pro (21 công cụ)',
-            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li><strong>🔑 Thanh 20 API Key LIVE (Đỉnh App):</strong> Hiển thị thời gian thực từng Key đang chạy (🟢), rảnh (🔵), nghỉ 429 (🟡) và trạng thái 2 Worker (<code>🎬 ON</code> / <code>📄 ON</code>). Bấm <strong>Chi tiết</strong> xem từng Key đang làm việc gì; bấm <strong>Ẩn ✕</strong> khi cần gọn màn hình.</li><li><strong>🧰 Mở Rộng Pro (PC ↔ Mobile):</strong> Tập trung 21 công cụ nâng cao — <strong>🕸️ Đồ Thị Tri Thức</strong>, <strong>⚠️ Soi Mâu Thuẫn</strong>, <strong>📡 Radar PubMed/BYT</strong>, <strong>⚖️ Đối Chiếu 2 Phác Đồ</strong>, <strong>💊 Quét Thuốc Camera</strong>, <strong>🔀 Sơ Đồ Mermaid</strong>, <strong>🚗 Lái Xe 2 Chiều</strong>, <strong>📈 Biểu Đồ Quota</strong>, <strong>🏆 Golden Protocol</strong>...</li></ul>'
+            tab: '4. Đồng Bộ',
+            title: 'Đồng Bộ PC ↔ Mobile LIVE & Khóa Google Drive Riêng',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li><strong>Đồng bộ LIVE (~5.5s, 0 urlfetch):</strong> Cùng 1 tài khoản trên PC và Điện thoại tự đồng bộ <strong>Chat AI, Model đã tick, tiến độ tải tệp, Viết Bài, Video và Kho Phác Đồ</strong>.</li><li><strong>Khóa Drive Riêng 1-Click:</strong> Dữ liệu của User chỉ lưu vào <code>MedFlow_Cua_Toi</code> của chính User đó; nếu Token hết hạn sẽ hiện thanh đỏ <strong>🔗 Nối lại Drive 1-Click</strong> chặn ghi nhầm sang Drive Admin.</li></ul>'
           },
           {
-            tab: '5. Đồng Bộ',
-            title: 'Delta Sync PC ↔ Mobile 100% & Kho Đa Drive (#1 → #N)',
-            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li><strong>Delta Sync 2–3 giây:</strong> Chỉ tải thay đổi mới nhất kèm đối soát tổng số bài giúp PC &amp; Điện thoại khớp 100% kể cả kho 1.000–3.000 bài.</li><li><strong>Kho Đa Drive (#1 → #N):</strong> Vào <strong>Cài đặt → Quản lý Kho Đa Drive</strong> bấm <strong>+ Drive</strong> gộp nhiều Gmail 15GB chạy tuần tự; <strong>OCR Nhanh 3×</strong> gửi 4 ảnh song song &amp; khóa Checkpoint bất tử qua F5.</li></ul>'
+            tab: '5. FIX ALL',
+            title: '⚡ FIX ALL 1 Chạm, Hộp Đen 🔴 Log & Tra Cứu 10 Giây',
+            body: '<ul style="margin:6px 0 0 18px;padding:0;"><li>Bấm <strong>⚡ FIX ALL</strong> để khôi phục toàn bộ hàng đợi và đánh thức song song cả 2 Cloud Worker qua Vercel.</li><li>Gặp lỗi → chạm chấm đỏ <strong>🔴 N</strong> ngay trên thanh đỉnh → bấm <strong>📋 Copy Log AI</strong> dán thẳng vào chat.</li><li>Trong bài phác đồ: bấm <strong>3 Khối</strong> (K5–K6–K7), <strong>Copy K6 / K8</strong> hoặc <strong>✨ AI Làm Sâu</strong> (Vercel Elite 0-urlfetch).</li></ul>'
           }
         ];
         var activeIdx = 0;
         var renderStep = function () {
           var cur = steps[activeIdx];
+          var totalS = steps.length;
           var h =
             '<div class="v140-qguide-tabs">' +
               steps.map(function (s, i) {
@@ -38384,10 +38503,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '</div>' +
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">' +
               '<button type="button" class="btn btn-sm" id="btnV140QgPrev"' + (activeIdx === 0 ? ' disabled' : '') + '>← Trước</button>' +
-              '<span class="muted" style="font-size:12px;font-weight:800;">Bước ' + (activeIdx + 1) + '/4</span>' +
-              '<button type="button" class="btn btn-sm btn-primary" id="btnV140QgNext">' + (activeIdx === 3 ? 'Hoàn tất' : 'Tiếp →') + '</button>' +
+              '<span class="muted" style="font-size:12px;font-weight:800;">Bước ' + (activeIdx + 1) + '/' + totalS + '</span>' +
+              '<button type="button" class="btn btn-sm btn-primary" id="btnV140QgNext">' + (activeIdx === totalS - 1 ? 'Hoàn tất' : 'Tiếp →') + '</button>' +
             '</div>';
-          MOD_01_UTILS.modal.open('Hướng dẫn nhanh 60 giây — MedFlow V20.3 PRO', h);
+          MOD_01_UTILS.modal.open('Hướng dẫn nhanh 60 giây — MedFlow ' + verLbl, h);
           setTimeout(function () {
             Array.prototype.forEach.call(document.querySelectorAll('[data-qg-idx]'), function (b) {
               b.onclick = function () { activeIdx = Number(this.getAttribute('data-qg-idx') || 0); renderStep(); };
@@ -38396,7 +38515,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (bp) bp.onclick = function () { if (activeIdx > 0) { activeIdx--; renderStep(); } };
             var bn = document.getElementById('btnV140QgNext');
             if (bn) bn.onclick = function () {
-              if (activeIdx < 3) { activeIdx++; renderStep(); }
+              if (activeIdx < totalS - 1) { activeIdx++; renderStep(); }
               else MOD_01_UTILS.modal.close();
             };
           }, 25);
@@ -38415,6 +38534,9 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div style="font-size:13px;line-height:1.6;">' +
               '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản mới nhất <strong>' + MOD_01_UTILS.esc(verTitle) + '</strong>:</p>' +
               '<ul style="margin:0 0 10px 18px;padding:0;">' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>⚡ Ma Trận Full 18 Key × Mọi Model &amp; Vá Triệt Để Lỗi OCR (V20.6 PRO):</strong> Mở khóa toàn bộ 18/18 Key cho OCR (<code>18.000+ trang/ngày</code> qua <code>Flash Lite 500 RPD</code> + <code>Gemma 4</code>) mà không ảnh hưởng quỹ <code>Elite</code> cho Phác đồ 11 Khối &amp; <strong>✨ AI Làm Sâu</strong>; sửa triệt để lỗi OCR bị ép model cũ <code>gemini-2.5-flash (404)</code>, tăng tốc Cloud OCR lên 6 luồng có điều tiết RPM toán học và hiển thị đúng tên model thật.</li>' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>📘 Cẩm Nang Đầy Đủ A–Z &amp; Hướng Dẫn 60s Cập Nhật Chuẩn V20.6 PRO:</strong> Toàn bộ 9 mục Cẩm nang trong app, 5 bước Hướng dẫn nhanh 60s và tệp hướng dẫn rời đã được biên soạn mới khớp 100% tính năng V20.0–V20.5 (Chat so sánh đa model tự tô điểm khác, Đồng bộ PC ↔ Mobile LIVE, AI Key Hub &amp; Soi 2-Token, Xưởng Nạp Bước 1–2–3, Khóa Drive riêng 1-Click, Cập nhật ZIP 1-Click).</li>' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>🎨 Tự Động Làm Nổi Bật Điểm Khác Nhau Giữa Các Model Chat AI:</strong> Khi chạy 2–3 model song song, hệ thống tự động soi &amp; tô sáng ngay lập tức các điểm khác nhau (liều thuốc, ngưỡng chẩn đoán, cờ đỏ, ý riêng) ở cả <strong>Banner tổng hợp trên đỉnh</strong>, <strong>nhãn đếm trên từng Tab</strong> (<code>⚠️ N khác</code>), <strong>khung tóm tắt riêng đầu mỗi Tab</strong> và <strong>tô sáng trực tiếp trong đoạn văn</strong> — hoạt động mượt ở cả chế độ <strong>📑 Từng Tab</strong> lẫn <strong>◫ Chung 1 màn hình</strong>!</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>🔄 Đồng Bộ Thời Gian Thực Đa Thiết Bị (PC ↔ Mobile LIVE):</strong> Cùng 1 tài khoản đăng nhập trên nhiều thiết bị sẽ hiển thị đồng bộ theo thời gian thực: <strong>Chat AI</strong> (phiên chat, tin nhắn, so sánh đa model, nút xóa phiên), <strong>Viết Bài</strong>, <strong>Xử Lý File &amp; Tiến độ đang tải lên</strong>, <strong>Tải Video</strong>, <strong>Hộp Hành Trình</strong> và <strong>Kho Phác Đồ</strong> qua 1 luồng đồng bộ nhẹ (0 tốn <code>urlfetch</code>, chạy ngay cả khi Drive tạm hết hạn Token).</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>🤖 Tự Dò Toàn Bộ Model Sống &amp; Phân Làn 3–8–7:</strong> Tận dụng đủ 100% model còn hạn mức trên 18 Key (Gemini 4 Hydrogen, 3.8 Flash, 3.5 Lite 500 RPD, Gemma 4 31B 14.4K RPD + Groq tự dò), bỏ hẳn model 0/0, nhảy nhanh qua lỗi 503 và ưu tiên model mạnh nhất cho Phác đồ 11 Khối &amp; <strong>✨ AI Làm Sâu</strong>.</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>⚡ Chat AI So Sánh Đa Model Chuẩn Xác &amp; Dễ Đọc:</strong> Chỉ chạy đúng các model bạn tick chọn (không tự tráo sang AI khác), giao diện <strong>Tab toàn chiều rộng</strong> trên di động &amp; <strong>chia cột đều</strong> trên PC, hỗ trợ bảng cuộn ngang và nút <strong>🔍 Soi điểm lệch</strong>.</li>' +
@@ -41723,14 +41845,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 action: 'medNlmQuickVisionOcr',
                 images: subSlice,
                 keyOffset: (seq * 3 + dispM * 2 + saltN * 2 + subIdx * 3 + tryNo * 5) % 18,
-                model: activeMod
-              }, 42000);
+                model: 'auto'
+              }, 46000);
             }).then(function (vr) {
               if (vr && vr.ok) {
+                if (vr.model && tObj) tObj.model = String(vr.model);
                 var txt = String(vr.text || '').trim();
                 var ntCnt = Number(vr.noTextCount || 0);
                 if (txt.length >= 10 || ntCnt > 0) {
-                  return { ok: true, text: txt, items: Array.isArray(vr.items) ? vr.items : null, noTextCount: ntCnt, avgQuality: Number(vr.avgQuality || 92) };
+                  return { ok: true, text: txt, items: Array.isArray(vr.items) ? vr.items : null, noTextCount: ntCnt, avgQuality: Number(vr.avgQuality || 92), model: vr.model || '' };
                 }
                 throw new Error('Vision OCR trả về 0 chữ (API Key có thể đang bận).');
               }
@@ -41768,10 +41891,6 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             return Promise.all(subGroups.map(function (subGrp, idxOne) {
               if (tObj.cancelled) return Promise.resolve({ text: '', score: 0, noText: false, truncated: false, _failedSingle: true });
               return runVisionBatchStrictV124(subGrp, realBatchIdx, true, saltN + idxOne + 3).then(function (r1) {
-                    okCnt++;
-                    if (r1.text) mergedTexts.push(r1.text);
-                    if (r1.noTextCount) ntTotal += Number(r1.noTextCount || 0);
-                    if (r1.avgQuality) { qS += r1.avgQuality; qC++; }
                 okCnt++;
                 if (r1.text) mergedTexts.push(r1.text);
                 if (r1.noTextCount) ntTotal += Number(r1.noTextCount || 0);
@@ -47326,7 +47445,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                   '<option value="mistral">Mistral</option><option value="nvidia">NVIDIA NIM</option><option value="sambanova">SambaNova</option><option value="other">Khác</option>' +
                 '</select>' +
                 '<button type="button" class="btn btn-sm btn-green" id="btnV200SaveBulkKeys" style="font-weight:900;">⚡ Lưu &amp; Tự Kích Hoạt</button>' +
-                '<button type="button" class="btn btn-sm btn-primary" id="btnV200AutoPartition" title="Tự chia chuẩn 3 Chat + 8 Bài 11K + 7 OCR">🔀 Chia Làn 3-8-7</button>' +
+                '<button type="button" class="btn btn-sm btn-primary" id="btnV200AutoPartition" title="Mở toàn bộ 18 Key chạy Full Ma Trận theo Tầng Model (Elite / Lite 500 / Gemma 14.4K)">⚡ Mở Full 18 Key</button>' +
               '</div>' +
             '</div>'
           ) : '';
@@ -47412,7 +47531,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               MOD_03_STORAGE.callGas({ action: 'saveAiKeyHubV200', subAction: 'autoPartitionLanes' }, 25000).then(function (sr) {
                 if (sr && sr.ok) {
                   window._v200CachedKeyHub = sr;
-                  MOD_01_UTILS.toast('✅ Đã tự phân làn 3 Chat/Làm Sâu + 8 Bài 11K + 7 OCR!', 'ok');
+                  MOD_01_UTILS.toast('✅ Đã mở khóa Full 18 Key theo Ma Trận Tầng Model (Elite • Lite 500 RPD • Gemma 14.4K)!', 'ok');
                   openV180LiveKeyDetailModal(curFilt);
                 }
               });
@@ -48428,10 +48547,229 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
+
+      /* ============================================================================
+       * V20.4 PRO: 2-LAYER MULTI-MODEL DIFF HIGHLIGHTING ENGINE (0ms LOCAL + AUTO AI AUDIT)
+       * ============================================================================ */
+      function analyzeV204LocalMultiDiff(answers) {
+        var stripAcc = function (s) {
+          return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+        };
+        var STOP_W = { 'la':1,'va':1,'cua':1,'co':1,'trong':1,'cho':1,'de':1,'khi':1,'voi':1,'cac':1,'mot':1,'nhung':1,'duoc':1,'khong':1,'can':1,'neu':1,'thi':1,'tu':1,'den':1,'hoac':1,'hay':1,'theo':1,'nhu':1,'sau':1,'nay':1,'do':1,'tren':1,'duoi':1,'se':1,'da':1,'dang':1,'tai':1,'ve':1,'ra':1,'vao':1,'o':1,'bi':1,'benh':1,'nhan':1,'tre':1,'nguoi':1 };
+        var toTokens = function (s) {
+          var arr = stripAcc(s).replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(function (w) { return w.length >= 2 && !STOP_W[w]; });
+          var set = {};
+          arr.forEach(function (w) { set[w] = true; });
+          return set;
+        };
+        var jaccard = function (setA, setB) {
+          var ka = Object.keys(setA), kb = Object.keys(setB);
+          if (!ka.length || !kb.length) return 0;
+          var inter = 0;
+          ka.forEach(function (w) { if (setB[w]) inter++; });
+          return inter / (ka.length + kb.length - inter);
+        };
+        var extractDoses = function (txt) {
+          var re = /\b\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+(?:[.,]\d+)?)?\s*(?:mg\/kg(?:\/ngày|\/lần|\/giờ)?|mcg\/kg(?:\/phút)?|mg|mcg|g\/kg|ml\/kg|ml|mmhg|mmol\/l|mg\/dl|ui|iu|lần\/phút|nhịp\/phút|giờ|ngày|tuần|tháng|tuổi|%|°c)\b/gi;
+          var found = [], m;
+          while ((m = re.exec(String(txt || ''))) !== null) {
+            var rawM = m[0].trim();
+            if (rawM.length >= 3 && found.indexOf(rawM) === -1) found.push(rawM);
+          }
+          return found;
+        };
+        var isRedFlagLine = function (s) {
+          return /chống chỉ định|cờ đỏ|nguy kịch|cấp cứu|nhập viện|không dùng|tuyệt đối cấm|ngừng ngay|sốc|suy hô hấp|co giật|liều tối đa/i.test(String(s || ''));
+        };
+
+        var perRaw = answers.map(function (ans, idx) {
+          if (!ans || !ans.ok) return { ok: false, idx: idx, lines: [], doses: [], doseNormSet: {} };
+          var fullT = String(ans.text || '').replace(/\[\[(?:SUPER_BRAIN|EXTERNAL)_SECTION\]\]/gi, '');
+          var rawLines = fullT.split(/\r?\n/).map(function (l) {
+            return l.replace(/^[\s\-*•#>]+/, '').replace(/\*{1,2}/g, '').trim();
+          }).filter(function (l) {
+            return l.length >= 18 && !/^\|/.test(l) && !/không tìm thấy dữ liệu|không có thông tin liên quan/i.test(l);
+          });
+          var doses = extractDoses(fullT);
+          var dSet = {};
+          doses.forEach(function (d) { dSet[stripAcc(d).replace(/\s+/g, '')] = d; });
+          return {
+            ok: true,
+            idx: idx,
+            label: ans.label || ('Model #' + (idx + 1)),
+            lines: rawLines.map(function (t) { return { raw: t, norm: stripAcc(t).slice(0, 70), tok: toTokens(t), doses: extractDoses(t), rf: isRedFlagLine(t) }; }),
+            doses: doses,
+            doseNormSet: dSet
+          };
+        });
+
+        var okList = perRaw.filter(function (x) { return x.ok; });
+        var perModel = {};
+        var summaryPairs = [];
+        var hasDoseConflict = false;
+
+        okList.forEach(function (me) {
+          var others = okList.filter(function (o) { return o.idx !== me.idx; });
+          var critDoses = [];
+          me.doses.forEach(function (d) {
+            var dn = stripAcc(d).replace(/\s+/g, '');
+            var shared = others.some(function (o) { return Boolean(o.doseNormSet[dn]); });
+            if (!shared && critDoses.indexOf(d) === -1) critDoses.push(d);
+          });
+
+          var uniqueBullets = [];
+          var uniqLineMap = {};
+          var critLineMap = {};
+          me.lines.forEach(function (ln) {
+            var bestSim = 0;
+            others.forEach(function (o) {
+              o.lines.forEach(function (ol) {
+                var sim = jaccard(ln.tok, ol.tok);
+                if (sim > bestSim) bestSim = sim;
+              });
+            });
+            var hasUniqueDose = ln.doses.some(function (d) { return critDoses.indexOf(d) !== -1; });
+            if (hasUniqueDose || (ln.rf && bestSim < 0.38)) {
+              critLineMap[ln.norm] = true;
+              if (uniqueBullets.length < 4) uniqueBullets.push(ln.raw.slice(0, 120) + (ln.raw.length > 120 ? '…' : ''));
+            } else if (bestSim < 0.24 && Object.keys(ln.tok).length >= 4) {
+              uniqLineMap[ln.norm] = true;
+              if (uniqueBullets.length < 4) uniqueBullets.push(ln.raw.slice(0, 115) + (ln.raw.length > 115 ? '…' : ''));
+            }
+          });
+
+          if (critDoses.length) {
+            hasDoseConflict = true;
+            summaryPairs.push({ isCrit: true, text: me.label + ' có nêu định lượng/ngưỡng riêng: ' + critDoses.slice(0, 4).join(', ') });
+          } else if (uniqueBullets.length) {
+            summaryPairs.push({ isCrit: false, text: me.label + ' bổ sung ý riêng: ' + uniqueBullets[0].slice(0, 95) });
+          }
+
+          perModel[me.idx] = {
+            critDoses: critDoses.slice(0, 6),
+            uniqueBullets: uniqueBullets.slice(0, 3),
+            uniqLineMap: uniqLineMap,
+            critLineMap: critLineMap
+          };
+        });
+
+        return { hasDoseConflict: hasDoseConflict, summaryPairs: summaryPairs, perModel: perModel };
+      }
+
+      function applyV204DiffHighlightsToHtml(htmlStr, diffInfo) {
+        if (!htmlStr || !diffInfo) return htmlStr;
+        try {
+          var stripAcc = function (s) {
+            return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+          };
+          var root = document.createElement('div');
+          root.innerHTML = htmlStr;
+
+          // 1) Highlight differing paragraphs/bullets/table-rows cleanly
+          var critKeys = Object.keys(diffInfo.critLineMap || {});
+          var uniqKeys = Object.keys(diffInfo.uniqLineMap || {});
+          if (critKeys.length || uniqKeys.length) {
+            var blocks = root.querySelectorAll('p, li');
+            Array.prototype.forEach.call(blocks, function (el) {
+              var nTxt = stripAcc(el.textContent || '').trim().slice(0, 70);
+              if (nTxt.length < 12) return;
+              var isCrit = critKeys.some(function (k) { return k && (nTxt.indexOf(k.slice(0, 32)) !== -1 || k.indexOf(nTxt.slice(0, 32)) !== -1); });
+              var isUniq = !isCrit && uniqKeys.some(function (k) { return k && (nTxt.indexOf(k.slice(0, 32)) !== -1 || k.indexOf(nTxt.slice(0, 32)) !== -1); });
+              if (isCrit) {
+                el.classList.add('v204-hl-crit');
+                var tgC = document.createElement('span');
+                tgC.className = 'v204-inline-tag t-crit';
+                tgC.textContent = '⚠️ Khác liều/cờ đỏ';
+                el.insertBefore(tgC, el.firstChild);
+              } else if (isUniq) {
+                el.classList.add('v204-hl-uniq');
+                var tgU = document.createElement('span');
+                tgU.className = 'v204-inline-tag t-uniq';
+                tgU.textContent = '✦ Ý riêng';
+                el.insertBefore(tgU, el.firstChild);
+              }
+            });
+          }
+
+          // 2) Highlight exact differing clinical phrases & unique dosages in text nodes (100% DOM-safe!)
+          var phrases = [];
+          var seenP = {};
+          (diffInfo.phrases || []).forEach(function (ph) {
+            var cleanP = String(ph || '').trim();
+            var lowP = cleanP.toLowerCase();
+            if (cleanP.length >= 3 && cleanP.length <= 75 && !seenP[lowP]) {
+              seenP[lowP] = true;
+              phrases.push({ text: cleanP, isCrit: (diffInfo.critDoses || []).indexOf(cleanP) !== -1 || /\d/.test(cleanP) });
+            }
+          });
+          phrases.sort(function (a, b) { return b.text.length - a.text.length; });
+          var topPhrases = phrases.slice(0, 10);
+
+          if (topPhrases.length) {
+            var escRe = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+            var reAll = new RegExp('(' + topPhrases.map(function (p) { return escRe(p.text); }).join('|') + ')', 'gi');
+            var critLowSet = {};
+            topPhrases.forEach(function (p) { if (p.isCrit) critLowSet[p.text.toLowerCase()] = true; });
+
+            var walkText = function (node) {
+              if (!node) return;
+              if (node.nodeType === 1) {
+                var tag = node.tagName;
+                if (tag === 'MARK' || tag === 'BUTTON' || tag === 'A' || tag === 'CODE' || tag === 'SCRIPT' || tag === 'STYLE') return;
+                if (node.classList && (node.classList.contains('v204-inline-tag') || node.classList.contains('sb-cite-tag'))) return;
+                var chs = Array.prototype.slice.call(node.childNodes);
+                chs.forEach(walkText);
+                return;
+              }
+              if (node.nodeType === 3) {
+                var val = node.nodeValue || '';
+                if (!val || !reAll.test(val)) return;
+                reAll.lastIndex = 0;
+                var frag = document.createDocumentFragment();
+                var lastIdx = 0, m;
+                while ((m = reAll.exec(val)) !== null) {
+                  if (m.index > lastIdx) frag.appendChild(document.createTextNode(val.slice(lastIdx, m.index)));
+                  var mk = document.createElement('mark');
+                  mk.className = 'v204-diff-mark' + (critLowSet[m[0].toLowerCase()] ? ' is-crit' : '');
+                  mk.textContent = m[0];
+                  frag.appendChild(mk);
+                  lastIdx = m.index + m[0].length;
+                }
+                if (lastIdx < val.length) frag.appendChild(document.createTextNode(val.slice(lastIdx)));
+                if (node.parentNode) node.parentNode.replaceChild(frag, node);
+              }
+            };
+            walkText(root);
+          }
+          return root.innerHTML;
+        } catch (eHl) {
+          return htmlStr;
+        }
+      }
+
+      function triggerV204AutoDiffAudit(sess, msgObj) {
+        if (!msgObj || !Array.isArray(msgObj.compareAnswers)) return;
+        setTimeout(function () {
+          callV200CompareDiffApi(msgObj.compareQuestion || '', msgObj.compareAnswers).then(function (dr) {
+            msgObj._v204DiffAutoLoading = false;
+            if (dr && dr.ok) {
+              msgObj.compareDiffMd = dr.diffMarkdown || '';
+              if (dr.diffStructured) msgObj.compareDiffData = dr.diffStructured;
+              if (sess) sess.updatedAt = Date.now();
+              saveChatState(true);
+            }
+            if (!chatSt.sending) renderChatMessages();
+          }).catch(function () {
+            msgObj._v204DiffAutoLoading = false;
+            if (!chatSt.sending) renderChatMessages();
+          });
+        }, 250);
+      }
+
       function initV174ProModules() {
         initUniversalVoiceDictationV174();
         try { renderV180LiveKeyStrip(st.pcWorker || {}); } catch (eKs0) {}
-        try { bindV191QuickLogButtons(); initV191AdminZipDeployer(); initV192SlimInputsAndTopicUx(); renderV196LiveJourneyBox(); initV200ChatModelSelector(false); startV203CrossDeviceLiveSync(); } catch (e191) {}
+        try { var _mCur206 = String(MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.MODEL, '') || ''); if (/^gemini-(?:2\.0|2\.5)/i.test(_mCur206)) MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.MODEL, 'auto', true); } catch (eM206) {} try { bindV191QuickLogButtons(); initV191AdminZipDeployer(); initV192SlimInputsAndTopicUx(); renderV196LiveJourneyBox(); initV200ChatModelSelector(false); startV203CrossDeviceLiveSync(); } catch (e191) {}
         initUniversalSlashSnippetsV174();
         renderUnifiedExtensionsHubV174('v174PcExtensionsHubHost');
         renderUnifiedExtensionsHubV174('v174MobExtensionsHubHost');

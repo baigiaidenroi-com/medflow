@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V20.2 PRO"
+WORKER_VERSION = "V20.6 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -2183,6 +2183,8 @@ class Smart20KeyPool:
         self.disc_lite: List[str] = []
         self.disc_gemma: List[str] = []
         self.disc_vision_bonus: List[str] = []
+        self.last_call_ts: Dict[Tuple[int, str], float] = {}
+        self.model_penalty_until: Dict[str, float] = {}
         self.active_tasks: Dict[int, Dict[str, Any]] = {}
         self.usage_cnt: Dict[int, int] = {}
 
@@ -2236,8 +2238,9 @@ class Smart20KeyPool:
         return f"https://generativelanguage.googleapis.com/v1beta/models/{cm}:generateContent?key={api_key}"
 
     def _get_ordered_models(self, base_models: List[str]) -> List[str]:
+        now_t = time.time()
         with self.lock:
-            return sorted(base_models, key=lambda m: (1 if self.model_429_cnt.get(m, 0) >= 3 else 0, self.model_429_cnt.get(m, 0)))
+            return sorted(base_models, key=lambda m: (1 if self.model_penalty_until.get(m, 0.0) > now_t else 0, self.model_429_cnt.get(m, 0) if self.model_penalty_until.get(m, 0.0) > now_t else 0))
 
     def discover_live_models(self) -> None:
         if self.disc_elite and (time.time() - self.disc_loaded_at < 21600):
@@ -2319,39 +2322,41 @@ class Smart20KeyPool:
         self.disc_loaded_at = time.time()
         log_cmd(f"[V20.0 MODEL DISCOVERY] Elite={elite[:4]} | Lite(500RPD)={lite[:3]} | Gemma(14.4K)={gemma[:2]} ✓")
 
+    def _min_spacing_sec(self, model_name: str) -> float:
+        l = str(model_name or "").lower()
+        if l.startswith("gemma-4"): return 2.2      # 30 RPM
+        if "flash-lite" in l: return 4.2            # 15 RPM
+        return 12.5                                 # 5 RPM Elite
+
     def _lane_order(self, n: int, task_kind: str) -> List[int]:
-        if n < 12:
-            arr = list(range(n))
-            off = self.rr_cursor % max(1, n)
-            return arr[off:] + arr[:off]
-        l1 = list(range(0, 3))
-        l2 = list(range(3, min(11, n)))
-        l3 = list(range(11, n))
-        def _rot(a: List[int]) -> List[int]:
-            if len(a) <= 1: return a
-            o = self.rr_cursor % len(a)
-            return a[o:] + a[:o]
-        if task_kind in ("VISION_OCR", "AUDIO_STT"):
-            return _rot(l3) + _rot(l2) + _rot(l1)
-        if task_kind == "DEEP_CLINICAL":
-            return _rot(l2) + _rot(l3) + _rot(l1)
-        return _rot(l1) + _rot(l2) + _rot(l3)
+        # V20.6 MODEL-TIER x ALL 18 KEYS FULL MATRIX:
+        # Dung DU 18/18 Key cho MOI tac vu voi diem xuat phat lech pha theo Worker (Web=0, Video=6, Doc=12) -> 0 dam chan, 100% cong suat!
+        scope_off = 6 if WORKER_SCOPE == "VIDEO" else (12 if WORKER_SCOPE == "DOCS" else 0)
+        start = (scope_off + self.rr_cursor) % max(1, n)
+        return [(start + off) % n for off in range(n)]
 
     def _claim_key_index(self, model_name: str, tried: set, task_kind: str = "DEEP_CLINICAL") -> int:
         now_t = time.time()
+        min_sp = self._min_spacing_sec(model_name)
         with self.lock:
             n = len(self.keys)
             if n == 0:
                 return -1
             ordered = self._lane_order(n, task_kind)
             self.rr_cursor = (self.rr_cursor + 1) % max(1, n)
+            # Uu tien 1: Key KHONG cooldown & da qua khoang gian RPM an toan!
+            for idx in ordered:
+                if idx in self.dead_keys or idx in tried:
+                    continue
+                if self.cooldown_until.get((idx, model_name), 0.0) <= now_t and (now_t - self.last_call_ts.get((idx, model_name), 0.0)) >= min_sp:
+                    self.last_call_ts[(idx, model_name)] = now_t
+                    return idx
+            # Uu tien 2: Key KHONG cooldown (du vua goi gan day)
             for idx in ordered:
                 if idx in self.dead_keys or idx in tried:
                     continue
                 if self.cooldown_until.get((idx, model_name), 0.0) <= now_t:
-                    return idx
-            for idx in ordered:
-                if idx not in self.dead_keys and idx not in tried:
+                    self.last_call_ts[(idx, model_name)] = now_t
                     return idx
             return -1
 
@@ -2369,13 +2374,14 @@ class Smart20KeyPool:
             return (False, "Khong lay duoc danh sach Gemini API Key tu Server.", "", 0)
 
         self.discover_live_models()
+        gemma4_only = [m for m in self.disc_gemma if m.lower().startswith("gemma-4")]
         if task_kind == "VISION_OCR":
-            # V20.0 PROTECT ELITE 20-RPD: OCR dung 500-RPD Flash Lite (3.5, 3.1, 2.5) + Robotics ER 2 Preview TRUOC!
-            base_models = list(dict.fromkeys(self.disc_lite + self.disc_vision_bonus + self.disc_elite))
+            # V20.6 MAX-CAPACITY OCR: 500-RPD Flash Lite (18,000+ RPD!) -> Robotics -> Gemma 4 Multimodal (518,400 RPD!) -> Elite (cuoi cung)
+            base_models = list(dict.fromkeys(self.disc_lite + self.disc_vision_bonus + gemma4_only + self.disc_elite))
         elif task_kind == "AUDIO_STT":
             base_models = list(dict.fromkeys(self.disc_lite + self.disc_elite))
         else:
-            # V20.0 ELITE QUALITY FIRST (11 Khoi): Hydrogen -> 3.8 Flash -> 3.6 Flash -> 3 Flash -> 2.5 Flash -> Lite -> Gemma 4!
+            # V20.6 ELITE QUALITY FIRST (11 Khoi): Hydrogen -> 3.8 Flash -> 3.6 Flash -> 3 Flash (1,440 RPD) -> Lite (18,000 RPD) -> Gemma 4
             base_models = list(dict.fromkeys(self.disc_elite + self.disc_lite + self.disc_gemma))
             if json_mode:
                 base_models = [m for m in base_models if not m.startswith("gemma-")]
@@ -2385,13 +2391,13 @@ class Smart20KeyPool:
 
         for pass_no in range(total_passes):
             if pass_no > 0:
-                log_cmd(f"[20-KEY POOL] Tam nghi 22s cho cua so TPM/RPM phuc hoi roi thu vong 2 du {len(self.keys)} Key...")
-                time.sleep(22)
+                log_cmd(f"[20-KEY POOL] Tam nghi 18s cho cua so RPM phuc hoi roi thu vong 2 du {len(self.keys)} Key...")
+                time.sleep(18)
             ladder = self._get_ordered_models(base_models)
             for model_nm in ladder:
                 tried_keys: set = set()
                 is_gemma = model_nm.startswith("gemma-")
-                max_tries_on_model = len(self.keys) if task_kind == "DEEP_CLINICAL" else min(len(self.keys), 8)
+                max_tries_on_model = len(self.keys)
                 model_503_hits = 0
                 for _ in range(max_tries_on_model):
                     if model_503_hits >= 2:
@@ -2413,10 +2419,10 @@ class Smart20KeyPool:
                     }
                     if json_mode and not is_gemma:
                         gen_cfg["responseMimeType"] = "application/json"
-                    if model_nm == "gemini-2.5-flash":
+                    if re.match(r"^gemini-(?:2\.5|3|4)", model_nm, re.I):
                         if task_kind in ("VISION_OCR", "AUDIO_STT"):
                             gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
-                        elif task_kind == "DEEP_CLINICAL":
+                        elif ("lite" not in model_nm.lower()) and task_kind == "DEEP_CLINICAL":
                             gen_cfg["thinkingConfig"] = {"thinkingBudget": 1536}
 
                     send_parts = parts
@@ -2453,6 +2459,12 @@ class Smart20KeyPool:
                                     with self.lock:
                                         self.cooldown_until[(k_idx, model_nm)] = time.time() + (3600.0 if is_daily else 65.0)
                                         self.model_429_cnt[model_nm] = self.model_429_cnt.get(model_nm, 0) + 1
+                                        self.model_penalty_until[model_nm] = time.time() + (900.0 if is_daily else 90.0)
+                                    break
+                                if code == 400 and is_gemma and task_kind == "VISION_OCR":
+                                    model_503_hits = 99
+                                    with self.lock:
+                                        self.model_penalty_until[model_nm] = time.time() + 1800.0
                                     break
                                 if code == 400 and "thinking" in b_txt.lower() and "thinkingConfig" in gen_cfg:
                                     gen_cfg.pop("thinkingConfig", None)
@@ -2468,7 +2480,8 @@ class Smart20KeyPool:
                                     # V20.1 FAST-SKIP 503/404: Danh dau model tam qua tai/khong kha dung de nhay sang model ke tiep ngay!
                                     model_503_hits += 1
                                     with self.lock:
-                                        self.model_429_cnt[model_nm] = self.model_429_cnt.get(model_nm, 0) + (5 if code == 404 else 3)
+                                        self.model_429_cnt[model_nm] = self.model_429_cnt.get(model_nm, 0) + (5 if code == 404 else 2)
+                                        self.model_penalty_until[model_nm] = time.time() + (1800.0 if code == 404 else 180.0)
                                     break
                             except Exception as e_req:
                                 last_err = f"Key #{k_idx + 1} ({model_nm}): {str(e_req)[:80]}"
@@ -2784,7 +2797,11 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
         cp_obj["totalPages"] = total_pages
         cp_obj["totalBatches"] = total_batches
         cp_obj["batches"] = batches_meta
-        cp_obj["modelUsed"] = "gemini-2.5-flash (Cloud 6×)"
+        CLOUD_KEY_POOL.ensure_loaded()
+        CLOUD_KEY_POOL.discover_live_models()
+        init_ocr_mod = (CLOUD_KEY_POOL.disc_lite[0] if CLOUD_KEY_POOL.disc_lite else "gemini-3.5-flash-lite")
+        cp_obj["modelUsed"] = f"{init_ocr_mod} (Cloud 6× • 18 Key)"
+        last_real_ocr_model = [init_ocr_mod]
 
         def _ocr_single_page(p_idx: int) -> Tuple[int, str, int]:
             page = doc[p_idx]
@@ -2795,19 +2812,24 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
             scale = min(2.2, max(1.3, 1600.0 / max(1.0, max(rect.width, rect.height))))
             pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
             b64_img = base64.b64encode(pix.tobytes("jpeg", jpg_quality=82)).decode("ascii")
-            ok_v, txt_v, _, _ = CLOUD_KEY_POOL.generate(
-                [
-                    {"text": vis_prompt},
-                    {"inlineData": {"mimeType": "image/jpeg", "data": b64_img}},
-                ],
-                task_kind="VISION_OCR",
-                max_tokens=8192,
-                temperature=0.0,
-                timeout_sec=75,
-                task_label=f"OCR Tr.{p_idx + 1}: {title[:16]}",
-            )
-            if ok_v and txt_v:
-                return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{txt_v}", 96)
+            for ocr_att in range(2):
+                if ocr_att > 0:
+                    time.sleep(3.5)
+                ok_v, txt_v, mod_v, _ = CLOUD_KEY_POOL.generate(
+                    [
+                        {"text": vis_prompt},
+                        {"inlineData": {"mimeType": "image/jpeg", "data": b64_img}},
+                    ],
+                    task_kind="VISION_OCR",
+                    max_tokens=8192,
+                    temperature=0.0,
+                    timeout_sec=70,
+                    task_label=f"OCR Tr.{p_idx + 1}: {title[:16]}",
+                )
+                if ok_v and txt_v:
+                    if mod_v:
+                        last_real_ocr_model[0] = mod_v
+                    return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{txt_v}", 96)
             if raw_txt:
                 return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{raw_txt}", 88)
             return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n[Trang hình ảnh / sơ đồ — xem PDF gốc]", 80)
@@ -2841,7 +2863,7 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
             t_b0 = time.time()
             page_results: Dict[int, str] = {}
             q_scores: List[int] = []
-            with ThreadPoolExecutor(max_workers=4, thread_name_prefix="mf_ocr") as ocr_pool:
+            with ThreadPoolExecutor(max_workers=6, thread_name_prefix="mf_ocr") as ocr_pool:
                 futs = [ocr_pool.submit(_ocr_single_page, p_i) for p_i in range(b_start, b_end)]
                 for f_p in as_completed(futs):
                     p_i, p_txt, p_q = f_p.result()
@@ -2883,6 +2905,7 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
             cp_obj["totalPages"] = total_pages
             cp_obj["doneBatches"] = sum(1 for x in batches_meta if x.get("status") == "done")
             cp_obj["secPerPage"] = round(sec_b / max(1, b_end - b_start), 1)
+            cp_obj["modelUsed"] = f"{last_real_ocr_model[0]} (Cloud 6× • 18 Key)"
             cp_obj["batches"] = batches_meta
             call_gas({
                 "action": "updateCloudBatchTaskProgress",

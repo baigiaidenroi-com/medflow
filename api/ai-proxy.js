@@ -30,6 +30,7 @@ const COOLDOWN_MAP = new Map();
 const DEAD_KEYS = new Set();
 const DEAD_MODELS = new Map();
 const KEY_USAGE_TODAY = new Map();
+const LAST_CALL_MAP = new Map();
 const DISCOVERED_GEMINI = { loadedAt: 0, all: [], elite: [], lite: [], gemma: [], visionBonus: [] };
 const DISCOVERED_GROQ = { loadedAt: 0, models: [] };
 
@@ -204,19 +205,30 @@ async function discoverLiveGeminiModels(force) {
   return DISCOVERED_GEMINI;
 }
 
+function getMinSpacingMsForModelV206(modelNm) {
+  const l = String(modelNm || '').toLowerCase();
+  if (/^gemma-4/.test(l)) return 2200;       // 30 RPM -> 2.0s/req
+  if (/flash-lite/.test(l)) return 4200;     // 15 RPM -> 4.0s/req
+  return 12500;                              // 5 RPM Elite -> 12.0s/req
+}
+
 function getSmartLadderForTaskV200(taskKind, jsonMode, preferredModel) {
   const tk = String(taskKind || 'GENERAL').toUpperCase();
-  const E = DISCOVERED_GEMINI.elite.length ? DISCOVERED_GEMINI.elite : ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash'];
+  const E = DISCOVERED_GEMINI.elite.length ? DISCOVERED_GEMINI.elite : ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3-flash-preview'];
   const L = DISCOVERED_GEMINI.lite.length ? DISCOVERED_GEMINI.lite : ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite'];
-  const G = DISCOVERED_GEMINI.gemma.length ? DISCOVERED_GEMINI.gemma : ['gemma-4-31b-it', 'gemma-4-26b-it', 'gemma-3-27b-it'];
+  const G = DISCOVERED_GEMINI.gemma.length ? DISCOVERED_GEMINI.gemma : ['gemma-4-31b-it', 'gemma-4-26b-it'];
+  const G4 = G.filter((m) => /^gemma-4/i.test(m));
   const V = DISCOVERED_GEMINI.visionBonus || [];
 
   let ladder = [];
   if (tk === 'VISION_OCR') {
-    ladder = [].concat(L, V, E);
+    // V20.6 MAX-CAPACITY OCR: Tier A Flash Lite (500 RPD x 18 = 18,000+ RPD!) -> Robotics -> Gemma 4 Multimodal (14.4K RPD!) -> Tier S Elite (last resort)
+    ladder = [].concat(L, V, G4, E);
   } else if (tk === 'DEEPEN_BLOCK' || tk === 'CARD_11K' || tk === 'TOPIC_11K') {
+    // V20.6 ELITE QUALITY FIRST: Hydrogen -> 3.8 Flash -> 3.6 Flash -> 3 Flash (1,440 RPD) -> Lite (18,000 RPD) -> Gemma 4
     ladder = [].concat(E, L, G);
   } else if (tk === 'FAST' || tk === 'FAST_UTILITY') {
+    // V20.6 ULTRA-HIGH RPD: Gemma 4 (518,400 RPD!) -> Flash Lite (18,000 RPD) -> Elite
     ladder = [].concat(G, L, E);
   } else {
     ladder = [].concat(E, L, G);
@@ -225,36 +237,34 @@ function getSmartLadderForTaskV200(taskKind, jsonMode, preferredModel) {
   const seen = new Set();
   ladder = ladder.filter((m) => { if (!m || seen.has(m)) return false; seen.add(m); return true; });
 
-  if (preferredModel && typeof preferredModel === 'string' && preferredModel !== 'auto') {
+  // V20.6 GUARD: Khong cho client cu (gui 'gemini-2.5-flash') ghi de thang model song cho VISION_OCR hoac khi model do khong co trong danh sach song!
+  if (tk !== 'VISION_OCR' && preferredModel && typeof preferredModel === 'string' && preferredModel !== 'auto') {
     const pm = preferredModel.trim().replace(/^models\//, '');
-    if (pm && !isBlockedZeroQuotaGeminiModel(pm)) {
+    const isLiveKnown = !DISCOVERED_GEMINI.all.length || DISCOVERED_GEMINI.all.indexOf(pm) !== -1;
+    if (pm && !isBlockedZeroQuotaGeminiModel(pm) && isLiveKnown) {
       ladder = [pm].concat(ladder.filter((m) => m !== pm));
     }
   }
-  if (jsonMode || tk === 'VISION_OCR') {
+  if (jsonMode) {
     ladder = ladder.filter((m) => !m.startsWith('gemma-'));
   }
   return ladder;
 }
 
 function getLaneOrderedKeyIndicesV200(keysLen, taskKind, preferredIdx) {
+  // V20.6 MODEL-TIER x ALL 18 KEYS FULL MATRIX:
+  // Vi Google tinh RPM/RPD DOC LAP theo tung cap (Key x Model), MO KHOA DU 18/18 KEY cho MOI tac vu!
+  // Uu tien Key pin dung lan (neu Admin pin tay) truoc, sau do xoay tron deu tat ca 18 Key de dat 100% cong suat!
   const tk = String(taskKind || 'GENERAL').toUpperCase();
   const hubGem = (POOL_CACHE.keyHub || []).filter((x) => x && x.provider === 'gemini' && x.enabled !== false);
-  const lane1 = [], lane2 = [], lane3 = [];
+  const pinnedPrimary = [], restAll = [];
+  const wantLane = (tk === 'VISION_OCR') ? 'HEAVY_OCR' : ((tk === 'CARD_11K') ? 'CONTENT_11K' : 'CHAT_DEEPEN');
 
   for (let i = 0; i < keysLen; i++) {
     if (DEAD_KEYS.has(i)) continue;
-    const hLane = (hubGem[i] && hubGem[i].lane) ? String(hubGem[i].lane).toUpperCase() : '';
-    if (hLane === 'CHAT_DEEPEN') lane1.push(i);
-    else if (hLane === 'CONTENT_11K') lane2.push(i);
-    else if (hLane === 'HEAVY_OCR') lane3.push(i);
-    else if (keysLen >= 12) {
-      if (i < 3) lane1.push(i);
-      else if (i < 11) lane2.push(i);
-      else lane3.push(i);
-    } else {
-      lane2.push(i);
-    }
+    const hLane = (hubGem[i] && hubGem[i].lane) ? String(hubGem[i].lane).toUpperCase() : 'AUTO';
+    if (hLane === wantLane) pinnedPrimary.push(i);
+    else restAll.push(i);
   }
 
   const rotateArr = (arr) => {
@@ -263,17 +273,7 @@ function getLaneOrderedKeyIndicesV200(keysLen, taskKind, preferredIdx) {
     return arr.slice(off).concat(arr.slice(0, off));
   };
 
-  let ordered = [];
-  if (tk === 'CHAT_RAG' || tk === 'DEEPEN_BLOCK' || tk === 'TOPIC_11K' || tk === 'FAST') {
-    ordered = rotateArr(lane1).concat(rotateArr(lane2), rotateArr(lane3));
-  } else if (tk === 'CARD_11K') {
-    ordered = rotateArr(lane2).concat(rotateArr(lane3), rotateArr(lane1));
-  } else if (tk === 'VISION_OCR') {
-    ordered = rotateArr(lane3).concat(rotateArr(lane2), rotateArr(lane1));
-  } else {
-    ordered = rotateArr(lane2).concat(rotateArr(lane1), rotateArr(lane3));
-  }
-
+  let ordered = rotateArr(pinnedPrimary).concat(rotateArr(restAll));
   if (Number.isInteger(preferredIdx) && preferredIdx >= 0 && preferredIdx < keysLen && !DEAD_KEYS.has(preferredIdx)) {
     ordered = [preferredIdx].concat(ordered.filter((x) => x !== preferredIdx));
   }
@@ -524,9 +524,9 @@ async function generateGeminiSmart(opts) {
       maxOutputTokens: isGemma ? Math.min(4096, maxTokens) : maxTokens
     };
     if (jsonMode && !isGemma) genCfg.responseMimeType = 'application/json';
-    if (/^gemini-(?:2\.5|3|4)/i.test(modelNm) && !/lite/i.test(modelNm)) {
+    if (/^gemini-(?:2\.5|3|4)/i.test(modelNm)) {
       if (taskKind === 'VISION_OCR' || taskKind === 'FAST') genCfg.thinkingConfig = { thinkingBudget: 0 };
-      else if (taskKind === 'CARD_11K' || taskKind === 'DEEPEN_BLOCK') genCfg.thinkingConfig = { thinkingBudget: 1536 };
+      else if (!/lite/i.test(modelNm) && (taskKind === 'CARD_11K' || taskKind === 'DEEPEN_BLOCK')) genCfg.thinkingConfig = { thinkingBudget: 1536 };
     }
 
     const bodyObj = { contents: [{ role: 'user', parts: sendParts }], generationConfig: genCfg };
@@ -542,6 +542,7 @@ async function generateGeminiSmart(opts) {
       const ctrl = new AbortController();
       const tmr = setTimeout(() => ctrl.abort(), remMs);
       try {
+        LAST_CALL_MAP.set(kIdx + '::' + modelNm, Date.now());
         const resp = await fetch(buildGeminiUrl(modelNm, apiKey, epM), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -613,13 +614,22 @@ async function generateGeminiSmart(opts) {
     if (!opts.strictSingleModel && deadUntil > now0) continue;
 
     const isGemma = modelNm.startsWith('gemma-');
-    const freshKeys = [];
+    const nowPick = Date.now();
+    const minSpaceMs = getMinSpacingMsForModelV206(modelNm);
+    const pacedFresh = [];
+    const busyFresh = [];
     const coolingKeys = [];
     for (const idx of orderedKeys) {
       const cd = COOLDOWN_MAP.get(idx + '::' + modelNm) || 0;
-      if (cd <= Date.now()) freshKeys.push(idx);
-      else coolingKeys.push(idx);
+      if (cd > nowPick) {
+        coolingKeys.push(idx);
+      } else {
+        const lastT = LAST_CALL_MAP.get(idx + '::' + modelNm) || 0;
+        if ((nowPick - lastT) >= minSpaceMs) pacedFresh.push(idx);
+        else busyFresh.push(idx);
+      }
     }
+    const freshKeys = pacedFresh.concat(busyFresh);
     const candidateKeys = freshKeys.length ? freshKeys : coolingKeys.slice(0, 2);
     const waveSize = (taskKind === 'VISION_OCR') ? 3 : 4;
     const hasMoreModels = ladder.indexOf(modelNm) < (ladder.length - 1);
@@ -861,10 +871,9 @@ async function handleVisionOcrMode(body) {
       taskKind: 'VISION_OCR',
       maxTokens: 8192,
       temperature: 0.0,
-      preferredModel: body.model,
-      preferredKeyIdx: (keyOff + idx * 3) % Math.max(1, POOL_CACHE.keys.length),
-      budgetMs: 42000,
-      perCallTimeoutMs: 28000
+      preferredModel: 'auto',
+      budgetMs: 44000,
+      perCallTimeoutMs: 26000
     });
     if (!r.ok) {
       return { ok: false, err: r.error, headerLabel: pLbl, pageNo: im.pageNo || 0, tileTag: im.tileTag || '' };
@@ -889,7 +898,7 @@ async function handleVisionOcrMode(body) {
 
   const blocks = [];
   const itemsOut = [];
-  let totalChars = 0, scoreSum = 0, scoreCnt = 0, noTextCnt = 0, usedModel = body.model || 'gemini-2.5-flash';
+  let totalChars = 0, scoreSum = 0, scoreCnt = 0, noTextCnt = 0, usedModel = 'gemini-3.5-flash-lite';
   let lastErr = '';
 
   perImgResults.forEach((resR, ri) => {
@@ -1479,26 +1488,105 @@ async function handleChatMultiCompareMode(body) {
 
 async function handleCompareDiffAuditMode(body) {
   const q = String(body.question || '').trim();
-  const answers = Array.isArray(body.answers) ? body.answers : [];
-  if (answers.length < 2) return { ok: false, error: 'Cần ít nhất 2 câu trả lời để đối chiếu.' };
+  const rawAnswers = Array.isArray(body.answers) ? body.answers : [];
+  const okEntries = [];
+  rawAnswers.forEach((a, origIdx) => {
+    if (a && a.ok && String(a.text || '').trim().length > 20) {
+      okEntries.push({ origIdx: origIdx, label: String(a.label || a.modelVersion || ('Model #' + (origIdx + 1))), text: String(a.text || '') });
+    }
+  });
+  if (okEntries.length < 2) return { ok: false, error: 'Cần ít nhất 2 model có câu trả lời hợp lệ để đối chiếu.' };
+
   const prompt = [
-    'Bạn là Chủ tịch Hội đồng Hội chẩn Lâm sàng. Hãy đối chiếu các câu trả lời của các model AI dưới đây cho câu hỏi: "' + q + '".',
-    'Trình bày siêu gọn trong 3 mục (100% tiếng Việt có dấu, KHÔNG LaTeX $):',
-    '1) ✅ ĐIỂM ĐỒNG THUẬN CỐT LÕI',
-    '2) ⚠️ ĐIỂM KHÁC BIỆT / LỆCH LIỀU — CHỐNG CHỈ ĐỊNH — CỜ ĐỎ (nêu rõ model nào nói gì và phương án nào chuẩn hơn theo Y học chứng cứ)',
-    '3) 🎯 KẾT LUẬN CHỐT THỰC HÀNH LÂM SÀNG (3 dòng ngắn gọn nhất)',
-    answers.map((a, i) => '\n=== MODEL ' + (i + 1) + ': ' + String(a.label || a.modelVersion || '') + ' ===\n' + String(a.text || '').slice(0, 2800)).join('\n')
+    'Bạn là Chủ tịch Hội đồng Hội chẩn Lâm sàng. Hãy đối chiếu CHÍNH XÁC các điểm KHÁC NHAU giữa các model AI dưới đây cho câu hỏi: "' + q + '".',
+    'YÊU CẦU ĐẦU RA: Trả về DUY NHẤT 1 khối JSON hợp lệ (không thêm chữ ngoài JSON, 100% tiếng Việt có dấu, KHÔNG dùng LaTeX $):',
+    '{',
+    '  "hasCriticalDiff": true,',
+    '  "consensus": "1-2 câu ngắn gọn về điểm đồng thuận chung của các model",',
+    '  "verdict": "2-3 dòng kết luận chốt an toàn nhất theo Y học chứng cứ",',
+    '  "discrepancies": [',
+    '    {',
+    '      "topic": "Tên mục khác nhau (VD: Liều thuốc / Ngưỡng chẩn đoán / Hướng xử trí / Cờ đỏ)",',
+    '      "severity": "HIGH hoặc MEDIUM",',
+    '      "compare": "So sánh ngắn: Model A nêu X ↔ Model B nêu Y",',
+    '      "recommendation": "Gợi ý chốt chuẩn"',
+    '    }',
+    '  ],',
+    '  "perModel": [',
+    '    {',
+    '      "index": 0,',
+    '      "uniqueAlerts": ["Điểm khác biệt hoặc ý riêng quan trọng chỉ Model này nêu (tối đa 3 ý ngắn gọn)"],',
+    '      "highlightPhrases": ["Cụm từ ngắn 2-6 chữ NGUYÊN VĂN xuất hiện trong câu trả lời của Model này để tô sáng (tối đa 5 cụm, ưu tiên liều/ngưỡng/cờ đỏ/ý khác biệt)"]',
+    '    }',
+    '  ]',
+    '}',
+    'Lưu ý: trường "index" trong "perModel" PHẢI khớp đúng chỉ số [INDEX=...] của từng model bên dưới.',
+    okEntries.map((e) => '\n=== [INDEX=' + e.origIdx + '] MODEL: ' + e.label + ' ===\n' + e.text.slice(0, 2600)).join('\n')
   ].join('\n');
 
   const r = await generateGeminiSmart({
     parts: [{ text: prompt }],
-    taskKind: 'DEEPEN_BLOCK',
-    maxTokens: 2560,
-    temperature: 0.15,
-    budgetMs: 36000
+    taskKind: 'CHAT_RAG',
+    maxTokens: 2400,
+    temperature: 0.12,
+    budgetMs: 32000,
+    perCallTimeoutMs: 22000
   });
   if (!r.ok) return { ok: false, error: r.error };
-  return { ok: true, diffMarkdown: cleanLatexText(r.text), modelUsed: r.model + ' • Key #' + r.keyIndex };
+
+  const rawOut = cleanLatexText(r.text || '').trim();
+  let parsed = null;
+  try {
+    const fenced = rawOut.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    const candJson = fenced ? fenced[1].trim() : rawOut;
+    const i1 = candJson.indexOf('{');
+    const i2 = candJson.lastIndexOf('}');
+    if (i1 !== -1 && i2 > i1) {
+      parsed = JSON.parse(candJson.slice(i1, i2 + 1));
+    }
+  } catch (eParse) {
+    parsed = null;
+  }
+
+  let diffMd = rawOut;
+  let diffStructured = null;
+  if (parsed && typeof parsed === 'object') {
+    const discs = Array.isArray(parsed.discrepancies) ? parsed.discrepancies.slice(0, 6) : [];
+    const perM = Array.isArray(parsed.perModel) ? parsed.perModel.map((pm) => ({
+      index: Number(pm.index),
+      uniqueAlerts: Array.isArray(pm.uniqueAlerts) ? pm.uniqueAlerts.map((s) => String(s || '').trim()).filter(Boolean).slice(0, 4) : [],
+      highlightPhrases: Array.isArray(pm.highlightPhrases) ? pm.highlightPhrases.map((s) => String(s || '').trim()).filter((s) => s.length >= 3 && s.length <= 75).slice(0, 6) : []
+    })) : [];
+    diffStructured = {
+      hasCriticalDiff: Boolean(parsed.hasCriticalDiff || discs.some((d) => String(d.severity || '').toUpperCase() === 'HIGH')),
+      consensus: String(parsed.consensus || '').trim(),
+      verdict: String(parsed.verdict || '').trim(),
+      discrepancies: discs.map((d) => ({
+        topic: String(d.topic || 'Điểm khác biệt').trim(),
+        severity: String(d.severity || 'MEDIUM').toUpperCase() === 'HIGH' ? 'HIGH' : 'MEDIUM',
+        compare: String(d.compare || '').trim(),
+        recommendation: String(d.recommendation || '').trim()
+      })),
+      perModel: perM
+    };
+    const mdLines = [];
+    if (diffStructured.consensus) mdLines.push('**✅ Đồng thuận:** ' + diffStructured.consensus);
+    if (diffStructured.discrepancies.length) {
+      mdLines.push('**⚠️ Điểm khác nhau cần lưu ý:**');
+      diffStructured.discrepancies.forEach((d) => {
+        mdLines.push('- ' + (d.severity === 'HIGH' ? '🔴 ' : '🟡 ') + '**' + d.topic + ':** ' + d.compare + (d.recommendation ? (' → *Chốt:* ' + d.recommendation) : ''));
+      });
+    }
+    if (diffStructured.verdict) mdLines.push('**🎯 Kết luận chốt:** ' + diffStructured.verdict);
+    diffMd = mdLines.join('\n') || rawOut;
+  }
+
+  return {
+    ok: true,
+    diffMarkdown: diffMd,
+    diffStructured: diffStructured,
+    modelUsed: r.model + ' • Key #' + r.keyIndex
+  };
 }
 
 module.exports = async (req, res) => {
