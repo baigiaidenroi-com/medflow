@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v19-7-pro-phase-b-ui-reform-final';
+const CACHE_NAME = 'medflow-full-v19-8-pro-polished-ui-gemini-audio-fast-topic';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

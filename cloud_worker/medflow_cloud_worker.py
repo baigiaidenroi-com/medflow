@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V19.4 PRO"
+WORKER_VERSION = "V19.8 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -593,8 +593,83 @@ def transcribe_audio_with_groq(media_path: str, work_dir: str, title: str) -> st
             log_cmd(f"[WARNING] Bo qua doan Whisper {idx + 1}/{len(segs)} do loi lien tiep.")
 
     transcript = "\n".join(all_lines).strip()
-    log_cmd(f"[WHISPER] Hoan tat boc bang: {len(transcript)} ky tu ({len(transcript.split())} tu)!")
+    log_cmd(f"[WHISPER] Hoan tat boc bang Groq: {len(transcript)} ky tu ({len(transcript.split())} tu)!")
     return transcript
+
+
+def transcribe_audio_with_gemini_pool(media_path: str, work_dir: str, title: str) -> Tuple[str, bool, str]:
+    """V19.8 TIER-3 FALLBACK: Boc bang truc tiep bang 18 Gemini API Key (audio/mp3 24kbps mono 10p/doan) khi YouTube chan sub va Groq 429/thieu key!"""
+    if not media_path or not os.path.isfile(media_path):
+        return ("", False, "Khong co file audio tren dia")
+    if not CLOUD_KEY_POOL.ensure_loaded():
+        return ("", False, "Chua nap duoc 18 Gemini Key")
+
+    seg_dir = os.path.join(work_dir, "gemini_audio_segs")
+    os.makedirs(seg_dir, exist_ok=True)
+    seg_pattern = os.path.join(seg_dir, "gseg_%03d.mp3")
+    seg_sec = 600  # 10 phut @ 24kbps mono 16kHz -> ~1.8 MB/doan, an toan 100% inlineData Gemini!
+
+    cmd_ff = [
+        "ffmpeg", "-y", "-i", media_path,
+        "-vn", "-ac", "1", "-ar", "16000", "-b:a", "24k",
+        "-f", "segment", "-segment_time", str(seg_sec),
+        "-reset_timestamps", "1",
+        seg_pattern,
+    ]
+    r_ff = subprocess.run(cmd_ff, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if r_ff.returncode != 0:
+        return ("", False, f"ffmpeg loi nen audio: {r_ff.stderr[-90:]}")
+
+    segs = sorted(glob.glob(os.path.join(seg_dir, "gseg_*.mp3")))
+    if not segs:
+        return ("", False, "Khong tach duoc doan MP3")
+
+    log_cmd(f"[GEMINI-STT V19.8] Du phong boc bang {len(segs)} doan (10p/doan) bang 18 Gemini API Key cho '{title[:40]}'...")
+    all_parts: List[str] = []
+    any_ok = False
+    last_err = ""
+
+    for idx, spath in enumerate(segs[:14]):
+        if CANCEL_REQUESTED or SYSTEM_PAUSED:
+            break
+        offset_s = idx * seg_sec
+        set_hb(activePhase=f"Buoc 3/5: Gemini 18-Key boc bang doan {idx + 1}/{len(segs)}", activeStepNum=3)
+        try:
+            raw_b = Path(spath).read_bytes()
+            if len(raw_b) < 2000:
+                continue
+            b64_aud = base64.b64encode(raw_b).decode("ascii")
+            prompt_stt = (
+                "Chép chính xác, đầy đủ toàn bộ lời giảng Y khoa tiếng Việt (giữ nguyên tên thuốc, liều mg/kg, thuật ngữ y khoa tiếng Anh) từ đoạn âm thanh này. "
+                "KHÔNG tóm tắt, KHÔNG bình luận. Nếu hoàn toàn không có giọng nói người, chỉ trả về đúng chuỗi: [NO_SPEECH]"
+            )
+            ok_g, txt_g, mod_g, k_g = CLOUD_KEY_POOL.generate(
+                [
+                    {"text": prompt_stt},
+                    {"inlineData": {"mimeType": "audio/mp3", "data": b64_aud}},
+                ],
+                task_kind="AUDIO_STT",
+                max_tokens=8192,
+                temperature=0.0,
+                timeout_sec=110,
+                task_label=f"Audio STT {idx + 1}/{len(segs)}: {title[:16]}",
+            )
+            if ok_g and txt_g:
+                any_ok = True
+                clean_g = txt_g.strip()
+                if "[NO_SPEECH]" not in clean_g.upper():
+                    all_parts.append(f"[{format_ts(offset_s)}] {clean_g}")
+                log_cmd(f"[GEMINI-STT] Xong doan {idx + 1}/{len(segs)} ({len(clean_g)} ky tu • {mod_g} Key #{k_g}) ✓")
+            else:
+                last_err = str(txt_g or "Gemini STT loi")[:90]
+                log_cmd(f"[GEMINI-STT WARN] Doan {idx + 1}/{len(segs)}: {last_err}")
+        except Exception as e_gs:
+            last_err = str(e_gs)[:90]
+            log_cmd(f"[GEMINI-STT EXC] Doan {idx + 1}/{len(segs)}: {last_err}")
+
+    joined = "\n\n".join(all_parts).strip()
+    log_cmd(f"[GEMINI-STT XONG] Tong {len(joined)} ky tu ({len(joined.split())} tu) ✓")
+    return (joined, any_ok, last_err)
 
 
 # -----------------------------------------------------------------------------
@@ -1416,12 +1491,30 @@ def process_single_video(
                         "id": vid,
                     }
 
-        # 2. Neu chua co phu de -> Boc bang sieu toc bang Groq Whisper!
+        # 2. Neu chua co phu de -> Tang 1: Groq Whisper | Tang 2 (V19.8): Tu dong boc bang bang 18 Gemini API Key (0 bao loi gia khi Groq 429/thieu key)!
         whisper_ran_ok = False
+        stt_diag_err = ""
         if need_whisper and media_file:
-            transcript = transcribe_audio_with_groq(media_file, work_dir, vtitle)
             if GROQ_API_KEY:
-                whisper_ran_ok = True
+                transcript = transcribe_audio_with_groq(media_file, work_dir, vtitle)
+                if len(transcript.split()) >= 20:
+                    whisper_ran_ok = True
+                else:
+                    stt_diag_err = "Groq Whisper 429/trong"
+            else:
+                stt_diag_err = "Chua cai GROQ_API_KEY"
+
+            if len(transcript.split()) < 20:
+                g_trans, g_any_ok, g_err = transcribe_audio_with_gemini_pool(media_file, work_dir, vtitle)
+                if len(g_trans.split()) >= 20:
+                    transcript = g_trans
+                    whisper_ran_ok = True
+                elif g_any_ok:
+                    # Gemini da nghe that su toan bo audio va tra [NO_SPEECH] -> clip im lang that su
+                    whisper_ran_ok = True
+                else:
+                    stt_diag_err = f"{stt_diag_err} + Gemini STT: {g_err or 'loi'}"
+
             if transcript:
                 gen_sub_path = os.path.join(work_dir, "whisper_transcript.txt")
                 Path(gen_sub_path).write_text(transcript, encoding="utf-8")
@@ -1527,7 +1620,7 @@ def process_single_video(
                 }
             return {
                 "ok": False,
-                "error": "Video khong co phu de va chua boc bang duoc (kiem tra GROQ_API_KEY hoac video khong co loi thoai).",
+                "error": f"Chua boc bang duoc ({stt_diag_err or 'khong tai duoc phu de/audio'}) — bam Thu lai!",
                 "title": vtitle,
                 "id": vid,
             }
@@ -2166,7 +2259,7 @@ class Smart20KeyPool:
         if not self.ensure_loaded():
             return (False, "Khong lay duoc danh sach Gemini API Key tu Server.", "", 0)
 
-        if task_kind == "VISION_OCR":
+        if task_kind in ("VISION_OCR", "AUDIO_STT"):
             base_models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3-flash-preview"]
         else:
             # V18.0-P1 ANTI-429: Uu tien gemini-2.5-flash (thinking 1536, 16K) -> 3-flash -> 2.5-flash-lite -> 2.5-pro -> gemma!
@@ -2205,7 +2298,7 @@ class Smart20KeyPool:
                     if json_mode and not is_gemma:
                         gen_cfg["responseMimeType"] = "application/json"
                     if model_nm == "gemini-2.5-flash":
-                        if task_kind == "VISION_OCR":
+                        if task_kind in ("VISION_OCR", "AUDIO_STT"):
                             gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
                         elif task_kind == "DEEP_CLINICAL":
                             gen_cfg["thinkingConfig"] = {"thinkingBudget": 1536}

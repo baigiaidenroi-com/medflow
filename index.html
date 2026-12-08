@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V19.7 PRO — Giao Diện Quy Trình Bước 1–2–3, Tab Màu Nổi &amp; Siêu Tinh Gọn</title>
+  <title>MedFlow Studio V19.8 PRO — Nút Gọn Hài Hòa, Nhật Ký Đúng Tab, Đọc/Drive Đủ &amp; Bóc Băng 18-Key</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -5738,6 +5738,7 @@
     body.v103-stacked-reader #v8AppShell {
       display: flex !important;
     }
+    body.v103-stacked-reader #ws_vault,
     body.v103-stacked-reader #tab3 {
       display: block !important;
     }
@@ -9020,6 +9021,55 @@
     @media (max-width: 860px) {
       #tab5.active .chat-head { overflow: visible !important; }
     }
+
+    /* === V19.8 PRO: SLEEK BALANCED BUTTON PROPORTIONS (KHÔNG TO THÔ) === */
+    #ws_ingest .v102-seg-bar {
+      gap: 5px !important; padding: 6px 6px 5px !important;
+    }
+    #ws_ingest .v102-seg-bar .v8-istab {
+      padding: 6px 5px !important; border-radius: 9px !important;
+      font-size: 12px !important; font-weight: 800 !important;
+      border-width: 1.5px !important; border-bottom-width: 2.5px !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+    }
+    #ws_ingest .v102-seg-bar .v8-istab .pill {
+      font-size: 10px !important; padding: 1px 5px !important;
+    }
+    #ws_ingest .v102-mode-pills {
+      gap: 6px !important; padding: 1px 0 6px !important;
+    }
+    #ws_ingest .v102-mode-btn {
+      padding: 7px 6px !important; border-radius: 9px !important;
+      font-size: 12.5px !important; font-weight: 800 !important;
+      border-width: 1.5px !important; border-bottom-width: 2.5px !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+    }
+    #ws_ingest .v102-go-btn {
+      padding: 8px 14px !important; min-height: 36px !important; height: 36px !important;
+      font-size: 13px !important; font-weight: 800 !important; border-radius: 9px !important;
+    }
+    #ws_ingest .v102-big-pick {
+      padding: 10px 8px !important; min-height: 70px !important; border-radius: 10px !important;
+      font-size: 12.5px !important; gap: 3px !important;
+    }
+    #ws_ingest .v102-big-pick-ic { font-size: 20px !important; }
+    .v197-step-lbl { margin: 0 0 5px !important; font-size: 10.5px !important; }
+    .v197-step-pill { padding: 1.5px 6px !important; font-size: 9.5px !important; }
+    #v196LiveJourneyBox { margin: 0 0 6px !important; border-radius: 9px !important; }
+    .v196-jb-head { padding: 5px 9px !important; font-size: 11px !important; }
+    .v196-4tabs .v165-vtab-btn {
+      padding: 5px 2px !important; font-size: 11px !important; border-radius: 8px !important;
+    }
+    .v172-batch-row .btn-sm {
+      padding: 2px 7px !important; font-size: 10.5px !important; min-height: 24px !important; border-radius: 7px !important;
+    }
+    #tab1 .v168-dl-opt { padding: 6px 8px !important; border-radius: 8px !important; }
+    #tab1 .v168-dl-opt-title { font-size: 12px !important; }
+    .v198-done-headbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin: 2px 0 6px; padding: 4px 8px; border-radius: 8px;
+      background: #f0fdf4; border: 1px solid #bbf7d0; font-size: 11px; color: #065f46; font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -9028,7 +9078,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V19.7</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V19.8</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -9060,7 +9110,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V19.7 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V19.8 PRO</span></div>
         </div>
       </div>
     </div>
@@ -10774,7 +10824,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V19.7 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V19.8 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -11675,7 +11725,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V19.7 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V19.8 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -11722,7 +11772,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V19.7_PRO_PHASE_B_UI_REFORM_FINAL',
+      BUILD_ID: 'MEDFLOW_V19.8_PRO_POLISHED_UI_GEMINI_AUDIO_FAST_TOPIC',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -29622,10 +29672,80 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           });
           Array.prototype.forEach.call(containerEl.querySelectorAll('[data-v172-open-card]'), function (b) {
             b.onclick = function () {
+              var self = this;
               var cid = this.getAttribute('data-v172-open-card');
+              if (!cid) return;
+              var openNow = function () {
+                if (window.innerWidth <= 860 && typeof openCardStackedPopupV103 === 'function') {
+                  openCardStackedPopupV103(cid, '← Xưởng Nạp');
+                } else {
+                  st.selectedCardId = cid;
+                  activateV8Workspace('ws_vault');
+                  renderTab3Vault();
+                }
+              };
+              var existingC = (st.cards || []).find(function (x) { return x && x.CardUUID === cid; });
+              if (existingC) { openNow(); return; }
+              var oldT = self.textContent;
+              self.disabled = true; self.textContent = '⏳...';
               MOD_03_STORAGE.syncAllWithSheets('pull').then(reloadAll).catch(function () {}).then(function () {
-                if (window.innerWidth <= 860 && typeof openCardStackedPopupV103 === 'function') openCardStackedPopupV103(cid, '← Cloud 0đ');
-                else { st.selectedCardId = cid; activateV8Workspace('ws_vault'); renderTab3Vault(); }
+                self.disabled = false; self.textContent = oldT;
+                var foundAfter = (st.cards || []).find(function (x) { return x && x.CardUUID === cid; });
+                if (foundAfter) openNow();
+                else MOD_01_UTILS.toast('⚠️ Bài này không còn trong Kho Phác Đồ (có thể đã bị xóa).', 'warn');
+              });
+            };
+          });
+          Array.prototype.forEach.call(containerEl.querySelectorAll('[data-v198-pub-drive]'), function (bp) {
+            bp.onclick = function () {
+              var self = this;
+              var cid = this.getAttribute('data-v198-pub-drive');
+              if (!cid) return;
+              self.disabled = true; self.textContent = '⏳ Lưu...';
+              MOD_03_STORAGE.callGas({ action: 'publishCardToDrive', cardUuid: cid }, 45000).then(function (pr) {
+                if (!pr || !pr.ok) throw new Error((pr && pr.error) || 'Lỗi lưu Drive');
+                var drvLink = (pr.published && (pr.published.driveFileUrl || pr.published.channelFolderUrl)) || '';
+                var cObj = (st.cards || []).find(function (x) { return x && x.CardUUID === cid; });
+                if (cObj && pr.published) {
+                  cObj.DriveFileUrl = pr.published.driveFileUrl || cObj.DriveFileUrl;
+                  cObj.ChannelFolderUrl = pr.published.channelFolderUrl || cObj.ChannelFolderUrl;
+                  MOD_03_STORAGE.put('knowledge_vault', cObj).catch(function () {});
+                }
+                (window._v178LastCloudItems || []).forEach(function (it) {
+                  if (it && it.ResultCardUUID === cid && drvLink) it.ResultDriveUrl = drvLink;
+                });
+                MOD_01_UTILS.toast('✅ Đã đẩy bản 11 Khối lên Google Drive riêng!', 'ok');
+                renderV172CloudBatchList(window._v178LastCloudItems || [], window._v178LastInboxUrl || '');
+              }).catch(function (e) {
+                self.disabled = false; self.textContent = '☁️ Lưu Drive';
+                MOD_01_UTILS.toast('❌ ' + (e && e.message || e), 'err');
+              });
+            };
+          });
+          Array.prototype.forEach.call(containerEl.querySelectorAll('[data-v198-clear-done]'), function (bc) {
+            bc.onclick = function () {
+              var sc = this.getAttribute('data-v198-clear-done') || 'ALL';
+              if (!confirm('Xóa sạch danh sách lịch sử đã xong ở tab này để chuẩn bị mẻ mới?\n(Các bài đã lưu trong Kho Phác Đồ & Google Drive vẫn được giữ nguyên!)')) return;
+              var self = this; self.disabled = true; self.textContent = '⏳ Đang xóa...';
+              MOD_03_STORAGE.callGas({ action: 'manageCloudBatchQueue', subAction: 'clearDone', scope: sc }, 30000).then(function (r) {
+                if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi xóa lịch sử');
+                // Xoa ngay tren cache cuc bo
+                window._v178LastCloudItems = (window._v178LastCloudItems || []).filter(function (x) {
+                  if (!x) return false;
+                  var u = String(x.Status || '').toUpperCase();
+                  if (u !== 'DONE') return true;
+                  var tt = String(x.TaskType || '').toUpperCase();
+                  var isDocT = (tt === 'PDF_CLOUD_OCR' || tt === 'TEXT_CLOUD_11K');
+                  if (sc === 'TOPICS') return isDocT;
+                  if (sc === 'DOCS') return !isDocT;
+                  return false;
+                });
+                MOD_01_UTILS.toast('🧹 Đã xóa sạch lịch sử đã xong (Kho Phác Đồ & Drive vẫn giữ nguyên)!', 'ok');
+                renderV172CloudBatchList(window._v178LastCloudItems || [], window._v178LastInboxUrl || '');
+                fetchV172CloudBatchQueue();
+              }).catch(function (e) {
+                self.disabled = false; self.textContent = '🗑️ Xóa lịch sử';
+                MOD_01_UTILS.toast('❌ ' + (e && e.message || e), 'err');
               });
             };
           });
@@ -29885,13 +30005,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                     var ttD = String(it.TaskType || '').toUpperCase();
                     var icD = ttD === 'PDF_CLOUD_OCR' ? '📄' : (ttD === 'TEXT_CLOUD_11K' ? '📝' : '✍️');
                     var tmD = String(it.UpdatedAt || '').slice(11, 16);
-                    var drvU = String(it.ResultDriveUrl || '').trim();
-                    return '<div class="v172-batch-row" style="border-left:4px solid #10b981;background:#f0fdf4;">' +
+                    var matchedC = it.ResultCardUUID ? (st.cards || []).find(function (c) { return c && c.CardUUID === it.ResultCardUUID; }) : null;
+                    var drvU = String(it.ResultDriveUrl || (matchedC && (matchedC.DriveFileUrl || matchedC.ChannelFolderUrl)) || '').trim();
+                    var driveBtnH = drvU
+                      ? ('<a class="btn btn-sm btn-green" href="' + MOD_01_UTILS.esc(drvU) + '" target="_blank" rel="noopener" style="text-decoration:none;font-weight:800;">📂 Drive ↗</a>')
+                      : (it.ResultCardUUID ? ('<button type="button" class="btn btn-sm btn-amber" data-v198-pub-drive="' + MOD_01_UTILS.esc(it.ResultCardUUID) + '" style="font-weight:800;">☁️ Lưu Drive</button>') : '');
+                    return '<div class="v172-batch-row" style="border-left:3.5px solid #10b981;background:#f0fdf4;">' +
                       '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">' +
-                        '<div style="font-size:12.5px;font-weight:800;flex:1;min-width:0;word-break:break-word;color:#065f46;">✅ ' + icD + ' ' + MOD_01_UTILS.esc(it.Title || '') + (it.Specialty ? (' <span class="pill pill-blue" style="font-size:10px;">' + MOD_01_UTILS.esc(it.Specialty) + '</span>') : '') + (tmD ? (' <span class="muted" style="font-size:10px;font-weight:600;">(' + tmD + ')</span>') : '') + '</div>' +
+                        '<div style="font-size:12px;font-weight:800;flex:1;min-width:0;word-break:break-word;color:#065f46;">✅ ' + icD + ' ' + MOD_01_UTILS.esc(it.Title || '') + (it.Specialty ? (' <span class="pill pill-blue" style="font-size:9.5px;">' + MOD_01_UTILS.esc(it.Specialty) + '</span>') : '') + (tmD ? (' <span class="muted" style="font-size:9.5px;font-weight:600;">(' + tmD + ')</span>') : '') + '</div>' +
                         '<div style="display:flex;gap:4px;flex-shrink:0;">' +
-                          (it.ResultCardUUID ? ('<button type="button" class="btn btn-sm btn-primary" data-v172-open-card="' + MOD_01_UTILS.esc(it.ResultCardUUID) + '" style="padding:2px 7px;font-size:11px;font-weight:800;">📖 Đọc</button>') : '') +
-                          (drvU ? ('<a class="btn btn-sm btn-green" href="' + MOD_01_UTILS.esc(drvU) + '" target="_blank" rel="noopener" style="padding:2px 7px;font-size:11px;text-decoration:none;font-weight:800;">📂 Drive ↗</a>') : '') +
+                          (it.ResultCardUUID ? ('<button type="button" class="btn btn-sm btn-primary" data-v172-open-card="' + MOD_01_UTILS.esc(it.ResultCardUUID) + '" style="font-weight:800;">📖 Đọc</button>') : '') +
+                          driveBtnH +
                         '</div>' +
                       '</div>' +
                     '</div>';
@@ -29901,7 +30025,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               : '<div class="muted" style="text-align:center;padding:12px;font-size:12px;">' + (function () { var doneCntSc = scopedArr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'DONE'; }).length; return (isTopicView ? 'Hàng đợi trống' : 'Chưa có tài liệu đang chạy') + (doneCntSc ? (' • ✅ Đã hoàn tất <strong>' + doneCntSc + ' bài</strong> (đã tự lưu vào Kho Phác Đồ &amp; Drive riêng của bạn)!') : ' — nạp mới ở trên để chạy xuyên đêm!'); })() + '</div>';
 
             uniHost.style.display = 'block';
-            uniHost.innerHTML = bootBanner + subBar + listHtml;
+            var doneClrBar = (curST === 'DONE' && sDoneOnly.length > 0)
+              ? ('<div class="v198-done-headbar"><span>✅ ' + sDoneOnly.length + ' bài đã lưu Kho &amp; Drive</span><button type="button" class="btn btn-sm btn-red" data-v198-clear-done="' + (isTopicView ? 'TOPICS' : 'DOCS') + '" style="padding:2px 8px;font-size:10.5px;font-weight:800;">🗑️ Xóa lịch sử</button></div>')
+              : '';
+            uniHost.innerHTML = bootBanner + subBar + doneClrBar + listHtml;
             Array.prototype.forEach.call(uniHost.querySelectorAll('[data-v180-ustab]'), function (btn) {
               btn.onclick = function () {
                 var p = String(this.getAttribute('data-v180-ustab') || '').split('::');
@@ -31201,6 +31328,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         Array.prototype.forEach.call(document.querySelectorAll('#v8IngestSubtabs .v8-istab'), function (b) {
           b.classList.toggle('active', b.getAttribute('data-ingest') === tid);
         });
+        try { if (typeof renderV196LiveJourneyBox === 'function') renderV196LiveJourneyBox(); } catch (eJbSw) {}
         ['tab1', 'tab2', 'tab4'].forEach(function (k) {
           var el = document.getElementById(k);
           if (el) el.classList.toggle('active', k === tid);
@@ -32961,7 +33089,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V19.7 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V19.8 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -46376,10 +46504,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (!rn || !rn.ok || rn.empty) return '';
             var stS = String(rn.status || '').toLowerCase();
             var ccS = String(rn.conclusion || '').toLowerCase();
-            if (stS === 'in_progress') return '🟢 GitHub ' + label + ' #' + rn.runNumber + ' ĐANG CHẠY (' + rn.ageSec + 's trước)';
-            if (stS === 'queued' || stS === 'waiting') return '🟡 GitHub ' + label + ' #' + rn.runNumber + ' đang xếp máy ảo (' + rn.ageSec + 's)';
-            if (ccS === 'failure' || ccS === 'cancelled' || ccS === 'timed_out') return '🔴 GitHub ' + label + ' #' + rn.runNumber + ' bị dừng (' + ccS + ') — bấm Actions ↗ xem dòng lỗi!';
-            return '⚪ GitHub ' + label + ' #' + rn.runNumber + ' đã kết thúc (' + (ccS || stS) + ' • ' + rn.ageSec + 's trước)';
+            if (stS === 'in_progress') return '🟢 GitHub ' + label + ' #' + rn.runNumber + ' ĐANG CHẠY (' + rn.ageSec + 's)';
+            if (stS === 'pending' || stS === 'queued' || stS === 'waiting' || stS === 'requested') return '🟡 GitHub ' + label + ' #' + rn.runNumber + ' đang xếp máy ảo (' + rn.ageSec + 's)';
+            if (ccS === 'failure' || ccS === 'cancelled' || ccS === 'timed_out') return '🔴 GitHub ' + label + ' #' + rn.runNumber + ' bị dừng (' + ccS + ') — mở Actions ↗ xem chi tiết';
+            return '✅ GitHub ' + label + ' #' + rn.runNumber + ' xong (' + rn.ageSec + 's trước)';
           };
           var dTxt = fmtRun(d.docRun, 'Doc Worker');
           var vTxt = fmtRun(d.videoRun, 'Video Worker');
@@ -47316,6 +47444,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         return 'mf196_journey_log_' + uid;
       }
 
+      function getV198ActiveIngestScope() {
+        var t1 = document.getElementById('tab1');
+        var t2 = document.getElementById('tab2');
+        if (t1 && t1.classList.contains('active')) return 'VIDEO';
+        if (t2 && t2.classList.contains('active')) return 'FACEBOOK';
+        return (nlmSt && nlmSt.workMode === 'KEYWORD_CLOUD') ? 'TOPICS' : 'DOCS';
+      }
+
       function renderV196LiveJourneyBox() {
         var box = document.getElementById('v196LiveJourneyBox');
         var dot = document.getElementById('v196JbDot');
@@ -47336,95 +47472,95 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           };
         }
 
-        // Build unified LIVE status + chronological journey surviving F5!
+        // V19.8 STRICT TAB-SCOPED LOG: Tab nao CHI hien thi trang thai & lich su cua DUNG TAB DO (khong leo qua tab khac)!
+        var scope = getV198ActiveIngestScope();
         var pc = (st && st.pcWorker) ? st.pcWorker : {};
         var cloudArr = Array.isArray(window._v178LastCloudItems) ? window._v178LastCloudItems : [];
         var vqArr = (st && Array.isArray(st.videoQueue)) ? st.videoQueue.filter(function (q) { return q && !q.IsDeleted; }) : [];
         var cardsArr = (st && Array.isArray(st.cards)) ? st.cards.filter(function (c) { return c && !c.IsDeleted && c.Status === 'COMPLETED'; }) : [];
 
-        var activeDocs = cloudArr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'PROCESSING'; });
-        var pendDocs = cloudArr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'PENDING'; });
-        var activeVids = vqArr.filter(function (q) { return String(q.Status || '').toUpperCase() === 'PROCESSING'; });
-        var pendVids = vqArr.filter(function (q) { return String(q.Status || '').toUpperCase() === 'PENDING'; });
-
         var isBusyNow = false;
         var liveLine = '';
-        if (activeDocs.length) {
-          isBusyNow = true;
-          liveLine = 'App đang xử lý: ' + String(activeDocs[0].Title || '').slice(0, 32) + ' (' + Number(activeDocs[0].ProgressPercent || 15) + '%)';
-        } else if (activeVids.length) {
-          isBusyNow = true;
-          liveLine = 'App đang tải Video: ' + String(activeVids[0].PlaylistTitle || '').slice(0, 34);
-        } else if (pc.docWorkerOnline && pc.docWorkerPhase) {
-          isBusyNow = true;
-          liveLine = 'App đang chạy Doc Worker: ' + String(pc.docWorkerPhase).slice(0, 44);
-        } else if (pc.online && pc.isBusy && pc.activePhase) {
-          isBusyNow = true;
-          liveLine = 'App đang chạy: ' + String(pc.activePhase).slice(0, 46);
-        } else if (pendDocs.length || pendVids.length) {
-          isBusyNow = true;
-          var pParts = [];
-          if (pendDocs.length) pParts.push(pendDocs.length + ' tài liệu/bài viết');
-          if (pendVids.length) pParts.push(pendVids.length + ' Playlist');
-          liveLine = 'App đang xếp hàng Cloud: ' + pParts.join(' • ');
+        var items = [];
+        var seenKey = {};
+
+        if (scope === 'DOCS' || scope === 'TOPICS') {
+          var isTop = (scope === 'TOPICS');
+          var scopedC = cloudArr.filter(function (x) {
+            var tt = String(x.TaskType || '').toUpperCase();
+            var isDocT = (tt === 'PDF_CLOUD_OCR' || tt === 'TEXT_CLOUD_11K');
+            return isTop ? !isDocT : isDocT;
+          });
+          var actC = scopedC.filter(function (x) { return String(x.Status || '').toUpperCase() === 'PROCESSING'; });
+          var pendC = scopedC.filter(function (x) { return String(x.Status || '').toUpperCase() === 'PENDING'; });
+          var doneC = scopedC.filter(function (x) { return String(x.Status || '').toUpperCase() === 'DONE'; });
+
+          if (actC.length) {
+            isBusyNow = true;
+            liveLine = (isTop ? 'Viết Bài: Đang viết "' : 'Xử Lý File: Đang OCR "') + String(actC[0].Title || '').slice(0, 30) + '" (' + Number(actC[0].ProgressPercent || 15) + '%)';
+          } else if (pendC.length) {
+            isBusyNow = true;
+            liveLine = (isTop ? 'Viết Bài: ' : 'Xử Lý File: ') + 'Đang chờ ' + pendC.length + ' bài • Cloud tự nối tiếp';
+          } else {
+            liveLine = (isTop ? 'Viết Bài: Sẵn sàng' : 'Xử Lý File: Sẵn sàng') + (doneC.length ? (' • ' + doneC.length + ' bài vừa xong') : '');
+          }
+
+          scopedC.forEach(function (it) {
+            if (!it || !it.Title) return;
+            var stU = String(it.Status || '').toUpperCase();
+            var ic = stU === 'DONE' ? '✅' : (stU === 'PROCESSING' ? '⚡' : (stU === 'ERROR' ? '❌' : '📥'));
+            var ts = String(it.UpdatedAt || it.CreatedAt || '');
+            var matched = it.ResultCardUUID ? cardsArr.find(function (c) { return c.CardUUID === it.ResultCardUUID; }) : null;
+            var drv = String(it.ResultDriveUrl || (matched && (matched.DriveFileUrl || matched.ChannelFolderUrl)) || '');
+            items.push({
+              ts: ts,
+              tm: ts.length >= 16 ? ts.slice(11, 16) : '--:--',
+              ic: ic,
+              txt: String(it.Title || '') + (stU === 'PROCESSING' ? (' (' + Number(it.ProgressPercent || 10) + '%)') : ''),
+              cardId: String(it.ResultCardUUID || ''),
+              driveUrl: drv
+            });
+          });
+        } else if (scope === 'VIDEO') {
+          var actV = vqArr.filter(function (q) { return String(q.Status || '').toUpperCase() === 'PROCESSING'; });
+          var pendV = vqArr.filter(function (q) { return String(q.Status || '').toUpperCase() === 'PENDING'; });
+          var doneV = vqArr.filter(function (q) { return String(q.Status || '').toUpperCase() === 'DONE'; });
+          if (actV.length) {
+            isBusyNow = true;
+            liveLine = 'Video: Đang tải "' + String(actV[0].PlaylistTitle || '').slice(0, 32) + '"';
+          } else if (pendV.length) {
+            isBusyNow = true;
+            liveLine = 'Video: ' + pendV.length + ' Playlist đang chờ tải FIFO';
+          } else {
+            liveLine = 'Video: Sẵn sàng • ' + doneV.length + ' Playlist đã hoàn tất';
+          }
+          vqArr.slice(0, 12).forEach(function (q) {
+            var stU = String(q.Status || '').toUpperCase();
+            var ic = stU === 'DONE' ? '✅' : (stU === 'PROCESSING' ? '📡' : (stU === 'ERROR' ? '❌' : '📥'));
+            var ts = String(q.UpdatedAt || q.CreatedAt || '');
+            items.push({ ts: ts, tm: ts.length >= 16 ? ts.slice(11, 16) : '--:--', ic: ic, txt: String(q.PlaylistTitle || q.Url || ''), cardId: String(q.ResultCardUUID || ''), driveUrl: '' });
+          });
         } else {
-          liveLine = 'App sẵn sàng • ' + cardsArr.length + ' phác đồ trong Kho';
+          var fbCards = cardsArr.filter(function (c) { var stp = String(c.SourceType || '').toUpperCase(); return stp.indexOf('FACEBOOK') !== -1 || stp.indexOf('SOCIAL') !== -1 || stp.indexOf('SAVED') !== -1; });
+          liveLine = 'Facebook: ' + fbCards.length + ' bài đã lưu vào Kho';
+          fbCards.slice(0, 10).forEach(function (c) {
+            var ts = String(c.UpdatedAt || c.CreatedAt || '');
+            items.push({ ts: ts, tm: ts.length >= 16 ? ts.slice(11, 16) : '--:--', ic: '📘', txt: String(c.Title || ''), cardId: String(c.CardUUID || ''), driveUrl: String(c.DriveFileUrl || '') });
+          });
         }
+
+        items.sort(function (a, b) { return String(b.ts || '').localeCompare(String(a.ts || '')); });
+        var topItems = items.slice(0, 12);
 
         if (dot) dot.classList.toggle('is-busy', isBusyNow);
         statusEl.textContent = liveLine;
-
-        // Collect recent history items across Cloud Batch + Video Queue + Latest Cards (sorted newest -> oldest!)
-        var items = [];
-        var seenKey = {};
-        cloudArr.forEach(function (it) {
-          if (!it || !it.Title) return;
-          var stU = String(it.Status || '').toUpperCase();
-          var ic = stU === 'DONE' ? '✅' : (stU === 'PROCESSING' ? '⚡' : (stU === 'ERROR' ? '❌' : '📥'));
-          var kindLbl = String(it.TaskType || '') === 'PDF_CLOUD_OCR' ? 'File' : (String(it.TaskType || '') === 'TEXT_CLOUD_11K' ? 'Word/TXT' : 'Viết bài');
-          var ts = String(it.UpdatedAt || it.CreatedAt || '');
-          var k = 'cb_' + String(it.BatchUUID || it.Title);
-          if (seenKey[k]) return;
-          seenKey[k] = true;
-          items.push({
-            ts: ts,
-            tm: ts.length >= 16 ? ts.slice(11, 16) : '--:--',
-            ic: ic,
-            txt: kindLbl + ': ' + String(it.Title || '') + (stU === 'PROCESSING' ? (' (' + Number(it.ProgressPercent || 10) + '%)') : ''),
-            cardId: String(it.ResultCardUUID || ''),
-            driveUrl: String(it.ResultDriveUrl || '')
-          });
-        });
-
-        cardsArr.slice().sort(function (a, b) {
-          return String(b.UpdatedAt || b.CreatedAt || '').localeCompare(String(a.UpdatedAt || a.CreatedAt || ''));
-        }).slice(0, 10).forEach(function (c) {
-          var k = 'cd_' + String(c.CardUUID || '');
-          if (seenKey[k] || items.some(function (x) { return x.cardId && x.cardId === c.CardUUID; })) return;
-          seenKey[k] = true;
-          var ts = String(c.UpdatedAt || c.CreatedAt || '');
-          items.push({
-            ts: ts,
-            tm: ts.length >= 16 ? ts.slice(11, 16) : '--:--',
-            ic: '✅',
-            txt: String(c.Title || ''),
-            cardId: String(c.CardUUID || ''),
-            driveUrl: String(c.DriveFileUrl || c.ChannelFolderUrl || '')
-          });
-        });
-
-        items.sort(function (a, b) { return String(b.ts || '').localeCompare(String(a.ts || '')); });
-        var topItems = items.slice(0, 14);
-        try {
-          if (topItems.length) MOD_01_UTILS.ls.set(getV196JourneyKey(), JSON.stringify(topItems));
-          else {
-            var cachedJ = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get(getV196JourneyKey(), '[]'), []);
-            if (Array.isArray(cachedJ) && cachedJ.length) topItems = cachedJ;
-          }
-        } catch (eJl) {}
-
         if (cntEl) cntEl.textContent = 'Lịch sử (' + topItems.length + ') ▾';
-        listEl.innerHTML = topItems.length
+
+        var clrTopBtn = ((scope === 'TOPICS' || scope === 'DOCS') && topItems.length > 0)
+          ? ('<div style="display:flex;justify-content:flex-end;margin-bottom:4px;"><button type="button" class="btn btn-sm btn-red" id="btnV198JbClearDone" style="padding:1px 7px;font-size:10px;font-weight:800;">🗑️ Xóa lịch sử đã xong</button></div>')
+          : '';
+
+        listEl.innerHTML = clrTopBtn + (topItems.length
           ? topItems.map(function (row) {
               return '<div class="v196-jrow">' +
                 '<span class="v196-jrow-time">' + MOD_01_UTILS.esc(row.tm) + '</span>' +
@@ -47435,14 +47571,36 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 '</div>' +
               '</div>';
             }).join('')
-          : '<div class="muted" style="text-align:center;padding:8px;font-size:11.5px;">Chưa có lịch sử hoạt động gần đây.</div>';
+          : '<div class="muted" style="text-align:center;padding:8px;font-size:11.5px;">Chưa có lịch sử hoạt động ở tab này.</div>');
+
+        var bClrJ = document.getElementById('btnV198JbClearDone');
+        if (bClrJ) {
+          bClrJ.onclick = function () {
+            if (!confirm('Xóa sạch lịch sử đã xong của tab này? (Các bài trong Kho Phác Đồ & Drive vẫn giữ nguyên!)')) return;
+            MOD_03_STORAGE.callGas({ action: 'manageCloudBatchQueue', subAction: 'clearDone', scope: scope }, 30000).then(function () {
+              window._v178LastCloudItems = (window._v178LastCloudItems || []).filter(function (x) {
+                if (!x || String(x.Status || '').toUpperCase() !== 'DONE') return true;
+                var tt = String(x.TaskType || '').toUpperCase();
+                var isDocT = (tt === 'PDF_CLOUD_OCR' || tt === 'TEXT_CLOUD_11K');
+                return scope === 'TOPICS' ? isDocT : !isDocT;
+              });
+              MOD_01_UTILS.toast('🧹 Đã xóa lịch sử đã xong!', 'ok');
+              if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178();
+              renderV196LiveJourneyBox();
+            }).catch(function () {});
+          };
+        }
 
         Array.prototype.forEach.call(listEl.querySelectorAll('[data-v196-jopen]'), function (bo) {
           bo.onclick = function () {
             var cid = this.getAttribute('data-v196-jopen');
             if (!cid) return;
-            if (window.innerWidth <= 860 && typeof openCardStackedPopupV103 === 'function') openCardStackedPopupV103(cid, '← Hành trình');
-            else { st.selectedCardId = cid; activateV8Workspace('ws_vault'); renderTab3Vault(); }
+            var openDirect = function () {
+              if (window.innerWidth <= 860 && typeof openCardStackedPopupV103 === 'function') openCardStackedPopupV103(cid, '← Xưởng Nạp');
+              else { st.selectedCardId = cid; activateV8Workspace('ws_vault'); renderTab3Vault(); }
+            };
+            if ((st.cards || []).some(function (x) { return x && x.CardUUID === cid; })) openDirect();
+            else MOD_03_STORAGE.syncAllWithSheets('pull').then(reloadAll).catch(function () {}).then(openDirect);
           };
         });
       }
