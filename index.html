@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V19.2 PRO — Chủ Đề Xuyên Đêm FIFO, Ô Nhập 1 Dòng &amp; Quản Lý/Xóa Triệt Để Drive</title>
+  <title>MedFlow Studio V19.3 PRO — Auto-Wake Cloud 0-404, Chat Mobile Chuẩn Đẹp &amp; Thanh 18 Key Tinh Gọn</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8699,6 +8699,117 @@
       display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
       font-size: 11px; color: #475569; margin: -3px 0 6px; padding: 0 2px;
     }
+
+    /* === V19.3 PRO: ULTRA-CLEAN KEY STRIP & BULLETPROOF MOBILE CHAT AI === */
+    .v180-ks-sum-btn {
+      background: #1e293b; color: #93c5fd; border: 1px solid #334155; border-radius: 6px;
+      padding: 1px 6px; font-size: 10.5px; font-weight: 900; cursor: pointer;
+      flex-shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; height: 20px;
+    }
+    .v180-ks-wk {
+      display: inline-flex !important; align-items: center !important; gap: 3px !important;
+      padding: 1px 5px !important; height: 20px !important; border-radius: 6px !important;
+      cursor: pointer !important; font-size: 10.5px !important; font-weight: 800 !important;
+      background: #1e293b !important; border: 1px solid #334155 !important; color: #94a3b8 !important;
+    }
+    .v180-ks-wk.on {
+      background: #064e3b !important; border-color: #10b981 !important; color: #6ee7b7 !important;
+    }
+    .v193-wk-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #64748b; display: inline-block; flex-shrink: 0;
+    }
+    .v180-ks-wk.on .v193-wk-dot {
+      background: #22c55e; box-shadow: 0 0 6px #22c55e; animation: mfRecPulseV170 1.1s infinite;
+    }
+    .v180-kpill {
+      min-width: 17px !important; height: 17px !important; padding: 0 3px !important; font-size: 9px !important;
+    }
+    .v193-ks-log-pill {
+      display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 6px;
+      border-radius: 999px; border: 1px solid #dc2626; background: #450a0a; color: #fecaca;
+      font-size: 10px; font-weight: 900; cursor: pointer; flex-shrink: 0; white-space: nowrap;
+    }
+    .v193-ks-log-pill.is-clean {
+      border-color: #15803d; background: #052e16; color: #86efac;
+    }
+    .v193-log-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #ef4444; display: inline-block;
+    }
+    .v193-ks-log-pill.is-clean .v193-log-dot { background: #22c55e; }
+    .v193-ks-x {
+      width: 20px; height: 20px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px !important; border-radius: 6px !important;
+    }
+
+    /* BULLETPROOF MOBILE CHAT AI: Input bar NEVER clipped behind Bottom Nav, compact 1-row headers! */
+    @media (max-width: 860px) {
+      body:not(.v10-mob-home) .v8-main:has(#tab5.active) {
+        padding: 0 0 calc(118px + env(safe-area-inset-bottom, 0px)) 0 !important;
+      }
+      #tab5.active .chat-main,
+      body.v191-keystrip-hidden #tab5.active .chat-main {
+        height: auto !important;
+        max-height: none !important;
+        min-height: calc(100dvh - 210px) !important;
+        overflow: visible !important;
+        padding-bottom: 12px !important;
+      }
+      #tab5.active .chat-head {
+        padding: 5px 8px !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+      }
+      #tab5.active .chat-head-acts {
+        flex-wrap: nowrap !important;
+        width: max-content !important;
+        min-width: 100% !important;
+      }
+      #tab5.active #chatQuickPromptsBar {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+        padding: 5px 8px !important;
+        gap: 5px !important;
+      }
+      #tab5.active #chatQuickPromptsBar .chat-quick-chip {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+      }
+      #tab5.active .chat-stream {
+        overflow-y: visible !important;
+        padding: 8px 10px 18px !important;
+      }
+      #tab5.active .chat-input-bar {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important;
+        z-index: 156 !important;
+        margin: 0 !important;
+        padding: 7px 8px !important;
+        background: var(--bg-card, #ffffff) !important;
+        border-top: 1.5px solid var(--border-strong, #cbd5e1) !important;
+        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08) !important;
+      }
+      body.theme-dark #tab5.active .chat-input-bar {
+        background: #0b1120 !important;
+        border-top-color: #1e293b !important;
+      }
+      #tab5.active #inpChatMessage {
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 96px !important;
+        padding: 8px 10px !important;
+        border-radius: 10px !important;
+      }
+      #tab5.active #btnChatVoiceMic,
+      #tab5.active #btnChatSend {
+        height: 40px !important;
+        min-height: 40px !important;
+        border-radius: 10px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -8707,7 +8818,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V19.2</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V19.3</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8739,7 +8850,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V19.2 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V19.3 PRO</span></div>
         </div>
       </div>
     </div>
@@ -8790,13 +8901,12 @@
   </header>
   <!-- V18.0 PRO (PHASE 3): THANH GIÁM SÁT 20 API KEY LIVE SIÊU MỎNG CỐ ĐỊNH + NÚT ẨN -->
   <div id="v180LiveKeyStrip" role="region" aria-label="Giám sát 20 API Key theo thời gian thực">
-    <span id="v180KsSummary" style="white-space:nowrap;flex-shrink:0;color:#93c5fd;cursor:pointer;" title="Chạm xem bảng chi tiết 20 API Key LIVE">🔑 18K</span>
-    <span class="v180-ks-wk" id="v180KsVidBadge" title="Video Cloud Worker">🎬</span>
-    <span class="v180-ks-wk" id="v180KsDocBadge" title="Document & Topic Cloud Worker">📄</span>
+    <button type="button" class="v180-ks-sum-btn" id="v180KsSummary" title="Bấm mở Bảng Giám Sát Chi Tiết Toàn Bộ 18–20 API Key LIVE">🔑18</button>
+    <button type="button" class="v180-ks-wk" id="v180KsVidBadge" title="Video Cloud Worker — bấm để xem &amp; bật Video Worker"><span class="v193-wk-dot"></span>🎬</button>
+    <button type="button" class="v180-ks-wk" id="v180KsDocBadge" title="Document &amp; Topic Cloud Worker — bấm để xem &amp; bật Doc Worker"><span class="v193-wk-dot"></span>📄</button>
     <div class="v180-ks-pills" id="v180KsPills"></div>
-    <button type="button" class="v180-ks-btn" id="btnV191StripOpenLog" style="border-color:#ef4444;color:#fecaca;background:#7f1d1d;" title="Mở Hộp Đen Nhật Ký Lỗi (1 chạm)">🔴 Log<span data-v191-log-cnt="1" style="margin-left:3px;display:none;">0</span></button>
-    <button type="button" class="v180-ks-btn" id="btnV180KsDetail">Chi tiết</button>
-    <button type="button" class="v180-ks-btn" id="btnV180KsHide" title="Ẩn thanh giám sát 20 Key">Ẩn ✕</button>
+    <button type="button" class="v193-ks-log-pill" id="btnV191StripOpenLog" title="Mở Hộp Đen Nhật Ký Lỗi (1 chạm)"><span class="v193-log-dot"></span><span data-v191-log-cnt="1">0</span></button>
+    <button type="button" class="v180-ks-btn v193-ks-x" id="btnV180KsHide" title="Ẩn thanh giám sát 20 Key">✕</button>
   </div>
   <button type="button" id="v180ShowKeyStripFab" title="Hiện lại thanh giám sát 20 API Key LIVE">🔑 20K</button>
 
@@ -10422,7 +10532,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V19.2 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V19.3 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -11323,7 +11433,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V19.2 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V19.3 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -11370,7 +11480,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V19.2_PRO_SLIM_INPUTS_FULL25_PLAYLIST_NUCLEAR_DELETE',
+      BUILD_ID: 'MEDFLOW_V19.3_PRO_FIX404_MOBILE_CHAT_CLEAN_KEYSTRIP',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -11728,6 +11838,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             if (el.classList.contains('v10-bc-badge')) {
               el.textContent = showN191 ? (showN191 + ' lỗi') : '0 lỗi';
               el.style.background = errN191 ? '#dc2626' : '#16a34a';
+            } else if (el.parentElement && el.parentElement.id === 'btnV191StripOpenLog') {
+              el.textContent = String(showN191);
+              el.style.display = 'inline';
+              el.parentElement.classList.toggle('is-clean', showN191 === 0);
             } else {
               el.style.display = showN191 > 0 ? 'inline-block' : 'none';
             }
@@ -32489,7 +32603,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V19.2 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V19.3 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -46151,6 +46265,55 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       /* ============================================================================
        * V18.0 PRO (PHASE 3): ULTRA-THIN FIXED LIVE 20-KEY STRIP + DETAIL MODAL
        * ============================================================================ */
+
+      function openV193SingleWorkerControlModal(scope) {
+        var isDoc = (String(scope || '').toUpperCase() === 'DOCS');
+        var pc = (st && st.pcWorker) ? st.pcWorker : {};
+        var isOn = isDoc ? Boolean(pc.docWorkerOnline) : Boolean(pc.videoWorkerOnline || pc.online);
+        var wfFile = isDoc ? 'medflow-doc-worker.yml' : 'medflow-cloud-worker.yml';
+        var titleStr = isDoc ? '📄 Document & Topic Cloud Worker (OCR PDF 6× + 100 Chủ Đề)' : '🎬 Video Cloud Worker (Strict FIFO • 3× Tải + 6× AI 11K)';
+        var phaseTxt = isDoc
+          ? (isOn ? (pc.docWorkerPhase || 'Đang xử lý Tài liệu / Chủ đề trên Cloud...') : 'Đang nghỉ chờ tài liệu / chủ đề mới (tự chạy mỗi 10 phút).')
+          : (isOn ? (pc.activePhase || 'Đang tải & xử lý Video trên Cloud...') : 'Đang nghỉ chờ Playlist mới (tự chạy mỗi 10 phút).');
+
+        var bodyHtml =
+          '<div style="font-size:13px;line-height:1.55;">' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+              '<span class="pill ' + (isOn ? 'pill-green' : 'pill-amber') + '" style="font-weight:900;">' + (isOn ? '🟢 ĐANG CHẠY LIVE' : '⚪ ĐANG NGHỈ') + '</span>' +
+              '<span class="muted" style="font-size:12px;">Workflow: <code>' + wfFile + '</code></span>' +
+            '</div>' +
+            '<div style="padding:9px 11px;border-radius:9px;background:var(--bg-soft,#f8fafc);border:1px solid var(--border,#e2e8f0);margin-bottom:10px;">' +
+              '<strong>Trạng thái hiện tại:</strong><br>' + MOD_01_UTILS.esc(phaseTxt) +
+            '</div>' +
+            '<div id="v193SingleWkWakeLog" style="font-size:12px;margin-bottom:8px;"></div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm btn-green" id="btnV193WakeThisWorker" style="font-weight:800;">⚡ Đánh thức ' + (isDoc ? 'Doc Worker' : 'Video Worker') + ' ngay</button>' +
+              '<a class="btn btn-sm btn-primary" href="https://github.com/baigiaidenroi-com/medflow/actions/workflows/' + wfFile + '" target="_blank" rel="noopener" style="text-decoration:none;font-weight:800;">⚙️ Mở GitHub Actions ↗</a>' +
+              '<button type="button" class="btn btn-sm" id="btnV193JumpKeyModal">🔑 Xem 18 API Key LIVE</button>' +
+            '</div>' +
+          '</div>';
+
+        MOD_01_UTILS.modal.open(titleStr, bodyHtml);
+        setTimeout(function () {
+          var bw = document.getElementById('btnV193WakeThisWorker');
+          var lg = document.getElementById('v193SingleWkWakeLog');
+          if (bw) bw.onclick = function () {
+            bw.disabled = true; bw.textContent = '⏳ Đang đánh thức...';
+            MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: isDoc ? 'manual_docs_badge' : 'manual_video_badge', scope: isDoc ? 'DOCS' : 'VIDEO' }, 22000).then(function (r) {
+              bw.disabled = false; bw.textContent = '⚡ Đánh thức ' + (isDoc ? 'Doc Worker' : 'Video Worker') + ' ngay';
+              if (lg) lg.innerHTML = (r && r.ok)
+                ? ('<span style="color:#065f46;font-weight:800;">' + MOD_01_UTILS.esc(r.message || '✅ Đã gọi thành công!') + '</span>')
+                : ('<span style="color:#b91c1c;font-weight:800;">⚠️ ' + MOD_01_UTILS.esc((r && r.error) || 'Không gọi được GitHub Actions') + '</span>');
+            }).catch(function (e) {
+              bw.disabled = false; bw.textContent = '⚡ Đánh thức ' + (isDoc ? 'Doc Worker' : 'Video Worker') + ' ngay';
+              if (lg) lg.innerHTML = '<span style="color:#b91c1c;font-weight:800;">⚠️ ' + MOD_01_UTILS.esc(e && e.message || e) + '</span>';
+            });
+          };
+          var bk = document.getElementById('btnV193JumpKeyModal');
+          if (bk) bk.onclick = openV180LiveKeyDetailModal;
+        }, 30);
+      }
+
       function openV180LiveKeyDetailModal() {
         var pc = (st && st.pcWorker) ? st.pcWorker : {};
         var keysArr = Array.isArray(pc.liveKeys) ? pc.liveKeys : [];
@@ -46225,28 +46388,27 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
 
         var sumEl = document.getElementById('v180KsSummary');
         if (sumEl) {
-          sumEl.innerHTML = '🔑 ' + (ks.length || 18) + 'K:' +
-            (cRun ? (' <span style="color:#4ade80;">🟢' + cRun + '</span>') : '') +
-            ' <span style="color:#93c5fd;">🔵' + cOk + '</span>' +
-            (c429 ? (' <span style="color:#fbbf24;">🟡' + c429 + '</span>') : '') +
-            (cErr ? (' <span style="color:#f87171;">🔴' + cErr + '</span>') : '');
+          var totK = ks.length || 18;
+          sumEl.innerHTML = cRun
+            ? ('<span style="color:#4ade80;">🟢' + cRun + '/' + totK + '</span>')
+            : ('🔑' + totK + (c429 ? (' <span style="color:#fbbf24;">·' + c429 + '</span>') : ''));
           sumEl.onclick = openV180LiveKeyDetailModal;
         }
         var vBdg = document.getElementById('v180KsVidBadge');
         if (vBdg) {
           var vOn = Boolean(pc && (pc.videoWorkerOnline || pc.online));
           vBdg.classList.toggle('on', vOn);
-          vBdg.textContent = vOn ? '🎬 ON' : '🎬 Off';
-          vBdg.title = vOn ? 'Video Cloud Worker đang chạy LIVE' : 'Video Cloud Worker đang nghỉ';
-          vBdg.onclick = openV180LiveKeyDetailModal;
+          vBdg.innerHTML = '<span class="v193-wk-dot"></span>🎬';
+          vBdg.title = vOn ? 'Video Worker: ĐANG CHẠY (bấm xem chi tiết / điều khiển)' : 'Video Worker: Đang nghỉ (bấm để đánh thức)';
+          vBdg.onclick = function () { openV193SingleWorkerControlModal('VIDEO'); };
         }
         var dBdg = document.getElementById('v180KsDocBadge');
         if (dBdg) {
           var dOn = Boolean(pc && pc.docWorkerOnline);
           dBdg.classList.toggle('on', dOn);
-          dBdg.textContent = dOn ? '📄 ON' : '📄 Off';
-          dBdg.title = dOn ? ('Doc Cloud Worker LIVE: ' + (pc.docWorkerPhase || 'Đang chạy')) : 'Doc Cloud Worker đang nghỉ';
-          dBdg.onclick = openV180LiveKeyDetailModal;
+          dBdg.innerHTML = '<span class="v193-wk-dot"></span>📄';
+          dBdg.title = dOn ? 'Doc & Topic Worker: ĐANG CHẠY (bấm xem chi tiết / điều khiển)' : 'Doc & Topic Worker: Đang nghỉ (bấm để đánh thức)';
+          dBdg.onclick = function () { openV193SingleWorkerControlModal('DOCS'); };
         }
         var pBox = document.getElementById('v180KsPills');
         if (pBox) {

@@ -561,44 +561,71 @@ async function handleCard11kMode(body) {
 }
 
 async function handleWakeWorkerMode(body) {
-  if (!POOL_CACHE.ghToken || !POOL_CACHE.ghRepo) {
-    return { ok: false, error: 'Chưa đồng bộ GitHub Token từ Server.' };
+  if (!POOL_CACHE.ghToken) {
+    return { ok: false, error: 'Chưa lưu GitHub Token trên Server (Quản trị → Tab 1).' };
   }
+  const canonRepo = 'baigiaidenroi-com/medflow';
+  const rawRepo = String(POOL_CACHE.ghRepo || canonRepo).trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/^\/+|\/+$/g, '');
+  const repoList = [canonRepo];
+  if (rawRepo && rawRepo !== canonRepo && rawRepo.includes('/')) repoList.push(rawRepo);
+
   const rStr = String(body.reason || '').toLowerCase();
   let scope = String(body.scope || '').toUpperCase();
   if (!scope) {
     scope = (/doc|pdf|topic|batch|watchdog/.test(rStr)) ? 'DOCS' : 'VIDEO';
   }
-  const wfFile = (scope === 'DOCS') ? 'medflow-doc-worker.yml' : (POOL_CACHE.ghWorkflow || 'medflow-cloud-worker.yml');
-  const dispatchOnce = async (wf) => {
-    const resp = await fetch('https://api.github.com/repos/' + POOL_CACHE.ghRepo + '/actions/workflows/' + encodeURIComponent(wf) + '/dispatches', {
-      method: 'POST',
-      headers: {
-        'Authorization': 'Bearer ' + POOL_CACHE.ghToken,
-        'Accept': 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'Content-Type': 'application/json',
-        'User-Agent': 'MedFlow-Vercel-V190'
-      },
-      body: JSON.stringify({ ref: 'main', inputs: { trigger_reason: String(body.reason || 'vercel_wake') } })
-    });
-    return resp.status;
+  const wfCandidates = (scope === 'DOCS') ? ['medflow-doc-worker.yml', 'medflow-cloud-worker.yml'] : ['medflow-cloud-worker.yml'];
+  const ghHdrs = {
+    'Authorization': 'Bearer ' + POOL_CACHE.ghToken,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'Content-Type': 'application/json',
+    'User-Agent': 'MedFlow-Vercel-V193'
   };
-  let st = await dispatchOnce(wfFile);
-  if (st === 404 && wfFile === 'medflow-doc-worker.yml') {
-    st = await dispatchOnce('medflow-cloud-worker.yml');
+
+  let lastSt = 0;
+  let lastTarget = '';
+  for (const rp of repoList) {
+    for (const wf of wfCandidates) {
+      lastTarget = rp + '/' + wf;
+      const resp = await fetch('https://api.github.com/repos/' + rp + '/actions/workflows/' + encodeURIComponent(wf) + '/dispatches', {
+        method: 'POST',
+        headers: ghHdrs,
+        body: JSON.stringify({ ref: 'main', inputs: { trigger_reason: String(body.reason || 'vercel_wake') } })
+      });
+      lastSt = resp.status;
+      if (lastSt === 204 || lastSt === 200 || lastSt === 201) {
+        return {
+          ok: true, scope: scope, repo: rp, workflow: wf, dispatchedAt: new Date().toISOString(),
+          actionsUrl: 'https://github.com/' + rp + '/actions',
+          message: '☁️ Đã đánh thức ' + (scope === 'DOCS' ? 'Doc Worker' : 'Video Worker') + ' trực tiếp từ Vercel (0-urlfetch)!',
+          viaVercelZeroUrlfetch: true
+        };
+      }
+    }
+    // Fallback repository_dispatch
+    const evType = (scope === 'DOCS') ? 'medflow-wake-docs' : 'medflow-wake-video';
+    const rDisp = await fetch('https://api.github.com/repos/' + rp + '/dispatches', {
+      method: 'POST',
+      headers: ghHdrs,
+      body: JSON.stringify({ event_type: evType, client_payload: { reason: String(body.reason || 'vercel_wake'), scope: scope } })
+    });
+    if (rDisp.status === 204 || rDisp.status === 200 || rDisp.status === 201) {
+      return {
+        ok: true, scope: scope, repo: rp, dispatchedAt: new Date().toISOString(),
+        actionsUrl: 'https://github.com/' + rp + '/actions',
+        message: '☁️ Đã đánh thức ' + (scope === 'DOCS' ? 'Doc Worker' : 'Video Worker') + ' trực tiếp từ Vercel!',
+        viaVercelZeroUrlfetch: true
+      };
+    }
   }
-  if (st === 204 || st === 200 || st === 201) {
-    return {
-      ok: true,
-      scope: scope,
-      dispatchedAt: new Date().toISOString(),
-      actionsUrl: 'https://github.com/' + POOL_CACHE.ghRepo + '/actions',
-      message: '☁️ Đã đánh thức Cloud Worker (' + scope + ') trực tiếp từ Vercel (0 tốn urlfetch Google Apps Script)!',
-      viaVercelZeroUrlfetch: true
-    };
-  }
-  return { ok: false, status: st, error: st === 403 ? 'GitHub Token thiếu quyền Actions/Workflows (HTTP 403) — cập nhật lại Token trong Admin hoặc bấm Actions ↗!' : ('GitHub Dispatch HTTP ' + st + ' (' + wfFile + ')') };
+  return {
+    ok: false,
+    status: lastSt,
+    error: (lastSt === 404 || lastSt === 403 || lastSt === 401)
+      ? ('GitHub HTTP ' + lastSt + ' (' + lastTarget + ') — Token GitHub chưa cấp quyền Actions (Read & Write) cho kho baigiaidenroi-com/medflow hoặc đã hết hạn. Vào Admin → Tab 1 dán Token mới!')
+      : ('GitHub Dispatch HTTP ' + lastSt + ' (' + lastTarget + ')')
+  };
 }
 
 
