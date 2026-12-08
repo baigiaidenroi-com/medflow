@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v19-5-pro-persistent-queue-smart-topics-strict-user-drive';
+const CACHE_NAME = 'medflow-full-v19-7-pro-phase-b-ui-reform-final';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -23,7 +23,7 @@ self.addEventListener('fetch', (event) => {
   if (u.indexOf('gas_config.json') !== -1 || u.indexOf('script.google.com') !== -1 || u.indexOf('googleapis.com') !== -1 || u.indexOf('ncbi.nlm.nih.gov') !== -1 || u.indexOf('api.fda.gov') !== -1) return;
   // Network-first cho trang chinh de luon nhan ban cap nhat moi nhat tren Vercel, fallback cache khi mat wifi!
   event.respondWith(
-    fetch(req).then((resp) => {
+    fetch(new Request(req, { cache: 'no-cache' })).then((resp) => {
       if (resp && resp.status === 200 && resp.type === 'basic') {
         const clone = resp.clone();
         caches.open(CACHE_NAME).then((c) => c.put(req, clone));
