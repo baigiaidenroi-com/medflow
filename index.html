@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V19.0 PRO — AI 0-UrlFetch Qua Vercel 18 Key &amp; 2 Cloud Worker 24/7</title>
+  <title>MedFlow Studio V19.1 PRO — AI 0-UrlFetch, Auto-Save Từng Mẻ, 1-Tap Log &amp; 1-Click ZIP Deploy</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -7738,10 +7738,23 @@
       }
       #tab5 .chat-main {
         width: 100% !important; max-width: 100vw !important;
-        height: calc(100dvh - 104px - env(safe-area-inset-bottom, 0px)) !important;
-        min-height: 380px !important;
+        display: flex !important; flex-direction: column !important;
+        height: calc(100dvh - 174px - env(safe-area-inset-bottom, 0px)) !important;
+        max-height: calc(100dvh - 174px - env(safe-area-inset-bottom, 0px)) !important;
+        min-height: 320px !important;
         border: none !important; border-radius: 0 !important; box-shadow: none !important;
         background: var(--bg-card, #ffffff) !important;
+        overflow: hidden !important;
+      }
+      body.v191-keystrip-hidden #tab5 .chat-main {
+        height: calc(100dvh - 148px - env(safe-area-inset-bottom, 0px)) !important;
+        max-height: calc(100dvh - 148px - env(safe-area-inset-bottom, 0px)) !important;
+      }
+      #tab5 .chat-stream {
+        flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important;
+      }
+      #tab5 .chat-input-bar {
+        flex-shrink: 0 !important; position: sticky !important; bottom: 0 !important; z-index: 25 !important;
       }
       #tab5 .chat-side {
         width: 100% !important; max-width: 100vw !important;
@@ -8678,7 +8691,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V19.0</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V19.1</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8710,7 +8723,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V19.0 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V19.1 PRO</span></div>
         </div>
       </div>
     </div>
@@ -8743,6 +8756,7 @@
       <button type="button" class="v964-guide-top-btn" id="btnOpenUserGuideTopBarV964" title="Mở Cẩm Nang Hướng Dẫn Sử Dụng Chi Tiết Cho Bác Sĩ (Chữ To, Dễ Hiểu, Có Ví Dụ)">📘 <span class="v964-guide-lbl">Hướng Dẫn</span></button>
       <button type="button" class="v962-vmap-top-btn" id="btnOpenVisualMapTopBarV962" title="Mở Bản Đồ Kho Tri Thức Trực Quan (Xem toàn bộ bài theo Nguồn — 1 chạm nhảy thẳng bài 11 Khối)">🗺️ <span class="v962-vmap-lbl">Bản Đồ Kho</span></button>
       <button type="button" class="v951-drive-top-btn" id="btnOpenUnifiedDriveHubTop" title="Mở Cây Thư Mục Google Drive 10 Nhánh Khoa Học &amp; Đồng Bộ 100% Dữ Liệu">📂 <span class="v952-drv-lbl">Drive</span></button>
+      <button type="button" class="v8-sys-btn" id="btnV191TopOpenLogDesk" style="border-color:#fca5a5;color:#b91c1c;background:#fef2f2;font-weight:800;" title="Mở Hộp Đen Nhật Ký Lỗi (1 chạm)">🔴 Log <span data-v191-log-cnt="1" style="background:#dc2626;color:#fff;padding:0 5px;border-radius:99px;font-size:10px;display:none;">0</span></button>
       <button type="button" class="v8-sys-btn" id="btnShowTopRadar" style="display:none;background:var(--primary-soft);border-color:var(--primary);color:var(--primary);" data-tip-title="📡 Hiện Lại Thanh Radar Tác Vụ Live Cố Định" data-tip-what="Mở lại dải Radar 6 ô tác vụ ở mép trên để theo dõi tải video, Whisper, AI &amp; Drive.">📡 Radar</button>
       <button type="button" class="v88-acc-chip" id="btnTopAccountChip" title="Tài khoản đang đăng nhập (Bấm để đổi mật khẩu / đăng xuất)">👤 ...</button>
       <button type="button" class="v145-top-task-pill" id="btnV145DeskBgPill" title="Quản lý tác vụ AI / OCR song song"><span class="v145-tp-dot"></span><span data-v145-pill-txt="1"></span></button>
@@ -8764,6 +8778,7 @@
     <span class="v180-ks-wk" id="v180KsVidBadge" title="Video Cloud Worker">🎬</span>
     <span class="v180-ks-wk" id="v180KsDocBadge" title="Document & Topic Cloud Worker">📄</span>
     <div class="v180-ks-pills" id="v180KsPills"></div>
+    <button type="button" class="v180-ks-btn" id="btnV191StripOpenLog" style="border-color:#ef4444;color:#fecaca;background:#7f1d1d;" title="Mở Hộp Đen Nhật Ký Lỗi (1 chạm)">🔴 Log<span data-v191-log-cnt="1" style="margin-left:3px;display:none;">0</span></button>
     <button type="button" class="v180-ks-btn" id="btnV180KsDetail">Chi tiết</button>
     <button type="button" class="v180-ks-btn" id="btnV180KsHide" title="Ẩn thanh giám sát 20 Key">Ẩn ✕</button>
   </div>
@@ -8856,6 +8871,12 @@
         <div class="v10-bc-top"><span class="v10-bc-ic">🧰</span><span class="v10-bc-badge" id="v10CntExam">Thêm</span></div>
         <div class="v10-bc-title">Mở rộng</div>
         <div class="v10-bc-desc">Ôn thi, Podcast, Liều, Drive</div>
+      </button>
+
+      <button type="button" class="v10-big-card" id="btnV191MobHomeOpenLog" style="border-color:#fca5a5;background:linear-gradient(135deg,#fff5f5,#ffffff);">
+        <div class="v10-bc-top"><span class="v10-bc-ic">🔴</span><span class="v10-bc-badge" data-v191-log-cnt="1" style="background:#dc2626;color:#fff;">0</span></div>
+        <div class="v10-bc-title" style="color:#b91c1c;">Hộp Đen Log</div>
+        <div class="v10-bc-desc">Xem &amp; Copy lỗi 1 chạm</div>
       </button>
     </div>
   </section>
@@ -10384,7 +10405,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V19.0 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V19.1 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -10532,6 +10553,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             </div>
 
                         <!-- V9.0.1 PRO: TRAM 1-CLICK MASTER AUTO-FIX CHO ADMIN (TU CAI .github/workflows + KHOA PC CU + DON LOI MOI USER + CHAY CLOUD!) -->
+            <!-- V19.1 PRO: 1-CLICK CAP NHAT TRON BO TU FILE ZIP (0 SOT FILE — BAO GOM .github/workflows & api/!) -->
+            <div class="card" style="margin-bottom:14px;border:2px solid #2563eb;background:linear-gradient(135deg,#eff6ff,#f5f3ff);padding:13px 15px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;">
+                <div>
+                  <strong style="font-size:15px;color:#1e3a8a;">🚀 1-CLICK CẬP NHẬT TRỌN BỘ TỪ FILE ZIP (0 BAO GIỜ SÓT FILE)</strong>
+                  <div class="muted" style="font-size:12px;">Chọn thẳng tệp <code>MedFlow_V*.zip</code> → Hệ thống tự giải nén và đẩy <strong>100% tệp</strong> (gồm cả <code>.github/workflows/*.yml</code>, <code>api/ai-proxy.js</code>, <code>cloud_worker/</code>, <code>index.html</code>) lên GitHub trong <strong>1 commit duy nhất</strong> + nút 1 chạm copy <code>Code.gs</code>!</div>
+                </div>
+              </div>
+              <input type="file" id="inpV191AdminZipFile" accept=".zip,application/zip" style="display:none;">
+              <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-primary" id="btnV191PickZipDeploy" style="font-weight:900;padding:8px 14px;">📦 Chọn File ZIP &amp; Tự Đẩy Full Lên GitHub</button>
+                <button type="button" class="btn btn-green" id="btnV191CopyCodeGsFromZip" style="display:none;font-weight:800;padding:8px 12px;">📋 Copy Code.gs Từ ZIP</button>
+              </div>
+              <div id="v191ZipDeployLog" style="font-size:12px;margin-top:7px;line-height:1.5;color:#1e293b;"></div>
+            </div>
+
             <div class="card" style="margin-bottom:14px;border:2px solid #059669;background:linear-gradient(135deg,#ecfdf5,#eff6ff);padding:13px 15px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
                 <div>
@@ -11269,7 +11306,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V19.0 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V19.1 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -11316,7 +11353,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V19.0_PRO_ZERO_URLFETCH_VERCEL_AI_11K_SWEEPER',
+      BUILD_ID: 'MEDFLOW_V19.1_PRO_ALL_FIXES_AUTOSAVE_1CLICK_DEPLOY',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -11666,6 +11703,18 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             pill.textContent = totN ? (errN ? (errN + ' lỗi • ' + totN + ' sự kiện') : (totN + ' cảnh báo')) : '0 sự cố';
             pill.className = 'pill ' + (errN > 0 ? 'pill-red' : (totN > 0 ? 'pill-amber' : 'pill-green'));
           }
+          var errN191 = _v170RecItems.filter(function (x) { return x && x.lv === 'ERR'; }).length;
+          var totN191 = _v170RecItems.length;
+          var showN191 = errN191 || totN191;
+          Array.prototype.forEach.call(document.querySelectorAll('[data-v191-log-cnt]'), function (el) {
+            el.textContent = String(showN191);
+            if (el.classList.contains('v10-bc-badge')) {
+              el.textContent = showN191 ? (showN191 + ' lỗi') : '0 lỗi';
+              el.style.background = errN191 ? '#dc2626' : '#16a34a';
+            } else {
+              el.style.display = showN191 > 0 ? 'inline-block' : 'none';
+            }
+          });
         },
         buildAiReport: function () {
           var lines = [];
@@ -27235,6 +27284,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         Object.keys(bgTasks).forEach(function (tid) {
           var bt = bgTasks[tid];
           if (!bt || bt.dismissed) return;
+          // V19.1: File da OCR xong + nap phac do + luu Drive -> AN KHOI khung dang xu li cho gon sach!
+          if (bt.status === 'done' || bt.done === true || (Number(bt.pct || 0) >= 100 && bt.status !== 'error')) return;
           if (bt.workMode !== activeMode) return;
           rows.push({ id: tid, kind: 'DIRECT_V115', bgTask: bt, title: bt.title, pct: bt.pct, phase: bt.status });
         });
@@ -27497,7 +27548,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               if (!r || !r.ok) throw new Error((r && r.error) || 'Lỗi xếp hàng chủ đề');
               var kInp = document.getElementById('nlmKeywordInp');
               if (kInp) kInp.value = '';
-              MOD_01_UTILS.toast('🚀 Đã đẩy ' + (r.added || kwLines.length) + ' chủ đề lên Cloud 24/7 (tắt máy vẫn viết xong 11 Khối)!', 'ok');
+              MOD_01_UTILS.toast('🚀 Đã đẩy ' + (r.addedCount || r.added || kwLines.length) + ' chủ đề lên Cloud 24/7 — đang đánh thức Doc Worker qua Vercel!', 'ok');
+              MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'topic_enqueued_v191', scope: 'DOCS' }, 18000).catch(function () {});
               if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178();
             }).catch(function (e) {
               if (btnStartK) { btnStartK.disabled = false; btnStartK.textContent = 'Viết bài'; }
@@ -29286,18 +29338,38 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             });
             var sRun = scopedArr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'PROCESSING'; });
             var sPend = scopedArr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'PENDING'; });
-            var sDoneErr = scopedArr.filter(function (x) { var u = String(x.Status || '').toUpperCase(); return u === 'DONE' || u === 'ERROR'; });
+            // V19.1: Cac file DONE da nap Kho & luu Drive se AN KHOI man hinh nap -> tab 3 chi hien LOI can thu lai!
+            var sErrOnly = scopedArr.filter(function (x) { return String(x.Status || '').toUpperCase() === 'ERROR'; });
             var tabKey = isTopicView ? '_v180TopicSubTab' : '_v180DocSubTab';
-            if (!window[tabKey]) {
-              window[tabKey] = sRun.length ? 'RUN' : (sPend.length ? 'PEND' : 'DONE');
+            if (!window[tabKey] || window[tabKey] === 'DONE') {
+              window[tabKey] = sRun.length ? 'RUN' : (sPend.length ? 'PEND' : (sErrOnly.length ? 'ERR' : 'RUN'));
             }
             var curST = window[tabKey];
-            var curList = (curST === 'RUN') ? sRun : ((curST === 'PEND') ? sPend : sDoneErr);
-            var docOnlineNow = Boolean(st && st.pcWorker && (st.pcWorker.docWorkerOnline || st.pcWorker.online));
+            var curList = (curST === 'RUN') ? sRun : ((curST === 'PEND') ? sPend : sErrOnly);
+            var docOnlineNow = Boolean(st && st.pcWorker && st.pcWorker.docWorkerOnline);
+
+            // Auto-wake DOCS Worker qua Vercel 0-urlfetch khi phat hien co bai dang cho ma Doc Worker dang tat (toi da 1 lan/90s)!
+            if (sRun.length === 0 && sPend.length > 0 && !docOnlineNow && !window._v191AutoWakeDocTs || (sRun.length === 0 && sPend.length > 0 && !docOnlineNow && (Date.now() - window._v191AutoWakeDocTs > 90000))) {
+              window._v191AutoWakeDocTs = Date.now();
+              MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'auto_wake_docs_v191', scope: 'DOCS' }, 18000).then(function (wr) {
+                window._v191LastDocWakeNote = (wr && wr.ok)
+                  ? ('✅ Đã đánh thức Doc Worker lúc ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' — đang chờ GitHub cấp máy (~25s)')
+                  : ('⚠️ Chưa gọi được Doc Worker: ' + ((wr && wr.error) || 'Hãy bấm Actions ↗ hoặc chạy ngay trên Vercel'));
+                var noteEl = document.getElementById('v191DocWakeNoteTxt');
+                if (noteEl) noteEl.textContent = window._v191LastDocWakeNote;
+              }).catch(function () {});
+            }
+
             var bootBanner = (sRun.length === 0 && sPend.length > 0) ? (
               '<div style="padding:7px 10px;margin-bottom:7px;border-radius:9px;border:1.5px solid #93c5fd;background:#eff6ff;font-size:11.5px;color:#1e3a8a;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
-                '<span><span class="v180-boot-pulse"></span>' + (docOnlineNow ? '🟢 Cloud Doc Worker đang trực — chuẩn bị nhận bài tiếp theo!' : '🚀 Cloud Doc Worker đang khởi động (~20s–2p) • Tự kiểm tra sau <strong data-v180-boot-cd="1">15s</strong> (App KHÔNG treo — tắt máy vẫn chạy!)') + '</span>' +
-                '<a class="btn btn-sm btn-primary" href="https://github.com/baigiaidenroi-com/medflow/actions" target="_blank" rel="noopener" style="padding:2px 7px;font-size:10.5px;text-decoration:none;">⚙️ Actions ↗</a>' +
+                '<div style="flex:1;min-width:180px;">' +
+                  '<span><span class="v180-boot-pulse"></span>' + (docOnlineNow ? '🟢 Cloud Doc Worker đang trực — chuẩn bị nhận bài tiếp theo!' : '🚀 Cloud Doc Worker đang khởi động (~25s–2p) • Kiểm tra sau <strong data-v180-boot-cd="1">15s</strong>') + '</span>' +
+                  (window._v191LastDocWakeNote ? ('<div id="v191DocWakeNoteTxt" style="font-size:11px;font-weight:600;margin-top:2px;color:#334155;">' + MOD_01_UTILS.esc(window._v191LastDocWakeNote) + '</div>') : '<div id="v191DocWakeNoteTxt" style="font-size:11px;font-weight:600;margin-top:2px;color:#334155;"></div>') +
+                '</div>' +
+                '<div style="display:flex;gap:4px;flex-shrink:0;">' +
+                  '<button type="button" class="btn btn-sm btn-green" data-v191-wake-docs="1" style="padding:2px 7px;font-size:10.5px;">⚡ Đánh thức</button>' +
+                  '<a class="btn btn-sm btn-primary" href="https://github.com/baigiaidenroi-com/medflow/actions/workflows/medflow-doc-worker.yml" target="_blank" rel="noopener" style="padding:2px 7px;font-size:10.5px;text-decoration:none;">⚙️ Actions ↗</a>' +
+                '</div>' +
               '</div>'
             ) : '';
 
@@ -29305,7 +29377,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               '<div class="v165-vid-subtabs" style="margin-bottom:6px;">' +
                 '<button type="button" class="v165-vtab-btn' + (curST === 'RUN' ? ' active' : '') + '" data-v180-ustab="' + tabKey + '::RUN">⚡ Đang xử lý (' + sRun.length + ')</button>' +
                 '<button type="button" class="v165-vtab-btn tab-wait' + (curST === 'PEND' ? ' active' : '') + '" data-v180-ustab="' + tabKey + '::PEND">📥 Đang chờ (' + sPend.length + ')</button>' +
-                '<button type="button" class="v165-vtab-btn tab-done' + (curST === 'DONE' ? ' active' : '') + '" data-v180-ustab="' + tabKey + '::DONE">✅ Xong / Lỗi (' + sDoneErr.length + ')</button>' +
+                '<button type="button" class="v165-vtab-btn' + (curST === 'ERR' ? ' active' : '') + '" style="' + (sErrOnly.length ? 'color:#b91c1c;' : '') + '" data-v180-ustab="' + tabKey + '::ERR">❌ Lỗi (' + sErrOnly.length + ')</button>' +
               '</div>';
 
             var listHtml = curList.length
@@ -29313,17 +29385,21 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                   if (curST === 'PEND') {
                     var tt2 = String(it.TaskType || '').toUpperCase();
                     var ic2 = tt2 === 'PDF_CLOUD_OCR' ? '📄 PDF' : (tt2 === 'TEXT_CLOUD_11K' ? '📝 Word/TXT' : '✍️ Chủ đề');
+                    var isTopIt = (tt2 !== 'PDF_CLOUD_OCR' && tt2 !== 'TEXT_CLOUD_11K');
                     return '<div class="v172-batch-row" style="border-left:4px solid #f59e0b;">' +
                       '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;">' +
                         '<div style="font-size:13px;font-weight:800;flex:1;min-width:0;word-break:break-word;"><span class="pill pill-amber" style="font-size:10px;margin-right:4px;">#' + (idx + 1) + '</span>' + ic2 + ': ' + MOD_01_UTILS.esc(it.Title || '') + '</div>' +
-                        '<button type="button" class="btn btn-sm btn-red" data-v172-del-one="' + MOD_01_UTILS.esc(it.BatchUUID) + '" style="padding:2px 7px;font-size:11px;">✕</button>' +
+                        '<div style="display:flex;gap:4px;flex-shrink:0;">' +
+                          (isTopIt ? ('<button type="button" class="btn btn-sm btn-green" data-v191-run-topic-now="' + MOD_01_UTILS.esc(it.BatchUUID) + '" style="padding:2px 7px;font-size:11px;font-weight:800;" title="Viết 11 Khối ngay lập tức trong ~20 giây qua Vercel 0-urlfetch">⚡ Viết ngay</button>') : '') +
+                          '<button type="button" class="btn btn-sm btn-red" data-v172-del-one="' + MOD_01_UTILS.esc(it.BatchUUID) + '" style="padding:2px 7px;font-size:11px;">✕</button>' +
+                        '</div>' +
                       '</div>' +
                       '<div class="muted" style="font-size:11.5px;">' + MOD_01_UTILS.esc(it.CurrentStep || 'Đang xếp hàng FIFO trên Cloud 24/7...') + '</div>' +
                     '</div>';
                   }
                   return buildVisualCloudBatchCardHtmlV178(it, effInbox);
                 }).join('')
-              : '<div class="muted" style="text-align:center;padding:12px;font-size:12px;">' + (isTopicView ? 'Chưa có chủ đề nào trong mục này — nhập 1 hoặc dán 100 chủ đề ở trên!' : 'Chưa có tài liệu nào trong mục này.') + '</div>';
+              : '<div class="muted" style="text-align:center;padding:12px;font-size:12px;">' + (isTopicView ? 'Hàng đợi sạch sẽ — các bài viết xong đã tự động lưu Kho Phác Đồ &amp; Drive!' : 'Hàng đợi sạch sẽ — các tài liệu xong đã tự động lưu Kho Phác Đồ &amp; Drive!') + '</div>';
 
             uniHost.style.display = 'block';
             uniHost.innerHTML = bootBanner + subBar + listHtml;
@@ -29331,6 +29407,34 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
               btn.onclick = function () {
                 var p = String(this.getAttribute('data-v180-ustab') || '').split('::');
                 if (p.length === 2) { window[p[0]] = p[1]; renderV172CloudBatchList(window._v178LastCloudItems || [], window._v178LastInboxUrl || ''); }
+              };
+            });
+            Array.prototype.forEach.call(uniHost.querySelectorAll('[data-v191-wake-docs]'), function (bw) {
+              bw.onclick = function () {
+                var self = this; self.disabled = true; self.textContent = '⏳...';
+                MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'manual_docs_wake_v191', scope: 'DOCS' }, 20000).then(function (r) {
+                  self.disabled = false; self.textContent = '⚡ Đánh thức';
+                  window._v191LastDocWakeNote = (r && r.ok) ? (r.message || '✅ Đã gọi Doc Worker thành công!') : ('⚠️ ' + ((r && r.error) || 'Lỗi gọi GitHub Actions'));
+                  MOD_01_UTILS.toast(window._v191LastDocWakeNote, (r && r.ok) ? 'ok' : 'warn');
+                  renderV172CloudBatchList(window._v178LastCloudItems || [], window._v178LastInboxUrl || '');
+                }).catch(function (e) {
+                  self.disabled = false; self.textContent = '⚡ Đánh thức';
+                  MOD_01_UTILS.toast('⚠️ ' + (e && e.message || e), 'warn');
+                });
+              };
+            });
+            Array.prototype.forEach.call(uniHost.querySelectorAll('[data-v191-run-topic-now]'), function (bt) {
+              bt.onclick = function () {
+                var bid = this.getAttribute('data-v191-run-topic-now');
+                var item = (window._v178LastCloudItems || []).find(function (x) { return x && x.BatchUUID === bid; });
+                if (!item) return;
+                var self = this; self.disabled = true; self.textContent = '⏳ Đang viết...';
+                runSingleTopicInstantViaVercelV191(item).then(function () {
+                  fetchV172CloudBatchQueue();
+                }).catch(function (e) {
+                  self.disabled = false; self.textContent = '⚡ Viết ngay';
+                  MOD_01_UTILS.toast('❌ ' + (e && e.message || e), 'err');
+                });
               };
             });
             bindCloudBatchHostEventsV178(uniHost);
@@ -29487,7 +29591,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           if (upSec0) upSec0.style.display = isKw ? 'none' : 'block';
           if (cldBar0) cldBar0.style.display = isKw ? 'none' : 'flex';
           document.body.classList.toggle('v180-topic-tab-active', Boolean(isKw));
-          setTimeout(function () { if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178(); }, 40);
+          // V19.1 INSTANT SYNC SWITCH: Render NGAY tu cache (0ms) de KHONG bao gio hien lan danh sach tab kia trong 2-3 giay cho mang!
+          try { renderV172CloudBatchList(window._v178LastCloudItems || [], window._v178LastInboxUrl || ''); } catch (eSw191) {}
+          try { if (typeof nlmRenderMultiActiveBars === 'function') nlmRenderMultiActiveBars(); } catch (eSw2) {}
+          setTimeout(function () { if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178(); }, 120);
 
           var topicBox = document.getElementById('v942TopicInputBox');
           var upTitle = document.getElementById('v942UploadStepTitle');
@@ -32339,7 +32446,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V19.0 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V19.1 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -45990,7 +46097,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         pr.then(function () {
           setBusy('', 100, false);
           if (okCnt > 0) {
-            MOD_01_UTILS.toast('🚀 Đã tự động nạp ' + okCnt + ' tài liệu lên Cloud 24/7! Bạn có thể tắt máy bình thường.', 'ok');
+            MOD_01_UTILS.toast('🚀 Đã tự động nạp ' + okCnt + ' tài liệu lên Cloud 24/7 — đang đánh thức Doc Worker qua Vercel!', 'ok');
+            MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'doc_enqueued_v191', scope: 'DOCS' }, 18000).catch(function () {});
             if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178();
           }
         });
@@ -46063,6 +46171,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (!strip) return;
         var isHid = MOD_01_UTILS.ls.get('mf180_hide_key_strip', '0') === '1';
         strip.classList.toggle('is-hidden', isHid);
+        document.body.classList.toggle('v191-keystrip-hidden', isHid);
         if (fab) fab.classList.toggle('show', isHid);
 
         var ks = (pc && Array.isArray(pc.liveKeys)) ? pc.liveKeys : [];
@@ -46130,9 +46239,160 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }
       }
 
+
+      /* ============================================================================
+       * V19.1 PRO: 1-TAP LOG ACCESS + INSTANT VERCEL TOPIC + 1-CLICK ATOMIC ZIP DEPLOYER
+       * ============================================================================ */
+      function bindV191QuickLogButtons() {
+        var openFn = function () {
+          if (window.MF_ERROR_RECORDER_V170 && typeof window.MF_ERROR_RECORDER_V170.openViewerModal === 'function') {
+            window.MF_ERROR_RECORDER_V170.openViewerModal();
+          }
+        };
+        ['btnV191TopOpenLogDesk', 'btnV191StripOpenLog', 'btnV191MobHomeOpenLog'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && !el._v191B) { el._v191B = true; el.onclick = openFn; }
+        });
+        if (window.MF_ERROR_RECORDER_V170 && typeof window.MF_ERROR_RECORDER_V170.syncBarUi === 'function') {
+          window.MF_ERROR_RECORDER_V170.syncBarUi();
+        }
+      }
+
+      function runSingleTopicInstantViaVercelV191(item) {
+        var gasU = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt7T2tc_7iyEX8--1wUPHKCXAEMJngkzff1tfJ_N9-vXBbloVBaUpL/exec').trim();
+        var aTok = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim();
+        var sec = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.SECRET, '').trim();
+        MOD_01_UTILS.toast('⚡ Đang viết 11 Khối "' + String(item.Title || '').slice(0, 32) + '" qua Vercel 0-urlfetch (~20s)...', 'info');
+        return fetch('/api/ai-proxy', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode: 'topic_11k',
+            gasUrl: gasU,
+            authToken: aTok,
+            appSecret: sec,
+            title: item.Title || '',
+            specialty: item.Specialty || '',
+            requirement: item.Requirement || ''
+          })
+        }).then(function (r) {
+          if (!r.ok) throw new Error('Vercel AI HTTP ' + r.status);
+          return r.json();
+        }).then(function (aiR) {
+          if (!aiR || !aiR.ok || !aiR.reportMarkdown) throw new Error((aiR && aiR.error) || 'Lỗi tạo 11 Khối');
+          return MOD_03_STORAGE.callGas({
+            action: 'saveTopic11BlocksFromWebV191',
+            batchUuid: item.BatchUUID || '',
+            title: item.Title || '',
+            specialty: aiR.specialty || item.Specialty || '',
+            modelUsed: aiR.modelUsed || 'gemini-2.5-flash (Vercel 0-urlfetch)',
+            reportMarkdown: aiR.reportMarkdown
+          }, 45000);
+        }).then(function (svR) {
+          if (!svR || !svR.ok) throw new Error((svR && svR.error) || 'Lỗi lưu Kho & Drive');
+          MOD_01_UTILS.toast('✅ Đã viết xong & tự lưu Drive: "' + String(item.Title || '').slice(0, 34) + '"!', 'ok');
+          return MOD_03_STORAGE.syncAllWithSheets('pull').then(reloadAll).catch(function () {});
+        });
+      }
+
+      function initV191AdminZipDeployer() {
+        var btnPick = document.getElementById('btnV191PickZipDeploy');
+        var inpZip = document.getElementById('inpV191AdminZipFile');
+        var btnCopyGs = document.getElementById('btnV191CopyCodeGsFromZip');
+        var logEl = document.getElementById('v191ZipDeployLog');
+        if (!btnPick || !inpZip || btnPick._v191B) return;
+        btnPick._v191B = true;
+
+        btnPick.onclick = function () { inpZip.value = ''; inpZip.click(); };
+        if (btnCopyGs) {
+          btnCopyGs.onclick = function () {
+            if (!window._v191LastCodeGsTxt) return;
+            MOD_01_UTILS.copyText(window._v191LastCodeGsTxt, '📋 Đã copy trọn bộ Code.gs (' + Math.round(window._v191LastCodeGsTxt.length / 1024) + ' KB) — dán thẳng vào Apps Script (Ctrl+V → Lưu → Triển khai Phiên bản mới)!');
+          };
+        }
+
+        inpZip.onchange = function () {
+          var f = this.files && this.files[0];
+          if (!f) return;
+          if (!window.JSZip) {
+            MOD_01_UTILS.toast('❌ Trình duyệt chưa tải xong thư viện JSZip — hãy F5 thử lại!', 'err');
+            return;
+          }
+          btnPick.disabled = true;
+          btnPick.textContent = '⏳ Đang giải nén & đẩy 100% file lên GitHub...';
+          if (logEl) logEl.innerHTML = '📦 Đang đọc <strong>' + MOD_01_UTILS.esc(f.name) + '</strong>...';
+
+          window.JSZip.loadAsync(f).then(function (zip) {
+            var uploadPromises = [];
+            var codeGsEntry = null;
+            zip.forEach(function (relPath, entry) {
+              if (entry.dir) return;
+              var norm = relPath.replace(/\\/g, '/');
+              var idxUp = norm.indexOf('1_UPLOAD_LEN_GITHUB_VERCEL/');
+              if (idxUp !== -1) {
+                var targetPath = norm.slice(idxUp + '1_UPLOAD_LEN_GITHUB_VERCEL/'.length);
+                if (targetPath && targetPath.indexOf('__pycache__') === -1) {
+                  uploadPromises.push(entry.async('base64').then(function (b64) {
+                    return { path: targetPath, contentBase64: b64 };
+                  }));
+                }
+              } else if (norm.indexOf('2_COPY_VAO_APPS_SCRIPT/Code.gs') !== -1) {
+                codeGsEntry = entry;
+              }
+            });
+
+            var pGs = codeGsEntry ? codeGsEntry.async('string').then(function (txt) {
+              window._v191LastCodeGsTxt = txt;
+              if (btnCopyGs) btnCopyGs.style.display = 'inline-flex';
+            }) : Promise.resolve();
+
+            return Promise.all([Promise.all(uploadPromises), pGs]).then(function (resPair) {
+              var filesArr = resPair[0];
+              if (!filesArr.length) throw new Error('Không tìm thấy thư mục 1_UPLOAD_LEN_GITHUB_VERCEL trong file ZIP này!');
+              if (logEl) logEl.innerHTML = '🚀 Đang đẩy đồng bộ <strong>' + filesArr.length + ' tệp</strong> (bao gồm <code>.github/workflows</code> &amp; <code>api/</code>) lên GitHub trong 1 commit duy nhất...';
+              var gasU = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt7T2tc_7iyEX8--1wUPHKCXAEMJngkzff1tfJ_N9-vXBbloVBaUpL/exec').trim();
+              var repoIn = (document.getElementById('inpMasterGhRepo') && document.getElementById('inpMasterGhRepo').value.trim()) || 'baigiaidenroi-com/medflow';
+              var tokIn = (document.getElementById('inpMasterGhToken') && document.getElementById('inpMasterGhToken').value.trim()) || '';
+              return fetch('/api/ai-proxy', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  mode: 'github_atomic_deploy',
+                  gasUrl: gasU,
+                  authToken: MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim(),
+                  appSecret: MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.SECRET, '').trim(),
+                  repo: repoIn,
+                  ghToken: tokIn,
+                  commitMessage: 'MedFlow 1-Click Atomic ZIP Update: ' + f.name,
+                  files: filesArr
+                })
+              }).then(function (r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+              });
+            });
+          }).then(function (dRes) {
+            btnPick.disabled = false;
+            btnPick.textContent = '📦 Chọn File ZIP & Tự Đẩy Full Lên GitHub';
+            if (!dRes || !dRes.ok) throw new Error((dRes && dRes.error) || 'Đẩy GitHub thất bại');
+            if (logEl) {
+              logEl.innerHTML = '<div style="color:#065f46;font-weight:800;">' + MOD_01_UTILS.esc(dRes.message) + '</div>' +
+                '<div class="muted" style="font-size:11px;margin-top:3px;">Commit: <code>' + MOD_01_UTILS.esc(String(dRes.commitSha || '').slice(0, 10)) + '</code> • Tệp đã đẩy: ' + MOD_01_UTILS.esc((dRes.files || []).join(', ')) + '</div>';
+            }
+            MOD_01_UTILS.toast('✅ Đã cập nhật 100% file lên GitHub (0 sót file)!', 'ok');
+          }).catch(function (err) {
+            btnPick.disabled = false;
+            btnPick.textContent = '📦 Chọn File ZIP & Tự Đẩy Full Lên GitHub';
+            if (logEl) logEl.innerHTML = '<span style="color:#b91c1c;font-weight:800;">❌ ' + MOD_01_UTILS.esc(err && err.message || err) + '</span>';
+            MOD_01_UTILS.toast('❌ ' + (err && err.message || err), 'err');
+          });
+        };
+      }
+
       function initV174ProModules() {
         initUniversalVoiceDictationV174();
         try { renderV180LiveKeyStrip(st.pcWorker || {}); } catch (eKs0) {}
+        try { bindV191QuickLogButtons(); initV191AdminZipDeployer(); } catch (e191) {}
         initUniversalSlashSnippetsV174();
         renderUnifiedExtensionsHubV174('v174PcExtensionsHubHost');
         renderUnifiedExtensionsHubV174('v174MobExtensionsHubHost');

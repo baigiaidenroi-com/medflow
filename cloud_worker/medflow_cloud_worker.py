@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V19.0 PRO"
+WORKER_VERSION = "V19.1 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -2599,6 +2599,29 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
                 batches_meta[real_bi]["status"] = "done"
                 batches_meta[real_bi]["donePages"] = (b_end - b_start)
                 batches_meta[real_bi]["quality"] = avg_q
+            # V19.1 INCREMENTAL AUTO-SAVE DRIVE: Luu NGAY tung Me OCR & Checkpoint tich luy len Drive (0 bao gio mat du lieu neu dut ngang!)
+            book_ocr_folder = f"OCR_{sanitize_filename(title, 34)}"
+            try:
+                batch_txt_now = "\n\n".join(page_results.get(p_i, "") for p_i in range(b_start, b_end) if page_results.get(p_i, "")).strip()
+                if batch_txt_now:
+                    me_fname = f"Me_{real_bi + 1:02d}_Tr{b_start + 1}-{b_end}_OCR.txt"
+                    tmp_me = os.path.join(work_dir, me_fname)
+                    Path(tmp_me).write_text(batch_txt_now, encoding="utf-8")
+                    me_url = upload_file_to_drive_resumable(tmp_me, me_fname, "PDF_OCR", book_ocr_folder, "SUB", owner_uid=owner_uid)
+                    if me_url and real_bi < len(batches_meta):
+                        batches_meta[real_bi]["driveUrl"] = me_url
+                # Luu file Checkpoint tich luy sau moi me (hoac moi 2 me cho sach >200 tr) de Resume tuc thi khong mat trang nao!
+                if (total_batches <= 15) or ((real_bi + 1) % 2 == 0) or (b_end >= total_pages):
+                    tmp_cp = os.path.join(work_dir, "partial_ocr_live.txt")
+                    Path(tmp_cp).write_text("\n\n".join(x for x in accumulated_pages if x).strip(), encoding="utf-8")
+                    cp_url = upload_file_to_drive_resumable(tmp_cp, f"00_CHECKPOINT_OCR_{sanitize_filename(title, 34)}.txt", "PDF_OCR", book_ocr_folder, "SUB", owner_uid=owner_uid)
+                    m_cfid = re.search(r"/d/([A-Za-z0-9_-]{15,})", cp_url or "")
+                    if m_cfid:
+                        cp_obj["partialOcrFileId"] = m_cfid.group(1)
+                        cp_obj["partialOcrUrl"] = cp_url
+            except Exception as e_inc:
+                log_cmd(f"[CLOUD-PDF AUTOSAVE WARN] M{real_bi + 1}: {str(e_inc)[:70]}")
+
             cp_obj["donePages"] = b_end
             cp_obj["totalPages"] = total_pages
             cp_obj["doneBatches"] = sum(1 for x in batches_meta if x.get("status") == "done")
@@ -2610,7 +2633,7 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
                 "batchUuid": bid,
                 "status": "PROCESSING",
                 "progressPercent": min(74, int(8 + (b_end / max(1, total_pages)) * 66)),
-                "currentStep": f"✅ Xong Mẻ {real_bi + 1}/{total_batches} ({b_end}/{total_pages} tr • {avg_q}đ • {cp_obj['secPerPage']}s/tr) trên Cloud 0đ",
+                "currentStep": f"✅ Đã lưu Drive Mẻ {real_bi + 1}/{total_batches} ({b_end}/{total_pages} tr • {avg_q}đ • {cp_obj['secPerPage']}s/tr)",
                 "checkpointJson": json.dumps(cp_obj, ensure_ascii=False),
             }, retries=1)
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v19-0-pro-zero-urlfetch-vercel-ai-11k-sweeper';
+const CACHE_NAME = 'medflow-full-v19-1-pro-all-fixes-autosave-1click-deploy';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -64,20 +64,19 @@ async function postGasJson(gasUrl, payload, timeoutMs) {
 
 async function verifyCallerAuth(gasUrl, authToken, appSecret) {
   const tok = String(authToken || '').trim();
-  if (!tok && !appSecret) return false;
+  if (!tok && !appSecret) return { ok: false, role: '' };
   const cacheKey = tok || ('sec:' + String(appSecret || ''));
   const cached = AUTH_CACHE.get(cacheKey);
-  if (cached && (Date.now() - cached.ts < 600000)) return cached.ok;
-  // Fast check for valid HMAC v177 signed token format + verify with GAS once per 10 min
+  if (cached && (Date.now() - cached.ts < 600000)) return { ok: cached.ok, role: cached.role || '' };
   try {
     const r = await postGasJson(gasUrl, { action: 'authStatus', authToken: tok, appSecret: appSecret || '' }, 12000);
     const isOk = Boolean(r && r.ok && (r.authenticated === true || r.authEnabled === false));
-    AUTH_CACHE.set(cacheKey, { ok: isOk, ts: Date.now() });
+    const role = String((r && r.user && r.user.role) || (r && r.role) || (r && r.authEnabled === false ? 'ADMIN' : 'USER')).toUpperCase();
+    AUTH_CACHE.set(cacheKey, { ok: isOk, role: role, ts: Date.now() });
     if (AUTH_CACHE.size > 300) AUTH_CACHE.clear();
-    return isOk;
+    return { ok: isOk, role: role };
   } catch (e) {
-    // Allow signed token format if GAS temporarily slow
-    return tok.length >= 24;
+    return { ok: tok.length >= 24, role: 'USER' };
   }
 }
 
@@ -599,7 +598,119 @@ async function handleWakeWorkerMode(body) {
       viaVercelZeroUrlfetch: true
     };
   }
-  return { ok: false, status: st, error: 'GitHub Dispatch HTTP ' + st };
+  return { ok: false, status: st, error: st === 403 ? 'GitHub Token thiếu quyền Actions/Workflows (HTTP 403) — cập nhật lại Token trong Admin hoặc bấm Actions ↗!' : ('GitHub Dispatch HTTP ' + st + ' (' + wfFile + ')') };
+}
+
+
+async function handleTopic11kMode(body) {
+  const title = String(body.title || '').trim();
+  const spec = String(body.specialty || '').trim();
+  const req = String(body.requirement || '').trim();
+  if (title.length < 3) return { ok: false, error: 'Thiếu tiêu đề chủ đề Y khoa.' };
+
+  const prompt = [
+    'Bạn là Giáo sư Bác sĩ Lâm sàng Cấp cao chuyên biên soạn Phác đồ & Giáo trình Y khoa chuẩn chứng cứ (BYT VN, WHO, ESC, AAP, AHA, ASE, UpToDate).',
+    'NHIỆM VỤ: Biên soạn trọn bộ GIÁO TRÌNH THỰC CHIẾN 11 KHỐI Y KHOA siêu sâu, dài, chi tiết, định lượng cụ thể cho chủ đề: "' + title + '".',
+    spec ? ('CHUYÊN KHOA GỢI Ý: ' + spec) : 'CHUYÊN KHOA: Tự xác định chuyên khoa tiếng Việt chuẩn nhất.',
+    req ? ('YÊU CẦU THÊM: ' + req) : '',
+    'QUY TẮC: Dòng 1 ghi `SPECIALTY: <Tên chuyên khoa chuẩn>`, dòng 2 bắt đầu ngay `## KHỐI 1:` (KHÔNG lời chào, 100% tiếng Việt có dấu, có bảng Markdown, KHÔNG dùng LaTeX `$...$`).',
+    'BẮT BUỘC đủ 11 tiêu đề `## KHỐI 1:` đến `## KHỐI 11:` (Tóm tắt, Điểm nhấn, 5 điểm thực chiến, Sinh lý bệnh, Chẩn đoán/Bảng cut-off, Phác đồ & Liều mg/kg, CCĐ & Cờ đỏ, Checklist `- [ ]`, Thuật toán NẾU→THÌ + ELI5, 5 câu tự kiểm tra, 2 Ca bệnh OSCE).'
+  ].join('\n');
+
+  const r = await generateGeminiSmart({
+    parts: [{ text: prompt }],
+    taskKind: 'CARD_11K',
+    maxTokens: 16384,
+    temperature: 0.22,
+    preferredModel: body.model,
+    budgetMs: 52000,
+    perCallTimeoutMs: 46000
+  });
+  if (!r.ok) return { ok: false, error: r.error };
+
+  let md = cleanLatexText(r.text);
+  let detSpec = spec;
+  const mSp = md.match(/^\s*SPECIALTY\s*:\s*([^\n]+)\n+/i);
+  if (mSp) {
+    if (!detSpec) detSpec = mSp[1].trim().slice(0, 50);
+    md = md.slice(mSp[0].length).trim();
+  }
+  return {
+    ok: true,
+    reportMarkdown: md,
+    specialty: detSpec,
+    modelUsed: r.model + ' • Key #' + r.keyIndex + ' (Vercel 0-urlfetch)',
+    keyIndex: r.keyIndex,
+    viaVercelZeroUrlfetch: true
+  };
+}
+
+async function handleGithubAtomicDeployMode(body) {
+  const ghToken = String(body.ghToken || POOL_CACHE.ghToken || '').trim();
+  const repo = String(body.repo || POOL_CACHE.ghRepo || 'baigiaidenroi-com/medflow').trim();
+  const branch = String(body.branch || 'main').trim();
+  const files = Array.isArray(body.files) ? body.files : [];
+  if (!ghToken) return { ok: false, error: 'Chưa có GitHub Token (nhập ở ô GitHub Token Admin hoặc lưu trên Server).' };
+  if (!files.length) return { ok: false, error: 'Không có tệp nào để đẩy lên GitHub.' };
+
+  const ghHeaders = {
+    'Authorization': 'Bearer ' + ghToken,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'Content-Type': 'application/json',
+    'User-Agent': 'MedFlow-Atomic-Deployer-V191'
+  };
+  const ghReq = async (method, ep, payloadObj) => {
+    const r = await fetch('https://api.github.com/repos/' + repo + ep, {
+      method: method,
+      headers: ghHeaders,
+      body: payloadObj ? JSON.stringify(payloadObj) : undefined
+    });
+    const txt = await r.text();
+    let j = {};
+    try { j = JSON.parse(txt); } catch (e) {}
+    if (!r.ok) throw new Error('GitHub ' + method + ' ' + ep + ' HTTP ' + r.status + ': ' + String(j.message || txt).slice(0, 140));
+    return j;
+  };
+
+  // 1. Get HEAD commit & base tree SHA
+  const refData = await ghReq('GET', '/git/ref/heads/' + encodeURIComponent(branch));
+  const headSha = refData && refData.object && refData.object.sha;
+  if (!headSha) throw new Error('Không tìm thấy nhánh ' + branch);
+  const headCommit = await ghReq('GET', '/git/commits/' + headSha);
+  const baseTreeSha = headCommit && headCommit.tree && headCommit.tree.sha;
+
+  // 2. Upload all blobs in parallel chunks of 6 (supports .github/workflows/*, api/*, cloud_worker/*, binary & text!)
+  const treeItems = [];
+  for (let i = 0; i < files.length; i += 6) {
+    const slice = files.slice(i, i + 6);
+    const created = await Promise.all(slice.map(async (f) => {
+      const cleanPath = String(f.path || '').replace(/^\/+/, '').replace(/\\/g, '/');
+      if (!cleanPath || cleanPath.indexOf('..') !== -1) return null;
+      const blobRes = await ghReq('POST', '/git/blobs', {
+        content: String(f.contentBase64 || ''),
+        encoding: 'base64'
+      });
+      return { path: cleanPath, mode: '100644', type: 'blob', sha: blobRes.sha };
+    }));
+    created.forEach((it) => { if (it) treeItems.push(it); });
+  }
+
+  // 3. Create 1 atomic tree + 1 commit + update ref
+  const newTree = await ghReq('POST', '/git/trees', { base_tree: baseTreeSha, tree: treeItems });
+  const msg = String(body.commitMessage || ('MedFlow 1-Click Atomic Deploy (' + treeItems.length + ' files)')).slice(0, 120);
+  const newCommit = await ghReq('POST', '/git/commits', { message: msg, tree: newTree.sha, parents: [headSha] });
+  await ghReq('PATCH', '/git/refs/heads/' + encodeURIComponent(branch), { sha: newCommit.sha, force: false });
+
+  return {
+    ok: true,
+    repo: repo,
+    branch: branch,
+    commitSha: newCommit.sha,
+    fileCount: treeItems.length,
+    files: treeItems.map((x) => x.path),
+    message: '✅ Đã đẩy trọn bộ ' + treeItems.length + ' tệp (bao gồm .github/workflows & api/) lên ' + repo + ' trong 1 commit duy nhất! Vercel sẽ tự cập nhật sau ~35 giây.'
+  };
 }
 
 module.exports = async (req, res) => {
@@ -622,18 +733,18 @@ module.exports = async (req, res) => {
   const mode = String(body.mode || 'gemini_raw').toLowerCase();
 
   try {
-    const authed = await verifyCallerAuth(gasUrl, body.authToken, body.appSecret);
-    if (!authed) {
+    const authInfo = await verifyCallerAuth(gasUrl, body.authToken, body.appSecret);
+    if (!authInfo || !authInfo.ok) {
       return res.status(200).json({ ok: false, authRequired: true, error: 'Vui lòng đăng nhập MedFlow để sử dụng Vercel AI Gateway.' });
     }
 
     const loaded = await ensurePoolLoaded(gasUrl, Boolean(body.forceReloadKeys));
-    if (!loaded && mode !== 'wake_worker') {
+    if (!loaded && mode !== 'wake_worker' && mode !== 'github_atomic_deploy') {
       return res.status(200).json({ ok: false, error: 'Không nạp được dàn 18 Gemini API Key từ Apps Script.' });
     }
 
     if (mode === 'health') {
-      return res.status(200).json({ ok: true, keyCount: POOL_CACHE.keys.length, hasGhToken: Boolean(POOL_CACHE.ghToken), runtime: 'vercel-v19' });
+      return res.status(200).json({ ok: true, keyCount: POOL_CACHE.keys.length, hasGhToken: Boolean(POOL_CACHE.ghToken), runtime: 'vercel-v19.1' });
     }
     if (mode === 'chat_rag') {
       return res.status(200).json(await handleChatRagMode(body));
@@ -644,8 +755,17 @@ module.exports = async (req, res) => {
     if (mode === 'card_11k') {
       return res.status(200).json(await handleCard11kMode(body));
     }
+    if (mode === 'topic_11k') {
+      return res.status(200).json(await handleTopic11kMode(body));
+    }
     if (mode === 'wake_worker') {
       return res.status(200).json(await handleWakeWorkerMode(body));
+    }
+    if (mode === 'github_atomic_deploy') {
+      if (authInfo.role !== 'ADMIN' && !body.ghToken) {
+        return res.status(200).json({ ok: false, error: 'Chỉ tài khoản Quản trị viên (Admin) mới được đẩy cập nhật lên GitHub.' });
+      }
+      return res.status(200).json(await handleGithubAtomicDeployMode(body));
     }
 
     // Universal 'gemini_raw' mode
