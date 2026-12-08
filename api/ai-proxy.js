@@ -17,6 +17,7 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt
 const POOL_CACHE = {
   keys: [],
   visionOcrPrompt: '',
+  groqApiKey: '',
   ghToken: '',
   ghRepo: 'baigiaidenroi-com/medflow',
   ghWorkflow: 'medflow-cloud-worker.yml',
@@ -26,6 +27,7 @@ const POOL_CACHE = {
 const AUTH_CACHE = new Map();
 const COOLDOWN_MAP = new Map();
 const DEAD_KEYS = new Set();
+const DEAD_MODELS = new Map();
 const KEY_ENDPOINT_MAP = new Map();
 let RR_CURSOR = 0;
 
@@ -93,6 +95,7 @@ async function ensurePoolLoaded(gasUrl, force) {
   if (r && r.ok && Array.isArray(r.keys) && r.keys.length > 0) {
     POOL_CACHE.keys = r.keys.map((k) => String(k || '').trim()).filter(Boolean);
     POOL_CACHE.visionOcrPrompt = String(r.visionOcrPrompt || '');
+    POOL_CACHE.groqApiKey = String(r.groqApiKey || process.env.GROQ_API_KEY || '').trim();
     POOL_CACHE.ghToken = String(r.ghToken || '');
     POOL_CACHE.ghRepo = String(r.ghRepo || 'baigiaidenroi-com/medflow');
     POOL_CACHE.ghWorkflow = String(r.ghWorkflow || 'medflow-cloud-worker.yml');
@@ -142,6 +145,48 @@ function claimKeyIndex(keys, modelName, triedSet, preferredIdx) {
   return -1;
 }
 
+async function callGroqEmergencyFallback(opts) {
+  const gKey = String(POOL_CACHE.groqApiKey || process.env.GROQ_API_KEY || '').trim();
+  if (!gKey) return { ok: false, error: 'Chưa có GROQ_API_KEY dự phòng' };
+  const textPrompt = (opts.parts || []).filter((p) => p && p.text).map((p) => String(p.text)).join('\n\n').trim();
+  if (!textPrompt) return { ok: false, error: 'Prompt rỗng' };
+
+  const groqModels = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+  let lastG = 'Groq tạm bận';
+  for (const gm of groqModels) {
+    const ctrl = new AbortController();
+    const tmr = setTimeout(() => ctrl.abort(), 24000);
+    try {
+      const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + gKey,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: gm,
+          messages: [{ role: 'user', content: textPrompt.slice(0, 26000) }],
+          temperature: opts.temperature !== undefined ? Number(opts.temperature) : 0.25,
+          max_tokens: Math.min(8192, Number(opts.maxTokens || 4096))
+        }),
+        signal: ctrl.signal
+      });
+      clearTimeout(tmr);
+      const raw = await resp.text();
+      if (resp.status === 200) {
+        const d = JSON.parse(raw);
+        const txt = String((((d.choices || [])[0] || {}).message || {}).content || '').trim();
+        if (txt) return { ok: true, text: txt, model: 'groq/' + gm, keyIndex: 0, finishReason: 'STOP', groundingLinks: [], triedTotal: 1 };
+      }
+      lastG = 'Groq HTTP ' + resp.status + ' (' + gm + ')';
+    } catch (e) {
+      clearTimeout(tmr);
+      lastG = 'Groq: ' + String(e && e.message || e).slice(0, 60);
+    }
+  }
+  return { ok: false, error: lastG };
+}
+
 async function generateGeminiSmart(opts) {
   const keys = (Array.isArray(opts.extraKeys) && opts.extraKeys.length && !POOL_CACHE.keys.length)
     ? opts.extraKeys
@@ -155,125 +200,184 @@ async function generateGeminiSmart(opts) {
   const useGrounding = Boolean(opts.useGrounding);
   const deadlineMs = Date.now() + Number(opts.budgetMs || 48000);
 
+  // V19.9 UNBREAKABLE FREE LADDER: Bo model 404 (gemini-2.5-pro), bo sung gemma-3-12b-it (14.400 RPD!) & gemini-2.0-flash!
   let ladder = (taskKind === 'VISION_OCR')
-    ? ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview']
-    : ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemini-2.5-pro'];
+    ? ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview', 'gemini-2.0-flash']
+    : ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemma-3-12b-it', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
 
   if (opts.preferredModel && typeof opts.preferredModel === 'string' && opts.preferredModel !== 'auto') {
     const pm = opts.preferredModel.trim().replace(/^models\//, '');
-    if (pm) ladder = [pm].concat(ladder.filter((m) => m !== pm));
+    if (pm && pm !== 'gemini-2.5-pro') ladder = [pm].concat(ladder.filter((m) => m !== pm));
   }
   if (jsonMode || taskKind === 'VISION_OCR') {
     ladder = ladder.filter((m) => !m.startsWith('gemma-'));
   }
 
-  let lastErr = 'Hết API Key khả dụng tạm thời.';
   let triedTotal = 0;
+  const modelDiagnostics = [];
 
-  for (const modelNm of ladder) {
-    if (Date.now() > deadlineMs) break;
-    const isGemma = modelNm.startsWith('gemma-');
-    const triedKeys = new Set();
-    const maxTries = Math.min(keys.length, taskKind === 'VISION_OCR' ? 6 : 12);
+  // Helper: goi 1 cap (keyIdx, modelNm) an toan
+  const trySingleKeyOnModel = async (kIdx, modelNm, isGemma) => {
+    const apiKey = keys[kIdx];
+    const isAq = apiKey.startsWith('AQ.');
+    const savedEp = KEY_ENDPOINT_MAP.get(kIdx);
+    const epModes = (isAq && savedEp)
+      ? [savedEp, savedEp === 'vertex' ? 'aistudio' : 'vertex']
+      : (isAq ? ['aistudio', 'vertex'] : ['aistudio']);
 
-    for (let t = 0; t < maxTries; t++) {
-      if (Date.now() > deadlineMs) break;
-      const pref = (t === 0 && Number.isInteger(opts.preferredKeyIdx)) ? opts.preferredKeyIdx : -1;
-      const kIdx = claimKeyIndex(keys, modelNm, triedKeys, pref);
-      if (kIdx < 0) break;
-      triedKeys.add(kIdx);
-      triedTotal++;
+    const genCfg = {
+      temperature: temperature,
+      maxOutputTokens: isGemma ? Math.min(8192, maxTokens) : maxTokens
+    };
+    if (jsonMode && !isGemma) genCfg.responseMimeType = 'application/json';
+    if (modelNm === 'gemini-2.5-flash') {
+      if (taskKind === 'VISION_OCR' || taskKind === 'FAST') genCfg.thinkingConfig = { thinkingBudget: 0 };
+      else if (taskKind === 'CARD_11K') genCfg.thinkingConfig = { thinkingBudget: 1024 };
+    }
 
-      const apiKey = keys[kIdx];
-      const isAq = apiKey.startsWith('AQ.');
-      const savedEp = KEY_ENDPOINT_MAP.get(kIdx);
-      const epModes = (isAq && savedEp)
-        ? [savedEp, savedEp === 'vertex' ? 'aistudio' : 'vertex']
-        : (isAq ? ['aistudio', 'vertex'] : ['aistudio']);
+    const bodyObj = { contents: [{ role: 'user', parts: opts.parts }], generationConfig: genCfg };
+    if (useGrounding && !isGemma && taskKind !== 'VISION_OCR') {
+      bodyObj.tools = [{ google_search: {} }];
+    }
 
-      const genCfg = {
-        temperature: temperature,
-        maxOutputTokens: isGemma ? Math.min(8192, maxTokens) : maxTokens
-      };
-      if (jsonMode && !isGemma) genCfg.responseMimeType = 'application/json';
-      if (modelNm === 'gemini-2.5-flash') {
-        if (taskKind === 'VISION_OCR' || taskKind === 'FAST') {
-          genCfg.thinkingConfig = { thinkingBudget: 0 };
-        } else if (taskKind === 'CARD_11K') {
-          genCfg.thinkingConfig = { thinkingBudget: 1024 };
+    let lastCode = 0;
+    let lastMsg = '';
+    for (const epM of epModes) {
+      if (epM === 'vertex' && isGemma) continue;
+      const remMs = Math.max(5000, Math.min(Number(opts.perCallTimeoutMs || 26000), deadlineMs - Date.now()));
+      const ctrl = new AbortController();
+      const tmr = setTimeout(() => ctrl.abort(), remMs);
+      try {
+        const resp = await fetch(buildGeminiUrl(modelNm, apiKey, epM), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(bodyObj),
+          signal: ctrl.signal
+        });
+        clearTimeout(tmr);
+        const code = resp.status;
+        lastCode = code;
+        const rawTxt = await resp.text();
+
+        if (code === 200) {
+          let data = {};
+          try { data = JSON.parse(rawTxt); } catch (e) {}
+          const cand = (data.candidates && data.candidates[0]) || null;
+          const pts = (cand && cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
+          const txt = pts.filter((p) => p && !p.thought && p.text).map((p) => String(p.text)).join('').trim();
+          const finishReason = String((cand && cand.finishReason) || '');
+          const gLinks = [];
+          try {
+            const chunks = (cand && cand.groundingMetadata && cand.groundingMetadata.groundingChunks) || [];
+            chunks.forEach((gc) => {
+              if (gc && gc.web && gc.web.uri && /^https?:\/\//i.test(gc.web.uri)) {
+                gLinks.push({ title: String(gc.web.title || 'Nguồn y khoa'), url: String(gc.web.uri), source: 'Google Search' });
+              }
+            });
+          } catch (eG) {}
+          if (txt) {
+            KEY_ENDPOINT_MAP.set(kIdx, epM);
+            return { ok: true, text: txt, model: modelNm, keyIndex: kIdx + 1, finishReason: finishReason, groundingLinks: gLinks };
+          }
+          return { ok: false, code: 204, msg: 'rỗng' };
         }
-      }
 
-      const bodyObj = { contents: [{ role: 'user', parts: opts.parts }], generationConfig: genCfg };
-      if (useGrounding && !isGemma && taskKind !== 'VISION_OCR') {
-        bodyObj.tools = [{ google_search: {} }];
-      }
-
-      for (const epM of epModes) {
-        if (epM === 'vertex' && isGemma) continue;
-        const remMs = Math.max(6000, Math.min(Number(opts.perCallTimeoutMs || 32000), deadlineMs - Date.now()));
-        const ctrl = new AbortController();
-        const tmr = setTimeout(() => ctrl.abort(), remMs);
-        try {
-          const resp = await fetch(buildGeminiUrl(modelNm, apiKey, epM), {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(bodyObj),
-            signal: ctrl.signal
-          });
-          clearTimeout(tmr);
-          const code = resp.status;
-          const rawTxt = await resp.text();
-
-          if (code === 200) {
-            let data = {};
-            try { data = JSON.parse(rawTxt); } catch (e) {}
-            const cand = (data.candidates && data.candidates[0]) || null;
-            const pts = (cand && cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
-            const txt = pts.filter((p) => p && !p.thought && p.text).map((p) => String(p.text)).join('').trim();
-            const finishReason = String((cand && cand.finishReason) || '');
-            const gLinks = [];
-            try {
-              const chunks = (cand && cand.groundingMetadata && cand.groundingMetadata.groundingChunks) || [];
-              chunks.forEach((gc) => {
-                if (gc && gc.web && gc.web.uri && /^https?:\/\//i.test(gc.web.uri)) {
-                  gLinks.push({ title: String(gc.web.title || 'Nguồn y khoa'), url: String(gc.web.uri), source: 'Google Search' });
-                }
-              });
-            } catch (eG) {}
-            if (txt) {
-              KEY_ENDPOINT_MAP.set(kIdx, epM);
-              return { ok: true, text: txt, model: modelNm, keyIndex: kIdx + 1, finishReason: finishReason, groundingLinks: gLinks, triedTotal: triedTotal };
-            }
-            lastErr = 'Key #' + (kIdx + 1) + ' (' + modelNm + ') trả về rỗng';
-            break;
-          }
-
-          lastErr = 'Key #' + (kIdx + 1) + ' HTTP ' + code + ' (' + modelNm + ')';
-          if (code === 429) {
-            const isDaily = /per[_\s-]?day|daily|limit:\s*0|RequestsPerDay/i.test(rawTxt);
-            COOLDOWN_MAP.set(kIdx + '::' + modelNm, Date.now() + (isDaily ? 3600000 : 65000));
-            break;
-          }
-          if (code === 400 && /thinking|google_search|tool/i.test(rawTxt)) {
-            if (bodyObj.tools) { delete bodyObj.tools; continue; }
-            if (bodyObj.generationConfig && bodyObj.generationConfig.thinkingConfig) { delete bodyObj.generationConfig.thinkingConfig; continue; }
-          }
-          if (code === 401 || code === 403) {
-            if (isAq && epM === epModes[0] && epModes.length > 1) continue;
-            if (/api_key_invalid|api key not valid|expired|suspended|leaked/i.test(rawTxt)) DEAD_KEYS.add(kIdx);
-            break;
-          }
-          if (code === 404) break;
-        } catch (errReq) {
-          clearTimeout(tmr);
-          lastErr = 'Key #' + (kIdx + 1) + ' (' + modelNm + '): ' + (errReq && errReq.name === 'AbortError' ? 'Timeout' : String(errReq && errReq.message || errReq).slice(0, 70));
-          break;
+        lastMsg = rawTxt.slice(0, 140);
+        if (code === 429) {
+          const isDaily = /per[_\s-]?day|daily|limit:\s*0|RequestsPerDay/i.test(rawTxt);
+          COOLDOWN_MAP.set(kIdx + '::' + modelNm, Date.now() + (isDaily ? 3600000 : 65000));
+          return { ok: false, code: 429, msg: isDaily ? '429-ngày' : '429-phút' };
         }
+        if (code === 400 && /thinking|google_search|tool|responseMimeType/i.test(rawTxt)) {
+          if (bodyObj.tools) { delete bodyObj.tools; continue; }
+          if (bodyObj.generationConfig && bodyObj.generationConfig.thinkingConfig) { delete bodyObj.generationConfig.thinkingConfig; continue; }
+          if (bodyObj.generationConfig && bodyObj.generationConfig.responseMimeType) { delete bodyObj.generationConfig.responseMimeType; continue; }
+        }
+        if (code === 401 || code === 403) {
+          if (isAq && epM === epModes[0] && epModes.length > 1) continue;
+          if (/api_key_invalid|api key not valid|expired|suspended|leaked/i.test(rawTxt)) DEAD_KEYS.add(kIdx);
+          return { ok: false, code: code, msg: 'HTTP ' + code };
+        }
+        if (code === 404) return { ok: false, code: 404, msg: '404' };
+        return { ok: false, code: code, msg: 'HTTP ' + code };
+      } catch (errReq) {
+        clearTimeout(tmr);
+        return { ok: false, code: 0, msg: errReq && errReq.name === 'AbortError' ? 'Timeout' : 'NetErr' };
       }
     }
+    return { ok: false, code: lastCode, msg: lastMsg || ('HTTP ' + lastCode) };
+  };
+
+  const now0 = Date.now();
+  for (const modelNm of ladder) {
+    if (Date.now() > deadlineMs) break;
+    const deadUntil = DEAD_MODELS.get(modelNm) || 0;
+    if (deadUntil > now0) continue;
+
+    const isGemma = modelNm.startsWith('gemma-');
+    const nKeys = keys.length;
+    const startOff = (Number.isInteger(opts.preferredKeyIdx) && opts.preferredKeyIdx >= 0)
+      ? (opts.preferredKeyIdx % nKeys)
+      : (RR_CURSOR++ % nKeys);
+
+    // Uu tien toan bo Key KHONG nam trong cooldown truoc (quet DU 18/18 Key!)
+    const freshKeys = [];
+    const coolingKeys = [];
+    for (let off = 0; off < nKeys; off++) {
+      const idx = (startOff + off) % nKeys;
+      if (DEAD_KEYS.has(idx)) continue;
+      const cd = COOLDOWN_MAP.get(idx + '::' + modelNm) || 0;
+      if (cd <= Date.now()) freshKeys.push(idx);
+      else coolingKeys.push(idx);
+    }
+    // Chi thu toi da 3 key dang cooldown neu toan bo 18 key deu dang cooldown (tranh spam vo ich!)
+    const candidateKeys = freshKeys.length ? freshKeys : coolingKeys.slice(0, 3);
+    const waveSize = (taskKind === 'VISION_OCR') ? 3 : 4;
+    let cnt404 = 0, cnt429 = 0, cntOther = 0, lastCodeM = 0;
+
+    for (let w = 0; w < candidateKeys.length; w += waveSize) {
+      if (Date.now() > deadlineMs) break;
+      const wave = candidateKeys.slice(w, w + waveSize);
+      triedTotal += wave.length;
+      const results = await Promise.all(wave.map((ki) => trySingleKeyOnModel(ki, modelNm, isGemma)));
+      const winner = results.find((r) => r && r.ok);
+      if (winner) {
+        winner.triedTotal = triedTotal;
+        return winner;
+      }
+      results.forEach((r) => {
+        if (!r) return;
+        lastCodeM = r.code || lastCodeM;
+        if (r.code === 404) cnt404++;
+        else if (r.code === 429) cnt429++;
+        else cntOther++;
+      });
+      // Phat hien model bi 404 (2+ key bao 404) -> bo qua ngay lap tuc (0 lang phi 12 luot!)
+      if (cnt404 >= 2) {
+        DEAD_MODELS.set(modelNm, Date.now() + 1800000);
+        break;
+      }
+    }
+    const shortM = modelNm.replace('gemini-', '').replace('-preview', '');
+    if (cnt429) modelDiagnostics.push(shortM + ':429×' + cnt429);
+    else if (cnt404) modelDiagnostics.push(shortM + ':404');
+    else if (cntOther) modelDiagnostics.push(shortM + ':HTTP' + lastCodeM);
   }
-  return { ok: false, error: 'Vercel AI Gateway (0-urlfetch) đã xoay ' + triedTotal + ' lượt qua ' + keys.length + ' Key: ' + lastErr };
+
+  // TANG DU PHONG CUOI CUNG (V19.9): Neu toan bo 18 Key Gemini cham tran ngay 429 -> chuyen tu dong sang Groq Llama 3.3 70B (0d, 0 ton Gemini)!
+  if (taskKind !== 'VISION_OCR' && !jsonMode && Date.now() < deadlineMs + 4000) {
+    const grq = await callGroqEmergencyFallback(opts);
+    if (grq.ok) {
+      grq.triedTotal = triedTotal + 1;
+      return grq;
+    }
+    if (POOL_CACHE.groqApiKey) modelDiagnostics.push('groq:' + grq.error);
+  }
+
+  return {
+    ok: false,
+    error: 'Đã quét đủ ' + keys.length + ' Key (' + triedTotal + ' lượt) [' + (modelDiagnostics.slice(0, 5).join(' | ') || 'hết hạn mức tạm thời') + '] — nếu toàn bộ báo 429 là hết hạn mức ngày miễn phí (reset lúc 14:00–15:00 VN).'
+  };
 }
 
 function cleanLatexText(s) {

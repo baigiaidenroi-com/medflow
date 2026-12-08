@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V19.8 PRO"
+WORKER_VERSION = "V19.9 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -2262,8 +2262,8 @@ class Smart20KeyPool:
         if task_kind in ("VISION_OCR", "AUDIO_STT"):
             base_models = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3-flash-preview"]
         else:
-            # V18.0-P1 ANTI-429: Uu tien gemini-2.5-flash (thinking 1536, 16K) -> 3-flash -> 2.5-flash-lite -> 2.5-pro -> gemma!
-            base_models = ["gemini-2.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash-lite", "gemini-2.5-pro", "gemma-3-27b-it"]
+            # V19.9 UNBREAKABLE: Bo gemini-2.5-pro hay 404, bo sung gemma-3-12b-it (14.400 RPD) & gemini-2.0-flash!
+            base_models = ["gemini-2.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash-lite", "gemma-3-27b-it", "gemma-3-12b-it", "gemini-2.0-flash"]
             if json_mode:
                 base_models = [m for m in base_models if not m.startswith("gemma-")]
 
@@ -2352,6 +2352,26 @@ class Smart20KeyPool:
                     finally:
                         with self.lock:
                             self.active_tasks.pop(k_idx, None)
+        # V19.9 EMERGENCY GROQ 70B FALLBACK (khi ca 18 Key Gemini cham tran ngay 429 truoc 15:00!)
+        if task_kind == "DEEP_CLINICAL" and (not json_mode) and GROQ_API_KEY:
+            txt_p = "\n\n".join(str(p.get("text") or "") for p in parts if isinstance(p, dict) and p.get("text")).strip()
+            if txt_p:
+                for gm in ("llama-3.3-70b-versatile", "llama-3.1-8b-instant"):
+                    try:
+                        rg = requests.post(
+                            "https://api.groq.com/openai/v1/chat/completions",
+                            headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
+                            json={"model": gm, "messages": [{"role": "user", "content": txt_p[:28000]}], "temperature": temperature, "max_tokens": min(8192, max_tokens)},
+                            timeout=90,
+                        )
+                        if rg.status_code == 200:
+                            gd = rg.json()
+                            gtxt = str((((gd.get("choices") or [{}])[0].get("message") or {}).get("content")) or "").strip()
+                            if len(gtxt) >= 120:
+                                log_cmd(f"[GROQ-FALLBACK OK] Da cuu bai bang groq/{gm} khi 18 Key Gemini cham 429 ✓")
+                                return (True, gtxt, f"groq/{gm}", 0)
+                    except Exception:
+                        pass
         return (False, last_err, "", 0)
 
 
@@ -2740,6 +2760,16 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
                 "currentStep": f"✅ Đã lưu Drive Mẻ {real_bi + 1}/{total_batches} ({b_end}/{total_pages} tr • {avg_q}đ • {cp_obj['secPerPage']}s/tr)",
                 "checkpointJson": json.dumps(cp_obj, ensure_ascii=False),
             }, retries=1)
+
+            # V19.9 ANTI-STARVATION: Cu sau moi 3 me PDF (~30-45s), tranh thu xu ly xen ke 1 bai Viet Bai nhanh (~15s) neu dang co cho!
+            if (b_idx_loop + 1) % 3 == 0 and remaining_runtime_sec() > 420 and (not CANCEL_REQUESTED) and (not SYSTEM_PAUSED):
+                try:
+                    t_cl = call_gas({"action": "claimPendingCloudBatchTask", "workerRole": "MEDFLOW_CLOUD_WORKER", "onlyType": "TOPIC_BATCH"}, timeout=25, retries=1)
+                    if t_cl.get("claimed") and t_cl.get("task"):
+                        log_cmd(f"[TOPIC-INTERLEAVE] Tranh thu viet xen ke chu de '{str(t_cl['task'].get('Title') or '')[:36]}' giua cac me PDF...")
+                        process_cloud_topic_batch(t_cl["task"])
+                except Exception:
+                    pass
 
         doc.close()
         full_ocr = "\n\n".join(x for x in accumulated_pages if x).strip()
