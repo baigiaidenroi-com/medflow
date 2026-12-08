@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v20-13-pro-all-word-1click-elite-deepen-versions';
+const CACHE_NAME = 'medflow-full-v20-15-pro-user-word-and-tabbed-deepen-studio';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

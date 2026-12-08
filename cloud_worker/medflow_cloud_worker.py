@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V20.13 PRO"
+WORKER_VERSION = "V20.15 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -2179,10 +2179,12 @@ class Smart20KeyPool:
         self.rr_cursor: int = 0
         self.loaded_at: float = 0.0
         self.disc_loaded_at: float = 0.0
-        self.disc_elite: List[str] = []
-        self.disc_lite: List[str] = []
-        self.disc_gemma: List[str] = []
-        self.disc_vision_bonus: List[str] = []
+        self.disc_refreshing: bool = False
+        # V20.14 ZERO-WAIT SEED: San sang ngay dan model 2026 da khoa (0ms cho do model, tu dong cap nhat ngam!)
+        self.disc_elite: List[str] = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3-flash-preview"]
+        self.disc_lite: List[str] = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"]
+        self.disc_gemma: List[str] = ["gemma-4-31b-it", "gemma-4-26b-it"]
+        self.disc_vision_bonus: List[str] = ["gemini-robotics-er-2-preview"]
         self.last_call_ts: Dict[Tuple[int, str], float] = {}
         self.model_penalty_until: Dict[str, float] = {}
         self.active_tasks: Dict[int, Dict[str, Any]] = {}
@@ -2242,9 +2244,24 @@ class Smart20KeyPool:
         with self.lock:
             return sorted(base_models, key=lambda m: (1 if self.model_penalty_until.get(m, 0.0) > now_t else 0, self.model_429_cnt.get(m, 0) if self.model_penalty_until.get(m, 0.0) > now_t else 0))
 
-    def discover_live_models(self) -> None:
-        if self.disc_elite and (time.time() - self.disc_loaded_at < 21600):
+    def discover_live_models(self, sync_wait: bool = False) -> None:
+        if self.disc_loaded_at > 0 and (time.time() - self.disc_loaded_at < 21600):
             return
+        if not self.keys or self.disc_refreshing:
+            return
+        if not sync_wait:
+            self.disc_refreshing = True
+            threading.Thread(target=self._discover_live_models_bg, daemon=True, name="mf_disc_models").start()
+            return
+        self._discover_live_models_bg()
+
+    def _discover_live_models_bg(self) -> None:
+        try:
+            self._discover_live_models_core()
+        finally:
+            self.disc_refreshing = False
+
+    def _discover_live_models_core(self) -> None:
         if not self.keys:
             return
         probe_k = next((k for k in self.keys if k and not k.startswith("AQ.")), self.keys[0])
@@ -2735,8 +2752,20 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
         }, retries=1)
         return False
 
-    log_cmd(f"[CLOUD-PDF] Bat dau OCR xuyen dem PDF: '{title[:60]}' (fileId={file_id[:16]}...)...")
-    set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=f"📄 Cloud OCR PDF: {title[:45]}...", activePercent=10)
+    log_cmd(f"[CLOUD-PDF] Bat dau xu ly PDF: '{title[:60]}' (fileId={file_id[:16]}...)...")
+    set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=f"📥 Bước 1/5: Đang tải PDF '{title[:36]}' từ Drive...", activePercent=7)
+    try:
+        call_gas({
+            "action": "updateCloudBatchTaskProgress",
+            "workerRole": "MEDFLOW_CLOUD_WORKER",
+            "batchUuid": bid,
+            "status": "PROCESSING",
+            "progressPercent": 7,
+            "currentStep": "📥 Bước 1/5: Đang xin quyền & tải file PDF từ Google Drive để cắt mẻ...",
+            "checkpointJson": json.dumps({"stage": 1, "modelUsed": "PyMuPDF (Cắt mẻ 0-AI)"}, ensure_ascii=False),
+        }, timeout=20, retries=1)
+    except Exception:
+        pass
 
     dl_info = call_gas({
         "action": "fetchCloudPdfDownloadInfo",
@@ -2767,10 +2796,48 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
         )
         if r_pdf.status_code != 200:
             raise RuntimeError(f"Drive download HTTP {r_pdf.status_code}")
+        tot_bytes = int(r_pdf.headers.get("Content-Length") or 0)
+        got_bytes = 0
+        last_dl_push = time.time()
         with open(pdf_path, "wb") as fp:
             for ch in r_pdf.iter_content(chunk_size=1024 * 1024):
                 if ch:
                     fp.write(ch)
+                    got_bytes += len(ch)
+                    if (time.time() - last_dl_push) >= 3.5:
+                        last_dl_push = time.time()
+                        mb_g = got_bytes / 1048576.0
+                        mb_t = tot_bytes / 1048576.0 if tot_bytes > 0 else 0.0
+                        dl_pct = min(12, 8 + int((got_bytes / tot_bytes) * 4)) if tot_bytes > 0 else 10
+                        dl_lbl = f"📥 Bước 1/5: Đang tải PDF từ Drive ({mb_g:.1f}/{mb_t:.1f} MB)..." if mb_t > 0 else f"📥 Bước 1/5: Đang tải PDF từ Drive ({mb_g:.1f} MB)..."
+                        set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=dl_lbl, activePercent=dl_pct)
+                        try:
+                            call_gas({
+                                "action": "updateCloudBatchTaskProgress",
+                                "workerRole": "MEDFLOW_CLOUD_WORKER",
+                                "batchUuid": bid,
+                                "status": "PROCESSING",
+                                "progressPercent": dl_pct,
+                                "currentStep": dl_lbl,
+                                "checkpointJson": json.dumps({"stage": 1, "modelUsed": "PyMuPDF (Tải & Cắt mẻ)"}, ensure_ascii=False),
+                            }, timeout=15, retries=1)
+                        except Exception:
+                            pass
+
+        mb_final = got_bytes / 1048576.0
+        set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=f"✂️ Bước 1/5: Đang mở & cắt mẻ PDF ({mb_final:.1f} MB)...", activePercent=13)
+        try:
+            call_gas({
+                "action": "updateCloudBatchTaskProgress",
+                "workerRole": "MEDFLOW_CLOUD_WORKER",
+                "batchUuid": bid,
+                "status": "PROCESSING",
+                "progressPercent": 13,
+                "currentStep": f"✂️ Bước 1/5: Đã tải xong {mb_final:.1f} MB — PyMuPDF đang đếm trang & cắt mẻ 15 trang...",
+                "checkpointJson": json.dumps({"stage": 1, "modelUsed": "PyMuPDF (Cắt mẻ 0-AI)"}, ensure_ascii=False),
+            }, timeout=15, retries=1)
+        except Exception:
+            pass
 
         doc = fitz.open(pdf_path)
         total_pages = len(doc)
@@ -2830,10 +2897,22 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
         cp_obj["totalBatches"] = total_batches
         cp_obj["batches"] = batches_meta
         CLOUD_KEY_POOL.ensure_loaded()
-        CLOUD_KEY_POOL.discover_live_models()
+        CLOUD_KEY_POOL.discover_live_models(sync_wait=False)
         init_ocr_mod = (CLOUD_KEY_POOL.disc_lite[0] if CLOUD_KEY_POOL.disc_lite else "gemini-3.5-flash-lite")
         cp_obj["modelUsed"] = f"{init_ocr_mod} (Cloud 6× • 18 Key)"
         last_real_ocr_model = [init_ocr_mod]
+        try:
+            call_gas({
+                "action": "updateCloudBatchTaskProgress",
+                "workerRole": "MEDFLOW_CLOUD_WORKER",
+                "batchUuid": bid,
+                "status": "PROCESSING",
+                "progressPercent": 15,
+                "currentStep": f"✂️ Đã cắt xong {total_pages} trang → {total_batches} mẻ (15 tr/mẻ) • Bắt đầu OCR 6× bằng {init_ocr_mod}...",
+                "checkpointJson": json.dumps(cp_obj, ensure_ascii=False),
+            }, timeout=18, retries=1)
+        except Exception:
+            pass
 
         def _ocr_prepared_page(p_idx: int, raw_txt: str, b64_img: str) -> Tuple[int, str, int]:
             # V20.11 THREAD-SAFE: Chi goi HTTP AI trong ThreadPool (0 cham vao fitz.Document tu luong phu -> diet 100% deadlock/segfault PDF nang!)
@@ -2869,7 +2948,7 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
             b_end = min(total_pages, b_start + batch_step)
             b_len = max(1, b_end - b_start)
             real_bi = b_start // batch_step
-            pct_now = min(72, int(8 + (b_start / max(1, total_pages)) * 64))
+            pct_now = min(72, int(16 + (b_start / max(1, total_pages)) * 56))
             if real_bi < len(batches_meta):
                 batches_meta[real_bi]["status"] = "running"
                 batches_meta[real_bi]["donePages"] = 0

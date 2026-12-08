@@ -1519,21 +1519,41 @@ async function handleDeepenBlockMode(body) {
     rawSource ? ('\n=== NGUỒN TÀI LIỆU GỐC ===\n' + rawSource) : ''
   ].join('\n');
 
-  const r = await generateGeminiSmart({
-    parts: [{ text: prompt }],
-    taskKind: 'DEEPEN_BLOCK',
-    maxTokens: 12288,
-    temperature: 0.2,
-    preferredModel: body.model,
-    budgetMs: 50000,
-    perCallTimeoutMs: 44000
-  });
-  if (!r.ok) return { ok: false, error: r.error };
+  const t0 = Date.now();
+  const prov = String(body.provider || 'gemini').toLowerCase();
+  const reqMod = String(body.model || '').trim();
+  const isStrict = Boolean(body.strictSingleModel && reqMod && reqMod !== 'auto');
+  let r;
+  if (prov !== 'gemini') {
+    r = await callOpenAiCompatProvider(prov, {
+      parts: [{ text: prompt }],
+      exactModel: reqMod,
+      maxTokens: 8192,
+      temperature: 0.2,
+      perCallTimeoutMs: 44000
+    });
+  } else {
+    const isGemma = /^gemma-/i.test(reqMod);
+    r = await generateGeminiSmart({
+      parts: [{ text: isGemma ? prompt.slice(0, 16500) : prompt }],
+      taskKind: 'DEEPEN_BLOCK',
+      strictSingleModel: isStrict ? reqMod : undefined,
+      preferredModel: isStrict ? undefined : reqMod,
+      maxTokens: isGemma ? 4096 : 12288,
+      temperature: 0.2,
+      budgetMs: 48000,
+      perCallTimeoutMs: 42000
+    });
+  }
+  const ms = Date.now() - t0;
+  if (!r || !r.ok) return { ok: false, ms: ms, error: (r && r.error) || 'Model đang quá tải / hết hạn mức' };
   return {
     ok: true,
     text: cleanLatexText(r.text),
-    modelUsed: r.model + ' • Key #' + r.keyIndex + ' (Vercel Elite 0-urlfetch)',
-    keyIndex: r.keyIndex
+    model: r.model || reqMod,
+    modelUsed: (r.model || reqMod) + (r.keyIndex ? (' • Key #' + r.keyIndex) : '') + ' (Vercel Elite)',
+    keyIndex: r.keyIndex || 0,
+    ms: ms
   };
 }
 
