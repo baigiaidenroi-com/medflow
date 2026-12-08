@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V19.2 PRO"
+WORKER_VERSION = "V19.4 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -938,12 +938,22 @@ def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
             log_cmd(f"[PROBE {'CK' if use_cookie else 'NO-CK'} EXC] {str(e_p)[:100]}")
         return None
 
-    data = _run_ytdlp_probe(use_cookie=False)
-    if (not data) or (is_playlist_url and not isinstance(data.get("entries"), list)):
-        if COOKIE_PATH and os.path.isfile(COOKIE_PATH):
-            data_ck = _run_ytdlp_probe(use_cookie=True)
-            if data_ck:
-                data = data_ck
+    # V19.4 FULL PLAYLIST MERGE: Thu CA KHONG cookie LAN CO cookie (neu playlist < 40 bai) roi chon ban NHIEU VIDEO NHAT!
+    data_nock = _run_ytdlp_probe(use_cookie=False)
+    data = data_nock
+    nock_entries = (data_nock.get("entries") if isinstance(data_nock, dict) and isinstance(data_nock.get("entries"), list) else [])
+    if is_playlist_url and COOKIE_PATH and os.path.isfile(COOKIE_PATH) and len(nock_entries) < 40:
+        data_ck = _run_ytdlp_probe(use_cookie=True)
+        ck_entries = (data_ck.get("entries") if isinstance(data_ck, dict) and isinstance(data_ck.get("entries"), list) else [])
+        if len(ck_entries) > len(nock_entries):
+            log_cmd(f"[PLAYLIST COOKIE BOOST] Co Cookie thay {len(ck_entries)} video (khong Cookie chi thay {len(nock_entries)}) -> Lay full {len(ck_entries)} video ✓")
+            data = data_ck
+        elif not data and data_ck:
+            data = data_ck
+    elif (not data) and COOKIE_PATH and os.path.isfile(COOKIE_PATH):
+        data_ck = _run_ytdlp_probe(use_cookie=True)
+        if data_ck:
+            data = data_ck
 
     if isinstance(data, dict):
         pl_title = str(data.get("title") or "").strip()

@@ -740,6 +740,46 @@ async function handleGithubAtomicDeployMode(body) {
   };
 }
 
+
+async function handleWorkerRunsStatusMode(body) {
+  const repo = 'baigiaidenroi-com/medflow';
+  const hdrs = {
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'MedFlow-Vercel-V194'
+  };
+  if (POOL_CACHE.ghToken) hdrs['Authorization'] = 'Bearer ' + POOL_CACHE.ghToken;
+
+  const fetchLatest = async (wfFile) => {
+    try {
+      const r = await fetch('https://api.github.com/repos/' + repo + '/actions/workflows/' + encodeURIComponent(wfFile) + '/runs?per_page=1', { headers: hdrs });
+      if (!r.ok) return { ok: false, statusCode: r.status, wfFile: wfFile };
+      const d = await r.json();
+      const run = (d && Array.isArray(d.workflow_runs) && d.workflow_runs[0]) ? d.workflow_runs[0] : null;
+      if (!run) return { ok: true, empty: true, wfFile: wfFile };
+      const updMs = Date.parse(run.updated_at || run.created_at || '') || 0;
+      const ageSec = updMs ? Math.max(0, Math.round((Date.now() - updMs) / 1000)) : 0;
+      return {
+        ok: true,
+        wfFile: wfFile,
+        runNumber: run.run_number || 0,
+        status: String(run.status || ''),
+        conclusion: String(run.conclusion || ''),
+        ageSec: ageSec,
+        htmlUrl: String(run.html_url || ('https://github.com/' + repo + '/actions/workflows/' + wfFile))
+      };
+    } catch (e) {
+      return { ok: false, error: String(e && e.message || e).slice(0, 80), wfFile: wfFile };
+    }
+  };
+
+  const [videoRun, docRun] = await Promise.all([
+    fetchLatest('medflow-cloud-worker.yml'),
+    fetchLatest('medflow-doc-worker.yml')
+  ]);
+  return { ok: true, repo: repo, videoRun: videoRun, docRun: docRun, checkedAt: new Date().toISOString() };
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
@@ -766,7 +806,7 @@ module.exports = async (req, res) => {
     }
 
     const loaded = await ensurePoolLoaded(gasUrl, Boolean(body.forceReloadKeys));
-    if (!loaded && mode !== 'wake_worker' && mode !== 'github_atomic_deploy') {
+    if (!loaded && mode !== 'wake_worker' && mode !== 'github_atomic_deploy' && mode !== 'worker_runs_status') {
       return res.status(200).json({ ok: false, error: 'Không nạp được dàn 18 Gemini API Key từ Apps Script.' });
     }
 
@@ -787,6 +827,9 @@ module.exports = async (req, res) => {
     }
     if (mode === 'wake_worker') {
       return res.status(200).json(await handleWakeWorkerMode(body));
+    }
+    if (mode === 'worker_runs_status') {
+      return res.status(200).json(await handleWorkerRunsStatusMode(body));
     }
     if (mode === 'github_atomic_deploy') {
       if (authInfo.role !== 'ADMIN' && !body.ghToken) {

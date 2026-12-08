@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V19.3 PRO — Auto-Wake Cloud 0-404, Chat Mobile Chuẩn Đẹp &amp; Thanh 18 Key Tinh Gọn</title>
+  <title>MedFlow Studio V19.4 PRO — Tự Kiểm Tra Thật, FIX ALL Toàn Hệ Thống &amp; Quét Full Playlist</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8818,7 +8818,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V19.3</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V19.4</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8850,7 +8850,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V19.3 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V19.4 PRO</span></div>
         </div>
       </div>
     </div>
@@ -10532,7 +10532,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V19.3 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V19.4 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -11433,7 +11433,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V19.3 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V19.4 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -11480,7 +11480,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V19.3_PRO_FIX404_MOBILE_CHAT_CLEAN_KEYSTRIP',
+      BUILD_ID: 'MEDFLOW_V19.4_PRO_REAL_POLL_MASTER_FIXALL_FULL_PLAYLIST',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -13864,11 +13864,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var qstU = String(q.Status || '').toUpperCase();
           return qstU !== 'DONE';
         });
+        var cloudBatchPendErr = (window._v178LastCloudItems || []).filter(function (x) {
+          if (!x) return false;
+          var u = String(x.Status || '').toUpperCase();
+          return u === 'PENDING' || u === 'ERROR';
+        });
 
         return {
           liveVids: liveVids,
           vidErrCnt: vidErrCnt,
           pendingVidQueues: pendingVidQueues,
+          cloudBatchPendErr: cloudBatchPendErr,
           waitAiCards: waitAiCards,
           errOcrDocs: errOcrDocs,
           errTopics: errTopics,
@@ -13895,18 +13901,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         };
 
         var hasVidWork = Boolean(info.vidErrCnt > 0 || (info.pendingVidQueues && info.pendingVidQueues.length > 0));
+        var hasCloudDocWork = Boolean(info.cloudBatchPendErr && info.cloudBatchPendErr.length > 0);
         var cardsToRun = (info.waitAiCards || []).slice();
         var docsToResume = (info.errOcrDocs || []).slice();
         var topicsToResume = (info.errTopics || []).slice();
 
-        // V16.6: Bam FIX ALL -> tu dong nhay ngay sang Tab VIDEO de theo doi Video & dong bo AI (KHONG tron OCR vao Video!)
         window._v167LastAutoWakeMs = Date.now();
-        st.videoSubTab = 'RUNNING';
-        st._lastTab1RenderSig = '';
-        try {
-          if (window.innerWidth <= 860 && typeof enterV10MobTier2 === 'function') enterV10MobTier2('ws_ingest', 'tab1');
-          else if (typeof activateV8Workspace === 'function') activateV8Workspace('ws_ingest', 'tab1');
-        } catch (eNavFix) {}
+        window._v191AutoWakeDocTs = Date.now();
+        var isOnDocsTabNow = Boolean(document.getElementById('tab4') && document.getElementById('tab4').classList.contains('active'));
+        if (hasVidWork && !isOnDocsTabNow) {
+          st.videoSubTab = 'RUNNING';
+          st._lastTab1RenderSig = '';
+          try {
+            if (window.innerWidth <= 860 && typeof enterV10MobTier2 === 'function') enterV10MobTier2('ws_ingest', 'tab1');
+            else if (typeof activateV8Workspace === 'function') activateV8Workspace('ws_ingest', 'tab1');
+          } catch (eNavFix) {}
+        }
 
         var srvKeyCount = Math.max(
           Number((st.automation && Array.isArray(st.automation.keyStatuses) && st.automation.keyStatuses.length) || 0),
@@ -13936,25 +13946,39 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           setBtnLbl(parts.length ? ('⚡ ' + parts.join(' • ')) : '⚡ Đang đồng bộ...');
         };
 
-        // NHÁNH 1 (VIDEO DOWNLOAD — CHẠY NGAY TỨC THÌ, 0 CHỜ AI 11K!)
-        var track1VideoPr = hasVidWork
-          ? (window._v165WakeRequestedAt = Date.now(), renderTab1Queue(false),
-             MOD_03_STORAGE.callGas({ action: 'auditAndResumeAll', forceResume: true }, 40000)
-              .catch(function () { return null; })
-              .then(function () {
-                return MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'fix_all_parallel_v166' }, 30000)
-                  .then(function (rW) {
-                    vidWokeOk = Boolean(rW && rW.ok);
-                    if (vidWokeOk) {
-                      window._v165WakeRequestedAt = Date.now();
-                      MOD_01_UTILS.toast('🚀 Đã đánh thức Cloud Worker tải ngay Video (~10–20s bắt đầu kéo 2 luồng)!', 'ok');
-                    }
-                    updateParallelLbl();
-                    renderTab1Queue(false);
-                    return rW;
-                  }).catch(function () { return null; });
-              }))
-          : Promise.resolve(null);
+        // NHÁNH 1 (V19.4 MASTER AUTO-FIX: Đánh thức ĐỒNG THỜI Video Worker & Doc/Topic Worker qua Vercel 0-urlfetch + Khôi phục hàng đợi!)
+        var docWokeOk = false;
+        var track1VideoPr = (window._v165WakeRequestedAt = Date.now(),
+          Promise.all([
+            MOD_03_STORAGE.callGas({ action: 'auditAndResumeAll', forceResume: true }, 40000).catch(function () { return null; }),
+            hasVidWork
+              ? MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'fix_all_video_v194', scope: 'VIDEO' }, 22000).then(function (rW) {
+                  vidWokeOk = Boolean(rW && rW.ok);
+                  return rW;
+                }).catch(function () { return null; })
+              : Promise.resolve(null),
+            (hasCloudDocWork || isOnDocsTabNow)
+              ? MOD_03_STORAGE.callGas({ action: 'manageCloudBatchQueue', subAction: 'retryAllErrors' }, 20000).catch(function () {})
+                  .then(function () {
+                    return MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'fix_all_docs_v194', scope: 'DOCS' }, 22000);
+                  }).then(function (rD) {
+                    docWokeOk = Boolean(rD && rD.ok);
+                    if (rD) window._v191LastDocWakeNote = rD.ok ? (rD.message || '✅ FIX ALL đã đánh thức Doc Worker!') : ('⚠️ ' + (rD.error || 'Chưa gọi được Doc Worker'));
+                    return rD;
+                  }).catch(function () { return null; })
+              : Promise.resolve(null)
+          ]).then(function () {
+            if (vidWokeOk || docWokeOk) {
+              var wNames = [];
+              if (vidWokeOk) wNames.push('Video Worker');
+              if (docWokeOk) wNames.push('Doc/Topic Worker');
+              MOD_01_UTILS.toast('🚀 FIX ALL đã tự động đánh thức: ' + wNames.join(' + ') + ' (0-urlfetch)!', 'ok');
+            }
+            updateParallelLbl();
+            renderTab1Queue(false);
+            if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178();
+            if (typeof window.__mfCheckRealGhRunsV194 === 'function') setTimeout(window.__mfCheckRealGhRunsV194, 4000);
+          }));
 
         // NHÁNH 2 (AI 11 KHỐI SONG SONG 5 LUỒNG KHI CÓ >=12 KEY)
         var track2AiPr = cardsToRun.length
@@ -14521,7 +14545,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var waitTopBanner = '';
           if (waitingList.some(function (x) { return x.bucket === 'PENDING' || x.bucket === 'HAS_ERROR'; }) && runningCnt === 0) {
             waitTopBanner = '<div class="v165-boot-banner">' +
-              '<span><span class="v180-boot-pulse"></span>🚀 <strong>Video Worker đang khởi động (~20s–2p)</strong> để tải tuần tự FIFO <strong>' + waitingList.length + '</strong> Playlist chờ • Tự kiểm tra sau <strong data-v180-boot-cd="1">15s</strong> (App KHÔNG treo — tắt máy vẫn chạy!)</span>' +
+              '<div><span><span class="v180-boot-pulse"></span>🚀 <strong>Video Worker đang khởi động (~20s–2p)</strong> để tải tuần tự FIFO <strong>' + waitingList.length + '</strong> Playlist chờ • Tự kiểm tra sau <strong data-v180-boot-cd="1">15s</strong></span><div id="v194VidRunNoteTxt" style="font-size:11px;font-weight:600;margin-top:2px;color:#334155;">' + MOD_01_UTILS.esc(window._v194LastVidRunNote || '') + '</div></div>' +
             '</div>';
           }
           bodyHtml = waitTopBanner +
@@ -32603,7 +32627,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V19.3 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V19.4 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -45958,11 +45982,64 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         });
       }
 
+      // V19.4 REAL GITHUB ACTIONS MONITOR + REAL AUTO-POLL WHEN COUNTDOWN HITS 0 (KHONG DEM NGUOC AO!)
+      window.__mfCheckRealGhRunsV194 = function () {
+        if (!window.location || !/^https?:/i.test(window.location.protocol) || window._mfVercelProxy404V190) return;
+        var aTok = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim();
+        var sec = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.SECRET, '').trim();
+        if (!aTok && !sec) return;
+        var gasU = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt7T2tc_7iyEX8--1wUPHKCXAEMJngkzff1tfJ_N9-vXBbloVBaUpL/exec').trim();
+        fetch('/api/ai-proxy', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'worker_runs_status', gasUrl: gasU, authToken: aTok, appSecret: sec })
+        }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (!d || !d.ok) return;
+          window._v194GhRuns = d;
+          var fmtRun = function (rn, label) {
+            if (!rn || !rn.ok || rn.empty) return '';
+            var stS = String(rn.status || '').toLowerCase();
+            var ccS = String(rn.conclusion || '').toLowerCase();
+            if (stS === 'in_progress') return '🟢 GitHub ' + label + ' #' + rn.runNumber + ' ĐANG CHẠY (' + rn.ageSec + 's trước)';
+            if (stS === 'queued' || stS === 'waiting') return '🟡 GitHub ' + label + ' #' + rn.runNumber + ' đang xếp máy ảo (' + rn.ageSec + 's)';
+            if (ccS === 'failure' || ccS === 'cancelled' || ccS === 'timed_out') return '🔴 GitHub ' + label + ' #' + rn.runNumber + ' bị dừng (' + ccS + ') — bấm Actions ↗ xem dòng lỗi!';
+            return '⚪ GitHub ' + label + ' #' + rn.runNumber + ' đã kết thúc (' + (ccS || stS) + ' • ' + rn.ageSec + 's trước)';
+          };
+          var dTxt = fmtRun(d.docRun, 'Doc Worker');
+          var vTxt = fmtRun(d.videoRun, 'Video Worker');
+          if (dTxt) {
+            window._v191LastDocWakeNote = dTxt;
+            var nEl = document.getElementById('v191DocWakeNoteTxt');
+            if (nEl) nEl.textContent = dTxt;
+          }
+          if (vTxt) {
+            window._v194LastVidRunNote = vTxt;
+            var vEl = document.getElementById('v194VidRunNoteTxt');
+            if (vEl) vEl.textContent = vTxt;
+          }
+        }).catch(function () {});
+      };
+
       if (!window._v180BootCdTimer) {
         window._v180BootCdSec = 15;
         window._v180BootCdTimer = setInterval(function () {
-          window._v180BootCdSec = (window._v180BootCdSec <= 1) ? 15 : (window._v180BootCdSec - 1);
           var els = document.querySelectorAll('[data-v180-boot-cd]');
+          if (!els.length) return;
+          if (window._v180BootCdSec <= 1) {
+            window._v180BootCdSec = 15;
+            if (!document.hidden && MOD_03_STORAGE.hasGasConnection()) {
+              if (typeof window.__mfFetchUnifiedCloudBatchV178 === 'function') window.__mfFetchUnifiedCloudBatchV178();
+              MOD_03_STORAGE.callGas({ action: 'getPcWorkerStatus' }, 20000).then(function (r) {
+                if (r && r.pcWorker) renderPcWorkerStatus(r.pcWorker);
+              }).catch(function () {});
+              if (typeof window.__mfCheckRealGhRunsV194 === 'function') window.__mfCheckRealGhRunsV194();
+              if (st.videoQueue && st.videoQueue.some(function (q) { return q && !q.IsDeleted && (q.Status === 'PENDING' || q.Status === 'PROCESSING'); })) {
+                MOD_03_STORAGE.syncAllWithSheets('pull').then(function (sr) { if (sr && sr.pcWorker) renderPcWorkerStatus(sr.pcWorker); reloadAll(); }).catch(function () {});
+              }
+            }
+          } else {
+            window._v180BootCdSec = window._v180BootCdSec - 1;
+          }
           for (var i = 0; i < els.length; i++) els[i].textContent = window._v180BootCdSec + 's';
         }, 1000);
       }

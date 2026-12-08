@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v19-3-pro-fix404-mobile-chat-clean-keystrip';
+const CACHE_NAME = 'medflow-full-v19-4-pro-real-poll-master-fixall-full-playlist';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
