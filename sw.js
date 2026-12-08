@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v20-2-pro-strict-multichat-clean-ui-whatsnew';
+const CACHE_NAME = 'medflow-full-v20-3-pro-realtime-cross-device-sync';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
