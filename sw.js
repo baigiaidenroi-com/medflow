@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v20-10-pro-smart-chat-autolive-matrix-clean-log';
+const CACHE_NAME = 'medflow-full-v20-11-pro-threadsafe-ocr-instant-reader';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

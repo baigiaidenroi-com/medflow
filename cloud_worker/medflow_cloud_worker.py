@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V20.10 PRO"
+WORKER_VERSION = "V20.11 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -2372,6 +2372,7 @@ class Smart20KeyPool:
         timeout_sec: int = 90,
         task_label: str = "",
         on_try_model: Any = None,
+        max_wall_sec: float = 0.0,
     ) -> Tuple[bool, str, str, int]:
         if not self.ensure_loaded():
             return (False, "Khong lay duoc danh sach Gemini API Key tu Server.", "", 0)
@@ -2391,6 +2392,7 @@ class Smart20KeyPool:
 
         last_err = "Het API Key kha dung"
         total_passes = 2 if task_kind == "DEEP_CLINICAL" else 1
+        wall_deadline = (time.time() + max_wall_sec) if max_wall_sec > 0 else 0.0
 
         for pass_no in range(total_passes):
             if pass_no > 0:
@@ -2398,6 +2400,8 @@ class Smart20KeyPool:
                 time.sleep(18)
             ladder = self._get_ordered_models(base_models)
             for m_i_cb, model_nm in enumerate(ladder):
+                if wall_deadline and time.time() > wall_deadline:
+                    break
                 if callable(on_try_model):
                     try:
                         on_try_model(model_nm, m_i_cb + 1, len(ladder), pass_no + 1)
@@ -2408,7 +2412,7 @@ class Smart20KeyPool:
                 max_tries_on_model = len(self.keys)
                 model_503_hits = 0
                 for _ in range(max_tries_on_model):
-                    if model_503_hits >= 2:
+                    if model_503_hits >= 2 or (wall_deadline and time.time() > wall_deadline):
                         break
                     k_idx = self._claim_key_index(model_nm, tried_keys, task_kind)
                     if k_idx < 0:
@@ -2831,33 +2835,26 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
         cp_obj["modelUsed"] = f"{init_ocr_mod} (Cloud 6× • 18 Key)"
         last_real_ocr_model = [init_ocr_mod]
 
-        def _ocr_single_page(p_idx: int) -> Tuple[int, str, int]:
-            page = doc[p_idx]
-            raw_txt = (page.get_text("text") or "").strip()
-            if len(raw_txt) >= 240 and len(page.get_images()) <= 1:
+        def _ocr_prepared_page(p_idx: int, raw_txt: str, b64_img: str) -> Tuple[int, str, int]:
+            # V20.11 THREAD-SAFE: Chi goi HTTP AI trong ThreadPool (0 cham vao fitz.Document tu luong phu -> diet 100% deadlock/segfault PDF nang!)
+            if not b64_img:
                 return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{raw_txt}", 98)
-            rect = page.rect
-            scale = min(2.2, max(1.3, 1600.0 / max(1.0, max(rect.width, rect.height))))
-            pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
-            b64_img = base64.b64encode(pix.tobytes("jpeg", jpg_quality=82)).decode("ascii")
-            for ocr_att in range(2):
-                if ocr_att > 0:
-                    time.sleep(3.5)
-                ok_v, txt_v, mod_v, _ = CLOUD_KEY_POOL.generate(
-                    [
-                        {"text": vis_prompt},
-                        {"inlineData": {"mimeType": "image/jpeg", "data": b64_img}},
-                    ],
-                    task_kind="VISION_OCR",
-                    max_tokens=8192,
-                    temperature=0.0,
-                    timeout_sec=70,
-                    task_label=f"OCR Tr.{p_idx + 1}: {title[:16]}",
-                )
-                if ok_v and txt_v:
-                    if mod_v:
-                        last_real_ocr_model[0] = mod_v
-                    return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{txt_v}", 96)
+            ok_v, txt_v, mod_v, _ = CLOUD_KEY_POOL.generate(
+                [
+                    {"text": vis_prompt},
+                    {"inlineData": {"mimeType": "image/jpeg", "data": b64_img}},
+                ],
+                task_kind="VISION_OCR",
+                max_tokens=8192,
+                temperature=0.0,
+                timeout_sec=32,
+                max_wall_sec=44.0,
+                task_label=f"OCR Tr.{p_idx + 1}: {title[:16]}",
+            )
+            if ok_v and txt_v:
+                if mod_v:
+                    last_real_ocr_model[0] = mod_v
+                return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{txt_v}", 96)
             if raw_txt:
                 return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n{raw_txt}", 88)
             return (p_idx, f"=== [TRANG {p_idx + 1}] ===\n[Trang hình ảnh / sơ đồ — xem PDF gốc]", 80)
@@ -2870,6 +2867,7 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
                 timed_out_gracefully = True
                 break
             b_end = min(total_pages, b_start + batch_step)
+            b_len = max(1, b_end - b_start)
             real_bi = b_start // batch_step
             pct_now = min(72, int(8 + (b_start / max(1, total_pages)) * 64))
             if real_bi < len(batches_meta):
@@ -2877,26 +2875,73 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
                 batches_meta[real_bi]["donePages"] = 0
             cp_obj["stage"] = 2
             cp_obj["batches"] = batches_meta
-            set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=f"📄 Cloud OCR M{real_bi + 1}/{total_batches} (Tr.{b_start + 1}–{b_end}/{total_pages})", activePercent=pct_now)
+            set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=f"📄 Cloud OCR M{real_bi + 1}/{total_batches} (0/{b_len} tr • Tr.{b_start + 1}–{b_end})", activePercent=pct_now)
             call_gas({
                 "action": "updateCloudBatchTaskProgress",
                 "workerRole": "MEDFLOW_CLOUD_WORKER",
                 "batchUuid": bid,
                 "status": "PROCESSING",
                 "progressPercent": pct_now,
-                "currentStep": f"⚡ Đang OCR Mẻ {real_bi + 1}/{total_batches} (Tr.{b_start + 1}–{b_end}) bằng 6 luồng song song trên Cloud...",
+                "currentStep": f"⚡ Đang tách ảnh & OCR Mẻ {real_bi + 1}/{total_batches} (0/{b_len} tr • Tr.{b_start + 1}–{b_end})...",
                 "checkpointJson": json.dumps(cp_obj, ensure_ascii=False),
             }, retries=1)
 
+            # Buoc A (Main Thread 100% An Toan): Tach text & nen anh JPEG cho dung 15 trang cua Me nay (~1s, 0 xung dot MuPDF!)
             t_b0 = time.time()
+            prepared_pages: List[Tuple[int, str, str]] = []
+            for p_i in range(b_start, b_end):
+                try:
+                    page = doc[p_i]
+                    raw_t_p = (page.get_text("text") or "").strip()
+                    if len(raw_t_p) >= 240 and len(page.get_images()) <= 1:
+                        prepared_pages.append((p_i, raw_t_p, ""))
+                    else:
+                        rect = page.rect
+                        scale = min(2.0, max(1.2, 1450.0 / max(1.0, max(rect.width, rect.height))))
+                        pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
+                        b64_p = base64.b64encode(pix.tobytes("jpeg", jpg_quality=78)).decode("ascii")
+                        prepared_pages.append((p_i, raw_t_p, b64_p))
+                except Exception as e_pg:
+                    log_cmd(f"[CLOUD-PDF RENDER WARN] Tr.{p_i + 1}: {str(e_pg)[:70]}")
+                    prepared_pages.append((p_i, f"[Lỗi dựng ảnh trang {p_i + 1}]", ""))
+
+            # Buoc B (6 Luong HTTP Song Song + Bao Cao Tien Do Song Tung 3 Trang!):
             page_results: Dict[int, str] = {}
             q_scores: List[int] = []
+            done_in_b = 0
+            last_prog_push = time.time()
             with ThreadPoolExecutor(max_workers=6, thread_name_prefix="mf_ocr") as ocr_pool:
-                futs = [ocr_pool.submit(_ocr_single_page, p_i) for p_i in range(b_start, b_end)]
+                futs = [ocr_pool.submit(_ocr_prepared_page, pi, rt, b64) for (pi, rt, b64) in prepared_pages]
                 for f_p in as_completed(futs):
-                    p_i, p_txt, p_q = f_p.result()
+                    try:
+                        p_i, p_txt, p_q = f_p.result()
+                    except Exception as e_ft:
+                        log_cmd(f"[CLOUD-PDF FUT WARN] {str(e_ft)[:75]}")
+                        continue
                     page_results[p_i] = p_txt
                     q_scores.append(p_q)
+                    done_in_b += 1
+                    now_pr = time.time()
+                    if (done_in_b < b_len) and ((done_in_b % 3 == 0) or (now_pr - last_prog_push >= 7.5)):
+                        last_prog_push = now_pr
+                        pct_mid = min(73, int(8 + ((b_start + done_in_b) / max(1, total_pages)) * 65))
+                        if real_bi < len(batches_meta):
+                            batches_meta[real_bi]["donePages"] = done_in_b
+                        cp_obj["modelUsed"] = f"{last_real_ocr_model[0]} (Cloud 6× • 18 Key)"
+                        cp_obj["batches"] = batches_meta
+                        set_hb(isBusy=True, activeQueueUuid=bid, activeQueueOwnerUid=owner_uid, activePhase=f"📄 Cloud OCR M{real_bi + 1}/{total_batches} ({done_in_b}/{b_len} tr • {last_real_ocr_model[0]})", activePercent=pct_mid)
+                        try:
+                            call_gas({
+                                "action": "updateCloudBatchTaskProgress",
+                                "workerRole": "MEDFLOW_CLOUD_WORKER",
+                                "batchUuid": bid,
+                                "status": "PROCESSING",
+                                "progressPercent": pct_mid,
+                                "currentStep": f"⚡ Mẻ {real_bi + 1}/{total_batches}: Đã OCR {done_in_b}/{b_len} trang ({last_real_ocr_model[0]})...",
+                                "checkpointJson": json.dumps(cp_obj, ensure_ascii=False),
+                            }, timeout=20, retries=1)
+                        except Exception:
+                            pass
             for p_i in range(b_start, b_end):
                 accumulated_pages.append(page_results.get(p_i, ""))
 
