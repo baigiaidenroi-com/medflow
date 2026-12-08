@@ -112,7 +112,7 @@ function isBlockedZeroQuotaGeminiModel(slug) {
   const s = String(slug || '').toLowerCase();
   if (!s) return true;
   if (/tts|image|imagen|veo|lyria|genie|banana|embedding|aqa|bison|gecko|learnlm|computer-use|deep-research|-live|native-audio|transcribe|decision|omni/i.test(s)) return true;
-  if (/^gemini-1\.|^gemini-2\.0-|^gemini-2\.5-pro|^gemini-3\.1-pro|^gemini-4-(?:neon|carbon|argon)/i.test(s)) return true;
+  if (/^gemini-1\.|^gemini-2\.0-|^gemini-2\.5-pro|^gemini-3\.1-pro|^gemini-4-(?:neon|carbon|argon)|-latest$/i.test(s)) return true;
   return false;
 }
 
@@ -610,7 +610,7 @@ async function generateGeminiSmart(opts) {
   for (const modelNm of ladder) {
     if (Date.now() > deadlineMs) break;
     const deadUntil = DEAD_MODELS.get(modelNm) || 0;
-    if (deadUntil > now0) continue;
+    if (!opts.strictSingleModel && deadUntil > now0) continue;
 
     const isGemma = modelNm.startsWith('gemma-');
     const freshKeys = [];
@@ -672,10 +672,15 @@ async function generateGeminiSmart(opts) {
     }
   }
 
-  return {
-    ok: false,
-    error: 'Đã quét ' + keys.length + ' Key (' + triedTotal + ' lượt) [' + (modelDiagnostics.slice(0, 6).join(' | ') || 'hết hạn mức tạm thời') + '].'
-  };
+  const diagStr = modelDiagnostics.slice(0, 6).join(' | ') || 'tạm hết hạn mức';
+  const strictHint = opts.strictSingleModel
+    ? (/:503/.test(diagStr)
+        ? ('Máy chủ Google của ' + opts.strictSingleModel + ' đang quá tải tạm thời (HTTP 503) — bấm Thử lại sau vài giây hoặc tick chọn model khác (như Gemini 3.5 Lite).')
+        : (/:429/.test(diagStr)
+            ? (opts.strictSingleModel + ' đã hết hạn mức tạm thời trên 18 Key (' + diagStr + ') — hãy tick thêm Gemini 3.5 Lite (500 RPD) hoặc Gemma 4 31B.')
+            : ('Không gọi được ' + opts.strictSingleModel + ' [' + diagStr + '].')))
+    : ('Đã quét ' + keys.length + ' Key (' + triedTotal + ' lượt) [' + diagStr + '].');
+  return { ok: false, error: strictHint };
 }
 
 function cleanLatexText(s) {
@@ -1187,11 +1192,24 @@ async function handleDiscoverModelsMode(body) {
   const disc = await discoverLiveGeminiModels(Boolean(body.force));
   const chatOptions = [];
 
+  const prettyModLbl = (slug) => {
+    return String(slug || '')
+      .replace(/^gemini-/i, 'Gemini ')
+      .replace(/^gemma-/i, 'Gemma ')
+      .replace(/-preview$/i, '')
+      .replace(/-it$/i, '')
+      .replace(/-flash-lite/i, ' Lite')
+      .replace(/-flash/i, ' Flash')
+      .replace(/-hydrogen/i, ' Hydrogen')
+      .replace(/-/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  };
   const pickList = [];
-  if (disc.elite[0]) pickList.push({ id: 'gemini::' + disc.elite[0], provider: 'gemini', model: disc.elite[0], label: disc.elite[0].replace(/^gemini-/, 'Gemini ').replace(/-preview$/, ''), tier: 'ELITE', color: '#2563eb' });
-  if (disc.elite[1]) pickList.push({ id: 'gemini::' + disc.elite[1], provider: 'gemini', model: disc.elite[1], label: disc.elite[1].replace(/^gemini-/, 'Gemini ').replace(/-preview$/, ''), tier: 'ELITE', color: '#4f46e5' });
-  if (disc.lite[0]) pickList.push({ id: 'gemini::' + disc.lite[0], provider: 'gemini', model: disc.lite[0], label: disc.lite[0].replace(/^gemini-/, 'Gemini ').replace(/-preview$/, ''), tier: '500', color: '#0d9488' });
-  if (disc.gemma[0]) pickList.push({ id: 'gemini::' + disc.gemma[0], provider: 'gemini', model: disc.gemma[0], label: disc.gemma[0].replace(/^gemma-/, 'Gemma ').replace(/-it$/, ''), tier: '14K', color: '#0891b2' });
+  if (disc.elite[0]) pickList.push({ id: 'gemini::' + disc.elite[0], provider: 'gemini', model: disc.elite[0], label: prettyModLbl(disc.elite[0]), tier: 'ELITE', color: '#2563eb' });
+  if (disc.elite[1]) pickList.push({ id: 'gemini::' + disc.elite[1], provider: 'gemini', model: disc.elite[1], label: prettyModLbl(disc.elite[1]), tier: 'ELITE', color: '#4f46e5' });
+  if (disc.lite[0]) pickList.push({ id: 'gemini::' + disc.lite[0], provider: 'gemini', model: disc.lite[0], label: prettyModLbl(disc.lite[0]), tier: '500', color: '#0d9488' });
+  if (disc.gemma[0]) pickList.push({ id: 'gemini::' + disc.gemma[0], provider: 'gemini', model: disc.gemma[0], label: prettyModLbl(disc.gemma[0]), tier: '14K', color: '#0891b2' });
 
   pickList.forEach((o) => chatOptions.push(o));
 
@@ -1387,11 +1405,11 @@ async function handleChatMultiCompareMode(body) {
       r = await generateGeminiSmart({
         parts: [{ text: fullPrompt }],
         taskKind: isGemmaPick ? 'FAST' : 'CHAT_RAG',
-        preferredModel: mod || 'auto',
+        strictSingleModel: mod || undefined,
         maxTokens: 3584,
         temperature: 0.22,
-        budgetMs: 42000,
-        perCallTimeoutMs: 18000
+        budgetMs: 26000,
+        perCallTimeoutMs: 20000
       });
     } else {
       r = await callOpenAiCompatProvider(prov, {
@@ -1418,7 +1436,7 @@ async function handleChatMultiCompareMode(body) {
       ok: true,
       id: tgt.id || (prov + '::' + mod),
       provider: prov,
-      label: (r.model && mod && r.model !== mod && prov === 'gemini') ? (r.model.replace(/^gemini-/, 'Gemini ').replace(/^gemma-/, 'Gemma ') + ' (dự phòng)') : lbl,
+      label: lbl,
       color: tgt.color || (PROVIDER_META_V200[prov] ? PROVIDER_META_V200[prov].color : '#2563eb'),
       modelVersion: r.model || mod,
       keyIndex: r.keyIndex || 0,

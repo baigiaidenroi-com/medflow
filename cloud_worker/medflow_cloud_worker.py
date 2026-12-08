@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V20.1 PRO"
+WORKER_VERSION = "V20.2 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -2261,7 +2261,7 @@ class Smart20KeyPool:
                         continue
                     if re.search(r"tts|image|imagen|veo|lyria|genie|banana|embedding|aqa|bison|gecko|learnlm|computer-use|deep-research|-live|native-audio|decision|omni", slug, re.I):
                         continue
-                    if re.match(r"^(?:gemini-1\.|gemini-2\.0-|gemini-2\.5-pro|gemini-3\.1-pro|gemini-4-(?:neon|carbon|argon))", slug, re.I):
+                    if re.match(r"^(?:gemini-1\.|gemini-2\.0-|gemini-2\.5-pro|gemini-3\.1-pro|gemini-4-(?:neon|carbon|argon))", slug, re.I) or slug.lower().endswith("-latest"):
                         continue
                     if slug not in found:
                         found.append(slug)
