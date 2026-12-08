@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V20.6 PRO"
+WORKER_VERSION = "V20.7 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -3570,14 +3570,14 @@ def main() -> None:
                                 continue
                         if found_in_standby or SYSTEM_PAUSED:
                             break
-                        # Trong luc truc nong, moi 35s bom nhe 1 luot AI 11 Khoi cho bai dang cho cua Playlist #1!
-                        if time.time() - last_sb_ai_ts >= 35:
+                        # V20.7 FIX: Chi VIDEO Worker (hoac ALL) moi quet Video READY_FOR_AI trong Warm Standby; DOCS Worker chuyen tam 100% cho PDF & Viet Bai!
+                        if WORKER_SCOPE != "DOCS" and (time.time() - last_sb_ai_ts >= 35):
                             last_sb_ai_ts = time.time()
                             try:
                                 drain_ready_for_ai_cards_python(6)
                             except Exception:
                                 pass
-                        for _ in range(5):
+                        for _ in range(3):
                             if CANCEL_REQUESTED or SYSTEM_PAUSED or time.time() >= standby_until:
                                 break
                             time.sleep(1)
