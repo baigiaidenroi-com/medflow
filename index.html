@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V18.0 PRO — 2 Cloud Worker Tự Động 24/7, Auto-Ingest 250MB &amp; Radar 20 Key LIVE</title>
+  <title>MedFlow Studio V19.0 PRO — AI 0-UrlFetch Qua Vercel 18 Key &amp; 2 Cloud Worker 24/7</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -8660,7 +8660,7 @@
     }
     .v180-ks-btn:hover { background: #334155; color: #ffffff; }
     #v180ShowKeyStripFab {
-      position: fixed; left: 10px; bottom: 68px; z-index: 9810; display: none;
+      position: fixed; left: 10px; bottom: 68px; z-index: 150; display: none;
       padding: 3px 8px; border-radius: 999px; border: 1.5px solid #3b82f6;
       background: #0f172a; color: #93c5fd; font-size: 10.5px; font-weight: 900; cursor: pointer;
       box-shadow: 0 3px 10px rgba(15,23,42,0.35); opacity: 0.9;
@@ -8678,7 +8678,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V18.0</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V19.0</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -8710,7 +8710,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V18.0 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V19.0 PRO</span></div>
         </div>
       </div>
     </div>
@@ -10384,7 +10384,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V18.0 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V19.0 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -11269,7 +11269,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V18.0 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V19.0 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -11316,7 +11316,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V18.0.1_PRO_HOTFIX_UI_ANTIHANG_FALLBACK',
+      BUILD_ID: 'MEDFLOW_V19.0_PRO_ZERO_URLFETCH_VERCEL_AI_11K_SWEEPER',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -12278,6 +12278,115 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var url = (MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.GAS_URL, '') || 'https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt7T2tc_7iyEX8--1wUPHKCXAEMJngkzff1tfJ_N9-vXBbloVBaUpL/exec').trim();
         if (!url) return Promise.reject(new Error('Chưa nhập Link Web App GAS (/exec) trong Phòng Máy.'));
         var msLim = Number(optTimeoutMs || 65000);
+
+        // V19.0 PRO ZERO-URLFETCH GATEWAY: Dinh tuyen cac tac vu AI nang (Chat AI, Vision OCR, Run 11K, Wake Cloud, Gemini Proxy)
+        // thang qua Vercel Serverless `/api/ai-proxy` (18 Key truc tiep, 0 ton han muc 20.000 urlfetch/ngay cua Google Apps Script)!
+        var canUseVercelAiV190 = Boolean(
+          !body._skipVercelProxy &&
+          window.location &&
+          /^https?:/i.test(window.location.protocol) &&
+          !window._mfVercelProxy404V190
+        );
+        var postVercelAiV190 = function (vPayload, vTimeoutMs) {
+          var vCtrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+          var vTmr = vCtrl ? setTimeout(function () { try { vCtrl.abort(); } catch (e) {} }, Number(vTimeoutMs || 58000)) : null;
+          var sendObj = Object.assign({}, vPayload, {
+            gasUrl: url,
+            authToken: body.authToken || '',
+            appSecret: body.appSecret || ''
+          });
+          return fetch('/api/ai-proxy', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(sendObj),
+            signal: vCtrl ? vCtrl.signal : undefined
+          }).then(function (vr) {
+            if (vTmr) clearTimeout(vTmr);
+            if (vr.status === 404 || vr.status === 405) {
+              window._mfVercelProxy404V190 = true;
+              throw new Error('__VERCEL_PROXY_NOT_DEPLOYED__');
+            }
+            if (!vr.ok) throw new Error('Vercel AI HTTP ' + vr.status);
+            return vr.json();
+          }).catch(function (ve) {
+            if (vTmr) clearTimeout(vTmr);
+            throw ve;
+          });
+        };
+
+        if (canUseVercelAiV190) {
+          var act190 = String(body.action || '');
+          if (act190 === 'clinicalChatRagMultiModel') {
+            return postVercelAiV190(Object.assign({ mode: 'chat_rag' }, body), Math.min(msLim, 58000))
+              .then(checkAuthResp)
+              .catch(function (eV) {
+                if (String(eV && eV.message) === '__VERCEL_PROXY_NOT_DEPLOYED__') return callGas(Object.assign({}, payload, { _skipVercelProxy: true }), optTimeoutMs);
+                throw eV;
+              });
+          }
+          if (act190 === 'medNlmQuickVisionOcr') {
+            return postVercelAiV190(Object.assign({ mode: 'vision_ocr' }, body), Math.min(msLim, 56000))
+              .then(checkAuthResp)
+              .catch(function (eV) {
+                if (String(eV && eV.message) === '__VERCEL_PROXY_NOT_DEPLOYED__') return callGas(Object.assign({}, payload, { _skipVercelProxy: true }), optTimeoutMs);
+                throw eV;
+              });
+          }
+          if (act190 === 'geminiProxy') {
+            return postVercelAiV190(Object.assign({ mode: 'gemini_raw' }, body), Math.min(msLim, 56000))
+              .then(checkAuthResp)
+              .catch(function (eV) {
+                if (String(eV && eV.message) === '__VERCEL_PROXY_NOT_DEPLOYED__') return callGas(Object.assign({}, payload, { _skipVercelProxy: true }), optTimeoutMs);
+                throw eV;
+              });
+          }
+          if (act190 === 'triggerCloudWorkerNow') {
+            return postVercelAiV190({ mode: 'wake_worker', reason: body.reason || 'web_wake', scope: body.scope || '' }, 18000)
+              .then(function (wr) {
+                if (wr && wr.ok) return checkAuthResp(wr);
+                return callGas(Object.assign({}, payload, { _skipVercelProxy: true }), optTimeoutMs);
+              })
+              .catch(function () {
+                return callGas(Object.assign({}, payload, { _skipVercelProxy: true }), optTimeoutMs);
+              });
+          }
+          if (act190 === 'runAutoAiForSingleCard' && body.cardUuid) {
+            return callGas({ action: 'getCardForClientAiV190', cardUuid: body.cardUuid, _skipVercelProxy: true }, 25000).then(function (cInfo) {
+              if (!cInfo || !cInfo.ok) {
+                if (cInfo && /Action không được hỗ trợ/i.test(String(cInfo.error || ''))) {
+                  return callGas(Object.assign({}, payload, { _skipVercelProxy: true }), optTimeoutMs);
+                }
+                return cInfo;
+              }
+              if (String(cInfo.status || '').toUpperCase() === 'COMPLETED' && !body.forceRerun) {
+                return { ok: true, alreadyDone: true, cardUuid: body.cardUuid, title: cInfo.title };
+              }
+              return postVercelAiV190({
+                mode: 'card_11k',
+                title: cInfo.title,
+                specialty: cInfo.specialty,
+                transcript: cInfo.transcript,
+                model: body.model || 'gemini-2.5-flash'
+              }, 58000).then(function (ai11) {
+                if (!ai11 || !ai11.ok) return ai11;
+                return callGas({
+                  action: 'saveVideoAi11BlocksFromWebV190',
+                  cardUuid: body.cardUuid,
+                  queueUuid: body.queueUuid || '',
+                  specialty: ai11.specialty || cInfo.specialty || '',
+                  modelUsed: ai11.modelUsed || 'gemini-2.5-flash (Vercel 0-urlfetch)',
+                  reportMarkdown: ai11.reportMarkdown,
+                  _skipVercelProxy: true
+                }, 45000);
+              });
+            }).catch(function (eV) {
+              if (String(eV && eV.message) === '__VERCEL_PROXY_NOT_DEPLOYED__') {
+                return callGas(Object.assign({}, payload, { _skipVercelProxy: true }), optTimeoutMs);
+              }
+              throw eV;
+            });
+          }
+        }
         var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
         var tmr = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, msLim) : null;
         return fetch(url, {
@@ -23313,7 +23422,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div class="v963-guide-hero" style="margin-top:0;">' +
               '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; CẤU TRÚC KỸ THUẬT (CẬP NHẬT ĐẾN V18.0 PRO — FULL)</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V18.0</span> <strong>2 Cloud Worker Song Song Độc Lập + 100% Auto-Ingest Mọi Loại File (PDF 250MB • Ảnh • Word/TXT) + Thanh Giám Sát 20 API Key LIVE:</strong> Tách riêng <strong>🎬 Video Worker</strong> (Strict FIFO, bỏ nút Ưu tiên, 3× tải song song + 6× AI 11K Python 0-urlfetch) và <strong>📄 Document &amp; Topic Worker</strong> (OCR 6× + lưu khóa <code>00_OCR_MASTER</code> trước Bước 4 + 18-Key 2 vòng chống 429); gộp gọn Tab Tài Liệu còn đúng <strong>2 ngăn sạch sẽ</strong> (<em>Nạp Tài Liệu Cloud 24/7</em> hỗ trợ kéo thả PDF tới 250 MB đẩy thẳng Drive, ảnh tự đóng gói PDF, Word/TXT tự rút chữ đẩy Cloud; <em>Viết Chủ Đề 1–100 bài</em> tách bạch 100% không lẫn thẻ PDF); bổ sung <strong>🔑 Thanh Giám Sát 20 API Key LIVE siêu mỏng cố định trên đỉnh</strong> (chấm màu thời gian thực + bảng chi tiết + nút Ẩn/Hiện) và đồng hồ đếm ngược lúc khởi động Worker.</li>' +
+                '<li><span class="v963-new-badge">NEW V19.0</span> <strong>Cổng AI Vercel 0-UrlFetch (<code>/api/ai-proxy</code>) + Python Quét Bù 11 Khối Video + Sao Lưu Nén Gọn:</strong> Tách hoàn toàn <strong>Chat AI, Vision OCR, Chạy AI 11 Khối (FIX ALL) &amp; Đánh Thức Cloud Worker</strong> ra khỏi giới hạn 20.000 lượt <code>urlfetch</code>/ngày của Google Apps Script bằng Vercel Serverless Node.js gọi thẳng 18 Gemini API Key; bổ sung <strong>Python <code>READY_FOR_AI</code> 11K Sweeper</strong> chạy song song 6 luồng trên Cloud Worker tự quét hoàn tất mọi video tải dở chưa chạy 11 Khối; sửa lỗi tràn kích thước tệp sao lưu Drive cho kho 890–3.000 bài và hạ <code>z-index</code> nút <code>🔑 20K</code> không che popup.</li>' +
+                '<li><span class="v963-new-badge b-green">V18.0</span> <strong>2 Cloud Worker Song Song Độc Lập + 100% Auto-Ingest Mọi Loại File (PDF 250MB • Ảnh • Word/TXT) + Thanh Giám Sát 20 API Key LIVE:</strong> Tách riêng <strong>🎬 Video Worker</strong> (Strict FIFO, bỏ nút Ưu tiên, 3× tải song song + 6× AI 11K Python 0-urlfetch) và <strong>📄 Document &amp; Topic Worker</strong> (OCR 6× + lưu khóa <code>00_OCR_MASTER</code> trước Bước 4 + 18-Key 2 vòng chống 429); gộp gọn Tab Tài Liệu còn đúng <strong>2 ngăn sạch sẽ</strong> (<em>Nạp Tài Liệu Cloud 24/7</em> hỗ trợ kéo thả PDF tới 250 MB đẩy thẳng Drive, ảnh tự đóng gói PDF, Word/TXT tự rút chữ đẩy Cloud; <em>Viết Chủ Đề 1–100 bài</em> tách bạch 100% không lẫn thẻ PDF); bổ sung <strong>🔑 Thanh Giám Sát 20 API Key LIVE siêu mỏng cố định trên đỉnh</strong> (chấm màu thời gian thực + bảng chi tiết + nút Ẩn/Hiện) và đồng hồ đếm ngược lúc khởi động Worker.</li>' +
                 '<li><span class="v963-new-badge b-green">V17.7 – V17.9</span> <strong>Turbo OCR 3 Luồng × 6 Key + 0 Văng Login (HMAC 180 Ngày) + Tự Đẩy <code>gas_config.json</code> Vào Kho Vercel + Video 3×:</strong> Sửa triệt để lỗi tự văng đăng nhập bằng Token ký số HMAC-SHA256 (không phụ thuộc 9KB PropertiesService) + tự đồng bộ server trước khi login; nút Broadcast tự ghi thẳng <code>baigiaidenroi-com/medflow/gas_config.json</code> và khóa sẵn link <code>...VBaUpL/exec</code> trong toàn bộ app; OCR chạy song song <strong>3 luồng × 2 ảnh = 6 trang cùng lúc</strong>, hiển thị live <code>X/15 tr (Y%)</code> ngay trên chip mẻ, sửa lỗi hiện <code>Mẻ 102</code> và chặn treo 691s (giới hạn rescue 18s/42s); tăng tốc Cloud Worker lên <strong>3 Video song song + <code>--concurrent-fragments 4</code> + 6 luồng AI 11K</strong>.</li>' +
                 '<li><span class="v963-new-badge b-green">V17.6</span> <strong>GĐ4 Hoàn Thiện Toàn Diện (Đồ Thị Tri Thức + Soi Mâu Thuẫn + Radar PubMed/BYT 0đ + Full Cẩm Nang A–Z):</strong> Bổ sung <strong>🕸️ Đồ Thị Tri Thức Liên Kết Chéo</strong> trên Canvas 2D (0 gọi API, chạm 1 thuốc/triệu chứng/CLS thấy ngay mọi phác đồ liên kết); <strong>⚠️ Phát Hiện Mâu Thuẫn Tự Động Trong Kho</strong> (gắn cả nút <code>⚠️ Soi mâu thuẫn</code> trong bài đọc, có kiểm soát quota tối đa 4 bài/cụm); <strong>📡 Radar Quét PubMed &amp; Bộ Y Tế Định Kỳ Hàng Tuần</strong> chạy 0đ trên GitHub Actions kèm nút 1 chạm nạp vào Xuyên Đêm; và cập nhật trọn bộ <strong>Cẩm Nang FULL V17.6 PRO</strong>.</li>' +
                 '<li><span class="v963-new-badge b-green">V17.5</span> <strong>GĐ3 Phân Tích Sâu &amp; Quản Trị Phác Đồ (Gom gọn trong 🧰 Mở Rộng Pro):</strong> Thêm <strong>⚖️ Bảng Đối Chiếu 2 Phác Đồ Song Song (Guideline Diff)</strong> 2 cột tô xanh/đỏ điểm đổi ngưỡng &amp; thuốc đầu tay; <strong>🕘 Lịch Sử Phiên Bản &amp; Diff + Khôi Phục 1 Chạm</strong> gắn thẳng trong bài đọc; <strong>📈 Quota Telemetry Dashboard</strong> vẽ biểu đồ đường Request/phút (Canvas 2D), tỷ lệ thành công theo Model &amp; dự báo giờ chạm trần ngày từng Key; <strong>🏆 Tự Động Gộp Bài Trùng → Golden Protocol</strong>; và <strong>🔤 Từ Điển Thuật Ngữ &amp; Viết Tắt Riêng Từng Chuyên Khoa</strong> (tự trích từ sách PDF &amp; đồng bộ PC ↔ Mobile).</li>' +
@@ -32229,7 +32339,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V18.0 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V19.0 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -37229,7 +37339,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function maybeShowWhatsNewOnceV140() {
-        var verKey = 'V18.0';
+        var verKey = 'V19.0';
         try {
           if (MOD_01_UTILS.ls.get('mf_whats_new_seen_ver', '') === verKey) return;
           MOD_01_UTILS.ls.set('mf_whats_new_seen_ver', verKey, true);
@@ -37243,7 +37353,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 '<li><span class="v963-new-badge">NEW</span> <strong>🛡️ Chống 429 Bước 4 AI 11K + Khóa Lưu OCR Master + 0 Văng Login (HMAC 180 Ngày):</strong> Quét đủ 18/18 Key × 2 vòng, lưu file OCR tổng trước Bước 4 không bao giờ phải OCR lại.</li>' +
               '</ul>' +
             '</div>';
-          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V18.0 PRO', h, [
+          MOD_01_UTILS.modal.open('Có gì mới — MedFlow V19.0 PRO', h, [
             { label: '📘 Xem Cẩm Nang Đầy Đủ', cls: 'btn btn-sm btn-green', onClick: function () { if (typeof window.openFullUserGuideModalV173 === 'function') window.openFullUserGuideModalV173(); } },
             { label: '⚡ Hướng dẫn 60s', cls: 'btn btn-sm btn-purple', onClick: openQuick60sGuideModalV140 },
             { label: 'Đóng', cls: 'btn btn-sm', onClick: MOD_01_UTILS.modal.close }

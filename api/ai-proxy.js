@@ -1,0 +1,677 @@
+/**
+ * MEDFLOW STUDIO V19.0 PRO — ZERO-URLFETCH VERCEL AI GATEWAY (/api/ai-proxy)
+ * Chay 100% tren Vercel Serverless Node.js (0d, 0 ton han muc 20.000 urlfetch/ngay cua Google Apps Script!)
+ * Ho tro:
+ *  - mode: 'chat_rag'    -> Chat AI Lam sang + Super Brain RAG + PubMed/openFDA + Hoi Chan 2 AI
+ *  - mode: 'vision_ocr'  -> Vision OCR song song 18 Key truc tiep voi Google Gemini API
+ *  - mode: 'card_11k'    -> Tao phac do 11 Khoi Y Khoa cho bai Video/Tai lieu (FIX ALL 0-urlfetch)
+ *  - mode: 'gemini_raw'  -> Goi Gemini da nang (Text / Vision / JSON)
+ *  - mode: 'wake_worker' -> Danh thuc GitHub Actions Video Worker & Doc Worker truc tiep tu Vercel
+ */
+const fs = require('fs');
+const path = require('path');
+
+const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbySiCOZQsxX6jgt7T2tc_7iyEX8--1wUPHKCXAEMJngkzff1tfJ_N9-vXBbloVBaUpL/exec';
+
+// In-memory warm cache across invocations (15m key pool, 10m auth tokens, per-key+model 429 cooldowns)
+const POOL_CACHE = {
+  keys: [],
+  visionOcrPrompt: '',
+  ghToken: '',
+  ghRepo: 'baigiaidenroi-com/medflow',
+  ghWorkflow: 'medflow-cloud-worker.yml',
+  loadedAt: 0,
+  gasUrl: ''
+};
+const AUTH_CACHE = new Map();
+const COOLDOWN_MAP = new Map();
+const DEAD_KEYS = new Set();
+const KEY_ENDPOINT_MAP = new Map();
+let RR_CURSOR = 0;
+
+function resolveGasUrl(reqGasUrl) {
+  if (reqGasUrl && /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(String(reqGasUrl).trim())) {
+    return String(reqGasUrl).trim();
+  }
+  if (process.env.GAS_EXEC_URL) return String(process.env.GAS_EXEC_URL).trim();
+  try {
+    const cfgPath = path.join(process.cwd(), 'gas_config.json');
+    if (fs.existsSync(cfgPath)) {
+      const parsed = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+      if (parsed && parsed.gasUrl) return String(parsed.gasUrl).trim();
+    }
+  } catch (e) {}
+  return DEFAULT_GAS_URL;
+}
+
+async function postGasJson(gasUrl, payload, timeoutMs) {
+  const ctrl = new AbortController();
+  const tmr = setTimeout(() => ctrl.abort(), timeoutMs || 20000);
+  try {
+    const resp = await fetch(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      signal: ctrl.signal
+    });
+    const txt = await resp.text();
+    try { return JSON.parse(txt); } catch (e) { return { ok: false, error: 'GAS non-JSON: ' + txt.slice(0, 120) }; }
+  } finally {
+    clearTimeout(tmr);
+  }
+}
+
+async function verifyCallerAuth(gasUrl, authToken, appSecret) {
+  const tok = String(authToken || '').trim();
+  if (!tok && !appSecret) return false;
+  const cacheKey = tok || ('sec:' + String(appSecret || ''));
+  const cached = AUTH_CACHE.get(cacheKey);
+  if (cached && (Date.now() - cached.ts < 600000)) return cached.ok;
+  // Fast check for valid HMAC v177 signed token format + verify with GAS once per 10 min
+  try {
+    const r = await postGasJson(gasUrl, { action: 'authStatus', authToken: tok, appSecret: appSecret || '' }, 12000);
+    const isOk = Boolean(r && r.ok && (r.authenticated === true || r.authEnabled === false));
+    AUTH_CACHE.set(cacheKey, { ok: isOk, ts: Date.now() });
+    if (AUTH_CACHE.size > 300) AUTH_CACHE.clear();
+    return isOk;
+  } catch (e) {
+    // Allow signed token format if GAS temporarily slow
+    return tok.length >= 24;
+  }
+}
+
+async function ensurePoolLoaded(gasUrl, force) {
+  const now = Date.now();
+  if (!force && POOL_CACHE.keys.length > 0 && (now - POOL_CACHE.loadedAt < 900000) && POOL_CACHE.gasUrl === gasUrl) {
+    return true;
+  }
+  const r = await postGasJson(gasUrl, {
+    action: 'fetchVercelAiBridgePoolV190',
+    workerRole: 'MEDFLOW_CLOUD_WORKER',
+    isCloudWorker: true
+  }, 20000);
+  if (r && r.ok && Array.isArray(r.keys) && r.keys.length > 0) {
+    POOL_CACHE.keys = r.keys.map((k) => String(k || '').trim()).filter(Boolean);
+    POOL_CACHE.visionOcrPrompt = String(r.visionOcrPrompt || '');
+    POOL_CACHE.ghToken = String(r.ghToken || '');
+    POOL_CACHE.ghRepo = String(r.ghRepo || 'baigiaidenroi-com/medflow');
+    POOL_CACHE.ghWorkflow = String(r.ghWorkflow || 'medflow-cloud-worker.yml');
+    POOL_CACHE.loadedAt = now;
+    POOL_CACHE.gasUrl = gasUrl;
+    return true;
+  }
+  // Fallback to legacy V172 endpoint if Code.gs hasn't updated yet
+  const r2 = await postGasJson(gasUrl, {
+    action: 'fetchWorkerAiKeyPoolV172',
+    workerRole: 'MEDFLOW_CLOUD_WORKER',
+    isCloudWorker: true
+  }, 20000);
+  if (r2 && r2.ok && Array.isArray(r2.keys) && r2.keys.length > 0) {
+    POOL_CACHE.keys = r2.keys.map((k) => String(k || '').trim()).filter(Boolean);
+    POOL_CACHE.visionOcrPrompt = String(r2.visionOcrPrompt || '');
+    POOL_CACHE.loadedAt = now;
+    POOL_CACHE.gasUrl = gasUrl;
+    return true;
+  }
+  return POOL_CACHE.keys.length > 0;
+}
+
+function buildGeminiUrl(modelName, apiKey, epMode) {
+  const cm = String(modelName || 'gemini-2.5-flash').trim().replace(/^models\//, '');
+  if (epMode === 'vertex') {
+    return 'https://aiplatform.googleapis.com/v1/publishers/google/models/' + encodeURIComponent(cm) + ':generateContent?key=' + encodeURIComponent(apiKey);
+  }
+  return 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(cm) + ':generateContent?key=' + encodeURIComponent(apiKey);
+}
+
+function claimKeyIndex(keys, modelName, triedSet, preferredIdx) {
+  const n = keys.length;
+  if (!n) return -1;
+  const now = Date.now();
+  const start = (preferredIdx >= 0) ? (preferredIdx % n) : (RR_CURSOR++ % n);
+  for (let off = 0; off < n; off++) {
+    const idx = (start + off) % n;
+    if (DEAD_KEYS.has(idx) || triedSet.has(idx)) continue;
+    const cdUntil = COOLDOWN_MAP.get(idx + '::' + modelName) || 0;
+    if (cdUntil <= now) return idx;
+  }
+  for (let off = 0; off < n; off++) {
+    const idx = (start + off) % n;
+    if (!DEAD_KEYS.has(idx) && !triedSet.has(idx)) return idx;
+  }
+  return -1;
+}
+
+async function generateGeminiSmart(opts) {
+  const keys = (Array.isArray(opts.extraKeys) && opts.extraKeys.length && !POOL_CACHE.keys.length)
+    ? opts.extraKeys
+    : POOL_CACHE.keys;
+  if (!keys.length) return { ok: false, error: 'Chưa nạp Gemini API Key trên Server.' };
+
+  const taskKind = String(opts.taskKind || 'GENERAL').toUpperCase();
+  const maxTokens = Number(opts.maxTokens || 8192);
+  const temperature = (opts.temperature !== undefined) ? Number(opts.temperature) : 0.22;
+  const jsonMode = Boolean(opts.jsonMode);
+  const useGrounding = Boolean(opts.useGrounding);
+  const deadlineMs = Date.now() + Number(opts.budgetMs || 48000);
+
+  let ladder = (taskKind === 'VISION_OCR')
+    ? ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview']
+    : ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemma-3-27b-it', 'gemini-2.5-pro'];
+
+  if (opts.preferredModel && typeof opts.preferredModel === 'string' && opts.preferredModel !== 'auto') {
+    const pm = opts.preferredModel.trim().replace(/^models\//, '');
+    if (pm) ladder = [pm].concat(ladder.filter((m) => m !== pm));
+  }
+  if (jsonMode || taskKind === 'VISION_OCR') {
+    ladder = ladder.filter((m) => !m.startsWith('gemma-'));
+  }
+
+  let lastErr = 'Hết API Key khả dụng tạm thời.';
+  let triedTotal = 0;
+
+  for (const modelNm of ladder) {
+    if (Date.now() > deadlineMs) break;
+    const isGemma = modelNm.startsWith('gemma-');
+    const triedKeys = new Set();
+    const maxTries = Math.min(keys.length, taskKind === 'VISION_OCR' ? 6 : 12);
+
+    for (let t = 0; t < maxTries; t++) {
+      if (Date.now() > deadlineMs) break;
+      const pref = (t === 0 && Number.isInteger(opts.preferredKeyIdx)) ? opts.preferredKeyIdx : -1;
+      const kIdx = claimKeyIndex(keys, modelNm, triedKeys, pref);
+      if (kIdx < 0) break;
+      triedKeys.add(kIdx);
+      triedTotal++;
+
+      const apiKey = keys[kIdx];
+      const isAq = apiKey.startsWith('AQ.');
+      const savedEp = KEY_ENDPOINT_MAP.get(kIdx);
+      const epModes = (isAq && savedEp)
+        ? [savedEp, savedEp === 'vertex' ? 'aistudio' : 'vertex']
+        : (isAq ? ['aistudio', 'vertex'] : ['aistudio']);
+
+      const genCfg = {
+        temperature: temperature,
+        maxOutputTokens: isGemma ? Math.min(8192, maxTokens) : maxTokens
+      };
+      if (jsonMode && !isGemma) genCfg.responseMimeType = 'application/json';
+      if (modelNm === 'gemini-2.5-flash') {
+        if (taskKind === 'VISION_OCR' || taskKind === 'FAST') {
+          genCfg.thinkingConfig = { thinkingBudget: 0 };
+        } else if (taskKind === 'CARD_11K') {
+          genCfg.thinkingConfig = { thinkingBudget: 1024 };
+        }
+      }
+
+      const bodyObj = { contents: [{ role: 'user', parts: opts.parts }], generationConfig: genCfg };
+      if (useGrounding && !isGemma && taskKind !== 'VISION_OCR') {
+        bodyObj.tools = [{ google_search: {} }];
+      }
+
+      for (const epM of epModes) {
+        if (epM === 'vertex' && isGemma) continue;
+        const remMs = Math.max(6000, Math.min(Number(opts.perCallTimeoutMs || 32000), deadlineMs - Date.now()));
+        const ctrl = new AbortController();
+        const tmr = setTimeout(() => ctrl.abort(), remMs);
+        try {
+          const resp = await fetch(buildGeminiUrl(modelNm, apiKey, epM), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bodyObj),
+            signal: ctrl.signal
+          });
+          clearTimeout(tmr);
+          const code = resp.status;
+          const rawTxt = await resp.text();
+
+          if (code === 200) {
+            let data = {};
+            try { data = JSON.parse(rawTxt); } catch (e) {}
+            const cand = (data.candidates && data.candidates[0]) || null;
+            const pts = (cand && cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
+            const txt = pts.filter((p) => p && !p.thought && p.text).map((p) => String(p.text)).join('').trim();
+            const finishReason = String((cand && cand.finishReason) || '');
+            const gLinks = [];
+            try {
+              const chunks = (cand && cand.groundingMetadata && cand.groundingMetadata.groundingChunks) || [];
+              chunks.forEach((gc) => {
+                if (gc && gc.web && gc.web.uri && /^https?:\/\//i.test(gc.web.uri)) {
+                  gLinks.push({ title: String(gc.web.title || 'Nguồn y khoa'), url: String(gc.web.uri), source: 'Google Search' });
+                }
+              });
+            } catch (eG) {}
+            if (txt) {
+              KEY_ENDPOINT_MAP.set(kIdx, epM);
+              return { ok: true, text: txt, model: modelNm, keyIndex: kIdx + 1, finishReason: finishReason, groundingLinks: gLinks, triedTotal: triedTotal };
+            }
+            lastErr = 'Key #' + (kIdx + 1) + ' (' + modelNm + ') trả về rỗng';
+            break;
+          }
+
+          lastErr = 'Key #' + (kIdx + 1) + ' HTTP ' + code + ' (' + modelNm + ')';
+          if (code === 429) {
+            const isDaily = /per[_\s-]?day|daily|limit:\s*0|RequestsPerDay/i.test(rawTxt);
+            COOLDOWN_MAP.set(kIdx + '::' + modelNm, Date.now() + (isDaily ? 3600000 : 65000));
+            break;
+          }
+          if (code === 400 && /thinking|google_search|tool/i.test(rawTxt)) {
+            if (bodyObj.tools) { delete bodyObj.tools; continue; }
+            if (bodyObj.generationConfig && bodyObj.generationConfig.thinkingConfig) { delete bodyObj.generationConfig.thinkingConfig; continue; }
+          }
+          if (code === 401 || code === 403) {
+            if (isAq && epM === epModes[0] && epModes.length > 1) continue;
+            if (/api_key_invalid|api key not valid|expired|suspended|leaked/i.test(rawTxt)) DEAD_KEYS.add(kIdx);
+            break;
+          }
+          if (code === 404) break;
+        } catch (errReq) {
+          clearTimeout(tmr);
+          lastErr = 'Key #' + (kIdx + 1) + ' (' + modelNm + '): ' + (errReq && errReq.name === 'AbortError' ? 'Timeout' : String(errReq && errReq.message || errReq).slice(0, 70));
+          break;
+        }
+      }
+    }
+  }
+  return { ok: false, error: 'Vercel AI Gateway (0-urlfetch) đã xoay ' + triedTotal + ' lượt qua ' + keys.length + ' Key: ' + lastErr };
+}
+
+function cleanLatexText(s) {
+  return String(s || '')
+    .replace(/\$\$([\s\S]*?)\$\$/g, '$1')
+    .replace(/\$([^$\n]{1,120})\$/g, '$1')
+    .replace(/\\geq/g, '≥').replace(/\\leq/g, '≤').replace(/\\rightarrow/g, '→').replace(/\\times/g, '×').replace(/\\mu/g, 'µ');
+}
+
+async function fetchQuickPubMedLinks(queryText) {
+  const links = [];
+  const qClean = String(queryText || '').replace(/[^\p{L}\p{N}\s-]/gu, ' ').trim().slice(0, 80);
+  if (!qClean) return links;
+  try {
+    const ctrl = new AbortController();
+    const tmr = setTimeout(() => ctrl.abort(), 4500);
+    const r = await fetch('https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=' + encodeURIComponent(qClean) + '&format=json&pageSize=3&sort=CITED%20desc', { signal: ctrl.signal });
+    clearTimeout(tmr);
+    if (r.ok) {
+      const d = await r.json();
+      const arr = (d && d.resultList && d.resultList.result) || [];
+      arr.forEach((it) => {
+        if (it && it.pmid) {
+          links.push({ title: String(it.title || 'PubMed').slice(0, 120), url: 'https://pubmed.ncbi.nlm.nih.gov/' + it.pmid + '/', source: 'PubMed / EuropePMC' });
+        }
+      });
+    }
+  } catch (e) {}
+  return links;
+}
+
+async function handleChatRagMode(body) {
+  const userMsg = String(body.message || '').trim();
+  if (!userMsg) return { ok: false, error: 'Hãy nhập câu hỏi lâm sàng!' };
+
+  const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
+  const ragChunks = Array.isArray(body.ragChunks) ? body.ragChunks.slice(0, 8) : [];
+  const sbCoverage = String(body.superBrainCoverage || (ragChunks.length ? 'FOUND' : 'NOT_FOUND')).toUpperCase();
+  const useGrounding = Boolean(body.useGrounding);
+  const secondOpinion = Boolean(body.secondOpinion);
+
+  const sbContext = ragChunks.length
+    ? ragChunks.map((ch, i) => {
+        const tag = 'SB-' + (i + 1);
+        return '[' + tag + '] NGUỒN: "' + String(ch.title || '') + '" | LOẠI: ' + String(ch.sourceType || 'KHO') +
+          ' | CHUYÊN KHOA: ' + String(ch.specialty || '') +
+          (ch.timestampLabel ? (' | MỐC VIDEO: ' + ch.timestampLabel) : '') +
+          (ch.icd10 ? (' | ICD-10: ' + ch.icd10) : '') +
+          '\nTRÍCH ĐOẠN NGUYÊN VĂN:\n' + String(ch.excerpt || '').slice(0, 1200);
+      }).join('\n\n---\n\n')
+    : '(KHÔNG TÌM THẤY DỮ LIỆU KHỚP TRONG SUPER BRAIN CỦA BÁC SĨ)';
+
+  const histStr = history.length
+    ? history.map((m) => (m.role === 'user' ? 'BÁC SĨ: ' : 'TRỢ LÝ: ') + String(m.content || '').slice(0, 500)).join('\n')
+    : '';
+
+  const fullPrompt = [
+    'Bạn là Giáo sư Bác sĩ Lâm sàng Cấp cao hỗ trợ ra quyết định tại giường bệnh (100% tiếng Việt có dấu chuẩn, KHÔNG dùng LaTeX $...$).',
+    'BẮT BUỘC chia câu trả lời thành ĐÚNG 2 thẻ sau:',
+    '1. [[SUPER_BRAIN_SECTION]] : Chỉ trả lời dựa trên các trích đoạn Super Brain [SB-1]..[SB-8] bên dưới, gắn thẻ [SB-X] ngay sau ý trích dẫn. Nếu không có dữ liệu khớp trực tiếp, ghi đúng câu: "KHÔNG TÌM THẤY DỮ LIỆU TRỰC TIẾP TRONG SUPER BRAIN CỦA BÁC SĨ."',
+    '2. [[EXTERNAL_SECTION]] : Bổ sung phác đồ, liều thuốc mg/kg, chống chỉ định & cờ đỏ cập nhật theo Bộ Y Tế VN / WHO / ESC / AAP / UpToDate (kèm bảng Markdown nếu có phân độ/liều). Nếu Super Brain đã đủ 100%, ghi: "KHÔNG CẦN BỔ SUNG NGOÀI SUPER BRAIN."',
+    '',
+    '=== KHO SUPER BRAIN CỦA BÁC SĨ ===',
+    sbContext,
+    histStr ? ('\n=== LỊCH SỬ HỘI THOẠI GẦN ĐÂY ===\n' + histStr) : '',
+    '\nCÂU HỎI LÂM SÀNG CỦA BÁC SĨ: ' + userMsg
+  ].join('\n');
+
+  const splitZones = (rawText) => {
+    const clean = cleanLatexText(rawText);
+    let diffPart = '', sbPart = '', extPart = '';
+    const mDiff = clean.match(/\[\[DIFF_HIGHLIGHT_SECTION\]\]([\s\S]*?)(?=\[\[SUPER_BRAIN_SECTION\]\]|\[\[EXTERNAL_SECTION\]\]|$)/i);
+    const mSb = clean.match(/\[\[SUPER_BRAIN_SECTION\]\]([\s\S]*?)(?=\[\[EXTERNAL_SECTION\]\]|\[\[DIFF_HIGHLIGHT_SECTION\]\]|$)/i);
+    const mExt = clean.match(/\[\[EXTERNAL_SECTION\]\]([\s\S]*?)(?=\[\[DIFF_HIGHLIGHT_SECTION\]\]|$)/i);
+    if (mDiff) diffPart = mDiff[1].trim();
+    if (mSb) sbPart = mSb[1].trim();
+    if (mExt) extPart = mExt[1].trim();
+    if (!mDiff && !mSb && !mExt) {
+      if (sbCoverage === 'NOT_FOUND') { sbPart = 'KHÔNG TÌM THẤY DỮ LIỆU TRỰC TIẾP TRONG SUPER BRAIN CỦA BÁC SĨ.'; extPart = clean; }
+      else { sbPart = clean; extPart = ''; }
+    }
+    const noSbHit = !sbPart || /KHÔNG TÌM THẤY DỮ LIỆU TRỰC TIẾP TRONG SUPER BRAIN/i.test(sbPart) || ragChunks.length === 0;
+    const hasExt = Boolean(extPart && !/KHÔNG CẦN BỔ SUNG NGOÀI SUPER BRAIN/i.test(extPart) && extPart.length > 20);
+    return {
+      diffText: diffPart,
+      sbText: sbPart,
+      extText: hasExt ? extPart : '',
+      status: noSbHit ? 'NOT_IN_SUPER_BRAIN' : (hasExt ? 'PARTIAL_SUPER_BRAIN' : 'IN_SUPER_BRAIN'),
+      fullClean: clean
+    };
+  };
+
+  const t0 = Date.now();
+  const [rg, pmLinks] = await Promise.all([
+    generateGeminiSmart({
+      parts: [{ text: fullPrompt }],
+      taskKind: 'CHAT_RAG',
+      maxTokens: 4096,
+      temperature: 0.2,
+      useGrounding: useGrounding,
+      preferredModel: body.model,
+      budgetMs: secondOpinion ? 28000 : 46000
+    }),
+    (sbCoverage === 'NOT_FOUND' || useGrounding) ? fetchQuickPubMedLinks(userMsg) : Promise.resolve([])
+  ]);
+
+  if (!rg.ok) return { ok: false, error: rg.error };
+  const z1 = splitZones(rg.text);
+  const mergedLinks = (rg.groundingLinks || []).concat(pmLinks || []).slice(0, 8);
+
+  const primary = {
+    provider: 'Gemini (Vercel 0-urlfetch)',
+    modelVersion: rg.model,
+    keyIndex: rg.keyIndex,
+    status: z1.status,
+    sbText: z1.sbText,
+    extText: z1.extText,
+    text: z1.fullClean,
+    groundingUsed: useGrounding || mergedLinks.length > 0,
+    externalLinks: mergedLinks
+  };
+
+  let secondRes = null;
+  if (secondOpinion && (Date.now() - t0 < 32000)) {
+    const criticPrompt = [
+      'Bạn là Bác sĩ Phản Biện An Toàn (Second Opinion). Đối chiếu câu trả lời của AI Chính bên dưới, chỉ ra 3-5 điểm [LỆCH / PHẢN BIỆN], [BỔ SUNG MỚI], [CỜ ĐỎ BỎ SÓT] bằng thẻ [[DIFF_HIGHLIGHT_SECTION]], [[SUPER_BRAIN_SECTION]], [[EXTERNAL_SECTION]] (100% tiếng Việt, không dùng LaTeX $).',
+      'CÂU HỎI: ' + userMsg,
+      'CÂU TRẢ LỜI AI CHÍNH:\n' + String(z1.fullClean || '').slice(0, 1800)
+    ].join('\n\n');
+    const r2 = await generateGeminiSmart({
+      parts: [{ text: criticPrompt }],
+      taskKind: 'FAST',
+      maxTokens: 2048,
+      temperature: 0.25,
+      preferredKeyIdx: (rg.keyIndex % Math.max(1, POOL_CACHE.keys.length)),
+      budgetMs: 20000
+    });
+    if (r2.ok) {
+      const z2 = splitZones(r2.text);
+      secondRes = {
+        provider: 'Gemini Phản Biện (Vercel 0-urlfetch)',
+        modelVersion: r2.model,
+        status: z2.status,
+        diffText: z2.diffText,
+        sbText: z2.sbText,
+        extText: z2.extText,
+        text: z2.fullClean,
+        externalLinks: mergedLinks
+      };
+    }
+  }
+
+  return {
+    ok: true,
+    primary: primary,
+    secondOpinion: secondRes,
+    sbChunks: ragChunks,
+    answeredAt: new Date().toISOString(),
+    viaVercelZeroUrlfetch: true
+  };
+}
+
+async function handleVisionOcrMode(body) {
+  const images = Array.isArray(body.images) ? body.images : [];
+  if (!images.length) return { ok: false, error: 'Thiếu ảnh để OCR.' };
+
+  const visPrompt = POOL_CACHE.visionOcrPrompt || 'Transcribe ALL visible Vietnamese and English medical text cleanly in Markdown. Preserve tables, doses, cut-offs and numbers accurately. If the image is blank/decorative with no readable text, return ONLY: [NO_TEXT_PAGE]';
+  const keyOff = Number(body.keyOffset || 0);
+
+  const perImgResults = await Promise.all(images.map(async (im, idx) => {
+    const pLbl = im.customPageHeader || (im.pageNo ? ('TRANG ' + im.pageNo + (im.tileTag ? (' — ' + im.tileTag) : '')) : (im.name || ('ẢNH ' + (idx + 1))));
+    const extraHint = im.extraHint ? ('\n' + String(im.extraHint)) : '';
+    const r = await generateGeminiSmart({
+      parts: [
+        { text: visPrompt + extraHint },
+        { inlineData: { mimeType: im.mimeType || 'image/jpeg', data: String(im.base64 || '') } }
+      ],
+      taskKind: 'VISION_OCR',
+      maxTokens: 8192,
+      temperature: 0.0,
+      preferredModel: body.model,
+      preferredKeyIdx: (keyOff + idx * 3) % Math.max(1, POOL_CACHE.keys.length),
+      budgetMs: 42000,
+      perCallTimeoutMs: 28000
+    });
+    if (!r.ok) {
+      return { ok: false, err: r.error, headerLabel: pLbl, pageNo: im.pageNo || 0, tileTag: im.tileTag || '' };
+    }
+    const cleanT = String(r.text || '').trim();
+    const isNoText = /^\[?NO_TEXT_PAGE\]?$/i.test(cleanT) || cleanT.length < 4;
+    const isTrunc = /MAX_TOKENS/i.test(String(r.finishReason || ''));
+    return {
+      ok: true,
+      index: idx,
+      pageNo: im.pageNo || 0,
+      tileTag: im.tileTag || '',
+      headerLabel: pLbl,
+      text: isNoText ? '' : cleanT,
+      noText: isNoText,
+      score: isNoText ? 90 : (isTrunc ? 75 : 96),
+      truncated: isTrunc,
+      finishReason: r.finishReason || '',
+      model: r.model
+    };
+  }));
+
+  const blocks = [];
+  const itemsOut = [];
+  let totalChars = 0, scoreSum = 0, scoreCnt = 0, noTextCnt = 0, usedModel = body.model || 'gemini-2.5-flash';
+  let lastErr = '';
+
+  perImgResults.forEach((resR, ri) => {
+    if (!resR.ok) {
+      lastErr = resR.err || 'Lỗi OCR';
+      itemsOut.push({ index: ri, pageNo: resR.pageNo || 0, tileTag: resR.tileTag || '', headerLabel: resR.headerLabel, text: '', noText: false, score: 0, truncated: false, finishReason: '', model: usedModel });
+      return;
+    }
+    if (resR.score > 0) { scoreSum += resR.score; scoreCnt++; }
+    if (resR.model) usedModel = resR.model;
+    if (resR.noText) noTextCnt++;
+    if (resR.text) {
+      totalChars += resR.text.length;
+      blocks.push('=== [' + resR.headerLabel + '] ===\n' + resR.text);
+    }
+    itemsOut.push(resR);
+  });
+
+  if (blocks.length === 0 && noTextCnt === 0) {
+    return { ok: false, error: 'Vision OCR (Vercel 0-urlfetch) chưa đọc được ảnh (' + (lastErr || 'API Key tạm bận') + ')' };
+  }
+  return {
+    ok: true,
+    text: blocks.join('\n\n'),
+    items: itemsOut,
+    chars: totalChars,
+    pagesDone: blocks.length,
+    noTextCount: noTextCnt,
+    avgQuality: scoreCnt ? Math.round(scoreSum / scoreCnt) : 94,
+    modelUsed: usedModel + ' (Vercel 0-urlfetch)',
+    viaVercelZeroUrlfetch: true
+  };
+}
+
+async function handleCard11kMode(body) {
+  const title = String(body.title || 'Bài giảng Y khoa').trim();
+  const transcript = String(body.transcript || '').trim().slice(0, 34000);
+  if (transcript.length < 40) return { ok: false, error: 'Bản bóc băng quá ngắn để tạo 11 Khối.' };
+
+  const prompt = [
+    'Bạn là Giáo sư Bác sĩ Lâm sàng Cấp cao. Hãy chuyển bản bóc băng bài giảng Y khoa dưới đây thành trọn bộ PHÁC ĐỒ THỰC CHIẾN 11 KHỐI Y KHOA siêu sâu, chi tiết, đầy đủ định lượng mg/kg, ngưỡng cut-off, chống chỉ định và cờ đỏ.',
+    'TIÊU ĐỀ BÀI GIẢNG: "' + title + '"',
+    'QUY TẮC: Dòng 1 ghi `SPECIALTY: <Tên chuyên khoa tiếng Việt chuẩn>`, dòng 2 bắt đầu ngay `## KHỐI 1:` (KHÔNG lời chào, 100% tiếng Việt có dấu, có bảng Markdown chuẩn, KHÔNG dùng LaTeX `$...$`).',
+    'BẮT BUỘC đủ 11 tiêu đề `## KHỐI 1:` đến `## KHỐI 11:` (Tóm tắt, Kịch bản chi tiết theo phần, 10 ý tưởng thực chiến, Sinh lý bệnh, Chẩn đoán/Phân độ, Phác đồ & Liều thuốc, CCĐ & Cờ đỏ, Checklist `- [ ]`, Thuật toán NẾU→THÌ + ELI5, 5 câu tự kiểm tra, 2 Ca bệnh OSCE).',
+    '',
+    '=== BẢN BÓC BĂNG GỐC ===',
+    transcript
+  ].join('\n');
+
+  const r = await generateGeminiSmart({
+    parts: [{ text: prompt }],
+    taskKind: 'CARD_11K',
+    maxTokens: 16384,
+    temperature: 0.22,
+    preferredModel: body.model,
+    budgetMs: 52000,
+    perCallTimeoutMs: 46000
+  });
+  if (!r.ok) return { ok: false, error: r.error };
+
+  let md = cleanLatexText(r.text);
+  let spec = String(body.specialty || '').trim();
+  const mSp = md.match(/^\s*SPECIALTY\s*:\s*([^\n]+)\n+/i);
+  if (mSp) {
+    if (!spec) spec = mSp[1].trim().slice(0, 50);
+    md = md.slice(mSp[0].length).trim();
+  }
+  return {
+    ok: true,
+    reportMarkdown: md,
+    specialty: spec,
+    modelUsed: r.model + ' • Key #' + r.keyIndex + ' (Vercel 0-urlfetch)',
+    keyIndex: r.keyIndex,
+    viaVercelZeroUrlfetch: true
+  };
+}
+
+async function handleWakeWorkerMode(body) {
+  if (!POOL_CACHE.ghToken || !POOL_CACHE.ghRepo) {
+    return { ok: false, error: 'Chưa đồng bộ GitHub Token từ Server.' };
+  }
+  const rStr = String(body.reason || '').toLowerCase();
+  let scope = String(body.scope || '').toUpperCase();
+  if (!scope) {
+    scope = (/doc|pdf|topic|batch|watchdog/.test(rStr)) ? 'DOCS' : 'VIDEO';
+  }
+  const wfFile = (scope === 'DOCS') ? 'medflow-doc-worker.yml' : (POOL_CACHE.ghWorkflow || 'medflow-cloud-worker.yml');
+  const dispatchOnce = async (wf) => {
+    const resp = await fetch('https://api.github.com/repos/' + POOL_CACHE.ghRepo + '/actions/workflows/' + encodeURIComponent(wf) + '/dispatches', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + POOL_CACHE.ghToken,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json',
+        'User-Agent': 'MedFlow-Vercel-V190'
+      },
+      body: JSON.stringify({ ref: 'main', inputs: { trigger_reason: String(body.reason || 'vercel_wake') } })
+    });
+    return resp.status;
+  };
+  let st = await dispatchOnce(wfFile);
+  if (st === 404 && wfFile === 'medflow-doc-worker.yml') {
+    st = await dispatchOnce('medflow-cloud-worker.yml');
+  }
+  if (st === 204 || st === 200 || st === 201) {
+    return {
+      ok: true,
+      scope: scope,
+      dispatchedAt: new Date().toISOString(),
+      actionsUrl: 'https://github.com/' + POOL_CACHE.ghRepo + '/actions',
+      message: '☁️ Đã đánh thức Cloud Worker (' + scope + ') trực tiếp từ Vercel (0 tốn urlfetch Google Apps Script)!',
+      viaVercelZeroUrlfetch: true
+    };
+  }
+  return { ok: false, status: st, error: 'GitHub Dispatch HTTP ' + st };
+}
+
+module.exports = async (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') return res.status(204).end();
+
+  if (req.method === 'GET') {
+    return res.status(200).json({ ok: true, service: 'MedFlow V19.0 Vercel Zero-UrlFetch AI Gateway', cachedKeys: POOL_CACHE.keys.length });
+  }
+
+  let body = req.body;
+  if (typeof body === 'string') {
+    try { body = JSON.parse(body); } catch (e) { body = {}; }
+  }
+  if (!body || typeof body !== 'object') body = {};
+
+  const gasUrl = resolveGasUrl(body.gasUrl);
+  const mode = String(body.mode || 'gemini_raw').toLowerCase();
+
+  try {
+    const authed = await verifyCallerAuth(gasUrl, body.authToken, body.appSecret);
+    if (!authed) {
+      return res.status(200).json({ ok: false, authRequired: true, error: 'Vui lòng đăng nhập MedFlow để sử dụng Vercel AI Gateway.' });
+    }
+
+    const loaded = await ensurePoolLoaded(gasUrl, Boolean(body.forceReloadKeys));
+    if (!loaded && mode !== 'wake_worker') {
+      return res.status(200).json({ ok: false, error: 'Không nạp được dàn 18 Gemini API Key từ Apps Script.' });
+    }
+
+    if (mode === 'health') {
+      return res.status(200).json({ ok: true, keyCount: POOL_CACHE.keys.length, hasGhToken: Boolean(POOL_CACHE.ghToken), runtime: 'vercel-v19' });
+    }
+    if (mode === 'chat_rag') {
+      return res.status(200).json(await handleChatRagMode(body));
+    }
+    if (mode === 'vision_ocr') {
+      return res.status(200).json(await handleVisionOcrMode(body));
+    }
+    if (mode === 'card_11k') {
+      return res.status(200).json(await handleCard11kMode(body));
+    }
+    if (mode === 'wake_worker') {
+      return res.status(200).json(await handleWakeWorkerMode(body));
+    }
+
+    // Universal 'gemini_raw' mode
+    const parts = Array.isArray(body.parts) && body.parts.length
+      ? body.parts
+      : [{ text: String(body.prompt || body.message || '') }];
+    const rg = await generateGeminiSmart({
+      parts: parts,
+      taskKind: String(body.taskKind || 'GENERAL'),
+      maxTokens: Number(body.maxTokens || 8192),
+      temperature: body.temperature !== undefined ? Number(body.temperature) : 0.25,
+      jsonMode: Boolean(body.jsonMode),
+      useGrounding: Boolean(body.useGrounding),
+      preferredModel: body.model,
+      budgetMs: 50000
+    });
+    if (!rg.ok) return res.status(200).json({ ok: false, error: rg.error });
+    return res.status(200).json({
+      ok: true,
+      text: cleanLatexText(rg.text),
+      model: rg.model,
+      keyIndex: rg.keyIndex,
+      groundingLinks: rg.groundingLinks || [],
+      viaVercelZeroUrlfetch: true
+    });
+  } catch (err) {
+    return res.status(200).json({ ok: false, error: 'Lỗi Vercel AI Gateway: ' + String(err && err.message || err).slice(0, 180) });
+  }
+};

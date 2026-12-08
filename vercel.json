@@ -68,5 +68,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/ai-proxy.js": {
+      "maxDuration": 60
+    }
+  }
 }

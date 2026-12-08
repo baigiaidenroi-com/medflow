@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V18.0.1 PRO"
+WORKER_VERSION = "V19.0 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -1616,23 +1616,7 @@ def process_single_video(
             except Exception as e_pyai:
                 log_cmd(f"[AI-PYTHON FALLBACK] '{title_short}': {str(e_pyai)[:70]}")
 
-            try:
-                ai_r = call_gas(
-                    {
-                        "action": "runAutoAiForSingleCard",
-                        "cardUuid": c_uuid,
-                        "queueUuid": q_uuid,
-                        "preferredKeyIndex": pref_idx,
-                    },
-                    timeout=240,
-                    retries=1,
-                )
-                if ai_r.get("ok"):
-                    log_cmd(f"[AI-NGAM XONG] Hoan tat 11 Khoi + Drive cho '{title_short}' ✓")
-                else:
-                    log_cmd(f"[AI-NGAM CHO] '{title_short}' tam xep Auto-AI 5p ({str(ai_r.get('error', ''))[:65]})")
-            except Exception as e_ai:
-                log_cmd(f"[AI-NGAM ERR] '{title_short}': {e_ai}")
+            log_cmd(f"[AI-PYTHON DEFER] '{title_short}' se duoc Python AI Sweeper quet bu trong cung phien (0 ton urlfetch Apps Script).")
 
         if deferred_media_job and card_uuid:
             def _run_bg_upload(c_uuid: str, job_u: Dict[str, str], up_vkey: str) -> None:
@@ -2949,6 +2933,105 @@ def run_weekly_guideline_watchdog_if_due() -> None:
         log_cmd(f"[RADAR WATCHDOG WARN] {str(e_wd)[:120]}")
 
 
+
+def drain_ready_for_ai_cards_python(max_cards: int = 12) -> int:
+    """V19.0 ZERO-URLFETCH SWEEPER: Quet toan bo bai Video READY_FOR_AI / RETRY_AI va viet 11 Khoi song song 6 luong bang Python Smart20KeyPool (0 ton urlfetch Apps Script!)."""
+    if CANCEL_REQUESTED or SYSTEM_PAUSED:
+        return 0
+    if not CLOUD_KEY_POOL.ensure_loaded():
+        return 0
+    res = call_gas(
+        {"action": "claimPendingVideoAiCardsV190", "workerRole": "MEDFLOW_CLOUD_WORKER", "limit": max_cards},
+        timeout=35,
+        retries=1,
+    )
+    cards = res.get("cards") if (res.get("ok") and isinstance(res.get("cards"), list)) else []
+    if not cards:
+        return 0
+
+    log_cmd(f"[AI-SWEEPER V19] Tim thay {len(cards)} bai Video cho AI 11 Khoi -> Chay song song 6 luong Python (0-urlfetch)...")
+    set_hb(isBusy=True, activePhase=f"🧠 Quét tự động {len(cards)} bài Video chờ AI 11 Khối (Python 18 Key)...", activePercent=88)
+
+    def _solve_one_ready_card(c_obj: Dict[str, Any]) -> bool:
+        cid = str(c_obj.get("CardUUID") or "").strip()
+        vtitle = str(c_obj.get("Title") or "Bài giảng Y khoa").strip()
+        raw_t = str(c_obj.get("RawTranscript") or "").strip()[:36000]
+        if not cid or len(raw_t) < 40:
+            return False
+        prompt_sw = "\n".join([
+            "Bạn là Giáo sư Bác sĩ Lâm sàng Cấp cao. Hãy chuyển bản bóc băng bài giảng Y khoa dưới đây thành trọn bộ PHÁC ĐỒ THỰC CHIẾN 11 KHỐI Y KHOA siêu sâu, chi tiết, đầy đủ định lượng mg/kg, ngưỡng cut-off, chống chỉ định và cờ đỏ.",
+            f'TIÊU ĐỀ BÀI GIẢNG: "{vtitle}"',
+            "QUY TẮC: Dòng 1 ghi `SPECIALTY: <Tên chuyên khoa tiếng Việt chuẩn>`, dòng 2 bắt đầu ngay `## KHỐI 1:` (KHÔNG lời chào, 100% tiếng Việt có dấu, có bảng Markdown chuẩn, KHÔNG dùng LaTeX `$...$`).",
+            "BẮT BUỘC đủ 11 tiêu đề `## KHỐI 1:` đến `## KHỐI 11:` (Tóm tắt, Kịch bản chi tiết theo phần, 10 ý tưởng thực chiến, Sinh lý bệnh, Chẩn đoán/Phân độ, Phác đồ & Liều thuốc, CCĐ & Cờ đỏ, Checklist `- [ ]`, Thuật toán NẾU→THÌ + ELI5, 5 câu tự kiểm tra, 2 Ca bệnh OSCE).",
+            "",
+            "=== BẢN BÓC BĂNG GỐC ===",
+            raw_t,
+        ])
+        ok_sw, md_sw, mod_sw, k_sw = CLOUD_KEY_POOL.generate(
+            [{"text": prompt_sw}],
+            task_kind="DEEP_CLINICAL",
+            max_tokens=16384,
+            temperature=0.22,
+            timeout_sec=110,
+            task_label=f"Sweeper 11K: {vtitle[:20]}",
+        )
+        if not ok_sw or len(md_sw) < 200:
+            log_cmd(f"[AI-SWEEPER WARN] '{vtitle[:40]}': {str(md_sw)[:75]}")
+            return False
+        det_sp = str(c_obj.get("MedicalSpecialty") or "").strip()
+        m_sp = re.match(r"^\s*SPECIALTY\s*:\s*([^\n]+)\n+", md_sw, re.I)
+        if m_sp:
+            if not det_sp:
+                det_sp = m_sp.group(1).strip()[:50]
+            md_sw = md_sw[m_sp.end():].strip()
+        sv = call_gas(
+            {
+                "action": "saveVideoAi11BlocksFromWorkerV178",
+                "workerRole": "MEDFLOW_CLOUD_WORKER",
+                "cardUuid": cid,
+                "specialty": det_sp,
+                "modelUsed": f"{mod_sw} • Key #{k_sw} (Python Sweeper 0-urlfetch)",
+                "reportMarkdown": md_sw,
+            },
+            timeout=90,
+            retries=2,
+        )
+        if sv.get("ok"):
+            log_cmd(f"[AI-SWEEPER OK] Xong 11 Khoi '{vtitle[:42]}' ({mod_sw} • Key #{k_sw}) ✓")
+            return True
+        return False
+
+    done_n = 0
+    with ThreadPoolExecutor(max_workers=6, thread_name_prefix="mf_swp") as sw_pool:
+        futs = [sw_pool.submit(_solve_one_ready_card, c_it) for c_it in cards]
+        for f in as_completed(futs):
+            try:
+                if f.result():
+                    done_n += 1
+            except Exception:
+                pass
+    log_cmd(f"[AI-SWEEPER XONG] Da hoan tat +{done_n}/{len(cards)} bai Video 11 Khoi (0 ton urlfetch Apps Script) ✓")
+    return done_n
+
+
+def wait_pending_bg_ai_futures(max_wait_sec: int = 120) -> None:
+    """Cho cac luong AI 11 Khoi chay ngam hoan tat sach se truoc khi tat phien Cloud!"""
+    with AI_FUTURES_LOCK:
+        pending = [f for f in AI_FUTURES if f and not f.done()]
+    if not pending:
+        return
+    log_cmd(f"[AI-SYNC] Dang cho {len(pending)} luong AI 11 Khoi / Upload ngam hoan tat (toi da {max_wait_sec}s)...")
+    t_end = time.time() + max_wait_sec
+    for f in pending:
+        rem = max(1.0, t_end - time.time())
+        if rem <= 1.0:
+            break
+        try:
+            f.result(timeout=rem)
+        except Exception:
+            pass
+
+
 def main() -> None:
     global STOP_HEARTBEAT, CANCEL_REQUESTED, SYSTEM_PAUSED, GAS_URL
     if IS_HOME_WORKER:
@@ -3178,9 +3261,7 @@ def main() -> None:
                         if time.time() - last_sb_ai_ts >= 35:
                             last_sb_ai_ts = time.time()
                             try:
-                                ai_sb = call_gas({"action": "runAutoAiBatchNow"}, timeout=65, retries=1)
-                                if ai_sb.get("ok") and ai_sb.get("processed", 0) > 0:
-                                    log_cmd(f"[WARM-AI] Tu xong +{ai_sb.get('processed')} bai AI 11K (con cho: {ai_sb.get('remaining', 0)}) ✓")
+                                drain_ready_for_ai_cards_python(6)
                             except Exception:
                                 pass
                         for _ in range(5):
@@ -3250,10 +3331,10 @@ def main() -> None:
                 send_heartbeat()
             except Exception:
                 pass
-            log_cmd("[HE THONG] Kiem tra kich hoat 1 luot Auto-AI Server cho cac bai dang cho...")
-            ai_tick = call_gas({"action": "runAutoAiBatchNow"}, timeout=180, retries=1)
-            if ai_tick.get("ok"):
-                log_cmd(f"[HE THONG] Auto-AI Server xong: +{ai_tick.get('processed', 0)} bai, con cho: {ai_tick.get('remaining', 0)}.")
+            wait_pending_bg_ai_futures(120)
+            sw_done = drain_ready_for_ai_cards_python(14)
+            if sw_done > 0 and remaining_runtime_sec() > 420:
+                drain_ready_for_ai_cards_python(14)
             if WORKER_SCOPE != "VIDEO" and remaining_runtime_sec() > 140:
                 run_weekly_guideline_watchdog_if_due()
     except KeyboardInterrupt:

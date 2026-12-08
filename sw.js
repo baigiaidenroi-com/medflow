@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v18-0-1-pro-hotfix-ui-antihang-fallback';
+const CACHE_NAME = 'medflow-full-v19-0-pro-zero-urlfetch-vercel-ai-11k-sweeper';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
