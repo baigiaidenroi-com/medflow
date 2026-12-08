@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V20.7 PRO — Vá Dứt Điểm Mất Tin Nhắn Chat AI &amp; Mở Thông Doc Worker</title>
+  <title>MedFlow Studio V20.8 PRO — FIX ALL Đủ File/Viết Bài, Tự Chạy Chủ Đề Nhanh &amp; Đèn Sức Khỏe Model Chat</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -9294,7 +9294,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V20.7</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V20.8</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -9326,7 +9326,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.7 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.8 PRO</span></div>
         </div>
       </div>
     </div>
@@ -11041,7 +11041,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.7 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.8 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -11942,7 +11942,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.7 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.8 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -11989,7 +11989,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V20.7_PRO_HOTFIX_CHAT_SYNC_DOCWORKER',
+      BUILD_ID: 'MEDFLOW_V20.8_PRO_FIXALL_AUTODOCS_LIVE_CHAT_HEALTH',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -14424,12 +14424,22 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           var u = String(x.Status || '').toUpperCase();
           return u === 'PENDING' || u === 'ERROR';
         });
+        var cloudFilesWait = cloudBatchPendErr.filter(function (x) {
+          var tt = String(x.TaskType || '').toUpperCase();
+          return tt === 'PDF_CLOUD_OCR' || tt === 'TEXT_CLOUD_11K';
+        });
+        var cloudTopicsWait = cloudBatchPendErr.filter(function (x) {
+          var tt = String(x.TaskType || '').toUpperCase();
+          return tt !== 'PDF_CLOUD_OCR' && tt !== 'TEXT_CLOUD_11K';
+        });
 
         return {
           liveVids: liveVids,
           vidErrCnt: vidErrCnt,
           pendingVidQueues: pendingVidQueues,
           cloudBatchPendErr: cloudBatchPendErr,
+          cloudFilesWait: cloudFilesWait,
+          cloudTopicsWait: cloudTopicsWait,
           waitAiCards: waitAiCards,
           errOcrDocs: errOcrDocs,
           errTopics: errTopics,
@@ -14437,7 +14447,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           deadKeys: deadKeys,
           ghTokDays: ghTokDays,
           ghTokExpAt: String(cwMeta.tokenExpiresAt || ''),
-          totalFixable: vidErrCnt + pendingVidQueues.length + waitAiCards.length + errOcrDocs.length + errTopics.length
+          totalFixable: vidErrCnt + pendingVidQueues.length + waitAiCards.length + errOcrDocs.length + errTopics.length + cloudBatchPendErr.length
         };
       }
 
@@ -14515,10 +14525,37 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             (hasCloudDocWork || isOnDocsTabNow)
               ? MOD_03_STORAGE.callGas({ action: 'manageCloudBatchQueue', subAction: 'retryAllErrors' }, 20000).catch(function () {})
                   .then(function () {
-                    return MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'fix_all_docs_v194', scope: 'DOCS' }, 22000);
+                    return MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'fix_all_docs_v208', scope: 'DOCS' }, 22000);
                   }).then(function (rD) {
                     docWokeOk = Boolean(rD && rD.ok);
                     if (rD) window._v191LastDocWakeNote = rD.ok ? (rD.message || '✅ FIX ALL đã đánh thức Doc Worker!') : ('⚠️ ' + (rD.error || 'Chưa gọi được Doc Worker'));
+                    var fastTopics = (info.cloudTopicsWait || []).slice(0, 2);
+                    if (fastTopics.length && typeof callV200VercelProxyApi === 'function') {
+                      return fastTopics.reduce(function (prT, tIt) {
+                        return prT.then(function () {
+                          return callV200VercelProxyApi({
+                            mode: 'topic_11k',
+                            title: tIt.Title || '',
+                            specialty: tIt.Specialty || '',
+                            requirement: tIt.Requirement || '',
+                            model: 'auto'
+                          }, 55000).then(function (tr) {
+                            if (tr && tr.ok && tr.reportMarkdown) {
+                              return MOD_03_STORAGE.callGas({
+                                action: 'saveTopic11BlocksFromWebV191',
+                                batchUuid: tIt.BatchUUID || '',
+                                title: tIt.Title || '',
+                                specialty: tr.specialty || tIt.Specialty || '',
+                                modelUsed: tr.modelUsed || 'Vercel 0-urlfetch',
+                                reportMarkdown: tr.reportMarkdown
+                              }, 45000).then(function (sr) {
+                                if (sr && sr.ok) MOD_01_UTILS.toast('✅ FIX ALL đã viết xong ngay: "' + String(tIt.Title || '').slice(0, 32) + '"!', 'ok');
+                              });
+                            }
+                          }).catch(function () {});
+                        });
+                      }, Promise.resolve()).then(function () { return rD; });
+                    }
                     return rD;
                   }).catch(function () { return null; })
               : Promise.resolve(null)
@@ -14686,6 +14723,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }
         if (info.errTopics.length > 0) {
           chips.push('<button type="button" class="v148-gs-chip c-err" data-gs-jump="topic">✍️ ' + info.errTopics.length + ' chủ đề lỗi</button>');
+        }
+        if (info.cloudFilesWait && info.cloudFilesWait.length > 0) {
+          var fErrN = info.cloudFilesWait.filter(function (x) { return String(x.Status || '').toUpperCase() === 'ERROR'; }).length;
+          chips.push('<button type="button" class="v148-gs-chip ' + (fErrN ? 'c-err' : 'c-warn') + '" data-gs-jump="ocr">📄 ' + info.cloudFilesWait.length + ' file chờ' + (fErrN ? ('/' + fErrN + ' lỗi') : '') + '</button>');
+        }
+        if (info.cloudTopicsWait && info.cloudTopicsWait.length > 0) {
+          var tErrN = info.cloudTopicsWait.filter(function (x) { return String(x.Status || '').toUpperCase() === 'ERROR'; }).length;
+          chips.push('<button type="button" class="v148-gs-chip ' + (tErrN ? 'c-err' : 'c-warn') + '" data-gs-jump="topic">✍️ ' + info.cloudTopicsWait.length + ' bài chờ' + (tErrN ? ('/' + tErrN + ' lỗi') : '') + '</button>');
         }
         if (info.deadKeys > 0 && isCurrentUserVerifiedAdmin()) {
           chips.push('<button type="button" class="v148-gs-chip c-err" data-gs-jump="keys">🔑 ' + info.deadKeys + ' Key DIE</button>');
@@ -24183,7 +24228,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div class="v963-guide-hero" style="margin-top:0;">' +
               '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; KIẾN TRÚC KỸ THUẬT (ĐẾN ' + verLbl + ')</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V20.7</span> <strong>Vá Dứt Điểm Lỗi Mất Phản Hồi Chat AI &amp; Mở Thông Hàng Đợi Doc Worker:</strong> Sửa triệt để lỗi đồng bộ nền 5.5s làm mất khung chờ &amp; nuốt câu trả lời Chat AI khi đang gửi (khóa bảo vệ phiên đang gửi + luôn ghi đúng vào phiên sống + nút 1 chạm <strong>⚡ Chạy lại bằng Lite 500 RPD</strong> khi nhóm Elite 20 RPD tạm chạm trần); ngăn <strong>Doc Worker</strong> bị kẹt kéo bài Video trong lúc trực nóng và rút Warm Standby Doc Worker xuống 60s để nhận bài PDF &amp; Viết Bài ngay lập tức.</li>' +
+                '<li><span class="v963-new-badge">NEW V20.8</span> <strong>Hiện Đủ Nút ⚡ FIX ALL Ngay Khi Đăng Nhập + Viết Bài Tức Thì Khi FIX ALL + Đèn Sức Khỏe Model Chat AI:</strong> Bổ sung chip <code>📄 X file chờ</code> và <code>✍️ Y bài chờ</code> lên thanh đỉnh giúp nút <strong>⚡ FIX ALL</strong> luôn xuất hiện ngay khi đăng nhập nếu còn bài Tài Liệu/Viết Bài chờ; bấm <strong>FIX ALL</strong> vừa đánh thức Doc Worker vừa tự viết ngay tối đa 2 bài <strong>Viết Bài</strong> qua Vercel 0-urlfetch; xen kẽ Viết Bài sau <strong>mỗi 1 mẻ PDF</strong> trên Cloud Worker; tự mở khóa đúng mốc 00:00 giờ Thái Bình Dương (15:00 VN), đưa <strong>Gemini 3.5 Lite (500 RPD)</strong> lên đầu thanh Chat kèm đèn <code>🟠/🔴</code> báo tình trạng từng model và tăng thời gian chờ + nén prompt riêng cho <strong>Gemma 4 31B</strong> chống timeout 26s.</li>' +
+                '<li><span class="v963-new-badge b-green">V20.7</span> <strong>Vá Dứt Điểm Lỗi Mất Phản Hồi Chat AI &amp; Mở Thông Hàng Đợi Doc Worker:</strong> Sửa triệt để lỗi đồng bộ nền 5.5s làm mất khung chờ &amp; nuốt câu trả lời Chat AI khi đang gửi (khóa bảo vệ phiên đang gửi + luôn ghi đúng vào phiên sống + nút 1 chạm <strong>⚡ Chạy lại bằng Lite 500 RPD</strong> khi nhóm Elite 20 RPD tạm chạm trần); ngăn <strong>Doc Worker</strong> bị kẹt kéo bài Video trong lúc trực nóng và rút Warm Standby Doc Worker xuống 60s để nhận bài PDF &amp; Viết Bài ngay lập tức.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.6</span> <strong>Ma Trận Full 18 Key × Mọi Model (Tối Đa Hóa 100% Công Suất) &amp; Vá Triệt Để OCR:</strong> Mở khóa đủ <strong>18/18 Key</strong> cho mọi tác vụ bằng cơ chế <strong>Phân Tầng Model + Điều Tiết RPM Theo Từng Cặp (Key × Model)</strong> (<code>Elite</code> 1.440 RPD cho Bài 11K / AI Làm Sâu / Chat chính • <code>Flash Lite</code> 18.000+ RPD cho OCR 6× &amp; Audio STT • <code>Gemma 4</code> 518.400 RPD cho tác vụ nhanh &amp; dự phòng Vision); tự động dẹp model <code>gemini-2.5-flash</code> đã 404 khỏi OCR máy, vá lỗi lặp đoạn khi tách ảnh OCR và hiển thị đúng tên model thật đang OCR trên Cloud.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.5</span> <strong>Đại Tu Toàn Bộ Cẩm Nang Đầy Đủ A–Z &amp; Hướng Dẫn 60s Chuẩn V20.5 PRO + Vá Tệp <code>.bat</code> Windows:</strong> Viết lại toàn bộ 9 mục Cẩm nang trong app, 5 bước Hướng dẫn nhanh 60s (sửa luôn lỗi nút Tiếp dừng ở bước 4/4) và tệp <code>HUONG_DAN_SU_DUNG_FULL_MEDFLOW_V20_5_PRO.md</code> đồng bộ khớp 100% đến V20.5 PRO; đồng thời sửa lỗi đường dẫn <code>Replace(\'\\\\\',\'/\')</code> trong tệp <code>1_CLICK_DAY_FULL_LEN_GITHUB_0_SOT_FILE.bat</code>.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.4</span> <strong>Tự Động Làm Nổi Bật Điểm Khác Nhau Giữa Các Model Chat AI (2 Lớp: 0ms Tức Thì + AI Đối Chiếu Chuyên Sâu):</strong> Banner tổng hợp điểm lệch liều/ngưỡng/cờ đỏ + kết luận chốt, huy hiệu <code>⚠️ N khác</code> trên từng Tab, hộp tóm tắt riêng đầu mỗi Tab/Cột và tô viền + <code>&lt;mark&gt;</code> trực tiếp trong đoạn văn (có nút bật/tắt <strong>🎨 Tô điểm khác</strong> và chuyển nhanh <strong>📑 Từng Tab ↔ ◫ Chung 1 màn hình</strong>).</li>' +
@@ -30152,7 +30198,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var bootBanner = (sRun.length === 0 && sPend.length > 0) ? (
               '<div style="padding:6px 9px;margin-bottom:7px;border-radius:9px;border:1.5px solid #93c5fd;background:#eff6ff;font-size:11.5px;color:#1e3a8a;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
                 '<div style="flex:1;min-width:180px;">' +
-                  '<span><span class="v180-boot-pulse"></span>' + (docOnlineNow ? 'App đang chuyển lượt sang bài tiếp theo...' : 'App đang khởi động Cloud Doc Worker • Cập nhật sau <strong data-v180-boot-cd="1">15s</strong>') + '</span>' +
+                  '<span><span class="v180-boot-pulse"></span>' + (docOnlineNow ? ('Doc Worker đang chạy: ' + MOD_01_UTILS.esc(String((st.pcWorker && st.pcWorker.docWorkerPhase) || 'Đang nhận bài tiếp theo...').slice(0, 75))) : 'App đang khởi động Cloud Doc Worker • Cập nhật sau <strong data-v180-boot-cd="1">15s</strong>') + '</span>' +
                   '<div id="v191DocWakeNoteTxt" style="font-size:11px;font-weight:600;margin-top:2px;color:#334155;">' + MOD_01_UTILS.esc(window._v191LastDocWakeNote || '') + '</div>' +
                 '</div>' +
                 '<a class="btn btn-sm btn-primary" href="https://github.com/baigiaidenroi-com/medflow/actions/workflows/medflow-doc-worker.yml" target="_blank" rel="noopener" style="padding:2px 7px;font-size:10.5px;text-decoration:none;flex-shrink:0;">Actions ↗</a>' +
@@ -33280,7 +33326,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.7 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.8 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -35690,6 +35736,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           saveChatState(true);
           renderChatSessionsList();
           renderChatMessages();
+          if (isMultiResp && typeof initV200ChatModelSelector === 'function') setTimeout(function () { initV200ChatModelSelector(false); }, 600);
           if (justPushedMsg && justPushedMsg._v204DiffAutoLoading && typeof triggerV204AutoDiffAudit === 'function') {
             triggerV204AutoDiffAudit(liveSess, justPushedMsg);
           }
@@ -36722,7 +36769,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bAutoBk) bAutoBk.onclick = function () { runAutoBackupSnapshotNowV963(this); };
         var bUpGuide = document.getElementById('btnUserPortalOpenGuide');
         if (bUpGuide) bUpGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V20.7 PRO (Đầy Đủ A–Z)', '<div id="v963ModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V20.8 PRO (Đầy Đủ A–Z)', '<div id="v963ModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v963ModalGuideHost')); }, 40);
         };
@@ -38568,6 +38615,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div style="font-size:13px;line-height:1.6;">' +
               '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản mới nhất <strong>' + MOD_01_UTILS.esc(verTitle) + '</strong>:</p>' +
               '<ul style="margin:0 0 10px 18px;padding:0;">' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>⚡ FIX ALL Luôn Hiện Khi Có File/Bài Chờ + Tự Viết Ngay &amp; Đèn Sức Khỏe Model Chat (V20.8 PRO):</strong> Hiện ngay chip <code>📄 file chờ</code> / <code>✍️ bài chờ</code> + nút <strong>FIX ALL</strong> khi mở app; bấm <strong>FIX ALL</strong> tự đánh thức Doc Worker và viết ngay bài Viết Bài qua Vercel không cần đợi sách PDF dài; tự động đánh thức Doc Worker từ mọi màn hình; đưa <strong>Gemini 3.5 Lite (500 RPD)</strong> lên vị trí #2 trên thanh Chat kèm chấm trạng thái <code>🟠/🔴</code> và sửa timeout 26s của <strong>Gemma 4 31B</strong>.</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>🛡️ Vá Dứt Điểm Chat AI Mất Tin Nhắn &amp; Thông Hàng Đợi Doc Worker (V20.7 PRO):</strong> Chấm dứt hoàn toàn lỗi đồng bộ nền 5.5s nuốt câu trả lời Chat AI trong lúc đang gửi; thêm nút 1 chạm <strong>⚡ Chạy lại bằng Lite (500 RPD)</strong> nếu 2 model Elite đều bận; tách sạch <strong>Doc Worker</strong> không cho chạy bài Video trong Warm Standby để nhận <strong>Xử Lý File</strong> &amp; <strong>Viết Bài</strong> tức thì.</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>⚡ Ma Trận Full 18 Key × Mọi Model &amp; Vá Triệt Để Lỗi OCR (V20.6 PRO):</strong> Mở khóa toàn bộ 18/18 Key cho OCR (<code>18.000+ trang/ngày</code> qua <code>Flash Lite 500 RPD</code> + <code>Gemma 4</code>) mà không ảnh hưởng quỹ <code>Elite</code> cho Phác đồ 11 Khối &amp; <strong>✨ AI Làm Sâu</strong>; sửa triệt để lỗi OCR bị ép model cũ <code>gemini-2.5-flash (404)</code>, tăng tốc Cloud OCR lên 6 luồng có điều tiết RPM toán học và hiển thị đúng tên model thật.</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>📘 Cẩm Nang Đầy Đủ A–Z &amp; Hướng Dẫn 60s Cập Nhật Chuẩn V20.6 PRO:</strong> Toàn bộ 9 mục Cẩm nang trong app, 5 bước Hướng dẫn nhanh 60s và tệp hướng dẫn rời đã được biên soạn mới khớp 100% tính năng V20.0–V20.5 (Chat so sánh đa model tự tô điểm khác, Đồng bộ PC ↔ Mobile LIVE, AI Key Hub &amp; Soi 2-Token, Xưởng Nạp Bước 1–2–3, Khóa Drive riêng 1-Click, Cập nhật ZIP 1-Click).</li>' +
@@ -48313,10 +48361,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var bar = document.getElementById('v200ChatModelBar');
         if (!bar) return;
         var opts = (window._v200ChatModelOpts && window._v200ChatModelOpts.length) ? window._v200ChatModelOpts : [
-          { id: 'gemini::gemini-4-hydrogen', provider: 'gemini', model: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen', tier: 'ELITE', color: '#2563eb' },
-          { id: 'gemini::gemini-3.8-flash', provider: 'gemini', model: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', tier: 'ELITE', color: '#4f46e5' },
-          { id: 'gemini::gemini-3.5-flash-lite', provider: 'gemini', model: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Lite', tier: '500', color: '#0d9488' },
-          { id: 'gemini::gemma-4-31b-it', provider: 'gemini', model: 'gemma-4-31b-it', label: 'Gemma 4 31B', tier: '14K', color: '#0891b2' }
+          { id: 'gemini::gemini-4-hydrogen', provider: 'gemini', model: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen', tier: 'ELITE', color: '#2563eb', health: 'OK' },
+          { id: 'gemini::gemini-3.5-flash-lite', provider: 'gemini', model: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Lite', tier: '500', color: '#0d9488', health: 'OK' },
+          { id: 'gemini::gemini-3.8-flash', provider: 'gemini', model: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', tier: 'ELITE', color: '#4f46e5', health: 'OK' },
+          { id: 'gemini::gemma-4-31b-it', provider: 'gemini', model: 'gemma-4-31b-it', label: 'Gemma 4 31B', tier: '14K', color: '#0891b2', health: 'OK' }
         ];
         var savedSel = MOD_01_UTILS.safeJson(MOD_01_UTILS.ls.get('mf200_chat_sel_models', '[]'), []);
         if (!Array.isArray(savedSel) || !savedSel.length) savedSel = [opts[0].id];
@@ -48331,7 +48379,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             var chk = savedSel.indexOf(o.id) !== -1;
             return '<label class="v200-mchip' + (chk ? ' is-checked' : '') + '" style="' + (chk ? ('border-color:' + o.color + ';') : '') + '">' +
               '<input type="checkbox" data-v200-mchk="' + MOD_01_UTILS.esc(o.id) + '"' + (chk ? ' checked' : '') + '>' +
-              '<span>' + MOD_01_UTILS.esc(o.label) + '</span>' +
+              '<span>' + (o.health === 'RPD_LOW' ? '🔴 ' : (o.health === 'BUSY_503' ? '🟠 ' : (o.health === 'WARN' ? '🟡 ' : ''))) + MOD_01_UTILS.esc(o.label) + '</span>' +
               (o.tier ? ('<span class="v200-mchip-tier" style="' + (chk ? ('background:' + o.color + ';') : '') + '">' + MOD_01_UTILS.esc(o.tier) + '</span>') : '') +
             '</label>';
           }).join('') +
@@ -48545,12 +48593,17 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             cntPill.title = 'Đồng bộ đa thiết bị LIVE lúc ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
           }
 
-          // Auto-watchdog for pending Video Queue when Worker offline >95s
+          // Auto-watchdog for pending Video Queue & Cloud Batch (Xử Lý File / Viết Bài) when respective Worker offline >95s
           var hasPendingV = (st.videoQueue || []).some(function (q) { return q && !q.IsDeleted && String(q.Status || '').toUpperCase() === 'PENDING'; });
           if (hasPendingV && r.pcWorker && !r.pcWorker.online && (!window._v167LastAutoWakeMs || (Date.now() - window._v167LastAutoWakeMs) > 95000)) {
             window._v167LastAutoWakeMs = Date.now();
             window._v165WakeRequestedAt = Date.now();
-            MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'auto_watchdog_v203', scope: 'VIDEO' }, 20000).catch(function () {});
+            MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'auto_watchdog_video_v208', scope: 'VIDEO' }, 20000).catch(function () {});
+          }
+          var hasPendingDocB = (Array.isArray(r.cloudBatch) ? r.cloudBatch : []).some(function (x) { return x && String(x.Status || '').toUpperCase() === 'PENDING'; });
+          if (hasPendingDocB && r.pcWorker && !r.pcWorker.docWorkerOnline && (!window._v191AutoWakeDocTs || (Date.now() - window._v191AutoWakeDocTs) > 95000)) {
+            window._v191AutoWakeDocTs = Date.now();
+            MOD_03_STORAGE.callGas({ action: 'triggerCloudWorkerNow', reason: 'auto_watchdog_docs_v208', scope: 'DOCS' }, 20000).catch(function () {});
           }
         }).catch(function () {}).then(function () {
           window._v203SyncInFlight = false;

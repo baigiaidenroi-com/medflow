@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V20.7 PRO"
+WORKER_VERSION = "V20.8 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -2918,7 +2918,7 @@ def process_cloud_pdf_ocr(task: Dict[str, Any]) -> bool:
             }, retries=1)
 
             # V19.9 ANTI-STARVATION: Cu sau moi 3 me PDF (~30-45s), tranh thu xu ly xen ke 1 bai Viet Bai nhanh (~15s) neu dang co cho!
-            if (b_idx_loop + 1) % 3 == 0 and remaining_runtime_sec() > 420 and (not CANCEL_REQUESTED) and (not SYSTEM_PAUSED):
+            if remaining_runtime_sec() > 400 and (not CANCEL_REQUESTED) and (not SYSTEM_PAUSED):
                 try:
                     t_cl = call_gas({"action": "claimPendingCloudBatchTask", "workerRole": "MEDFLOW_CLOUD_WORKER", "onlyType": "TOPIC_BATCH"}, timeout=25, retries=1)
                     if t_cl.get("claimed") and t_cl.get("task"):

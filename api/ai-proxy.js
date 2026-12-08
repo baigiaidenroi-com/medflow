@@ -93,8 +93,16 @@ const PROVIDER_META_V200 = {
 };
 
 function getGoogleResetDayKey() {
-  const d = new Date(Date.now() - 7 * 3600000);
-  return d.toISOString().slice(0, 10);
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  } catch (eTz) {
+    return new Date(Date.now() - 8 * 3600000).toISOString().slice(0, 10);
+  }
+}
+
+function getSmartDailyCooldownMsV208() {
+  // Khong khoa qua 12 phut trong RAM Vercel de mo khoa NGAY lap tuc khi Google reset 00:00 gio Thai Binh Duong (~14:00-15:00 VN)!
+  return 720000;
 }
 
 function recordKeyUsageV200(kIdx, modelNm, isRpdExhausted) {
@@ -581,7 +589,7 @@ async function generateGeminiSmart(opts) {
         lastMsg = rawTxt.slice(0, 140);
         if (code === 429) {
           const isDaily = /per[_\s-]?day|daily|limit:\s*0|RequestsPerDay/i.test(rawTxt);
-          COOLDOWN_MAP.set(kIdx + '::' + modelNm, Date.now() + (isDaily ? 3600000 : 65000));
+          COOLDOWN_MAP.set(kIdx + '::' + modelNm, Date.now() + (isDaily ? getSmartDailyCooldownMsV208() : 65000));
           if (isDaily) recordKeyUsageV200(kIdx, modelNm, true);
           return { ok: false, code: 429, msg: isDaily ? '429-RPD' : '429-RPM' };
         }
@@ -1214,11 +1222,24 @@ async function handleDiscoverModelsMode(body) {
       .replace(/\s+/g, ' ')
       .trim();
   };
+  const getModelLiveHealth = (mSlug) => {
+    const nowH = Date.now();
+    if ((DEAD_MODELS.get(mSlug) || 0) > nowH) return 'BUSY_503';
+    const totK = Math.max(1, POOL_CACHE.keys.length);
+    let coolK = 0;
+    for (let ki = 0; ki < totK; ki++) {
+      if ((COOLDOWN_MAP.get(ki + '::' + mSlug) || 0) > nowH) coolK++;
+    }
+    if (coolK >= Math.max(1, totK - 1)) return 'RPD_LOW';
+    if (coolK >= Math.ceil(totK * 0.6)) return 'WARN';
+    return 'OK';
+  };
   const pickList = [];
-  if (disc.elite[0]) pickList.push({ id: 'gemini::' + disc.elite[0], provider: 'gemini', model: disc.elite[0], label: prettyModLbl(disc.elite[0]), tier: 'ELITE', color: '#2563eb' });
-  if (disc.elite[1]) pickList.push({ id: 'gemini::' + disc.elite[1], provider: 'gemini', model: disc.elite[1], label: prettyModLbl(disc.elite[1]), tier: 'ELITE', color: '#4f46e5' });
-  if (disc.lite[0]) pickList.push({ id: 'gemini::' + disc.lite[0], provider: 'gemini', model: disc.lite[0], label: prettyModLbl(disc.lite[0]), tier: '500', color: '#0d9488' });
-  if (disc.gemma[0]) pickList.push({ id: 'gemini::' + disc.gemma[0], provider: 'gemini', model: disc.gemma[0], label: prettyModLbl(disc.gemma[0]), tier: '14K', color: '#0891b2' });
+  // Dat Gemini 3.5 Lite (500 RPD x 18 = 9.000/ngay!) len vi tri #2 de luon hien ngay tren di dong khong can cuon ngang!
+  if (disc.elite[0]) pickList.push({ id: 'gemini::' + disc.elite[0], provider: 'gemini', model: disc.elite[0], label: prettyModLbl(disc.elite[0]), tier: 'ELITE', color: '#2563eb', health: getModelLiveHealth(disc.elite[0]) });
+  if (disc.lite[0]) pickList.push({ id: 'gemini::' + disc.lite[0], provider: 'gemini', model: disc.lite[0], label: prettyModLbl(disc.lite[0]), tier: '500', color: '#0d9488', health: getModelLiveHealth(disc.lite[0]) });
+  if (disc.elite[1]) pickList.push({ id: 'gemini::' + disc.elite[1], provider: 'gemini', model: disc.elite[1], label: prettyModLbl(disc.elite[1]), tier: 'ELITE', color: '#4f46e5', health: getModelLiveHealth(disc.elite[1]) });
+  if (disc.gemma[0]) pickList.push({ id: 'gemini::' + disc.gemma[0], provider: 'gemini', model: disc.gemma[0], label: prettyModLbl(disc.gemma[0]), tier: '14K', color: '#0891b2', health: getModelLiveHealth(disc.gemma[0]) });
 
   pickList.forEach((o) => chatOptions.push(o));
 
@@ -1411,14 +1432,17 @@ async function handleChatMultiCompareMode(body) {
     let r;
     if (prov === 'gemini') {
       const isGemmaPick = /^gemma-/i.test(mod);
+      const sendPromptM = (isGemmaPick && fullPrompt.length > 9500)
+        ? (fullPrompt.slice(0, 8200) + '\n[...]\nCÂU HỎI: ' + userMsg)
+        : fullPrompt;
       r = await generateGeminiSmart({
-        parts: [{ text: fullPrompt }],
+        parts: [{ text: sendPromptM }],
         taskKind: isGemmaPick ? 'FAST' : 'CHAT_RAG',
         strictSingleModel: mod || undefined,
-        maxTokens: 3584,
+        maxTokens: isGemmaPick ? 2560 : 3584,
         temperature: 0.22,
-        budgetMs: 26000,
-        perCallTimeoutMs: 20000
+        budgetMs: 40000,
+        perCallTimeoutMs: 24000
       });
     } else {
       r = await callOpenAiCompatProvider(prov, {

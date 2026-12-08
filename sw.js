@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v20-7-pro-hotfix-chat-sync-docworker';
+const CACHE_NAME = 'medflow-full-v20-8-pro-fixall-autodocs-live-chat-health';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
