@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v20-17-pro-strict-user-isolation-clickable-word';
+const CACHE_NAME = 'medflow-full-v20-19-pro-unified-vietnam-time-gmt7';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

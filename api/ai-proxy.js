@@ -641,10 +641,18 @@ async function generateGeminiSmart(opts) {
     }
     const freshKeys = pacedFresh.concat(busyFresh);
     const candidateKeys = freshKeys.length ? freshKeys : coolingKeys.slice(0, 2);
-    const waveSize = (taskKind === 'VISION_OCR') ? 3 : 4;
-    const hasMoreModels = ladder.indexOf(modelNm) < (ladder.length - 1);
-    const modelDeadlineMs = hasMoreModels ? Math.min(deadlineMs, Date.now() + 15000) : deadlineMs;
-    let cnt404 = 0, cnt429 = 0, cnt503 = 0, cntOther = 0, lastCodeM = 0;
+    const waveSize = (taskKind === 'VISION_OCR') ? 4 : 6;
+    const mPos = ladder.indexOf(modelNm);
+    const hasMoreModels = mPos < (ladder.length - 1);
+    const isLowRpdElite = !/lite/i.test(modelNm) && !isGemma;
+    const hasWorkhorseAhead = hasMoreModels && ladder.slice(mPos + 1).some((m) => /lite|^gemma-/i.test(m));
+    // V20.18 SMART BUDGET RESERVE: Khi con Lite (500 RPD) / Gemma 4 (14.4K) phia sau, KHONG cho dan Elite 20-RPD ngon qua 8s/model va luon giu lai >=18s cho tang Workhorse!
+    if (isLowRpdElite && hasWorkhorseAhead && (deadlineMs - Date.now()) < 18500) {
+      continue;
+    }
+    const perModelCapMs = (isLowRpdElite && hasWorkhorseAhead) ? 8500 : 15000;
+    const modelDeadlineMs = hasMoreModels ? Math.min(deadlineMs - (hasWorkhorseAhead ? 16000 : 0), Date.now() + perModelCapMs) : deadlineMs;
+    let cnt404 = 0, cnt429 = 0, cnt429Rpd = 0, cnt503 = 0, cntOther = 0, lastCodeM = 0;
 
     for (let w = 0; w < candidateKeys.length; w += waveSize) {
       if (Date.now() > modelDeadlineMs) break;
@@ -660,7 +668,10 @@ async function generateGeminiSmart(opts) {
         if (!r) return;
         lastCodeM = r.code || lastCodeM;
         if (r.code === 404) cnt404++;
-        else if (r.code === 429) cnt429++;
+        else if (r.code === 429) {
+          cnt429++;
+          if (r.msg === '429-RPD') cnt429Rpd++;
+        }
         else if (r.code === 503 || r.code === 502 || r.code === 500) cnt503++;
         else cntOther++;
       });
@@ -668,9 +679,12 @@ async function generateGeminiSmart(opts) {
         DEAD_MODELS.set(modelNm, Date.now() + 1800000);
         break;
       }
-      // V20.1 FAST-SKIP 503: 2+ key cung bao 503/502 = may chu Google cua model nay dang qua tai toan cuc -> nghi 3p & nhay NGAY sang model ke tiep!
       if (cnt503 >= 2) {
         DEAD_MODELS.set(modelNm, Date.now() + 180000);
+        break;
+      }
+      // V20.18 FAST-SKIP 429-RPD: Neu 1 song >=4 key deu het han muc NGAY (truoc 15:00 VN) & con model khac -> nhay NGAY sang model ke tiep trong <2s!
+      if (hasMoreModels && cnt429Rpd >= 4) {
         break;
       }
     }
@@ -1749,28 +1763,49 @@ async function handleCompareDiffAuditMode(body) {
   const r = await generateGeminiSmart({
     parts: [{ text: prompt }],
     taskKind: 'CHAT_RAG',
-    maxTokens: 2400,
+    jsonMode: true,
+    maxTokens: 4096,
     temperature: 0.12,
-    budgetMs: 32000,
-    perCallTimeoutMs: 22000
+    budgetMs: 34000,
+    perCallTimeoutMs: 24000
   });
   if (!r.ok) return { ok: false, error: r.error };
 
   const rawOut = cleanLatexText(r.text || '').trim();
-  let parsed = null;
-  try {
-    const fenced = rawOut.match(/```(?:json)?\s*([\s\S]*?)```/i);
-    const candJson = fenced ? fenced[1].trim() : rawOut;
-    const i1 = candJson.indexOf('{');
-    const i2 = candJson.lastIndexOf('}');
-    if (i1 !== -1 && i2 > i1) {
-      parsed = JSON.parse(candJson.slice(i1, i2 + 1));
+  const extractTolerantDiffJsonV218 = (rawStr) => {
+    const s0 = String(rawStr || '').trim();
+    const fenced = s0.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    const cand = fenced ? fenced[1].trim() : s0;
+    try {
+      const i1 = cand.indexOf('{');
+      const i2 = cand.lastIndexOf('}');
+      if (i1 !== -1 && i2 > i1) return JSON.parse(cand.slice(i1, i2 + 1));
+    } catch (e1) {}
+    // Resilient field-by-field recovery if JSON was truncated mid-stream (NEVER leak raw JSON!)
+    if (!/"hasCriticalDiff"|"consensus"|"verdict"|"discrepancies"/i.test(cand)) return null;
+    const unesc = (x) => String(x || '').replace(/\\n/g, ' ').replace(/\\"/g, '"').replace(/\\\\/g, '\\').trim();
+    const grabStr = (key) => {
+      const re = new RegExp('"' + key + '"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"');
+      const m = cand.match(re);
+      return m ? unesc(m[1]) : '';
+    };
+    const out = {
+      hasCriticalDiff: /"hasCriticalDiff"\s*:\s*true/i.test(cand),
+      consensus: grabStr('consensus'),
+      verdict: grabStr('verdict'),
+      discrepancies: [],
+      perModel: []
+    };
+    const reDisc = /\{\s*"topic"\s*:\s*"((?:[^"\\]|\\.)*)"[\s\S]*?"severity"\s*:\s*"((?:[^"\\]|\\.)*)"[\s\S]*?"compare"\s*:\s*"((?:[^"\\]|\\.)*)"(?:[\s\S]*?"recommendation"\s*:\s*"((?:[^"\\]|\\.)*)")?/g;
+    let md;
+    while ((md = reDisc.exec(cand)) !== null) {
+      out.discrepancies.push({ topic: unesc(md[1]), severity: unesc(md[2]), compare: unesc(md[3]), recommendation: unesc(md[4] || '') });
     }
-  } catch (eParse) {
-    parsed = null;
-  }
+    return (out.consensus || out.verdict || out.discrepancies.length) ? out : null;
+  };
 
-  let diffMd = rawOut;
+  const parsed = extractTolerantDiffJsonV218(rawOut);
+  let diffMd = /^\s*\{[\s\S]*"hasCriticalDiff"/.test(rawOut) ? '' : rawOut;
   let diffStructured = null;
   if (parsed && typeof parsed === 'object') {
     const discs = Array.isArray(parsed.discrepancies) ? parsed.discrepancies.slice(0, 6) : [];
