@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v20-16-pro-per-card-word-1click';
+const CACHE_NAME = 'medflow-full-v20-17-pro-strict-user-isolation-clickable-word';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {

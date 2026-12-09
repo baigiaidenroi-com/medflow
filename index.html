@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V20.16 PRO — Nút Chuyển File Word (.docx) Riêng Từng Bài (0 Token AI) &amp; Studio AI Làm Sâu Đa Tab</title>
+  <title>MedFlow Studio V20.17 PRO — Cách Ly Kho Riêng Tuyệt Đối Từng User &amp; Nhãn WORD Mở Thẳng File</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -9548,6 +9548,16 @@
       border: 1px solid #10b981; background: #ecfdf5; color: #065f46; white-space: nowrap;
     }
     .v216-word-ok-link:hover { background: #d1fae5; }
+
+    /* === V20.17 PRO: CLICKABLE BLUE WORD BADGE (DISTINGUISHES WORD vs PLAIN TXT) === */
+    .v217-word-link {
+      display: inline-flex; align-items: center; gap: 3px; text-decoration: none !important;
+      padding: 1.5px 7px; border-radius: 999px; font-size: 10px; font-weight: 900;
+      border: 1.5px solid #2563eb; background: #dbeafe; color: #1e40af !important;
+      cursor: pointer; white-space: nowrap; transition: all 0.14s ease;
+    }
+    .v217-word-link:hover { background: #2563eb; color: #ffffff !important; }
+    .v217-word-link.is-lg { font-size: 11px; padding: 2.5px 10px; }
   </style>
 </head>
 <body>
@@ -9556,7 +9566,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V20.16</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V20.17</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -9588,7 +9598,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.16 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.17 PRO</span></div>
         </div>
       </div>
     </div>
@@ -11306,7 +11316,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.16 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.17 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -12207,7 +12217,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.16 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.17 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -12254,7 +12264,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V20.16_PRO_PER_CARD_WORD_1CLICK',
+      BUILD_ID: 'MEDFLOW_V20.17_PRO_STRICT_USER_ISOLATION_CLICKABLE_WORD',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -13065,9 +13075,30 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       var dbInst = null;
       var activeDbName = MOD_00_CONFIG.IDB_NAME;
 
+      var activeUserIdNorm = '';
+      function getActiveUserIdNorm() {
+        if (activeUserIdNorm && activeUserIdNorm !== '__logged_out__') return activeUserIdNorm;
+        try {
+          var rawU = localStorage.getItem('mf88_auth_user');
+          if (rawU) {
+            var uo = JSON.parse(rawU);
+            if (uo && uo.userId) return String(uo.userId).trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+          }
+        } catch (eU) {}
+        return '';
+      }
+
       function setActiveUserId(uid) {
-        var clean = String(uid || 'admin').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'admin';
-        var nextName = (clean === 'admin') ? MOD_00_CONFIG.IDB_NAME : ('MedFlow_YKhoa_V88_IDB_' + clean);
+        var raw = String(uid || '').trim().toLowerCase();
+        if (!raw || raw === '__logged_out__') {
+          if (dbInst) { try { dbInst.close(); } catch (e) {} dbInst = null; }
+          activeUserIdNorm = '__logged_out__';
+          activeDbName = 'MedFlow_YKhoa_V217_LOGGED_OUT';
+          return;
+        }
+        var clean = raw.replace(/[^a-z0-9._-]/g, '') || 'admin';
+        activeUserIdNorm = clean;
+        var nextName = (clean === 'admin') ? MOD_00_CONFIG.IDB_NAME : ('MedFlow_YKhoa_V88_IDB_' + clean.replace(/[^a-z0-9_-]/g, '_'));
         if (nextName !== activeDbName) {
           if (dbInst) { try { dbInst.close(); } catch (e) {} dbInst = null; }
           activeDbName = nextName;
@@ -13090,7 +13121,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function put(storeName, rec) {
+        var curU = getActiveUserIdNorm();
+        if (!curU) return Promise.resolve(rec);
         var copy = Object.assign({}, rec);
+        if (copy.OwnerUserId) {
+          var recOwn = String(copy.OwnerUserId || '').trim().toLowerCase() || 'admin';
+          if (recOwn !== curU) return Promise.resolve(copy);
+        } else {
+          copy.OwnerUserId = curU;
+        }
         var stMeta = MOD_00_CONFIG.STORES.find(function (s) { return s.name === storeName; });
         var pk = stMeta ? stMeta.keyPath : 'id';
         if (!copy[pk]) copy[pk] = MOD_01_UTILS.uuid();
@@ -13459,6 +13498,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function syncAllWithSheets(optMode, optForceFull) {
+        var syncEpoch217 = Number(window._mfAuthEpochV177 || 0);
+        var syncUid217 = getActiveUserIdNorm();
+        if (!syncUid217) return Promise.resolve({ ok: false, skipped: true });
+        setActiveUserId(syncUid217);
         var names = MOD_00_CONFIG.STORES.map(function (s) { return s.name; });
         var useMode = (optMode === 'pull' || optMode === 'push') ? optMode : 'sync';
         var forceFull = Boolean(optForceFull);
@@ -13502,6 +13545,11 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                 MOD_01_UTILS.toast('🔒 Hệ thống đang bật Mật khẩu App Secret! Hãy bấm ⚙️ Hệ Thống → Tab 3 (Drive, Sheets) nhập đúng Mật khẩu Secret rồi bấm Lưu.', 'warn');
               }
               throw new Error(eMsg);
+            }
+            // V20.17 ANTI-CROSS-USER WRITE: Huy bo ngay neu nguoi dung da doi tai khoan trong luc dang dong bo!
+            var respUid217 = String((res.currentUser && res.currentUser.userId) || '').trim().toLowerCase();
+            if (syncEpoch217 !== Number(window._mfAuthEpochV177 || 0) || getActiveUserIdNorm() !== syncUid217 || (respUid217 && respUid217 !== syncUid217)) {
+              return { ok: false, staleAccountIgnored: true };
             }
             if (effMode !== 'pull') clearDirtyMapV173();
             if (res.workbookUrl) MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.WB_URL, res.workbookUrl);
@@ -14270,12 +14318,36 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
           MOD_03_STORAGE.getAll('cross_reports', false),
           MOD_03_STORAGE.getAll('duplicate_logs', false)
         ]).then(function (r) {
-          st.videoQueue = (r[0] || []);
-          st.cards = (r[1] || []).sort(function (a, b) { return String(b.UpdatedAt || '').localeCompare(String(a.UpdatedAt || '')); });
-          st.watchlist = r[2] || [];
-          st.quarantine = (r[3] || []).filter(function (q) { return String(q.ReviewStatus || 'PENDING').toUpperCase() === 'PENDING'; });
-          st.reports = (r[4] || []).sort(function (a, b) { return String(b.CreatedAt || '').localeCompare(String(a.CreatedAt || '')); });
-          st.duplicateLogs = (r[5] || []).sort(function (a, b) { return String(b.DetectedAt || '').localeCompare(String(a.DetectedAt || '')); });
+          // V20.17 SELF-HEALING STRICT USER ISOLATION: Loc & tu dong xoa sach khoi IndexedDB moi ban ghi thuoc tai khoan khac!
+          var curUObj = getCurrentLoggedUser();
+          var myUidNorm = curUObj && curUObj.userId ? String(curUObj.userId).trim().toLowerCase() : '';
+          var purgedForeign = 0;
+          var filterAndPurgeStore = function (storeName, pkName, rowsArr) {
+            if (!myUidNorm || !Array.isArray(rowsArr)) return [];
+            var ownList = [];
+            rowsArr.forEach(function (row) {
+              if (!row) return;
+              var rOwn = String(row.OwnerUserId || 'admin').trim().toLowerCase() || 'admin';
+              if (rOwn === myUidNorm) {
+                ownList.push(row);
+              } else {
+                purgedForeign++;
+                if (row[pkName]) MOD_03_STORAGE.remove(storeName, row[pkName]).catch(function () {});
+              }
+            });
+            return ownList;
+          };
+          st.videoQueue = filterAndPurgeStore('video_queue', 'QueueUUID', r[0] || []);
+          st.cards = filterAndPurgeStore('knowledge_vault', 'CardUUID', r[1] || []).sort(function (a, b) { return String(b.UpdatedAt || '').localeCompare(String(a.UpdatedAt || '')); });
+          st.watchlist = filterAndPurgeStore('fb_watchlist', 'SourceUUID', r[2] || []);
+          st.quarantine = filterAndPurgeStore('quarantine_items', 'ItemUUID', r[3] || []).filter(function (q) { return String(q.ReviewStatus || 'PENDING').toUpperCase() === 'PENDING'; });
+          st.reports = filterAndPurgeStore('cross_reports', 'ReportUUID', r[4] || []).sort(function (a, b) { return String(b.CreatedAt || '').localeCompare(String(a.CreatedAt || '')); });
+          st.duplicateLogs = filterAndPurgeStore('duplicate_logs', 'DupUUID', r[5] || []).sort(function (a, b) { return String(b.DetectedAt || '').localeCompare(String(a.DetectedAt || '')); });
+          if (purgedForeign > 0 && !window._v217ForeignPurgePulled) {
+            window._v217ForeignPurgePulled = true;
+            try { MOD_01_UTILS.ls.set('mf173_last_sync_ts', '', true); } catch (eP217) {}
+            setTimeout(function () { MOD_03_STORAGE.syncAllWithSheets('pull', true).then(reloadAll).catch(function () {}); }, 250);
+          }
           var dupB = document.getElementById('dupLogBadge');
           if (dupB) dupB.textContent = String(st.duplicateLogs.length);
           window.__mfAppStateRefV170 = st;
@@ -19844,7 +19916,6 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<button type="button" class="btn btn-sm ' + (st.speedRoundMode ? 'btn-red' : 'btn-amber') + '" id="btnV138Toggle3Core">' + (st.speedRoundMode ? 'Đủ 11 Khối' : '3 Khối') + '</button>' +
             (card.Block06_PhacDo ? '<button type="button" class="btn btn-sm btn-green" id="btnV138CopyK6">Copy K6</button>' : '') +
             (card.Block08_Checklist ? '<button type="button" class="btn btn-sm btn-primary" id="btnV138CopyK8">Copy K8</button>' : '') +
-            ((typeof isCardWordDocxReadyV216 === 'function' && !isCardWordDocxReadyV216(card) && card.Status === 'COMPLETED') ? '<button type="button" class="btn btn-sm btn-green" id="btnV216BarConvWord" style="font-weight:900;" title="Chuyển riêng bài này sang file Word (.docx) đẹp trên Drive (0 tốn token AI)">📄 Chuyển Word</button>' : '') +
             '<button type="button" class="btn btn-sm ' + ((card.DriveFileUrl || card.DriveMediaUrl || card.ChannelFolderUrl || /drive\.google\.com|docs\.google\.com/i.test(String(card.SourceUrl || ''))) ? 'btn-primary' : '') + '" id="btnV192QuickDriveCard" title="Mở Google Drive của bài này">📂 Drive</button>' +
             '<button type="button" class="btn btn-sm btn-red" id="btnV192QuickHardDelCard" title="Xóa triệt để bài &amp; toàn bộ file trên Drive">🗑️ Xóa</button>' +
             '<details class="v197-chat-more-pop">' +
@@ -19939,7 +20010,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                    '<button type="button" class="btn btn-sm" id="btnV143MobNext"' + (hasNextC ? '' : ' disabled') + '>Sau ›</button>')
                 : '') +
               '<button type="button" class="btn btn-sm btn-purple" id="btnV213MobDeepenFull" style="font-weight:900;">✨ Làm Sâu</button>' +
-              ((typeof isCardWordDocxReadyV216 === 'function' && !isCardWordDocxReadyV216(card) && card.Status === 'COMPLETED') ? '<button type="button" class="btn btn-sm btn-green" id="btnV216MobConvWord" style="font-weight:900;">📄 Word</button>' : '') +
+              ((typeof isCardWordDocxReadyV216 === 'function' && card.Status === 'COMPLETED') ? (isCardWordDocxReadyV216(card) && card.DriveFileUrl ? ('<a class="v217-word-link is-lg" href="' + MOD_01_UTILS.esc(card.DriveFileUrl) + '" target="_blank" rel="noopener">📄 WORD ↗</a>') : '<button type="button" class="btn btn-sm btn-green" id="btnV216MobConvWord" style="font-weight:900;">📄 Chuyển Word</button>') : '') +
               (v213VerCnt >= 2 ? ('<button type="button" class="btn btn-sm btn-amber" id="btnV213MobVerCmp" style="font-weight:900;">📚 ' + v213VerCnt + ' Ver</button>') : '') +
               (card.Block06_PhacDo ? '<button type="button" class="btn btn-sm btn-green" id="btnV143MobCpK6">Copy K6</button>' : '') +
               (card.Block08_Checklist ? '<button type="button" class="btn btn-sm btn-primary" id="btnV143MobCpK8">Copy K8</button>' : '') +
@@ -24531,7 +24602,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div class="v963-guide-hero" style="margin-top:0;">' +
               '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; KIẾN TRÚC KỸ THUẬT (ĐẾN ' + verLbl + ')</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V20.16</span> <strong>Nút <code>📄 Chuyển Word</code> Riêng Cho Từng Bài Chưa Có File Word (0 Token AI • Siêu Nhanh 1–2s):</strong> Mọi bài viết chưa xuất chuẩn Word <code>.docx</code> nay hiện ngay nút <strong>📄 Chuyển Word</strong> trực tiếp trên thẻ bài ở Kho Phác Đồ, dưới tiêu đề bài đọc và trên thanh công cụ PC/Mobile — chỉ cần bài nào bấm bài nấy (không phải chạy hàng loạt, tiết kiệm hạn mức Drive/urlfetch), chuyển xong tự đổi thành link xanh <strong>📄 Word .docx ✓ ↗</strong> bấm mở ngay.</li>' +
+                '<li><span class="v963-new-badge">NEW V20.17</span> <strong>Cách Ly Tuyệt Đối 3 Lớp Kho Riêng Từng User (Tự Dọn Bài Lẫn Cũ Trên Máy) + Nhãn Bấm <code>📄 WORD ↗</code> Mở Thẳng File Word:</strong> Khóa chặt <code>rowBelongsToUser_</code> trên toàn bộ mọi lệnh máy chủ (gồm cả <code>getCardFullContent</code>, chuyên khoa, meta YouTube, kiểm chứng 6 nguồn, Anki, lưu đè khối), đóng cứng IndexedDB khi đăng xuất/đổi tài khoản, chặn mọi gói đồng bộ cũ ghi chéo sang tài khoản mới và <strong>tự động xóa sạch khỏi bộ nhớ máy</strong> mọi bài viết ngoại lai từng bị lẫn; chuẩn hóa hiển thị định dạng: bài còn TXT không hiện nhãn (chỉ có 1 nút <strong>📄 Chuyển Word</strong> gọn), bài đã chuyển Word hiện huy hiệu xanh dương <strong>📄 WORD ↗</strong> trên cả thẻ Kho lẫn đầu bài đọc — chạm trực tiếp mở ngay file Word <code>.docx</code> tương ứng trên Drive.</li>' +
+                '<li><span class="v963-new-badge b-green">V20.16</span> <strong>Nút <code>📄 Chuyển Word</code> Riêng Cho Từng Bài Chưa Có File Word (0 Token AI • Siêu Nhanh 1–2s):</strong> Mọi bài viết chưa xuất chuẩn Word <code>.docx</code> nay hiện ngay nút <strong>📄 Chuyển Word</strong> trực tiếp trên thẻ bài ở Kho Phác Đồ, dưới tiêu đề bài đọc và trên thanh công cụ PC/Mobile — chỉ cần bài nào bấm bài nấy (không phải chạy hàng loạt, tiết kiệm hạn mức Drive/urlfetch), chuyển xong tự đổi thành link xanh <strong>📄 Word .docx ✓ ↗</strong> bấm mở ngay.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.15</span> <strong>Mở Quyền 1-Click Chuyển ALL Word (<code>.docx</code>) Cho Mọi Tài Khoản User + Studio ✨ AI Làm Sâu Đa Tab Theo Từng Model Xịn (Cả Từng Khối K1–K11 Lẫn Toàn Bài 11 Khối):</strong> Gỡ khóa chặn Admin khỏi lệnh chuyển toàn kho sang Word <code>.docx</code> để từng User tự chuyển đổi 100% kho bài của chính mình sang Drive riêng; nâng cấp cả nút <strong>✨ AI Làm Sâu</strong> trên từng khối <code>K1..K11</code> lẫn nút toàn bài thành <strong>Studio Đa Tab 1-Click</strong>: bấm bất kỳ Model Xịn nào (<code>Hydrogen, 3.8/3.7/3.6 Flash, 3.5 Lite, Gemma 4, Groq...</code>) là lập tức mở 1 Tab viết lại song song bên cạnh <strong>📄 Bản gốc</strong>, tự tô sáng điểm khác biệt, hỗ trợ <strong>◫ So sánh tất cả</strong> + <strong>🔍 AI Chấm Điểm</strong> và chốt <strong>🏆 Chọn lưu bản này</strong> (tự xuất Word <code>.docx</code> &amp; xóa sạch bản nháp).</li>' +
                 '<li><span class="v963-new-badge b-green">V20.14</span> <strong>Vá Dứt Điểm Đồng Bộ LIVE Mobile ↔ PC Ở Xử Lý File &amp; Viết Bài + Cắt Mẻ PDF Tức Thì Không Chờ Dò Model + Log Chi Tiết Từng Bước:</strong> Sửa triệt để lỗi đóng phạm vi hàm <code>renderV172CloudBatchList</code> khiến điện thoại không hiển thị tác vụ đang chạy đồng bộ từ máy tính; nạp sẵn bộ model OCR 500-RPD (chuyển việc dò model sang luồng nền 0ms, bỏ hoàn toàn chờ đợi trước khi cắt mẻ); đẩy tiến độ chi tiết từng giây ở Bước 1 (<code>📥 Tải PDF MB/MB → ✂️ Cắt X trang thành N mẻ → ⚡ OCR 6×</code>) lên cả thẻ tiến độ lẫn <strong>LOG LIVE</strong> và sửa lỗi chấm xanh giả <code>1. Cắt Mẻ</code> khi mới 15%.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.13</span> <strong>1-Click Chuyển ALL Bài Cũ Sang Word (<code>.docx</code>) Đẹp + Gắn Nhãn AI Model Trên Mọi Bài 11 Khối + Studio ✨ AI Làm Sâu 11 Khối Đa Phiên Bản &amp; So Sánh Tô Điểm Khác:</strong> Thêm nút <strong>📄 1-Click Chuyển ALL Sang Word (.docx) Đẹp</strong> trong <code>Kho → ⚙️ Kho</code> (0 tốn token AI, tự bỏ qua bài đã là Word, có thanh tiến độ &amp; tạm dừng); gắn nhãn cố định <strong>🤖 Model tạo bài</strong> trên mọi thẻ ở Kho và đầu bài đọc; gắn nút <strong>✨ AI Làm Sâu</strong> toàn bài 11 Khối cho chọn 1–3 Model Xịn nhất (tự đánh dấu model <code>✓ Đã dùng</code>), hỏi rõ <strong>Tạo Phiên Bản Mới để so sánh</strong> hay <strong>Lưu Đè</strong>, tự tô sáng điểm khác nhau giữa các Ver, hỗ trợ <strong>🔍 AI Chấm Điểm</strong> và nút 1 chạm <strong>🏆 Chọn giữ bản này &amp; xóa Ver khác</strong> (tự xuất lại Word <code>.docx</code>).</li>' +
@@ -32974,6 +33046,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         }
         st.cards = []; st.videoQueue = []; st.watchlist = []; st.quarantine = []; st.reports = []; st.duplicateLogs = [];
         st.selectedCardId = ''; st.searchQ = ''; st.selectedTagFilter = ''; st.selectedFolderKey = 'ALL'; _v138ReadIdsCache = null; _v138CardScrollMap = {};
+        window._v178LastCloudItems = []; window._v203LastCbSig = ''; window._v203LastVqSig = ''; window._v203LastCardsMetaSig = '';
+        window._v203InitCountMatched = false; window._v217ForeignPurgePulled = false;
+        window._v200CachedKeyHub = null; window._v209LastFullAudit = null; window._v200LastAuditByIdx = {};
+        try { if (window.sessionStorage) sessionStorage.removeItem('mf210_last_audit'); } catch (eSsClr) {}
         if (typeof _v105SearchIdxCache === 'object') { try { _v105SearchIdxCache = {}; } catch (eS) {} }
         if (typeof renderV115AllBgUi === 'function') renderV115AllBgUi();
         if (typeof renderV11ActivePatientBar === 'function') renderV11ActivePatientBar();
@@ -32981,6 +33057,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function doLogoutCurrentUser() {
+        window._mfAuthEpochV177 = Number(window._mfAuthEpochV177 || 0) + 1;
         var tok = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.AUTH_TOKEN, '').trim();
         var flushPr = (typeof flushV127CloudWorkspaceNow === 'function') ? flushV127CloudWorkspaceNow() : Promise.resolve();
         flushPr.catch(function () {}).then(function () {
@@ -32990,6 +33067,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.AUTH_USER, '');
         MOD_01_UTILS.ls.set(MOD_00_CONFIG.LS.ADMIN_PIN, '');
         MOD_01_UTILS.ls.setActiveUser('');
+        MOD_03_STORAGE.setActiveUserId('__logged_out__');
         st.currentUser = null;
         clearAllInMemoryAccountStateV127();
         closeSysCenter();
@@ -34037,7 +34115,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.16 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.17 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -37480,7 +37558,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bAutoBk) bAutoBk.onclick = function () { runAutoBackupSnapshotNowV963(this); };
         var bUpGuide = document.getElementById('btnUserPortalOpenGuide');
         if (bUpGuide) bUpGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V20.16 PRO (Đầy Đủ A–Z)', '<div id="v963ModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V20.17 PRO (Đầy Đủ A–Z)', '<div id="v963ModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v963ModalGuideHost')); }, 40);
         };
@@ -39315,6 +39393,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div style="font-size:13px;line-height:1.6;">' +
               '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản mới nhất <strong>' + MOD_01_UTILS.esc(verTitle) + '</strong>:</p>' +
               '<ul style="margin:0 0 10px 18px;padding:0;">' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>🔒 Cách Ly Kho Dữ Liệu Riêng Tuyệt Đối Từng User + Huy Hiệu <code>📄 WORD ↗</code> Mở Thẳng File (V20.17 PRO):</strong> Tự động dọn sạch bài viết của tài khoản khác khỏi bộ nhớ máy ngay khi mở app, khóa chặt quyền sở hữu trên mọi lệnh máy chủ để không ai thấy tài liệu của nhau; bài còn TXT chỉ hiện nút <strong>📄 Chuyển Word</strong> gọn, chuyển xong đổi ngay thành nút xanh <strong>📄 WORD ↗</strong> trên cả danh sách Kho lẫn đầu bài đọc — bấm vào mở thẳng file Word <code>.docx</code> trên Drive!</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>📄 Nút Chuyển File Word (<code>.docx</code>) Riêng Từng Bài — Cần Bài Nào Bấm Bài Nấy (V20.16 PRO):</strong> Mọi bài viết chưa có file Word đẹp nay đều gắn sẵn nút <strong>📄 Chuyển Word</strong> ngay trên thẻ Kho Phác Đồ &amp; đầu bài đọc (<strong>0 tốn token AI</strong>, chỉ ~1–2 giây/bài); chuyển xong tự đổi thành nhãn xanh <strong>📄 Word .docx ✓ ↗</strong> mở trực tiếp trên Drive!</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>🔓 Mở Chuyển ALL Word (<code>.docx</code>) Cho Mọi User + ✨ Studio AI Làm Sâu Đa Tab Theo Từng Model Xịn (V20.15 PRO):</strong> Từng tài khoản User nay bấm trực tiếp <strong>📄 1-Click Chuyển ALL Sang Word (.docx) Đẹp</strong> cho toàn bộ kho riêng của mình; bấm <strong>✨ AI Làm Sâu</strong> (trên từng khối <code>K1..K11</code> hay toàn bài 11 Khối) để chọn các <strong>Model Xịn nhất</strong> — mỗi lần bấm 1 model tự sinh 1 Tab viết lại song song bên cạnh <strong>📄 Bản gốc</strong>, so sánh tất cả có tô sáng điểm khác &amp; quyết định chốt <strong>🏆 Chọn lưu bản tốt nhất</strong>!</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>🔄 Vá Dứt Điểm Đồng Bộ LIVE Mobile ↔ PC + Cắt Mẻ PDF 0ms Chờ Model + Log Từng Bước (V20.14 PRO):</strong> Sửa lỗi khiến điện thoại không hiện bài đang chạy giống máy tính ở <strong>Xử Lý File / Viết Bài / LOG LIVE</strong>; bỏ hoàn toàn bước chờ dò model trước khi cắt mẻ PDF (dùng thẳng dàn model Lite 500-RPD đã khóa &amp; tự cập nhật ngầm); hiển thị rõ từng chặng <code>📥 Tải PDF (MB) → ✂️ Cắt mẻ → ⚡ OCR M1..MN</code> trên cả thẻ lẫn <strong>LOG LIVE</strong>!</li>' +
@@ -45448,6 +45527,14 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       }
 
       function init() {
+        var earlyBootU = getCurrentLoggedUser();
+        if (earlyBootU && earlyBootU.userId) {
+          MOD_01_UTILS.ls.setActiveUser(earlyBootU.userId);
+          MOD_03_STORAGE.setActiveUserId(earlyBootU.userId);
+        } else {
+          MOD_01_UTILS.ls.setActiveUser('');
+          MOD_03_STORAGE.setActiveUserId('__logged_out__');
+        }
         MOD_01_UTILS.initTooltipSystem();
         document.getElementById('inpGeminiKeys').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.KEYS, '');
         document.getElementById('inpModelName').value = MOD_01_UTILS.ls.get(MOD_00_CONFIG.LS.MODEL, 'gemini-3-flash-preview');
@@ -49449,10 +49536,15 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (!MOD_03_STORAGE.hasGasConnection() || !getCurrentLoggedUser()) return Promise.resolve();
 
         window._v203SyncInFlight = true;
+        var syncTickEpoch = Number(window._mfAuthEpochV177 || 0);
+        var curU217 = getCurrentLoggedUser();
+        var syncTickUid = curU217 && curU217.userId ? String(curU217.userId).trim().toLowerCase() : '';
         var sinceWs = Number(MOD_01_UTILS.ls.get('mf127_ws_cloud_ts', '0') || 0);
 
         return MOD_03_STORAGE.callGas({ action: 'getUnifiedLiveSyncV203', sinceWsTs: sinceWs }, 22000).then(function (r) {
           if (!r || !r.ok) return;
+          var respOwn217 = String(r.ownerUserId || '').trim().toLowerCase();
+          if (syncTickEpoch !== Number(window._mfAuthEpochV177 || 0) || !syncTickUid || (respOwn217 && respOwn217 !== syncTickUid)) return;
           window._v203LastSyncOkAt = Date.now();
 
           // 1) Worker Heartbeat + Top 18-Key Strip
@@ -49967,10 +50059,13 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var vCnt = getCardVersionCountFastV213(card.CardUUID);
         var hasWord = isCardWordDocxReadyV216(card);
         var mHtml = '<span class="v213-model-pill ' + mi.tierCls + '" title="Model AI đã tạo bài: ' + MOD_01_UTILS.esc(card.ModelUsed || 'Chưa ghi nhận') + '">🤖 ' + MOD_01_UTILS.esc(isCompactRow ? mi.short : mi.label) + '</span>';
+        // V20.17: Bai TXT khong hien nhan (chi hien nut Chuyen Word); bai da la WORD hien nut xanh "📄 WORD ↗" bam mo thang file .docx!
         var wHtml = isCompactRow
           ? (hasWord
-              ? '<span class="pill pill-green" style="font-size:9.5px;padding:1px 5px;font-weight:800;" title="Đã có file Word (.docx) định dạng đẹp trên Drive">📄 Word ✓</span>'
-              : ('<button type="button" class="v216-conv-word-chip" data-stop-card="1" data-v216-conv-word="' + MOD_01_UTILS.esc(card.CardUUID) + '" title="Chuyển riêng bài này sang file Microsoft Word (.docx) định dạng đẹp trên Drive (0 tốn token AI)">📄 Chuyển Word</button>'))
+              ? (card.DriveFileUrl
+                  ? ('<a class="v217-word-link" href="' + MOD_01_UTILS.esc(card.DriveFileUrl) + '" target="_blank" rel="noopener" data-stop-card="1" title="Bài này đã là file Word (.docx) — Bấm mở thẳng file Word trên Drive">📄 WORD ↗</a>')
+                  : '<span class="v217-word-link" title="Đã xuất chuẩn Word (.docx)">📄 WORD</span>')
+              : ('<button type="button" class="v216-conv-word-chip" data-stop-card="1" data-v216-conv-word="' + MOD_01_UTILS.esc(card.CardUUID) + '" title="Bài này vẫn là TXT — Bấm chuyển riêng sang file Word (.docx) đẹp (0 token AI)">📄 Chuyển Word</button>'))
           : '';
         var vHtml = vCnt >= 2 ? ('<span class="v213-ver-pill" title="Có ' + vCnt + ' phiên bản AI để so sánh">📚 ' + vCnt + ' Ver</span>') : '';
         return mHtml + wHtml + vHtml;
@@ -49983,10 +50078,10 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isDocx = isCardWordDocxReadyV216(card);
         var wordChipHtml = isDocx
           ? (card.DriveFileUrl
-              ? ('<a class="v216-word-ok-link" href="' + MOD_01_UTILS.esc(card.DriveFileUrl) + '" target="_blank" rel="noopener" title="Mở file Word (.docx) đẹp trên Google Drive">📄 Word .docx ✓ ↗</a>')
-              : '<span class="pill pill-green" style="font-size:10.5px;font-weight:800;">📄 Word .docx ✓</span>')
+              ? ('<a class="v217-word-link is-lg" href="' + MOD_01_UTILS.esc(card.DriveFileUrl) + '" target="_blank" rel="noopener" title="Bấm mở thẳng file Word (.docx) đẹp trên Google Drive">📄 WORD ↗</a>')
+              : '<span class="v217-word-link is-lg">📄 WORD</span>')
           : (card.Status === 'COMPLETED'
-              ? '<button type="button" class="v216-conv-word-chip" id="btnV216StripConvWord" style="font-size:11px;padding:2.5px 9px;" title="Chuyển riêng bài này sang file Microsoft Word (.docx) định dạng đẹp trên Drive (0 tốn token AI)">📄 Chuyển file Word (.docx)</button>'
+              ? '<button type="button" class="v216-conv-word-chip" id="btnV216StripConvWord" style="font-size:11px;padding:2.5px 10px;" title="Bài này vẫn là TXT — Bấm chuyển sang file Word (.docx) đẹp (0 tốn token AI)">📄 Chuyển Word</button>'
               : '');
         return '<div class="v213-detail-model-strip">' +
           '<span class="v213-model-pill ' + mi.tierCls + '" style="font-size:11px;padding:2px 9px;" title="' + MOD_01_UTILS.esc(card.ModelUsed || '') + '">🤖 Model tạo bài: <strong>' + MOD_01_UTILS.esc(mi.label) + '</strong></span>' +
