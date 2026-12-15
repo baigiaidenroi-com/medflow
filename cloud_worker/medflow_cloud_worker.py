@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V20.19 PRO"
+WORKER_VERSION = "V20.20 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -980,6 +980,314 @@ def _extract_yt_playlist_http_fallback(url: str) -> Tuple[str, str, List[Dict[st
     return ("", "YouTube", [])
 
 
+
+
+# -----------------------------------------------------------------------------
+# V20.20 PRO: DONG CO TIKTOK 3 TANG CHUYEN BIET (0 LOI /@ • 0 CHAN IP CLOUD!)
+# -----------------------------------------------------------------------------
+def is_tiktok_url(url: str) -> bool:
+    return bool(re.search(r"(?:^|//|\.)tiktok\.com\b", str(url or ""), re.I))
+
+
+def is_tiktok_single_video_url(url: str) -> bool:
+    return bool(re.search(r"tiktok\.com/(?:@[^/?#]+/(?:video|photo)/\d+|v/\d+|t/[A-Za-z0-9]+)", str(url or ""), re.I))
+
+
+def resolve_tiktok_short_url(url: str) -> str:
+    u = str(url or "").strip()
+    if not is_tiktok_url(u):
+        return u
+    if re.search(r"(?:vt|vm)\.tiktok\.com|/t/[A-Za-z0-9]+", u, re.I):
+        try:
+            r = requests.get(
+                u,
+                headers={"User-Agent": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"},
+                allow_redirects=True,
+                timeout=14,
+                stream=True,
+            )
+            final_u = str(r.url or "").strip()
+            r.close()
+            if final_u and is_tiktok_url(final_u):
+                return final_u.split("?")[0]
+        except Exception as e_r:
+            log_cmd(f"[TIKTOK REDIRECT WARN] {str(e_r)[:80]}")
+    return u
+
+
+def _tikwm_fetch_single_meta(url: str) -> Optional[Dict[str, Any]]:
+    try:
+        r = requests.get(
+            "https://www.tikwm.com/api/",
+            params={"url": url, "hd": "1"},
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
+            timeout=18,
+        )
+        if r.status_code == 200:
+            j = r.json()
+            if isinstance(j, dict) and j.get("code") == 0 and isinstance(j.get("data"), dict):
+                return j["data"]
+    except Exception as e_tw:
+        log_cmd(f"[TIKWM SINGLE WARN] {str(e_tw)[:80]}")
+    return None
+
+
+def _tikwm_fetch_user_posts(handle: str, limit: int = 30) -> List[Dict[str, Any]]:
+    clean_h = str(handle or "").lstrip("@").strip()
+    if not clean_h:
+        return []
+    out: List[Dict[str, Any]] = []
+    try:
+        r = requests.get(
+            "https://www.tikwm.com/api/user/posts",
+            params={"unique_id": clean_h, "count": str(min(33, max(10, limit)))},
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
+            timeout=22,
+        )
+        if r.status_code == 200:
+            j = r.json()
+            vids = (((j.get("data") or {}).get("videos")) if isinstance(j, dict) else None) or []
+            for idx, v in enumerate(vids[:limit]):
+                if not isinstance(v, dict):
+                    continue
+                vid = str(v.get("video_id") or v.get("id") or "").strip()
+                if not vid:
+                    continue
+                auth = v.get("author") if isinstance(v.get("author"), dict) else {}
+                u_id = str(auth.get("unique_id") or clean_h).strip()
+                vtitle = str(v.get("title") or f"TikTok @{u_id} #{idx + 1}").strip().replace("\n", " ")[:150]
+                out.append({
+                    "id": vid,
+                    "url": f"https://www.tiktok.com/@{u_id}/video/{vid}",
+                    "title": vtitle,
+                    "duration": int(v.get("duration") or 0),
+                    "channel": f"@{u_id}",
+                    "tikwm_play": str(v.get("play") or v.get("wmplay") or ""),
+                    "tikwm_music": str(v.get("music") or ""),
+                })
+    except Exception as e_tu:
+        log_cmd(f"[TIKWM PROFILE WARN] @{clean_h}: {str(e_tu)[:80]}")
+    return out
+
+
+def probe_tiktok_entries(raw_url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
+    clean_url = resolve_tiktok_short_url(raw_url)
+    is_single = is_tiktok_single_video_url(clean_url)
+    m_handle = re.search(r"tiktok\.com/@([^/?#]+)", clean_url, re.I)
+    handle_str = m_handle.group(1).strip() if m_handle else "TikTok"
+    ch_lbl = f"@{handle_str}" if m_handle else "TikTok"
+
+    log_cmd(f"[TIKTOK PROBE] {'Video don' if is_single else 'Kenh/Profile'} -> {clean_url[:85]}")
+
+    def _run_tk_ytdlp_probe(use_impersonate: bool) -> Optional[Dict[str, Any]]:
+        cmd = get_ytdlp_cmd() + ["--no-warnings", "--ignore-errors", "--no-check-certificates", "--socket-timeout", "20"]
+        if use_impersonate:
+            cmd += ["--impersonate", "chrome"]
+        if not is_single:
+            cmd += ["--flat-playlist", "--playlist-end", "30"]
+        cmd += ["-J", clean_url]
+        try:
+            proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=48)
+            raw_out = (proc.stdout or "").strip()
+            if raw_out:
+                j_pos = raw_out.find("{")
+                if j_pos >= 0:
+                    return json.loads(raw_out[j_pos:])
+            if proc.stderr:
+                log_cmd(f"[TIKTOK PROBE {'IMP' if use_impersonate else 'STD'}] {proc.stderr.strip().splitlines()[-1][:110]}")
+        except Exception as e_tp:
+            log_cmd(f"[TIKTOK PROBE EXC] {str(e_tp)[:95]}")
+        return None
+
+    # Tang 1: yt-dlp + curl_cffi (--impersonate chrome) — khong dinh YouTube flags!
+    data = _run_tk_ytdlp_probe(use_impersonate=True)
+    if not data:
+        data = _run_tk_ytdlp_probe(use_impersonate=False)
+
+    if isinstance(data, dict):
+        entries = data.get("entries")
+        if isinstance(entries, list) and len(entries) > 0:
+            out_list: List[Dict[str, Any]] = []
+            for idx, e in enumerate(entries[:30]):
+                if not isinstance(e, dict):
+                    continue
+                vid = str(e.get("id") or "").strip()
+                vurl = str(e.get("webpage_url") or e.get("url") or "").strip()
+                if not vurl and vid:
+                    vurl = f"https://www.tiktok.com/@{handle_str}/video/{vid}"
+                if not vurl:
+                    continue
+                vtitle = str(e.get("title") or e.get("description") or f"TikTok #{idx + 1}").strip().replace("\n", " ")[:150]
+                out_list.append({
+                    "id": vid or f"tk_{idx + 1}",
+                    "url": vurl,
+                    "title": vtitle,
+                    "duration": e.get("duration") or 0,
+                    "channel": str(e.get("uploader") or e.get("creator") or ch_lbl).strip(),
+                })
+            if out_list:
+                log_cmd(f"[TIKTOK PROBE OK] yt-dlp quet duoc {len(out_list)} video tu {ch_lbl} ✓")
+                return (f"TikTok {ch_lbl}", ch_lbl, out_list)
+        if is_single or data.get("id"):
+            vid = str(data.get("id") or "").strip()
+            vtitle = str(data.get("title") or data.get("description") or f"TikTok {ch_lbl}").strip().replace("\n", " ")[:150]
+            ch = str(data.get("uploader") or data.get("creator") or ch_lbl).strip()
+            return (vtitle, ch, [{
+                "id": vid or hashlib.md5(clean_url.encode("utf-8")).hexdigest()[:12],
+                "url": str(data.get("webpage_url") or clean_url),
+                "title": vtitle,
+                "duration": data.get("duration") or 0,
+                "upload_date": str(data.get("upload_date") or ""),
+                "channel": ch,
+            }])
+
+    # Tang 2: TikWM API Fallback (vuot chan IP Datacenter GitHub Actions!)
+    if is_single:
+        tw_d = _tikwm_fetch_single_meta(clean_url)
+        if tw_d:
+            vid = str(tw_d.get("id") or "").strip()
+            auth = tw_d.get("author") if isinstance(tw_d.get("author"), dict) else {}
+            u_id = str(auth.get("unique_id") or handle_str).strip()
+            vtitle = str(tw_d.get("title") or f"TikTok @{u_id}").strip().replace("\n", " ")[:150]
+            log_cmd(f"[TIKWM PROBE OK] Lay duoc video don '{vtitle[:45]}' ✓")
+            return (vtitle, f"@{u_id}", [{
+                "id": vid or hashlib.md5(clean_url.encode("utf-8")).hexdigest()[:12],
+                "url": clean_url,
+                "title": vtitle,
+                "duration": int(tw_d.get("duration") or 0),
+                "channel": f"@{u_id}",
+                "tikwm_play": str(tw_d.get("play") or tw_d.get("wmplay") or ""),
+                "tikwm_music": str(tw_d.get("music") or ""),
+            }])
+        m_vid = re.search(r"/(?:video|photo)/(\d+)", clean_url)
+        return (f"TikTok {ch_lbl}", ch_lbl, [{
+            "id": m_vid.group(1) if m_vid else hashlib.md5(clean_url.encode("utf-8")).hexdigest()[:12],
+            "url": clean_url,
+            "title": f"TikTok {ch_lbl}",
+            "duration": 0,
+            "channel": ch_lbl,
+        }])
+
+    if m_handle:
+        tw_list = _tikwm_fetch_user_posts(handle_str, limit=30)
+        if tw_list:
+            log_cmd(f"[TIKWM PROFILE OK] Lay duoc {len(tw_list)} video tu kenh @{handle_str} ✓")
+            return (f"TikTok @{handle_str}", f"@{handle_str}", tw_list)
+
+    log_cmd(f"[TIKTOK PROBE ERR] Khong quet duoc video nao tu {clean_url[:80]}")
+    return ("", ch_lbl, [])
+
+
+def download_tiktok_media_fast(
+    vurl: str,
+    work_dir: str,
+    want_mp4: bool,
+    track_vkey: str,
+    entry_hint: Optional[Dict[str, Any]] = None,
+) -> Tuple[Optional[str], Dict[str, Any], str]:
+    """V20.20 PRO: Tai media TikTok 3 tang (yt-dlp impersonate -> yt-dlp std -> TikWM direct CDN) + tach audio gon cho STT."""
+    clean_u = resolve_tiktok_short_url(vurl)
+    out_tmpl = os.path.join(work_dir, "media.%(ext)s")
+    info_json_path = os.path.join(work_dir, "media.info.json")
+    meta_out: Dict[str, Any] = {}
+    last_err = ""
+
+    def _find_media() -> Optional[str]:
+        cands = [
+            p for p in glob.glob(os.path.join(work_dir, "media.*"))
+            if not p.endswith((".vtt", ".srt", ".json", ".part", ".ytdl")) and os.path.getsize(p) > 4096
+        ]
+        if cands:
+            cands.sort(key=lambda p: os.path.getsize(p), reverse=True)
+            return cands[0]
+        return None
+
+    for use_imp in (True, False):
+        cmd = get_ytdlp_cmd() + [
+            "--no-warnings",
+            "--no-check-certificates",
+            "--socket-timeout", "25",
+            "--retries", "2",
+            "-f", "b[ext=mp4]/b/best",
+            "--write-info-json",
+            "-o", out_tmpl,
+        ]
+        if use_imp:
+            cmd += ["--impersonate", "chrome"]
+        cmd.append(clean_u)
+        rc, em = run_ytdlp_streaming(cmd, "Tải TikTok (Chrome)" if use_imp else "Tải TikTok", track_vkey=track_vkey, max_sec=75)
+        if em:
+            last_err = em
+        mf = _find_media()
+        if mf:
+            if os.path.isfile(info_json_path):
+                try:
+                    meta_out = json.loads(Path(info_json_path).read_text(encoding="utf-8", errors="ignore"))
+                except Exception:
+                    meta_out = {}
+            break
+
+    mf = _find_media()
+
+    if not mf:
+        log_cmd(f"[TIKTOK FALLBACK] yt-dlp bi chan ({last_err[:60]}) -> Chuyen sang TikWM Direct CDN...")
+        set_active_video_progress(track_vkey, phase="⚡ Đang tải TikTok qua kênh dự phòng...", pct=30)
+        tw_d = _tikwm_fetch_single_meta(clean_u) or {}
+        play_u = str(tw_d.get("play") or tw_d.get("wmplay") or (entry_hint or {}).get("tikwm_play") or "").strip()
+        music_u = str(tw_d.get("music") or (entry_hint or {}).get("tikwm_music") or "").strip()
+        if tw_d:
+            auth = tw_d.get("author") if isinstance(tw_d.get("author"), dict) else {}
+            meta_out = {
+                "id": str(tw_d.get("id") or ""),
+                "title": str(tw_d.get("title") or ""),
+                "uploader": ("@" + str(auth.get("unique_id") or "")) if auth.get("unique_id") else "",
+                "duration": int(tw_d.get("duration") or 0),
+            }
+        dl_url = play_u if (want_mp4 or not music_u) else (play_u or music_u)
+        if dl_url:
+            if dl_url.startswith("/"):
+                dl_url = "https://www.tikwm.com" + dl_url
+            try:
+                rdl = requests.get(
+                    dl_url,
+                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
+                    stream=True,
+                    timeout=60,
+                )
+                if rdl.status_code == 200:
+                    ext_f = ".mp3" if (dl_url == music_u and ".mp3" in dl_url.lower()) else ".mp4"
+                    dst_p = os.path.join(work_dir, "media" + ext_f)
+                    with open(dst_p, "wb") as fp:
+                        for ch in rdl.iter_content(chunk_size=262144):
+                            if ch:
+                                fp.write(ch)
+                    if os.path.isfile(dst_p) and os.path.getsize(dst_p) > 4096:
+                        mf = dst_p
+                        log_cmd(f"[TIKWM DL OK] Tai thanh cong {os.path.getsize(dst_p) / 1048576:.2f} MB ✓")
+            except Exception as e_dl:
+                last_err = f"TikWM download error: {str(e_dl)[:90]}"
+
+    if mf and (not want_mp4) and mf.lower().endswith(".mp4") and shutil.which("ffmpeg"):
+        try:
+            aud_p = os.path.join(work_dir, "media_tk_audio.m4a")
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", mf, "-vn", "-acodec", "aac", "-b:a", "64k", aud_p],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=45,
+            )
+            if os.path.isfile(aud_p) and os.path.getsize(aud_p) > 2048:
+                try:
+                    os.remove(mf)
+                except Exception:
+                    pass
+                mf = aud_p
+        except Exception:
+            pass
+
+    return mf, meta_out, last_err
+
+
 def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
     # V16.7 BULLETPROOF 4-TIER PROBE:
     # - Loai bo &si=... rac tren URL playlist
@@ -987,6 +1295,8 @@ def probe_playlist_entries(url: str) -> Tuple[str, str, List[Dict[str, Any]]]:
     # - Thu KHONG cookie truoc (tranh cookie het han tren IP GitHub lam hong playlist cong khai), roi thu CO cookie, roi HTML ytInitialData, roi RSS!
     # - CAM TUYET DOI tra ve link /playlist?list=... nhu 1 video don!
     clean_url = str(url or "").strip()
+    if is_tiktok_url(clean_url):
+        return probe_tiktok_entries(clean_url)
     is_playlist_url = bool(re.search(r"[?&]list=PL|/playlist\?|/@|/channel/", clean_url, re.I))
     m_pl_clean = re.search(r"[?&]list=([A-Za-z0-9_-]{10,})", clean_url)
     if is_playlist_url and m_pl_clean and "/playlist" in clean_url.lower():
@@ -1321,8 +1631,8 @@ def process_single_video(
                 Path(gen_api_sub).write_text(transcript, encoding="utf-8")
                 sub_file = gen_api_sub
 
-        # 1C. Chi chay yt-dlp --write-subs khi chua co phu de tu Cache/Transcript-API
-        if (not want_archive_only) and (len(transcript.split()) < 35):
+        # 1C. Chi chay yt-dlp --write-subs cho YouTube (TikTok dung dong co 3 tang chuyen biet ben duoi!)
+        if (not want_archive_only) and (len(transcript.split()) < 35) and (not is_tiktok_url(vurl)):
             cmd_sub = base_ytdlp_flags() + [
                 "--skip-download",
                 "--write-info-json",
@@ -1358,7 +1668,29 @@ def process_single_video(
         need_media_file = want_mp4 or want_drive_upload or need_whisper
 
         media_file: Optional[str] = None
-        if need_media_file:
+        if need_media_file and is_tiktok_url(vurl):
+            log_cmd(f"[TIKTOK DL] Tai {'MP4' if want_mp4 else 'Audio'} cho #{order_idx}/{total_cnt}: {vtitle[:55]}")
+            tk_mf, tk_meta, tk_err = download_tiktok_media_fast(vurl, work_dir, want_mp4, track_vkey, entry_hint=entry)
+            if tk_meta:
+                if tk_meta.get("title"):
+                    vtitle = str(tk_meta["title"]).strip().replace("\n", " ")[:150]
+                if tk_meta.get("uploader") or tk_meta.get("creator"):
+                    channel = str(tk_meta.get("uploader") or tk_meta.get("creator") or channel).strip()
+                if tk_meta.get("id"):
+                    vid = str(tk_meta["id"]).strip()
+                if tk_meta.get("duration"):
+                    dur_str = format_ts(float(tk_meta["duration"]))
+                if tk_meta.get("upload_date"):
+                    up_date = format_upload_date_vn(tk_meta["upload_date"])
+            if tk_mf:
+                media_file = tk_mf
+            else:
+                clear_active_video_progress(track_vkey)
+                return {
+                    "ok": False,
+                    "error": f"Khong tai duoc video TikTok ({tk_err[:110] or 'TikTok chan truy cap tam thoi'})",
+                }
+        elif need_media_file:
             if want_mp4:
                 log_cmd(f"[download] Tai MP4 1080p cho #{order_idx}/{total_cnt}: {vtitle[:55]}")
                 fmt = "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080][ext=mp4]/bv*[height<=1080]+ba/b[height<=1080]/best"

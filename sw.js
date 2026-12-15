@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v20-19-pro-unified-vietnam-time-gmt7';
+const CACHE_NAME = 'medflow-full-v20-20-pro-tiktok-3tier-engine';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
