@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>MedFlow Studio V20.20 PRO — Động Cơ Nạp Video TikTok 3 Tầng (0 Chặn IP • Video Đơn &amp; Kênh) + Giờ Việt Nam</title>
+  <title>MedFlow Studio V20.21 PRO — Tăng Tốc 5× Video, Bóc Băng Không Chờ 429 &amp; Đọc Slide TikTok Tự Động</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -9595,7 +9595,7 @@
   <div id="v138PtrIndicator" aria-live="polite">Kéo xuống để cập nhật...</div>
   <div id="v10MobTopBar" role="banner">
     <button type="button" class="v10-mt-brand" id="btnV10MobGoHome" title="Về màn hình chính">
-      <span>MedFlow</span><span class="v10-mt-ver">V20.20</span>
+      <span>MedFlow</span><span class="v10-mt-ver">V20.21</span>
     </button>
     <div class="v10-mt-right">
       <button type="button" class="v128-mob-top-acc" id="btnV128MobTopAcc" title="Tài khoản, Cỡ chữ &amp; Sáng/Tối">...</button>
@@ -9627,7 +9627,7 @@
       <div class="v8-brand">
         <span class="v8-logo">🩺</span>
         <div>
-          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.20 PRO</span></div>
+          <div class="v8-brand-title">MedFlow <span class="v8-ver-pill">V20.21 PRO</span></div>
         </div>
       </div>
     </div>
@@ -11345,7 +11345,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
       <div class="v8-sys-head">
         <div style="min-width:0;flex:1;">
           <strong id="v137SysCenterTitle" style="font-size:15.5px;">Cài đặt</strong>
-          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.20 PRO</div>
+          <div id="v137SysSubDesc" class="muted" style="font-size:11.5px;">Quản trị hệ thống MedFlow V20.21 PRO</div>
         </div>
         <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
           <button type="button" class="btn btn-sm btn-purple" id="btnV128SysSwitchAcc" style="font-weight:800;">Đổi Acc</button>
@@ -12246,7 +12246,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
     <div class="v88-login-card">
       <div style="text-align:center;margin-bottom:14px;">
         <div style="font-size:36px;line-height:1;">🩺</div>
-        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.20 PRO</h2>
+        <h2 style="margin:6px 0 3px;font-size:19px;color:#0f172a;">MedFlow Studio V20.21 PRO</h2>
         <div class="muted" style="font-size:12.5px;">Không gian phác đồ Y khoa tách biệt 100% theo từng tài khoản</div>
       </div>
       <div id="v88DefaultAdminHint" style="display:none;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;">
@@ -12293,7 +12293,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
      * ========================================================================= */
     var MOD_00_CONFIG = {
       PROJECT_CODE: 'MEDFLOW_STUDIO_V5_YKHOA',
-      BUILD_ID: 'MEDFLOW_V20.20_PRO_TIKTOK_3TIER_ENGINE',
+      BUILD_ID: 'MEDFLOW_V20.21_PRO_TURBO_STT_TIKTOK_SLIDE_OCR',
       IDB_NAME: 'MedFlow_YKhoa_V4_IDB',
       IDB_VERSION: 2,
       PRIORITY_MODELS: [
@@ -15424,7 +15424,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
                     '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:2px;">' +
                       '<button type="button" class="btn btn-sm btn-green" data-retry-plitem="' + MOD_01_UTILS.esc(q.QueueUUID) + '::' + MOD_01_UTILS.esc(it.id) + '" style="font-weight:800;">🔄 Thử lại</button>' +
                       '<button type="button" class="btn btn-sm btn-red" data-cancel-plitem="' + MOD_01_UTILS.esc(q.QueueUUID) + '::' + MOD_01_UTILS.esc(it.id) + '">Bỏ qua</button>' +
-                      (origU ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(origU) + '" target="_blank" rel="noopener">Mở YT ↗</a>') : '') +
+                      (origU ? ('<a class="btn btn-sm" href="' + MOD_01_UTILS.esc(origU) + '" target="_blank" rel="noopener">' + (/tiktok\.com/i.test(origU) ? 'Mở TikTok ↗' : 'Mở YT ↗') + '</a>') : '') +
                     '</div>' +
                   '</div>'
                 );
@@ -24690,7 +24690,8 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div class="v963-guide-hero" style="margin-top:0;">' +
               '<strong style="font-size:14.5px;color:#1e1b4b;">NHẬT KÝ TÍNH NĂNG MỚI &amp; KIẾN TRÚC KỸ THUẬT (ĐẾN ' + verLbl + ')</strong>' +
               '<ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6;">' +
-                '<li><span class="v963-new-badge">NEW V20.20</span> <strong>Động Cơ Nạp Video TikTok 3 Tầng Chuyên Biệt (Vá Lỗi Đứng 12% &amp; Văng Khi Thoát):</strong> Sửa lỗi nhận nhầm video đơn TikTok (<code>/@user/video/...</code>) thành Playlist YouTube; tự động giải link rút gọn (<code>vt.tiktok.com</code> / <code>vm.tiktok.com</code>), tách riêng bộ cờ TikTok <code>--impersonate chrome</code> (không gửi nhầm Cookie &amp; cờ YouTube), giới hạn quét kênh TikTok tối đa 30 bài mới nhất chống treo 75s và bổ sung <strong>kênh dự phòng TikWM Direct CDN</strong> vượt chặn IP Cloud + tách audio M4A siêu nhẹ cho Groq Whisper / 18-Key Gemini STT; đồng thời hiển thị đúng bước quét thật ngay trên thẻ đang tải thay cho dòng chữ chờ Playlist #1.</li>' +
+                '<li><span class="v963-new-badge">NEW V20.21</span> <strong>Tăng Tốc 5× Video Song Song + Chống Treo 4 Phút Groq 429 + Đọc Trực Tiếp Chữ/Slide Trên Clip TikTok Im Lặng &amp; Tích Hợp Sẵn Tệp <code>.bat</code> Chuẩn Windows:</strong> Loại bỏ hoàn toàn vòng ngủ 65s×4 khi Groq Whisper chạm 429 bằng cơ chế <strong>Fail-Fast toàn cục</strong> chuyển tức thì sang <strong>18-Key Gemini Audio STT</strong> (0 giây chờ); bổ sung <strong>tầng đọc trực tiếp chữ/slide từ MP4 TikTok</strong> cho các clip y khoa chỉ chạy chữ và nhạc nền; sửa lỗi báo đỏ oan <code>Groq Whisper 429/trong</code> ở chế độ <code>Chỉ Audio (tự xóa)</code>; tăng song song Video Worker từ 3× lên <strong>5× luồng</strong>, hiển thị đúng bước bóc băng live thay vì kẹt ở <code>100%</code> và tích hợp sẵn tệp <code>.bat</code> đẩy GitHub đã vá lỗi Windows CRLF.</li>' +
+                '<li><span class="v963-new-badge b-green">V20.20</span> <strong>Động Cơ Nạp Video TikTok 3 Tầng Chuyên Biệt (Vá Lỗi Đứng 12% &amp; Văng Khi Thoát):</strong> Sửa lỗi nhận nhầm video đơn TikTok (<code>/@user/video/...</code>) thành Playlist YouTube; tự động giải link rút gọn (<code>vt.tiktok.com</code> / <code>vm.tiktok.com</code>), tách riêng bộ cờ TikTok <code>--impersonate chrome</code> (không gửi nhầm Cookie &amp; cờ YouTube), giới hạn quét kênh TikTok tối đa 30 bài mới nhất chống treo 75s và bổ sung <strong>kênh dự phòng TikWM Direct CDN</strong> vượt chặn IP Cloud + tách audio M4A siêu nhẹ cho Groq Whisper / 18-Key Gemini STT; đồng thời hiển thị đúng bước quét thật ngay trên thẻ đang tải thay cho dòng chữ chờ Playlist #1.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.19</span> <strong>Chuẩn Hóa 100% Giờ &amp; Ngày Việt Nam (GMT+7 • <code>HH:mm dd/MM/yyyy</code>) Toàn Hệ Thống:</strong> Bổ sung bộ quy đổi giờ Việt Nam cố định (<code>GMT+7 / Asia/Ho_Chi_Minh</code>) cho toàn bộ giao diện, <code>LOG LIVE</code>, tab <strong>✅ Xong</strong>, Kho Phác Đồ (<em>Hôm nay / Hôm qua / dd/MM/yyyy</em>), Chat AI, AI Key Hub, Hộp Đen <code>🔴 Log</code>, lịch sử phiên bản, bảng Quản trị, chân trang file <strong>Word (<code>.docx</code>)</strong>, Excel Kênh và nhật ký Cloud Worker — chấm dứt hiện tượng lệch 7 tiếng UTC (VD: <code>03:30</code> → <code>10:30</code>) và định dạng ngày <code>YYYY-MM-DD</code>.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.18</span> <strong>Sửa Đếm Badge Tab Tài Liệu + Diệt 100% Lỗi Lộ JSON <code>hasCriticalDiff</code> Trong Chat AI + Chốt FINAL Lưu Kho &amp; Word + Nhảy Nhanh Qua Model Hết Lượt Ngày (429-RPD):</strong> Badge <strong>Tài Liệu</strong> và 2 nút <strong>📄 Xử Lý File (N)</strong> / <strong>✍️ Viết Bài (M)</strong> nay đếm chính xác theo thời gian thực; bảng đối chiếu đa model bật <code>jsonMode</code> + bộ sửa JSON tự động (hiển thị đẹp 3 thẻ <code>✅ Đồng thuận</code> • <code>⚠️ Điểm khác biệt</code> • <code>🎯 Kết luận</code> cho cả phiên chat cũ lẫn mới); bổ sung thanh <strong>✨ Viết thêm bằng Model Xịn khác</strong> + nút <strong>🏆 Chọn FINAL</strong> ngay trên từng câu trả lời Chat (tự lưu đè nếu đã có hoặc tạo mới vào Kho &amp; xuất Word <code>.docx</code>); lọc gọn danh sách chỉ giữ <strong>Model Xịn nhất</strong> trong <strong>AI Làm Sâu</strong>; và nhảy nhanh qua model 20-RPD chạm trần trước 15:00 VN để chạy mượt ngay bằng <code>Gemini 3.5 Lite (500 RPD)</code> / <code>Gemma 4</code> / <code>Groq</code>.</li>' +
                 '<li><span class="v963-new-badge b-green">V20.17</span> <strong>Cách Ly Tuyệt Đối 3 Lớp Kho Riêng Từng User (Tự Dọn Bài Lẫn Cũ Trên Máy) + Nhãn Bấm <code>📄 WORD ↗</code> Mở Thẳng File Word:</strong> Khóa chặt <code>rowBelongsToUser_</code> trên toàn bộ mọi lệnh máy chủ (gồm cả <code>getCardFullContent</code>, chuyên khoa, meta YouTube, kiểm chứng 6 nguồn, Anki, lưu đè khối), đóng cứng IndexedDB khi đăng xuất/đổi tài khoản, chặn mọi gói đồng bộ cũ ghi chéo sang tài khoản mới và <strong>tự động xóa sạch khỏi bộ nhớ máy</strong> mọi bài viết ngoại lai từng bị lẫn; chuẩn hóa hiển thị định dạng: bài còn TXT không hiện nhãn (chỉ có 1 nút <strong>📄 Chuyển Word</strong> gọn), bài đã chuyển Word hiện huy hiệu xanh dương <strong>📄 WORD ↗</strong> trên cả thẻ Kho lẫn đầu bài đọc — chạm trực tiếp mở ngay file Word <code>.docx</code> tương ứng trên Drive.</li>' +
@@ -34202,7 +34203,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         var isAdm = isCurrentUserVerifiedAdmin();
         var tElSys = document.getElementById('v137SysCenterTitle');
         var dElSys = document.getElementById('v137SysSubDesc');
-        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.20 PRO)' : 'Cài đặt';
+        if (tElSys) tElSys.textContent = isAdm ? 'Quản trị hệ thống (V20.21 PRO)' : 'Cài đặt';
         if (dElSys) dElSys.style.display = isAdm ? 'block' : 'none';
         var userPortal = document.getElementById('v8UserSysPortal');
         var adminBody = document.getElementById('v8AdminSysBody');
@@ -37741,7 +37742,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
         if (bAutoBk) bAutoBk.onclick = function () { runAutoBackupSnapshotNowV963(this); };
         var bUpGuide = document.getElementById('btnUserPortalOpenGuide');
         if (bUpGuide) bUpGuide.onclick = function () {
-          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V20.20 PRO (Đầy Đủ A–Z)', '<div id="v963ModalGuideHost"></div>');
+          MOD_01_UTILS.modal.open('📘 Cẩm Nang Sử Dụng MedFlow Studio V20.21 PRO (Đầy Đủ A–Z)', '<div id="v963ModalGuideHost"></div>');
           var mb = document.querySelector('.modal-box'); if (mb) mb.classList.add('wide-modal');
           setTimeout(function () { renderHiddenUserGuideIntoV963(document.getElementById('v963ModalGuideHost')); }, 40);
         };
@@ -39576,6 +39577,7 @@ AI sẽ chỉ rõ: 1) Điểm đồng thuận 100%, 2) Điểm mâu thuẫn li�
             '<div style="font-size:13px;line-height:1.6;">' +
               '<p style="margin:0 0 8px;">Ứng dụng vừa cập nhật lên bản mới nhất <strong>' + MOD_01_UTILS.esc(verTitle) + '</strong>:</p>' +
               '<ul style="margin:0 0 10px 18px;padding:0;">' +
+                '<li><span class="v963-new-badge">NEW</span> <strong>🚀 Tăng Tốc 5× Video TikTok/YouTube + Hết Chờ 4 Phút Groq 429 + Tự Đọc Chữ Slide TikTok (V20.21 PRO):</strong> Khi Groq Whisper chạm 429 tự chuyển tức thì trong 0 giây sang <strong>18-Key Gemini STT</strong>; tự đọc thẳng chữ &amp; slide trên các video TikTok không có giọng nói; sửa triệt để lỗi báo đỏ oan ở chế độ <code>Chỉ Audio</code> và tăng tốc song song <strong>5 video cùng lúc</strong>!</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>🎵 Động Cơ Nạp Video TikTok 3 Tầng (Video Đơn, Link Rút Gọn <code>vt.tiktok.com</code> &amp; Kênh <code>@user</code> — V20.20 PRO):</strong> Sửa lỗi đứng 12% khi nạp link TikTok bằng luồng riêng <code>--impersonate chrome</code> + kênh dự phòng <strong>TikWM Direct CDN</strong> vượt chặn IP Cloud và tự tách audio M4A bóc băng viết 11 Khối + Word <code>.docx</code>.</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>🇻🇳 Chuẩn Hóa Giờ &amp; Ngày Tháng Việt Nam (GMT+7) Toàn App (V20.19 PRO):</strong> Mọi mốc giờ trên <strong>LOG LIVE</strong>, <strong>✅ Xong</strong>, <strong>Kho Phác Đồ</strong>, <strong>Chat AI</strong>, <strong>AI Key Hub</strong>, <strong>Hộp Đen Log</strong>, file <strong>Word (.docx)</strong> &amp; <strong>Cloud Worker</strong> nay hiển thị thống nhất theo chuẩn Việt Nam <code>HH:mm dd/MM/yyyy</code> (GMT+7 — hết lệch 7 tiếng UTC!).</li>' +
                 '<li><span class="v963-new-badge">NEW</span> <strong>✨ Giao Diện So Sánh Đa Model Sạch Đẹp (0 Lộ JSON) + Chốt FINAL Tự Lưu Kho &amp; Word + Badge Tài Liệu Chuẩn + Né 429-RPD Siêu Nhanh (V20.18 PRO):</strong> Sửa số đếm live trên tab <strong>Tài Liệu</strong> &amp; 2 ngăn <strong>Xử Lý File / Viết Bài</strong>; thay thế hoàn toàn lỗi lộ chữ JSON <code>hasCriticalDiff</code> bằng 3 thẻ màu trực quan; thêm nút <strong>✨ Viết thêm bằng Model Xịn khác</strong> &amp; <strong>🏆 Chọn FINAL</strong> (tự lưu đè hoặc tạo mới + xuất Word <code>.docx</code>); và nhảy nhanh qua nhóm Elite 20-RPD trước giờ reset 15:00 VN sang <strong>Flash Lite 500 RPD</strong>!</li>' +

@@ -38,7 +38,7 @@ import requests
 # -----------------------------------------------------------------------------
 # CAU HINH MOI TRUONG (DOC TU GITHUB SECRETS — 0 HARDCODE API KEY)
 # -----------------------------------------------------------------------------
-WORKER_VERSION = "V20.20 PRO"
+WORKER_VERSION = "V20.21 PRO"
 GAS_CONFIG_URLS = [
     "https://medflow-studio.vercel.app/gas_config.json",
     "https://raw.githubusercontent.com/baigiaidenroi-com/medflow/main/gas_config.json",
@@ -510,9 +510,17 @@ def pick_best_subtitle_file(work_dir: str) -> Optional[str]:
 # -----------------------------------------------------------------------------
 # BOC BANG WHISPER SIEU TOC BANG GROQ API (0D — CHIA DOAN 18 PHUT CHONG VUOT 25MB)
 # -----------------------------------------------------------------------------
-def transcribe_audio_with_groq(media_path: str, work_dir: str, title: str) -> str:
+GROQ_STT_COOLDOWN_UNTIL: float = 0.0
+
+
+def transcribe_audio_with_groq(media_path: str, work_dir: str, title: str, track_vkey: str = "") -> str:
+    global GROQ_STT_COOLDOWN_UNTIL
     if not GROQ_API_KEY:
-        log_cmd("[ERROR] Video khong co phu de & chua cai Secret GROQ_API_KEY tren GitHub -> Bo qua boc bang Whisper!")
+        log_cmd("[WHISPER] Chua cai Secret GROQ_API_KEY -> Chuyen thang sang 18-Key Gemini Audio STT!")
+        return ""
+    if time.time() < GROQ_STT_COOLDOWN_UNTIL:
+        rem_cd = max(1, int(GROQ_STT_COOLDOWN_UNTIL - time.time()))
+        log_cmd(f"[WHISPER FAST-SKIP] Groq dang nghi 429 (con {rem_cd}s) -> Nhay NGAY sang 18-Key Gemini STT (0s cho)!")
         return ""
 
     seg_dir = os.path.join(work_dir, "whisper_segs")
@@ -520,7 +528,9 @@ def transcribe_audio_with_groq(media_path: str, work_dir: str, title: str) -> st
     seg_pattern = os.path.join(seg_dir, "seg_%03d.mp3")
     seg_sec = 1080  # 18 phut (~4.3 MB o 32kbps mono 16kHz -> luon duoi gioi han 25MB cua Groq!)
 
-    log_cmd(f"[WHISPER] Dang tach & nen am thanh 16kHz mono chia lo 18 phut cho: {title[:45]}...")
+    if track_vkey:
+        set_active_video_progress(track_vkey, phase="🎙️ Đang tách & bóc băng (Groq Whisper)...", pct=55)
+    log_cmd(f"[WHISPER] Dang tach & nen am thanh 16kHz mono cho: {title[:45]}...")
     cmd_ff = [
         "ffmpeg", "-y", "-i", media_path,
         "-vn", "-ac", "1", "-ar", "16000", "-b:a", "32k",
@@ -542,15 +552,15 @@ def transcribe_audio_with_groq(media_path: str, work_dir: str, title: str) -> st
     all_lines: List[str] = []
 
     for idx, spath in enumerate(segs):
-        if CANCEL_REQUESTED or SYSTEM_PAUSED:
-            break
+        if CANCEL_REQUESTED or SYSTEM_PAUSED or time.time() < GROQ_STT_COOLDOWN_UNTIL:
+            return ""
         offset_s = idx * seg_sec
         size_mb = os.path.getsize(spath) / (1024 * 1024)
         log_cmd(f"[WHISPER] Dang boc doan {idx + 1}/{len(segs)} ({size_mb:.1f} MB)...")
-        set_hb(activePhase=f"Buoc 3/5: Groq Whisper doan {idx + 1}/{len(segs)}", activeStepNum=3)
+        set_hb(activePhase=f"Bước 3/5: Groq Whisper đoạn {idx + 1}/{len(segs)}", activeStepNum=3)
 
         ok_seg = False
-        for att in range(1, 5):
+        for att in range(1, 3):
             try:
                 with open(spath, "rb") as af:
                     resp = requests.post(
@@ -562,7 +572,7 @@ def transcribe_audio_with_groq(media_path: str, work_dir: str, title: str) -> st
                             "response_format": "verbose_json",
                             "temperature": "0",
                         },
-                        timeout=180,
+                        timeout=75,
                     )
                 if resp.status_code == 200:
                     data = resp.json()
@@ -580,24 +590,31 @@ def transcribe_audio_with_groq(media_path: str, work_dir: str, title: str) -> st
                     ok_seg = True
                     break
                 elif resp.status_code == 429:
-                    wait_s = min(65, int(resp.headers.get("retry-after", "20")) + 3)
-                    log_cmd(f"[WHISPER] Groq 429 tam nghi {wait_s}s roi thu lai...")
-                    time.sleep(wait_s)
+                    # V20.21 TURBO FAIL-FAST: Khong bao gio ngu 4 phut cho Groq 429 -> Khoa Groq toan cuc & nhay NGAY sang 18-Key Gemini Audio STT!
+                    try:
+                        ra_s = int(float(resp.headers.get("retry-after", "60")))
+                    except Exception:
+                        ra_s = 60
+                    cd_sec = min(240, max(55, ra_s + 5))
+                    GROQ_STT_COOLDOWN_UNTIL = time.time() + cd_sec
+                    log_cmd(f"[WHISPER 429 FAIL-FAST] Groq cham tran (tam nghi {cd_sec}s) -> Chuyen NGAY sang 18-Key Gemini STT (0s cho)!")
+                    return ""
                 else:
-                    log_cmd(f"[ERROR] Groq HTTP {resp.status_code}: {resp.text[:160]}")
-                    time.sleep(4 * att)
+                    log_cmd(f"[ERROR] Groq HTTP {resp.status_code}: {resp.text[:140]}")
+                    time.sleep(2)
             except Exception as e:
                 log_cmd(f"[ERROR] Loi goi Groq lan {att}: {e}")
-                time.sleep(4 * att)
+                time.sleep(2)
         if not ok_seg:
-            log_cmd(f"[WARNING] Bo qua doan Whisper {idx + 1}/{len(segs)} do loi lien tiep.")
+            log_cmd(f"[WARNING] Bo qua doan Whisper {idx + 1}/{len(segs)} -> Chuyen sang Gemini STT.")
+            return ""
 
     transcript = "\n".join(all_lines).strip()
     log_cmd(f"[WHISPER] Hoan tat boc bang Groq: {len(transcript)} ky tu ({len(transcript.split())} tu)!")
     return transcript
 
 
-def transcribe_audio_with_gemini_pool(media_path: str, work_dir: str, title: str) -> Tuple[str, bool, str]:
+def transcribe_audio_with_gemini_pool(media_path: str, work_dir: str, title: str, track_vkey: str = "") -> Tuple[str, bool, str]:
     """V19.8 TIER-3 FALLBACK: Boc bang truc tiep bang 18 Gemini API Key (audio/mp3 24kbps mono 10p/doan) khi YouTube chan sub va Groq 429/thieu key!"""
     if not media_path or not os.path.isfile(media_path):
         return ("", False, "Khong co file audio tren dia")
@@ -633,7 +650,9 @@ def transcribe_audio_with_gemini_pool(media_path: str, work_dir: str, title: str
         if CANCEL_REQUESTED or SYSTEM_PAUSED:
             break
         offset_s = idx * seg_sec
-        set_hb(activePhase=f"Buoc 3/5: Gemini 18-Key boc bang doan {idx + 1}/{len(segs)}", activeStepNum=3)
+        set_hb(activePhase=f"Bước 3/5: Gemini 18-Key bóc băng đoạn {idx + 1}/{len(segs)}", activeStepNum=3)
+        if track_vkey:
+            set_active_video_progress(track_vkey, phase=f"🎙️ Đang bóc băng 18-Key Gemini ({idx + 1}/{len(segs)})...", pct=min(85, 60 + idx * 8))
         try:
             raw_b = Path(spath).read_bytes()
             if len(raw_b) < 2000:
@@ -670,6 +689,52 @@ def transcribe_audio_with_gemini_pool(media_path: str, work_dir: str, title: str
     joined = "\n\n".join(all_parts).strip()
     log_cmd(f"[GEMINI-STT XONG] Tong {len(joined)} ky tu ({len(joined.split())} tu) ✓")
     return (joined, any_ok, last_err)
+
+
+def extract_tiktok_visual_text_with_gemini(mp4_path: str, title: str, track_vkey: str = "") -> Tuple[str, bool, str]:
+    """V20.21 PRO: Doc truc tiep chu/slide/so do Y khoa trong clip TikTok im lang hoac chi co nhac nen (<= 14MB) bang 18-Key Gemini Multimodal!"""
+    if not mp4_path or not os.path.isfile(mp4_path):
+        return ("", False, "Khong co file MP4")
+    if not mp4_path.lower().endswith(".mp4"):
+        return ("", False, "Khong phai MP4")
+    fsize = os.path.getsize(mp4_path)
+    if fsize < 4096 or fsize > 14 * 1024 * 1024:
+        return ("", False, f"Kich thuoc video {fsize // 1048576}MB vuot muc doc nhanh")
+    if not CLOUD_KEY_POOL.ensure_loaded():
+        return ("", False, "Chua nap duoc 18 Gemini Key")
+
+    if track_vkey:
+        set_active_video_progress(track_vkey, phase="👁️ Đang đọc chữ & slide trên video TikTok (18-Key AI)...", pct=78)
+    log_cmd(f"[TIKTOK SLIDE-OCR] Video it/khong loi thoai -> Doc truc tiep chu/slide tu MP4 ({fsize / 1048576:.1f} MB) cho '{title[:40]}'...")
+    try:
+        b64_vid = base64.b64encode(Path(mp4_path).read_bytes()).decode("ascii")
+        vis_vid_prompt = (
+            f'Video TikTok Y khoa có tiêu đề: "{title}". '
+            "Video này có thể dùng chữ chạy trên màn hình, slide tóm tắt bài báo (Lancet/NEJM/BYT), bảng liều thuốc hoặc kèm giọng nói ngắn. "
+            "Hãy ĐỌC & CHÉP ĐẦY ĐỦ 100% toàn bộ chữ xuất hiện trên các khung hình/slide VÀ mọi lời thoại (nếu có) thành văn bản tiếng Việt có dấu mạch lạc, giữ nguyên mọi tên thuốc, liều mg/kg, ngưỡng cut-off và thuật ngữ y khoa. "
+            "Nếu video hoàn toàn không có chữ y khoa lẫn lời thoại, chỉ trả về: [NO_CONTENT]"
+        )
+        ok_v, txt_v, mod_v, k_v = CLOUD_KEY_POOL.generate(
+            [
+                {"text": vis_vid_prompt},
+                {"inlineData": {"mimeType": "video/mp4", "data": b64_vid}},
+            ],
+            task_kind="AUDIO_STT",
+            max_tokens=8192,
+            temperature=0.0,
+            timeout_sec=95,
+            max_wall_sec=65.0,
+            task_label=f"TikTok Slide: {title[:16]}",
+        )
+        if ok_v and txt_v:
+            clean_v = txt_v.strip()
+            if "[NO_CONTENT]" in clean_v.upper():
+                return ("", True, "")
+            log_cmd(f"[TIKTOK SLIDE-OCR OK] Doc duoc {len(clean_v)} ky tu ({len(clean_v.split())} tu • {mod_v} Key #{k_v}) ✓")
+            return (clean_v, True, "")
+        return ("", False, str(txt_v or "Gemini Video OCR loi")[:90])
+    except Exception as e_vo:
+        return ("", False, str(e_vo)[:90])
 
 
 # -----------------------------------------------------------------------------
@@ -1267,23 +1332,7 @@ def download_tiktok_media_fast(
             except Exception as e_dl:
                 last_err = f"TikWM download error: {str(e_dl)[:90]}"
 
-    if mf and (not want_mp4) and mf.lower().endswith(".mp4") and shutil.which("ffmpeg"):
-        try:
-            aud_p = os.path.join(work_dir, "media_tk_audio.m4a")
-            subprocess.run(
-                ["ffmpeg", "-y", "-i", mf, "-vn", "-acodec", "aac", "-b:a", "64k", aud_p],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                timeout=45,
-            )
-            if os.path.isfile(aud_p) and os.path.getsize(aud_p) > 2048:
-                try:
-                    os.remove(mf)
-                except Exception:
-                    pass
-                mf = aud_p
-        except Exception:
-            pass
+    # V20.21: Giu lai file MP4 nho (thuong 0.8-6MB) cho den sau buoc boc bang de ho tro Doc Slide/Chu tren man hinh TikTok (Option 1 se tu xoa ngay sau khi doc xong -> 0MB Drive!)
 
     return mf, meta_out, last_err
 
@@ -1823,29 +1872,41 @@ def process_single_video(
                         "id": vid,
                     }
 
-        # 2. Neu chua co phu de -> Tang 1: Groq Whisper | Tang 2 (V19.8): Tu dong boc bang bang 18 Gemini API Key (0 bao loi gia khi Groq 429/thieu key)!
+        # 2. V20.21 TURBO STT 3 TANG: Groq Whisper (fail-fast 429) -> 18-Key Gemini Audio STT -> TikTok Multimodal Slide OCR!
         whisper_ran_ok = False
+        had_media_file = bool(media_file and os.path.isfile(media_file))
         stt_diag_err = ""
+        min_words_ok = 10 if is_tiktok_url(vurl) else 20
         if need_whisper and media_file:
             if GROQ_API_KEY:
-                transcript = transcribe_audio_with_groq(media_file, work_dir, vtitle)
-                if len(transcript.split()) >= 20:
+                transcript = transcribe_audio_with_groq(media_file, work_dir, vtitle, track_vkey=track_vkey)
+                if len(transcript.split()) >= min_words_ok:
                     whisper_ran_ok = True
                 else:
                     stt_diag_err = "Groq Whisper 429/trong"
             else:
                 stt_diag_err = "Chua cai GROQ_API_KEY"
 
-            if len(transcript.split()) < 20:
-                g_trans, g_any_ok, g_err = transcribe_audio_with_gemini_pool(media_file, work_dir, vtitle)
-                if len(g_trans.split()) >= 20:
+            if len(transcript.split()) < min_words_ok:
+                g_trans, g_any_ok, g_err = transcribe_audio_with_gemini_pool(media_file, work_dir, vtitle, track_vkey=track_vkey)
+                if len(g_trans.split()) >= min_words_ok:
                     transcript = g_trans
                     whisper_ran_ok = True
                 elif g_any_ok:
-                    # Gemini da nghe that su toan bo audio va tra [NO_SPEECH] -> clip im lang that su
                     whisper_ran_ok = True
                 else:
                     stt_diag_err = f"{stt_diag_err} + Gemini STT: {g_err or 'loi'}"
+
+            # Tang 3 (TikTok Slide / Nhac nen): Neu la TikTok it/khong loi thoai & con file MP4 <= 14MB -> doc truc tiep chu/slide tren video!
+            if len(transcript.split()) < min_words_ok and is_tiktok_url(vurl) and media_file.lower().endswith(".mp4"):
+                v_trans, v_any_ok, v_err = extract_tiktok_visual_text_with_gemini(media_file, vtitle, track_vkey=track_vkey)
+                if len(v_trans.split()) >= min_words_ok:
+                    transcript = v_trans
+                    whisper_ran_ok = True
+                elif v_any_ok:
+                    whisper_ran_ok = True
+                elif v_err and (not whisper_ran_ok):
+                    stt_diag_err = f"{stt_diag_err} + Slide OCR: {v_err}"
 
             if transcript:
                 gen_sub_path = os.path.join(work_dir, "whisper_transcript.txt")
@@ -1856,7 +1917,7 @@ def process_single_video(
                 try:
                     os.remove(media_file)
                     media_file = None
-                    log_cmd("[CLEANUP] Da tu dong xoa sach file Audio tam sau khi boc bang (Option 1 — 0MB Drive) ✓")
+                    log_cmd("[CLEANUP] Da tu dong xoa sach file Media tam sau khi boc bang (Option 1 — 0MB Drive) ✓")
                 except Exception:
                     pass
 
@@ -1923,9 +1984,9 @@ def process_single_video(
                     sub_file, f"{safe_base}_transcript{ext_s}", src_type, channel, "SUB", owner_uid=owner_uid
                 )
 
-        # Luong 1: Kiem tra loi thoai toi thieu truoc khi day sang Kho Y Khoa
-        if len(transcript.split()) < 20:
-            if media_file and whisper_ran_ok:
+        # Luong 1: Kiem tra loi thoai / noi dung toi thieu truoc khi day sang Kho Y Khoa
+        if len(transcript.split()) < min_words_ok:
+            if had_media_file and whisper_ran_ok:
                 # V9.8.4 SILENT CLINICAL CLIP FIX: Video da tai xong & Whisper da chay thanh cong nhung KHONG CO LOI THOAI (clip quay man hinh sieu am im lang!)
                 silent_drv_url = drive_media_url
                 if deferred_media_job:

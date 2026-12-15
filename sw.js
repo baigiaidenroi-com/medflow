@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medflow-full-v20-20-pro-tiktok-3tier-engine';
+const CACHE_NAME = 'medflow-full-v20-21-pro-turbo-stt-tiktok-slide-ocr';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
